@@ -95,7 +95,7 @@ input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outli
   function dt(s){ return s ? new Date(s).toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
   if(!window.supabase || !window.supabase.createClient){ $('lead').textContent = 'La page n’a pas pu se charger. Rechargez-la.'; return; }
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } });
-  var ROLES = { receveur:'A reçu du sang', proche:'Proche', donneur:'Donne son sang', soignant:'Soigne', benevole:'Bénévole' };
+  var ROLES = { receveur:'A reçu du sang', proche:'Proche', donneur:'Donne son sang', empeche:'Ne peut pas donner', soignant:'Soigne', benevole:'Bénévole' };
   var ETATS = { en_attente:'En attente', publie:'Publié', refuse:'Refusé', retire:'Retiré' };
   var recits = [], filtre = 'en_attente', courriel = '';
 

@@ -11,7 +11,7 @@ create table if not exists public.recits (
   cree_le timestamptz not null default now(),
   statut text not null default 'en_attente' check (statut in ('en_attente','publie','refuse','retire')),
   prenom text not null,
-  role text not null check (role in ('receveur','proche','donneur','soignant','benevole')),
+  role text not null check (role in ('receveur','proche','donneur','empeche','soignant','benevole')),
   commune text not null,
   lat double precision,
   lng double precision,
@@ -28,6 +28,11 @@ create table if not exists public.recits (
 );
 
 alter table public.recits enable row level security;
+
+-- Liens proposés dans le formulaire (le script peut être relancé pour mettre la liste à jour)
+alter table public.recits drop constraint if exists recits_role_check;
+alter table public.recits add constraint recits_role_check
+  check (role in ('receveur','proche','donneur','empeche','soignant','benevole'));
 -- Aucune politique : la table n'est lue et écrite que par les fonctions ci-dessous.
 
 create index if not exists recits_statut_idx on public.recits (statut, cree_le desc);
@@ -57,7 +62,7 @@ begin
   if length(trim(coalesce(p->>'prenom',''))) < 2 then raise exception 'prenom_manquant'; end if;
   if length(trim(coalesce(p->>'titre',''))) < 3 then raise exception 'titre_manquant'; end if;
   if length(trim(coalesce(p->>'texte',''))) < 40 then raise exception 'texte_trop_court'; end if;
-  if coalesce(p->>'role','') not in ('receveur','proche','donneur','soignant','benevole') then raise exception 'role_invalide'; end if;
+  if coalesce(p->>'role','') not in ('receveur','proche','donneur','empeche','soignant','benevole') then raise exception 'role_invalide'; end if;
   if coalesce((p->>'accord_publication')::boolean, false) is not true then raise exception 'accord_manquant'; end if;
   if v_photo is not null and v_photo !~ '^propositions/[0-9a-f-]{36}\.jpg$' then raise exception 'photo_invalide'; end if;
   if v_photo is not null and coalesce((p->>'accord_photo')::boolean, false) is not true then raise exception 'accord_photo_manquant'; end if;

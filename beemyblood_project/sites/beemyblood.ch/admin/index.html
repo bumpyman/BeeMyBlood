@@ -129,7 +129,7 @@ document.getElementById('acces').addEventListener('click', function(e){
 });
 document.getElementById('refresh').onclick=function(){ chargerDemandes(); chargerTableau(); };
 var STATUTS_RECIT={en_attente:'En attente',publie:'Publié',refuse:'Refusé',retire:'Retiré'};
-var ROLES_RECIT={receveur:'A reçu du sang',proche:'Proche',donneur:'Donne son sang',soignant:'Soigne',benevole:'Bénévole'};
+var ROLES_RECIT={receveur:'A reçu du sang',proche:'Proche',donneur:'Donne son sang',empeche:'Ne peut pas donner',soignant:'Soigne',benevole:'Bénévole'};
 function chargerRecits(){
   sb.rpc('recits_relecture_lister').then(function(r){
     if(r.error) throw r.error;

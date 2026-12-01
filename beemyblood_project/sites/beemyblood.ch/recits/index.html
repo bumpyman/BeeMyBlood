@@ -93,7 +93,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
 <link rel="stylesheet" href="../a11y.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Récits · BeeMyBlood">
-<meta property="og:description" content="Le sang donné, reçu ou attendu, raconté en Suisse romande.">
+<meta property="og:description" content="Donner du sang, en recevoir, en attendre. La Suisse romande raconte.">
 <meta property="og:url" content="https://www.beemyblood.ch/recits/">
 <meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
 <meta property="og:locale" content="fr_CH">
@@ -107,7 +107,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
 
 <header class="tete">
   <h1>Récits</h1>
-  <p>Le sang donné, reçu ou attendu, raconté en Suisse romande.</p>
+  <p>Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
 </header>
 
 <div class="baro" id="baro" hidden>
@@ -153,18 +153,19 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
 
 <section class="proposer" id="proposer">
   <h2>Proposer un récit</h2>
-  <p>Chaque récit est relu avant publication.</p>
+  <p>Chaque récit est relu et modéré avant publication.</p>
   <form id="formulaire" novalidate>
     <div class="champ">
       <label for="fPrenom">Prénom <small>ou pseudonyme</small></label>
       <input type="text" id="fPrenom" maxlength="40" autocomplete="given-name" required>
     </div>
     <div class="champ">
-      <label for="fRole">Mon lien avec le sang</label>
+      <label for="fRole">Mon lien avec le don du sang</label>
       <select id="fRole" required>
         <option value="receveur">J’ai reçu du sang</option>
         <option value="proche">Un proche a reçu du sang</option>
         <option value="donneur">Je donne mon sang</option>
+        <option value="empeche">Je ne peux malheureusement pas donner</option>
         <option value="soignant">Je soigne</option>
         <option value="benevole">Je suis bénévole</option>
       </select>
@@ -198,7 +199,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
     <label class="coche" id="cocheP" hidden><input type="checkbox" id="fAccordPhoto"><span>Les personnes visibles sur la photo ont donné leur accord.</span></label>
     <details class="regles">
       <summary>Publication et retrait</summary>
-      <p>L’équipe relit chaque récit et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre récit.</p>
+      <p>L’équipe de modérateur·rice·s relit chaque récit et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre récit.</p>
     </details>
     <div class="message" id="message" role="status"></div>
     <div class="champ large"><button class="btn plein" type="submit" id="envoyer">Envoyer mon récit</button></div>
@@ -227,7 +228,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
     ['Monthey',46.2550,6.9540],['Martigny',46.1028,7.0728],['Sion',46.2331,7.3606],['Sierre',46.2919,7.5354],
     ['Fribourg',46.8065,7.1620],['Bulle',46.6190,7.0570],['Neuchâtel',46.9900,6.9293],['La Chaux-de-Fonds',47.1035,6.8328],['Delémont',47.3650,7.3440],['Porrentruy',47.4150,7.0750],['Bienne',47.1368,7.2468]
   ];
-  var ROLES = { receveur:'a reçu du sang', proche:'proche d’une personne transfusée', donneur:'donne son sang', soignant:'soigne', benevole:'bénévole' };
+  var ROLES = { receveur:'a reçu du sang', proche:'proche d’une personne transfusée', donneur:'donne son sang', empeche:'ne peut pas donner son sang', soignant:'soigne', benevole:'bénévole' };
 
   // Exemples fictifs, affichés seulement sur demande
   var EXEMPLES = [
@@ -301,10 +302,12 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
   fetch('../api/donnees.php').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.stocks || !d.stocks.length) return;
     var s = d.stocks.filter(function(x){ return /gen/i.test((x.court||'') + (x.label||'')); })[0] || d.stocks[0];
-    $('baroTitre').textContent = 'Stock de sang, ' + (s.court || s.label);
+    var jma = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/.exec(s.date || '');
+    var jour = jma ? new Date(+jma[3], +jma[2]-1, +jma[1]) : (s.date ? new Date(s.date) : null);
+    var date = (jour && !isNaN(jour)) ? jour.toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
+    $('baroTitre').textContent = 'Stock de sang, ' + (s.court || s.label) + (date ? ' · mis à jour le ' + date : '');
     $('baroGroupes').innerHTML = s.groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
-    var date = s.date ? new Date(s.date).toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
-    $('baroSource').textContent = 'Baromètre de Transfusion CRS Suisse' + (date && date !== 'Invalid Date' ? ', ' + date : '') + '.';
+    $('baroSource').textContent = 'Baromètre de Transfusion CRS Suisse.';
     $('baro').hidden = false;
   }).catch(function(){});
 
