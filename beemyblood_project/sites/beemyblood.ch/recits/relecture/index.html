@@ -92,7 +92,7 @@ input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outli
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE';
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-  function dt(s){ return s ? new Date(s).toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
+  function dt(s){ return s ? new Date(s).toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
   if(!window.supabase || !window.supabase.createClient){ $('lead').textContent = 'La page n’a pas pu se charger. Rechargez-la.'; return; }
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } });
   var ROLES = { receveur:'A reçu du sang', proche:'Proche', donneur:'Donne son sang', empeche:'Ne peut pas donner', soignant:'Soigne', benevole:'Bénévole' };
