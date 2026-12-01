@@ -58,7 +58,7 @@ nav>.bmb-menu:not(:last-child){margin-right:12px}
 .bmb-menu-liens a:not([class]):hover,.bmb-menu-liens a[aria-current]:not([class]){color:var(--gold)}
 .bmb-menu-liens a[aria-current]:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bmb-menu-liens>[class]{align-self:flex-start;margin:6px 10px 8px}
-@media (min-width:1024px){
+@media (min-width:1200px){
   /* Écran large : les liens s'affichent à plat, sans le bouton. Un navigateur qui ne connaît pas
      ::details-content garde le bouton « Menu », qui fonctionne à toutes les largeurs. */
   @supports selector(::details-content){

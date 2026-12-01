@@ -1,6 +1,6 @@
 # Feuille de style commune des pages hors espace donneur
 
-`assets/bmb.css` réunit les couleurs et les composants des pages or sur noir bleuté : accueil, projet, récits, référentiel, réseau, accès, administration, portail professionnel, espace receveur. Elle suit le modèle posé par Oscar Sirgado Dias Novo pour l’espace donneur (`donor/assets/styles.css` et `donor/tools/check-contrast.js`). L’espace donneur garde sa propre feuille et sa palette orange sur gris.
+`assets/bmb.css` réunit les couleurs et les composants des pages or sur noir bleuté : accueil, projet, récits, collectes, référentiel, réseau, accès, administration, portail professionnel, espace receveur. Elle suit le modèle posé par Oscar Sirgado Dias Novo pour l’espace donneur (`donor/assets/styles.css` et `donor/tools/check-contrast.js`). L’espace donneur garde sa propre feuille et sa palette orange sur gris.
 
 ## Chargement
 
@@ -73,13 +73,13 @@ Les liens sont dorés. `a11y.css` souligne ceux qui sont placés dans un texte e
 ```html
 <details class="bmb-menu">
   <summary>Menu</summary>
-  <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
+  <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
 </details>
 ```
 
-Le bloc se place dans la barre, après le nom du site. Sur un écran large, les liens s’affichent à plat. Sous 1024 px, ils se rangent derrière le bouton « Menu », qui s’ouvre avec Entrée ou Espace et se ferme avec Échap (`a11y.js`). Le lien de la page courante porte `aria-current="page"` ; sur une sous-page, le lien de sa rubrique porte `aria-current="true"`. Un bouton d’action de la page (« Proposer un récit », « Soutenir le projet ») se place en dernier dans `.bmb-menu-liens` : il garde son style et suit le menu quand il se replie.
+Le bloc se place dans la barre, après le nom du site. Sur un écran large, les liens s’affichent à plat. Sous 1200 px, ils se rangent derrière le bouton « Menu », qui s’ouvre avec Entrée ou Espace et se ferme avec Échap (`a11y.js`). Le lien de la page courante porte `aria-current="page"` ; sur une sous-page, le lien de sa rubrique porte `aria-current="true"`. Un bouton d’action de la page (« Proposer un récit », « Soutenir le projet ») se place en dernier dans `.bmb-menu-liens` : il garde son style et suit le menu quand il se replie.
 
-Le sélecteur de langue de `i18n/i18n.js` vient se ranger à droite du menu. « Le projet » et « Menu » sont traduits dans `outils-i18n/traductions-08-menu.js`.
+Le sélecteur de langue de `i18n/i18n.js` vient se ranger à droite du menu. « Le projet » et « Menu » sont traduits dans `outils-i18n/traductions-08-menu.js`. Une nouvelle rubrique s’ajoute au menu de chaque page qui le porte.
 
 ## Vérification des contrastes
 
@@ -93,7 +93,7 @@ Le script lit les jetons de `bmb.css`, liste chaque couple texte et fond ou trai
 
 | Pages | État |
 |---|---|
-| Récits, relecture des récits, référentiel, réseau | Composants et jetons communs ; le `<style>` de la page garde sa mise en page |
+| Récits, relecture des récits, collectes, référentiel, réseau | Composants et jetons communs ; le `<style>` de la page garde sa mise en page |
 | Accueil, projet et ses trois sous-pages, demande d’accès, connexion, administration, maturité, Flux CTS, Flux donneurs | Jetons communs ; les règles de la page restent dans son `<style>` |
 | Portail professionnel, espace receveur | Jetons communs pour les couleurs de même valeur ; le reste de la palette reste dans la page |
 | Espace donneur | Feuille et palette propres, inchangées |
