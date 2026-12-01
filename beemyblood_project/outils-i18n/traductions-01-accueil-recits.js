@@ -95,11 +95,11 @@ module.exports = {
     "della filiera: scorte, stagionalità, scenari di crisi e di campagna, per anticipare le carenze invece di subirle.",
     "da la chadaina dal sang: reserva, stagiunalitad, scenaris da crisa e da campagna, per prevesair mancanzas enstagl da las subir."],
   "Trouver du sang compatible, même rare": ["Finding compatible blood, even rare", "Passendes Blut finden, auch seltenes", "Trovare sangue compatibile, anche raro", "Chattar sang cumpatibel, era rar"],
-  "Faciliter la recherche de sang très compatible pour les personnes transfusées régulièrement, en Suisse puis dans le réseau européen, grâce au profil sanguin détaillé (": [
-    "Making it easier to find closely matched blood for people who are transfused regularly, in Switzerland and then across the European network, thanks to the detailed blood profile (",
-    "Die Suche nach sehr gut passendem Blut für regelmässig transfundierte Personen erleichtern, in der Schweiz und dann im europäischen Netzwerk, dank dem detaillierten Blutprofil (",
-    "Facilitare la ricerca di sangue molto compatibile per le persone trasfuse regolarmente, in Svizzera e poi nella rete europea, grazie al profilo sanguigno dettagliato (",
-    "Facilitar la tschertga da sang fitg cumpatibel per persunas che retschaivan regularmain transfusiuns, en Svizra e lura en la rait europeica, grazia al profil da sang detaglià ("],
+  "Faciliter la recherche de sang très compatible pour les personnes transfusées régulièrement, en Suisse puis dans le réseau européen, grâce au profil sanguin détaillé (phénotypage étendu).": [
+    "Making it easier to find closely matched blood for people who are transfused regularly, in Switzerland and then across the European network, thanks to the detailed blood profile (extended phenotyping).",
+    "Die Suche nach sehr gut passendem Blut für regelmässig transfundierte Personen erleichtern, in der Schweiz und dann im europäischen Netzwerk, dank dem detaillierten Blutprofil (erweiterte Phänotypisierung).",
+    "Facilitare la ricerca di sangue molto compatibile per le persone trasfuse regolarmente, in Svizzera e poi nella rete europea, grazie al profilo sanguigno dettagliato (fenotipizzazione estesa).",
+    "Facilitar la tschertga da sang fitg cumpatibel per persunas che retschaivan regularmain transfusiuns, en Svizra e lura en la rait europeica, grazia al profil da sang detaglià (fenotipisaziun extendida)."],
   "phénotype": ["phenotype", "Phänotyp", "fenotipo", "fenotip"],
   "Ouvert et souverain": ["Open and sovereign", "Offen und souverän", "Aperto e sovrano", "Avert e suveran"],
   "Code source public": ["Public source code", "Öffentlicher Quellcode", "Codice sorgente pubblico", "Code da funtauna public"],
