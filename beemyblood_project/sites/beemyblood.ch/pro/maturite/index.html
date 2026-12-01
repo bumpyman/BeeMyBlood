@@ -153,7 +153,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
 
     <div class="card">
       <h2>Valeur récupérable, ordre de grandeur</h2>
-      <table><thead><tr><th>Levier</th><th>Hypothèse</th><th style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th>Total</th><th></th><th class="num" id="res-val-tot"></th></tr></tfoot></table>
+      <table><thead><tr><th>Levier</th><th>Hypothèse</th><th style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th scope="row">Total</th><td></td><th class="num" id="res-val-tot"></th></tr></tfoot></table>
       <p class="note">Hypothèses reprises du dossier BeeMyBlood : une poche achetée hors canton coûte 267 francs et une prévision fiable en évite un cinquième ; des rappels réglés sur le besoin réduisent les absences d’un tiers, un créneau récupéré vaut 150 francs ; un point de péremption en moins vaut 200 francs par poche ; l’accueil numérique libère une heure par jour et par poste à 60 francs. Chaque levier est pondéré par l’écart restant de la dimension concernée. Ce sont des ordres de grandeur, à remplacer par vos propres mesures.</p>
     </div>
 
@@ -266,7 +266,7 @@ try { etat = JSON.parse(localStorage.getItem(CLE) || '{}'); } catch (e) { etat =
 function rendre() {
   var h = '';
   DIMS.forEach(function (d) {
-    h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p><p class="zero-ligne" id="z-' + d.id + '"><b>Stade 0.</b> ' + d.zero[0] + '. ' + d.zero[1] + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
+    h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" role="button" tabindex="0" aria-expanded="false" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p><p class="zero-ligne" id="z-' + d.id + '"><b>Stade 0.</b> ' + d.zero[0] + '. ' + d.zero[1] + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
     h += '<li class="zero" id="li-' + d.id + '-0"><span class="n">0</span><div class="txt">' + d.zero[0] + '<small>' + d.zero[1] + '</small></div></li>';
     d.crit.forEach(function (c, i) {
       var id = d.id + '-' + (i + 1); var chk = (etat[d.id] || [])[i] ? ' checked' : '';
@@ -277,10 +277,12 @@ function rendre() {
   document.getElementById('dims').innerHTML = h;
   DIMS.forEach(function (d) { majDim(d.id); });
   var ouvert = false; DIMS.forEach(function (d) { if (!ouvert && stade(d.id) < 7) { document.getElementById('dim-' + d.id).classList.add('open'); ouvert = true; } });
-  majEntete();
+  majEntete(); majOuvert();
 }
-function basculer(id) { document.getElementById('dim-' + id).classList.toggle('open'); }
-function toutOuvrir() { document.querySelectorAll('.dim').forEach(function (e) { e.classList.add('open'); }); }
+// l'état déplié ou replié de chaque dimension est annoncé
+function majOuvert() { document.querySelectorAll('.dim').forEach(function (e) { var t = e.querySelector('.dim-head'); if (t) t.setAttribute('aria-expanded', e.classList.contains('open') ? 'true' : 'false'); }); }
+function basculer(id) { document.getElementById('dim-' + id).classList.toggle('open'); majOuvert(); }
+function toutOuvrir() { document.querySelectorAll('.dim').forEach(function (e) { e.classList.add('open'); }); majOuvert(); }
 function coche(id, i, v) { etat[id] = etat[id] || [false, false, false, false, false, false, false]; etat[id][i] = v; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} majDim(id); majEntete(); if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); }
 function stade(id) { var a = etat[id] || []; var s = 0; for (var i = 0; i < 7; i++) { if (a[i]) s = i + 1; else break; } return s; }
 function majDim(id) {
@@ -325,7 +327,7 @@ function calculer(defiler) {
   // courriel
   var corps = 'Bonjour,\n\nNotre établissement a réalisé l’auto-évaluation BeeMyBlood (stade global ' + g + '/7 : ' + DIMS.map(function (d) { return d.nom + ' ' + stade(d.id); }).join(', ') + ').\nNous souhaitons une évaluation validée.\n\nÉtablissement :\nPersonne de contact :\n';
   document.getElementById('mail-eval').href = 'mailto:david-zacharie.issom@hesge.ch?subject=' + encodeURIComponent('Évaluation validée BeeMyBlood Ready') + '&body=' + encodeURIComponent(corps);
-  if (defiler) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (defiler) { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); var titre = res.querySelector('h2'); if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); } }
 }
 function radar(v) {
   var n = v.length, cx = 190, cy = 190, R = 140, s = '';

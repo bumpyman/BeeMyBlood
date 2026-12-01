@@ -7,8 +7,18 @@
 .lien-evitement{position:absolute;left:-9999px;top:8px;z-index:6000;background:#E8D5A3;color:#12121e;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;font-family:system-ui,sans-serif;font-size:16px}
 .lien-evitement:focus{left:8px}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:-1px!important}
-:focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}
-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),body select,body textarea{border-color:#6B6B89}
+:focus-visible{outline:3px solid #E8D5A3!important;outline-offset:2px}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),body select:not([type=a]):not([type=b]):not([type=c]):not([type=d]):not([type=e]),body textarea:not([type=a]):not([type=b]):not([type=c]):not([type=d]):not([type=e]){border-color:#6B6B89}
+/* Liens placés dans un texte : soulignés, pour que la couleur ne soit pas le seul signal (WCAG 1.4.1) */
+:is(p,li,td,dd,figcaption,blockquote,footer,.wi-desc) a:not([class]),a.lien-texte{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+/* Un élément qui reçoit le focus ne reste pas caché sous une barre de navigation fixe (WCAG 2.4.11) */
+html{scroll-padding-top:76px}
+/* La cible du lien d'évitement et les titres qui reçoivent le focus par programme ne sont pas encadrés */
+main:focus-visible,[role="main"]:focus-visible,#contenu:focus-visible,h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible{outline:0!important}
+/* Mention de source des cartes (Leaflet) : fond opaque, pour que ses liens gardent 4,5:1 sur une page sombre */
+.leaflet-container .leaflet-control-attribution{background:#fff}
+/* Texte d'exemple des champs : la couleur par défaut du navigateur (#757575) reste sous 4,5:1 sur les fonds sombres */
+body ::placeholder{color:#8686A1;opacity:1}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }

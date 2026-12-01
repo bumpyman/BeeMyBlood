@@ -190,11 +190,11 @@ select option{background:#12121e;color:#f0ece2}
 .map-time-btns{display:flex;gap:.25rem}
 .map-time-btn{padding:.35rem .75rem;border-radius:.35rem;font-size:.75rem;font-weight:500;background:var(--slate-600);color:var(--slate-300);transition:all .15s}
 .map-time-btn:hover{background:var(--slate-500)}
-.map-time-btn.active{background:var(--amber-500);color:#fff}
+.map-time-btn.active{background:var(--amber-500);color:#0a0a12}
 .map-nav-btns{display:flex;gap:.25rem}
 .map-nav-btn{padding:.35rem .6rem;border-radius:.35rem;font-size:.75rem;background:var(--slate-600);color:var(--slate-300);transition:background .15s}
 .map-nav-btn:hover{background:var(--slate-500)}
-.map-nav-btn.today{background:var(--amber-600);color:#fff}
+.map-nav-btn.today{background:var(--amber-600);color:#0a0a12}
 
 .quartier-detail{border:1px solid rgba(200,169,96,.4);border-radius:.75rem;padding:1rem;margin-top:1rem;background:var(--slate-800)}
 .quartier-detail h4{font-size:1.1rem;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between}
@@ -265,9 +265,9 @@ select option{background:#12121e;color:#f0ece2}
 .site-row{display:flex;align-items:center;justify-content:space-between;background:rgba(51,65,85,.5);border-radius:.35rem;padding:.5rem .6rem;margin-bottom:.35rem;font-size:.85rem}
 .site-row input[type="checkbox"]{margin-right:.5rem;accent-color:var(--amber-500)}
 .prio-badge{font-size:.65rem;padding:.15rem .5rem;border-radius:.25rem}
-.prio-high{background:rgba(239,68,68,.15);color:var(--red-400)}
+.prio-high{background:rgba(239,68,68,.15);color:#FF7B7B}
 .prio-medium{background:rgba(245,158,11,.15);color:var(--amber-400)}
-.prio-low{background:rgba(71,85,105,.3);color:var(--slate-400)}
+.prio-low{background:rgba(71,85,105,.3);color:#A6A6B5}
 .btn-optimize{width:100%;padding:.85rem;border-radius:.5rem;background:linear-gradient(135deg,var(--green-600),#15803d);color:#fff;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:all .2s;box-shadow:0 4px 12px rgba(22,163,74,.2);margin-top:1rem}
 .btn-optimize:hover{background:linear-gradient(135deg,var(--green-500),var(--green-600));transform:translateY(-1px)}
 .btn-optimize:disabled{background:var(--slate-600);box-shadow:none;cursor:not-allowed;transform:none}
@@ -305,7 +305,7 @@ select option{background:#12121e;color:#f0ece2}
 .period-btns{display:flex;gap:.35rem}
 .period-btn{padding:.4rem .75rem;border-radius:.5rem;font-size:.85rem;background:var(--slate-700);color:var(--slate-300);transition:all .15s}
 .period-btn:hover{background:var(--slate-600)}
-.period-btn.active{background:var(--purple-500);color:#fff}
+.period-btn.active{background:#9B4FE4;color:#fff}
 .plan-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.85rem}
 .plan-table thead th{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--slate-700);color:var(--slate-400);font-weight:600;font-size:.8rem}
 .plan-table thead th:last-child,.plan-table thead th:nth-child(5){text-align:right}
@@ -473,7 +473,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 .sim-panel label{display:block;font-size:.8rem;color:var(--slate-400);margin-bottom:.25rem;margin-top:.75rem}
 .sim-panel select,.sim-panel input{width:100%;background:var(--slate-700)!important;border:1px solid var(--slate-600);border-radius:.5rem;padding:.5rem .75rem;color:#fff!important;font-size:.85rem;color-scheme:dark;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C8A960' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right .75rem center!important;padding-right:2rem}
 .sim-panel select option{background:#1e1e2e!important;color:#fff!important}
-.sim-panel select:focus,.sim-panel input:focus{border-color:var(--amber-500);outline:none}
+.sim-panel select:focus,.sim-panel input:focus{border-color:var(--amber-500)}
 .btn-sim{width:100%;margin-top:1rem;padding:.75rem;border-radius:.5rem;background:linear-gradient(135deg,var(--amber-500),var(--amber-600));color:#0a0a12;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all .2s}
 .btn-sim:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,169,96,.3)}
 .sim-result{margin-top:1rem;padding:1rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);border-radius:.5rem;display:none}
@@ -591,7 +591,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 
 <!-- ==================== MAIN APP ==================== -->
 <div id="mainApp">
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 <div id="modalContainer"></div>
 
   <!-- Header -->
@@ -601,7 +601,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         <div style="display:flex;align-items:center;gap:.5rem">
           <div class="header-logo">🏥</div>
           <div>
-            <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;line-height:1.2">Bee<span style="color:#C8A960">My</span>Blood™ <span style="font-size:.65rem;background:linear-gradient(135deg,var(--amber-400),var(--amber-600));color:var(--slate-900);padding:.15rem .5rem;border-radius:.25rem;font-weight:700;vertical-align:middle;margin-left:.25rem;font-family:'DM Sans',sans-serif">PRO</span></div>
+            <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;line-height:1.2">Bee<span style="color:#C8A960">My</span>Blood™ <span style="font-size:.65rem;background:linear-gradient(135deg,var(--amber-400),var(--amber-600));color:var(--slate-900);padding:.15rem .5rem;border-radius:.25rem;font-weight:700;vertical-align:middle;margin-left:.25rem;font-family:'DM Sans',sans-serif">PRO</span><span class="sr-only"> · Portail professionnel</span></h1>
             <div id="headerSiteName" style="font-size:.7rem;color:var(--slate-400)">CTS — Hôpitaux Universitaires de Genève (HUG)</div>
             <div id="headerDoctors" style="font-size:.65rem;color:var(--slate-500)">Dre Sophie Waldvogel (responsable), Dre Ivana Perelli (cheffe de clinique)</div>
           </div>
@@ -628,7 +628,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="tab-group">
         <div class="tab-group-label">Piloter</div>
         <div class="tab-group-tabs">
-          <button class="tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <button class="tab active" data-tab="dashboard" aria-current="page" onclick="switchTab('dashboard')">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             Tableau de bord
           </button>
@@ -695,7 +695,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <div class="region-bar">
       <div style="display:flex;align-items:center;gap:.5rem">
         <svg style="width:16px;height:16px;stroke:var(--slate-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-        <select id="regionSelect" onchange="changeRegion()">
+        <select id="regionSelect" aria-label="Centre ou région" onchange="changeRegion()">
           <option value="geneve">CTS HUG — Genève</option>
           <option value="vaud">TIR CRS Épalinges — Vaud</option>
           <option value="valais">CRS Valais — Sion</option>
@@ -769,13 +769,13 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="grid-2-1">
         <div>
           <div class="card">
-            <div class="card-title">
+            <div class="card-title" role="heading" aria-level="2">
               <svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
               Carte interactive — <span id="mapRegionName">Genève</span>
             </div>
             <div class="map-wrap" id="mapWrap">
               <div class="map-controls">
-                <select id="mapLayer" onchange="updateMapLayer()">
+                <select id="mapLayer" aria-label="Données affichées sur la carte" onchange="updateMapLayer()">
                   <option value="collectes">Collectes</option>
                   <option value="besoins">Besoins</option>
                   <option value="donneurs">Densité donneurs</option>
@@ -807,7 +807,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         </div>
         <div>
           <div class="sidebar-card">
-            <h4>
+            <h4 aria-level="3">
               <svg style="width:16px;height:16px;stroke:var(--amber-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               Simuler une collecte
             </h4>
@@ -827,12 +827,12 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             </div>
           </div>
           <div class="sidebar-card" style="margin-top:1rem">
-            <h4>
+            <h4 aria-level="3">
               <svg style="width:16px;height:16px;stroke:var(--amber-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               Rechercher des collectes
             </h4>
-            <input type="text" id="collecteSearchInput" placeholder="Lieu, ville..." oninput="filterCollectes()">
-            <select id="collecteFilterSelect" onchange="filterCollectes()">
+            <input type="text" id="collecteSearchInput" aria-label="Rechercher une collecte" placeholder="Lieu, ville..." oninput="filterCollectes()">
+            <select id="collecteFilterSelect" aria-label="Filtrer les collectes" onchange="filterCollectes()">
               <option value="all">Toutes les collectes</option>
               <option value="active">En cours</option>
               <option value="future">À venir</option>
@@ -849,7 +849,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="grid-2-1">
         <div>
           <div class="card">
-            <div class="card-title">
+            <div class="card-title" role="heading" aria-level="2">
               <svg style="stroke:var(--amber-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
               Jumeau numérique — <span id="twinRegionName">Genève</span>
             </div>
@@ -879,7 +879,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         </div>
         <div>
           <div class="sidebar-card">
-            <h4><span class="twin-tag">01</span> Quel sang cherchez-vous ?</h4>
+            <h4 aria-level="3"><span class="twin-tag">01</span> Quel sang cherchez-vous ?</h4>
             <div class="twin-field">
               <label for="twinAbo">Groupe sanguin (ABO)</label>
               <select id="twinAbo">
@@ -897,7 +897,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <button class="btn-twin" id="twinBtnSearch" onclick="twinRechercher()">🔎 Rechercher les poches compatibles</button>
           </div>
           <div class="sidebar-card" style="margin-top:1rem">
-            <h4><span class="twin-tag plan">02</span> Que se passe-t-il si… ?</h4>
+            <h4 aria-level="3"><span class="twin-tag plan">02</span> Que se passe-t-il si… ?</h4>
             <div class="twin-plan-grid">
               <div class="twin-field">
                 <label for="twinDate">Date</label>
@@ -935,7 +935,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <div id="panel-match" class="hidden">
       <div class="grid-1-1">
         <div class="card">
-          <div class="card-title">
+          <div class="card-title" role="heading" aria-level="2">
             <svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             Recherche de produits sanguins labiles
           </div>
@@ -976,7 +976,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <div id="panel-route" class="hidden">
       <div class="grid-1-1">
         <div class="card">
-          <div class="card-title">
+          <div class="card-title" role="heading" aria-level="2">
             <svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             Planification d'itinéraire — Bus de collecte mobile
           </div>
@@ -1007,7 +1007,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <div id="panel-collectes" class="hidden">
       <div class="card">
         <div class="plan-header">
-          <div class="card-title" style="margin-bottom:0">
+          <div class="card-title" role="heading" aria-level="2" style="margin-bottom:0">
             <svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Planification des collectes — <span id="planCount" style="color:var(--amber-400);font-weight:400"></span>
           </div>
@@ -1030,14 +1030,14 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <!-- ========== EQUITY ========== -->
     <div id="panel-equity" class="hidden">
       <div class="card">
-        <div class="card-title">
+        <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           Observatoire de l'équité d'accès aux produits sanguins
         </div>
         <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1.5rem">Suivi de l'accessibilité pour les patients atteints d'hémoglobinopathies (drépanocytose, thalassémie) et autres besoins transfusionnels critiques</p>
         <div class="equity-kpis" id="equityKpis"></div>
         <div id="equityBars">
-          <h4 style="font-weight:600;margin-bottom:1rem">Indicateurs clés de performance (KPIs)</h4>
+          <h4 aria-level="3" style="font-weight:600;margin-bottom:1rem">Indicateurs clés de performance (KPIs)</h4>
         </div>
       </div>
     </div>
@@ -1045,7 +1045,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <!-- ========== BEEBOT PRO ========== -->
     <div id="panel-botpro" class="hidden">
       <div class="card">
-        <div class="card-title">
+        <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7v1H3v-1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><rect x="1" y="17" width="22" height="4" rx="1"/></svg>
           BeeBot Pro — Assistant IA transfusionnel
         </div>
@@ -1068,7 +1068,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <button class="prosg" onclick="proSg(this)">Duffy négatif</button>
           </div>
           <div style="display:flex;gap:.5rem;padding:.75rem 1rem;border-top:1px solid var(--slate-700)">
-            <input id="proBotInput" type="text" placeholder="Question clinique ou transfusionnelle…" enterkeyhint="send" autocomplete="off" style="flex:1;background:var(--slate-800);border:1px solid var(--slate-600);border-radius:1.5rem;padding:.6rem 1rem;color:#fff;font-size:.9rem;outline:none" onkeydown="if(event.key==='Enter')proSend()" onfocus="this.style.borderColor='var(--blue-500)'" onblur="this.style.borderColor='var(--slate-600)'">
+            <input id="proBotInput" type="text" aria-label="Votre question" placeholder="Question clinique ou transfusionnelle…" enterkeyhint="send" autocomplete="off" style="flex:1;background:var(--slate-800);border:1px solid #6B6B89;border-radius:1.5rem;padding:.6rem 1rem;color:#fff;font-size:.9rem" onkeydown="if(event.key==='Enter')proSend()" onfocus="this.style.borderColor='var(--blue-500)'" onblur="this.style.borderColor='#6B6B89'">
             <button id="proBotSend" onclick="proSend()" aria-label="Envoyer" style="width:38px;height:38px;border-radius:50%;background:var(--blue-500);color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:transform .15s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><span class="chat-send-lbl">Envoyer </span>→</button>
           </div>
         </div>
@@ -1082,7 +1082,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <!-- ========== STOCKS (José TB 2.4.8) ========== -->
     <div id="panel-stocks" class="hidden">
       <div class="card">
-        <div class="card-title">
+        <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
           Gestion des stocks sanguins — <span id="stockRegionName">Genève</span>
         </div>
@@ -1097,7 +1097,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <!-- ========== CAMPAGNES (José TB 2.4.10-12) ========== -->
     <div id="panel-campagnes" class="hidden">
       <div class="card">
-        <div class="card-title">
+        <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
           Communication & Campagnes — <span id="campRegionName" style="color:var(--amber-400);font-weight:400"></span>
         </div>
@@ -1105,13 +1105,13 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         <div class="grid-4" id="campKpis"></div>
         <div style="margin-top:1.25rem">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-            <h4 style="font-weight:700">Campagnes récentes</h4>
+            <h4 aria-level="3" style="font-weight:700">Campagnes récentes</h4>
             <button style="padding:.5rem 1rem;border-radius:.5rem;background:var(--amber-500);color:#0a0a12;font-weight:600;font-size:.8rem;cursor:pointer;border:none" onclick="openNewCampagne()">+ Nouvelle campagne</button>
           </div>
           <div id="campList"></div>
         </div>
         <div style="margin-top:1.5rem">
-          <h4 style="font-weight:700;margin-bottom:.75rem">Modèles de messages</h4>
+          <h4 aria-level="3" style="font-weight:700;margin-bottom:.75rem">Modèles de messages</h4>
           <div class="grid-3" id="campTemplates"></div>
         </div>
       </div>
@@ -1120,7 +1120,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
     <!-- ========== PROTOCOLES CRS ========== -->
     <div id="panel-protocoles" class="hidden">
       <div class="card">
-        <div class="card-title">
+        <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           Protocoles & Directives — Transfusion CRS Suisse
         </div>
@@ -1511,7 +1511,7 @@ function switchTab(tab){
   currentTab=tab;
   var tb=document.getElementById('tabBar'); if(tb) tb.classList.remove('open');
   var cur=document.querySelector('.tab[data-tab="'+tab+'"]'), lbl=document.getElementById('tabMenuCurrent'); if(cur&&lbl) lbl.textContent=cur.textContent.trim();
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tab));
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t.dataset.tab===tab);if(t.dataset.tab===tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
   ['dashboard','carto','twin','match','route','collectes','equity','botpro','protocoles','stocks','campagnes'].forEach(p=>{
     var el=document.getElementById('panel-'+p);
     if(el) el.classList.toggle('hidden',p!==tab);
@@ -1796,7 +1796,7 @@ function updateMapLayer(){
       html:`<div class="custom-marker" style="width:28px;height:28px;background:${iconColor};${hasCollecte?'animation:pulse 2s infinite;':''}">${layer==='besoins'?Math.round(q.needScore*100):layer==='donneurs'?q.donors:''}</div>`,
       iconSize:[28,28],iconAnchor:[14,14]
     });
-    const marker = L.marker([q.lat,q.lng],{icon}).addTo(map);
+    const marker = L.marker([q.lat,q.lng],{icon,title:q.name}).addTo(map);
     marker.bindPopup(`<strong>${q.name}</strong><br>Pop: ${q.pop.toLocaleString('fr-CH')}<br>Donneurs: ${q.donors}<br>Score besoin: ${Math.round(q.needScore*100)}%<br>Dernière collecte: ${q.lastCollecte}${hasCollecte?'<br><span style="color:#22c55e">● Collecte active</span>':''}`);
     marker.on('click',()=>showQuartierDetail(q));
     mapMarkers.push(marker);
@@ -1815,7 +1815,7 @@ function updateMapLayer(){
         html:`<div style="background:#dc2626;border:2px solid #fca5a5;border-radius:6px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)">H</div>`,
         iconSize:[30,30],iconAnchor:[15,15]
       });
-      const m = L.marker([fc.lat,fc.lng],{icon}).addTo(map);
+      const m = L.marker([fc.lat,fc.lng],{icon,title:fc.name}).addTo(map);
       m.bindPopup(`<strong>${fc.name}</strong><br><span style="color:#22c55e">● Centre permanent actif</span>`);
       mapMarkers.push(m);
     });
@@ -1832,7 +1832,7 @@ function updateMapLayer(){
     const emoji=c.type==='fixe'?'🏥':'🚌';
     const anim=isActive?'animation:pulse 2s infinite;':'';
     const icon=L.divIcon({className:'',html:`<div style="background:${bg};border:2px solid ${border};border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);${anim}cursor:pointer">${emoji}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
-    const m=L.marker([lat,lng],{icon}).addTo(map);
+    const m=L.marker([lat,lng],{icon,title:c.lieu+', '+c.ville}).addTo(map);
     const pct=c.actual?((c.actual/c.capacity)*100).toFixed(0)+'%':'—';
     m.bindPopup(`<div style="min-width:200px"><strong>${c.lieu}</strong><br><span style="color:#888">${c.ville} · ${new Date(c.date).toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'})}</span><br>⏰ ${c.heure}<br>${isActive?'<span style="color:#22c55e">● EN COURS</span> · '+pct+' rempli':'<span style="color:#f59e0b">◆ Planifiée</span> · ~'+c.prev+' prévus'}<br>Capacité: ${c.capacity} dons<br><button onclick="openCollecteDetail(${c.id})" style="margin-top:6px;padding:4px 12px;border-radius:4px;background:#C8A960;color:#0a0a12;border:none;font-weight:600;cursor:pointer;font-size:12px">Voir détails</button></div>`);
     mapMarkers.push(m);
@@ -1844,7 +1844,7 @@ function showQuartierDetail(q){
   el.classList.remove('hidden');
   const qCollectes = allCollectes.filter(c=>c.quartier===q.id && c.status!=='past').slice(0,3);
   el.innerHTML = `
-    <h4>${q.name} <button class="close-btn" onclick="document.getElementById('quartierDetail').classList.add('hidden')">✕</button></h4>
+    <h4 aria-level="3">${q.name} <button class="close-btn" onclick="document.getElementById('quartierDetail').classList.add('hidden')">✕</button></h4>
     <div class="quartier-grid">
       <div class="quartier-stat"><div class="val">${q.pop.toLocaleString('fr-CH')}</div><div class="lbl">Population</div></div>
       <div class="quartier-stat"><div class="val">${q.donors}</div><div class="lbl">Donneurs</div></div>
@@ -2056,7 +2056,7 @@ function doOptimizeRoute(){
     <div>
       <div class="card" style="border-color:rgba(34,197,94,.35)">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
-          <div class="card-title" style="margin-bottom:0"><svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Itinéraire optimisé</div>
+          <div class="card-title" role="heading" aria-level="2" style="margin-bottom:0"><svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Itinéraire optimisé</div>
           <div class="route-savings">
             <span class="saving-badge km">-${result.savings.km} km</span>
             <span class="saving-badge time">-${result.savings.time}</span>
@@ -2086,7 +2086,7 @@ function doOptimizeRoute(){
         </div>
       </div>
       <div class="card">
-        <div class="card-title" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Alertes temps réel</div>
+        <div class="card-title" role="heading" aria-level="2" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Alertes temps réel</div>
         ${result.alerts.map(a=>`<div class="route-alert ${a.type}"><span style="margin-right:.5rem">${a.type==='traffic'?'🚗':'🩸'}</span>${a.msg}</div>`).join('')}
       </div>
       <div class="route-btns">
@@ -2135,7 +2135,7 @@ function renderPlanTable(){
   if(cp){
     var r=regions[selectedRegion];
     var underserved=r.quartiers.filter(q=>q.needScore>=0.75).map(q=>q.name);
-    cp.innerHTML='<div class="card-title" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Outils de campagne — '+r.name+'</div>'+
+    cp.innerHTML='<div class="card-title" role="heading" aria-level="2" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Outils de campagne — '+r.name+'</div>'+
     '<div class="grid-2" style="margin-bottom:1rem">'+
     '<div style="padding:1rem;background:rgba(200,169,96,.05);border:1px solid rgba(200,169,96,.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📢 Zones prioritaires</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+(underserved.length?'Quartiers sous-desservis (needScore ≥0.75) :<br><b style="color:var(--amber-400)">'+underserved.join(', ')+'</b><br>→ Planifier des collectes mobiles en priorité':'<span style="color:var(--green-400)">✓ Bonne couverture géographique</span>')+'</div></div>'+
     '<div style="padding:1rem;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📊 Recommandations IA</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+
@@ -2176,7 +2176,7 @@ function renderRoute(){
     var prios=['prio-high','prio-medium','prio-low'];var prioLabels=['Prioritaire','Moyen','Normal'];
     sl.innerHTML=sites.slice(0,6).map(function(c,i){
       var pi=Math.min(i,2);
-      return '<div class="site-row"><div><input type="checkbox" checked> '+c.lieu+'</div><div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:.75rem;color:var(--slate-400)">~'+c.prev+' dons</span><span class="prio-badge '+prios[pi]+'">'+prioLabels[pi]+'</span></div></div>';
+      return '<div class="site-row"><div><input type="checkbox" checked aria-label="'+String(c.lieu).replace(/"/g,'&quot;')+'"> '+c.lieu+'</div><div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:.75rem;color:#9797A8">~'+c.prev+' dons</span><span class="prio-badge '+prios[pi]+'">'+prioLabels[pi]+'</span></div></div>';
     }).join('');
     if(sites.length===0) sl.innerHTML='<div style="padding:1rem;text-align:center;color:var(--slate-500);font-size:.85rem">Aucun site mobile planifié</div>';
   }
@@ -2204,7 +2204,7 @@ function displayPslResults(){
   var el=document.getElementById('pslResults');
   el.classList.remove('hidden');
   el.innerHTML='<div class="card">'+
-    '<div class="card-title"><svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'+results.length+' sources pour '+groupe+'</div>'+
+    '<div class="card-title" role="heading" aria-level="2"><svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'+results.length+' sources pour '+groupe+'</div>'+
     '<div style="display:flex;gap:.35rem;margin-bottom:.75rem;flex-wrap:wrap">'+
     '<button class="tab" style="font-size:.7rem;padding:.3rem .6rem;'+(pslSortBy==='eta'?'background:var(--amber-500);color:#fff':'')+'" onclick="sortPslResults(\'eta\')">⏱ ETA</button>'+
     '<button class="tab" style="font-size:.7rem;padding:.3rem .6rem;'+(pslSortBy==='dist'?'background:var(--amber-500);color:#fff':'')+'" onclick="sortPslResults(\'dist\')">📍 Distance</button>'+
@@ -2251,7 +2251,7 @@ function renderEquity(){
     {l:'Déficit approvisionnement (gap)',v:100-parseFloat(gapPct),t:95,trend:-r.trend,actual:r.gap+' unités/j'},
   ];
   const barsEl = document.getElementById('equityBars');
-  barsEl.innerHTML = '<h4 style="font-weight:600;margin-bottom:1rem">Indicateurs d\'équité — '+r.name+'</h4>' + kpis.map(k=>{
+  barsEl.innerHTML = '<h4 aria-level="3" style="font-weight:600;margin-bottom:1rem">Indicateurs d\'équité — '+r.name+'</h4>' + kpis.map(k=>{
     const color = k.v>=k.t?'var(--green-500)':'var(--amber-500)';
     const trendColor = k.trend>=0?'var(--green-400)':'var(--red-400)';
     return '<div class="kpi-bar-row"><div class="kpi-bar-header"><span>'+k.l+'</span><span style="display:flex;align-items:center;gap:.75rem"><span style="color:'+trendColor+'">'+(k.trend>=0?'+':'')+k.trend+'%</span><span style="font-weight:700">'+k.actual+'</span></span></div><div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:'+Math.min(k.v,100)+'%;background:'+color+'"></div><div class="kpi-bar-target" style="left:'+k.t+'%"><div class="target-line"></div><div class="target-label">Cible '+k.t+'%</div></div></div></div>';
@@ -2724,7 +2724,7 @@ function renderStocks(){
     '<div style="margin-top:1rem">'+criticalGroups.map(function(g){
       return '<div style="padding:12px;background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">'+
         '<div><span style="color:var(--red-400);font-weight:700">🚨 '+g.name+' critique</span><span style="font-size:.8rem;color:var(--slate-400)"> — '+g.stock+'%, seuil '+g.min+'%</span></div>'+
-        '<button style="padding:6px 14px;border-radius:6px;background:var(--red-500);color:#fff;font-weight:600;font-size:.75rem;border:none;cursor:pointer" onclick="showToast(\'success\',\'📢 Collecte urgente '+g.name+' lancée — 156 donneurs notifiés.\')">Collecte urgente</button>'+
+        '<button style="padding:6px 14px;border-radius:6px;background:#DC3643;color:#fff;font-weight:600;font-size:.75rem;border:none;cursor:pointer" onclick="showToast(\'success\',\'📢 Collecte urgente '+g.name+' lancée — 156 donneurs notifiés.\')">Collecte urgente</button>'+
         '</div>';
     }).join('')+'</div>':'<div style="padding:1rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.15);border-radius:8px;text-align:center;color:var(--green-400);font-size:.85rem;margin-top:1rem">✓ Aucun groupe en situation critique</div>';
 }

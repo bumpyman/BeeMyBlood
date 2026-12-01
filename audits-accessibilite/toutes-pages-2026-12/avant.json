@@ -1,0 +1,3573 @@
+{
+ "etatDuCode": "commit 6d66596 (branche accueil-role-ajustements)",
+ "outil": "axe-core 4.14.1 piloté par puppeteer-core 25 dans Microsoft Edge",
+ "regles": "wcag2a, wcag2aa, wcag21a, wcag21aa, best-practice, target-size",
+ "date": "2026-12-01",
+ "etats": [
+  {
+   "etat": "REF donor-eligibilite",
+   "adresse": "/donor/pages/eligibilite.html",
+   "titre": "Pré-éligibilité — BeeMyBlood™ Portail Donneur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 3
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 10
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 4,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 28,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "REF donor-tableau-de-bord",
+   "adresse": "/donor/pages/tableau-de-bord.html",
+   "titre": "Mon profil — BeeMyBlood™ Portail Donneur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 6
+    },
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 3
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 31
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 7,
+    "exemplesContraste": [
+     {
+      "rapport": 2.52,
+      "seuil": 4.5,
+      "texte": "#615f5c",
+      "fond": "#212121",
+      "element": "div > div > div > span"
+     },
+     {
+      "rapport": 4.42,
+      "seuil": 4.5,
+      "texte": "#95918c",
+      "fond": "#322c23",
+      "element": "div#ob-counter"
+     }
+    ],
+    "cliquablesHorsClavier": 1,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 49,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "REF donor",
+   "adresse": "/donor/",
+   "titre": "Accueil — BeeMyBlood™ Portail Donneur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 2
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 33
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 4.42,
+      "seuil": 4.5,
+      "texte": "#95918c",
+      "fond": "#322c23",
+      "element": "div#ob-counter"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 33,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "acces",
+   "adresse": "/acces/",
+   "titre": "BeeMyBlood™ — Demander un accès alpha",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 3
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 12,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "accueil",
+   "adresse": "/",
+   "titre": "BeeMyBlood™ — La médecine transfusionnelle, augmentée",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 4
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "landmark-one-main",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 7
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 33
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (accords, jeu d’essai)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 2,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (comptes, jeu d’essai)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 3,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (demandes, jeu d’essai)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [
+    {
+     "regle": "target-size",
+     "gravite": "serious",
+     "elements": 6
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 21,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (espace refusé)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 7
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 7,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (journal, jeu d’essai)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 2,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin (récits, jeu d’essai)",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 2
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 12,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "admin",
+   "adresse": "/admin/",
+   "titre": "BeeMyBlood™ — Administration des accès",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 5,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 3,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "connexion (accord à signer)",
+   "adresse": "/connexion/",
+   "titre": "BeeMyBlood™ — Se connecter",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 9
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "bypass",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 4,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "connexion (choix de l’espace)",
+   "adresse": "/connexion/",
+   "titre": "BeeMyBlood™ — Se connecter",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 10
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "bypass",
+     "elements": 1
+    },
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 6,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "connexion (invitation en attente)",
+   "adresse": "/connexion/",
+   "titre": "BeeMyBlood™ — Se connecter",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 8
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "bypass",
+     "elements": 1
+    },
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.78,
+      "seuil": 4.5,
+      "texte": "#5a5a72",
+      "fond": "#12121e",
+      "element": "body > div.bmba-wrap > div.bmba-box > div.bmba-foot"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 5,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "connexion (écran code)",
+   "adresse": "/connexion/",
+   "titre": "BeeMyBlood™ — Se connecter",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 8
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "bypass",
+     "elements": 1
+    },
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.78,
+      "seuil": 4.5,
+      "texte": "#5a5a72",
+      "fond": "#12121e",
+      "element": "body > div.bmba-wrap > div.bmba-box > div.bmba-foot"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 5,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "connexion (écran courriel)",
+   "adresse": "/connexion/",
+   "titre": "BeeMyBlood™ — Se connecter",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 10
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "bypass",
+     "elements": 1
+    },
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.78,
+      "seuil": 4.5,
+      "texte": "#5a5a72",
+      "fond": "#12121e",
+      "element": "body > div.bmba-wrap > div.bmba-box > div.bmba-foot"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 5,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "pro (accueil)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (agenda)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 4
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 4,
+    "exemplesContraste": [
+     {
+      "rapport": 4.2,
+      "seuil": 4.5,
+      "texte": "#8b8b9e",
+      "fond": "#2a2a3a",
+      "element": "div.card > div.cy-list > div.cy-row > span.cy-st.noshow"
+     }
+    ],
+    "cliquablesHorsClavier": 42,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 1,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (botpro)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 28,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (campagnes)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 11
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 35,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (carto)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "aria-command-name",
+     "gravite": "serious",
+     "elements": 15
+    },
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 5
+    },
+    {
+     "regle": "target-size",
+     "gravite": "serious",
+     "elements": 19
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 4,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "div#mapWrap > div.map-controls > div.map-time-btns > button.map-time-btn.active"
+     },
+     {
+      "rapport": 2.8,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#b89730",
+      "element": "div#mapWrap > div.map-controls > div.map-nav-btns > button.map-nav-btn.today"
+     },
+     {
+      "rapport": 3.14,
+      "seuil": 4.5,
+      "texte": "#0078a8",
+      "fond": "#ceced0",
+      "element": "div.leaflet-control-container > div.leaflet-bottom.leaflet-right > div.leaflet-control-attribution.leaflet-control > a"
+     }
+    ],
+    "cliquablesHorsClavier": 27,
+    "champsSansContour": 5,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 78,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "pro (collectes)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 3.96,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#a855f7",
+      "element": "div.card > div.plan-header > div.period-btns > button.period-btn.active"
+     }
+    ],
+    "cliquablesHorsClavier": 25,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 30,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (dashboard)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 30,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (donneurs)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 42,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (equity)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 23,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (fluxcts)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    },
+    {
+     "regle": "frame-tested",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 1,
+    "arretsDeTabulation": 23,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "pro (fluxdon)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    },
+    {
+     "regle": "frame-tested",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 1,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 1
+   }
+  },
+  {
+   "etat": "pro (journal)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 1,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 27,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (match)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 30,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (protocoles)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 31,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (rappels)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 29,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (route)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 11
+    },
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 9
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 11,
+    "exemplesContraste": [
+     {
+      "rapport": 3.35,
+      "seuil": 4.5,
+      "texte": "#8b8b9e",
+      "fond": "#313b4e",
+      "element": "div#routeSitesList > div.site-row > div > span.prio-badge.prio-low"
+     },
+     {
+      "rapport": 3.93,
+      "seuil": 4.5,
+      "texte": "#8b8b9e",
+      "fond": "#273142",
+      "element": "div#routeSitesList > div.site-row > div > span"
+     },
+     {
+      "rapport": 4.17,
+      "seuil": 4.5,
+      "texte": "#ff6b6b",
+      "fond": "#453342",
+      "element": "div#routeSitesList > div.site-row > div > span.prio-badge.prio-high"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 23,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (stocks)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 2
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 10
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 4.17,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#e63946",
+      "element": "div#stockAlerts > div > div > button"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 26,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro (twin)",
+   "adresse": "/pro/",
+   "titre": "BeeMyBlood Pro — Portail Professionnel",
+   "wcag": [
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 10
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 3
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 3,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 52,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro-flux",
+   "adresse": "/pro/flux/",
+   "titre": "BeeMyBlood™ — Flux CTS",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 3,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro-maturite (résultat)",
+   "adresse": "/pro/maturite/",
+   "titre": "BeeMyBlood™ — Maturité numérique de votre service",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 2
+    },
+    {
+     "regle": "th-has-data-cells",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 29,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro-maturite (tout déplié)",
+   "adresse": "/pro/maturite/",
+   "titre": "BeeMyBlood™ — Maturité numérique de votre service",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 75,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro-maturite",
+   "adresse": "/pro/maturite/",
+   "titre": "BeeMyBlood™ — Maturité numérique de votre service",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 26,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "pro-salle",
+   "adresse": "/pro/salle/",
+   "titre": "BeeMyBlood™ — Flux donneurs",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 1,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "projet (toutes les fonctionnalités)",
+   "adresse": "/projet/",
+   "titre": "BeeMyBlood™ — Le projet",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 1
+    },
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "landmark-one-main",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 16
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "projet-confidentialite",
+   "adresse": "/projet/confidentialite/",
+   "titre": "BeeMyBlood™ — Confidentialité",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 13,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "projet-faq",
+   "adresse": "/projet/faq/",
+   "titre": "BeeMyBlood™ — Questions fréquentes",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 5
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 26,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "projet-mentions-legales",
+   "adresse": "/projet/mentions-legales/",
+   "titre": "BeeMyBlood™ — Mentions légales",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 4
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 16,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "projet",
+   "adresse": "/projet/",
+   "titre": "BeeMyBlood™ — Le projet",
+   "wcag": [
+    {
+     "regle": "link-in-text-block",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "empty-table-header",
+     "gravite": "minor",
+     "elements": 1
+    },
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "landmark-one-main",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 16
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 1
+    },
+    {
+     "regle": "link-in-text-block",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (accomp)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 3.47,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#1c1c2e",
+      "element": "div.cd > div.g2 > div > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 16,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (accueil)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 17
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 20,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (bot)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 5
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 21,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (chelation)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 6
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div.g3 > div > div"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 18,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (communaute)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 7
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 3.71,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#161622",
+      "element": "table.dt > tbody > tr > td"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 20,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (droits)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 12
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div.g2 > div > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (params)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 21,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (parcours)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 7
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 24,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (premier accueil : profil)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 27
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 10,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (profil)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 8
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 18,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (signaler)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 5
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 16,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (snap)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (suivi)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 11
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 16,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (symptomes)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 3
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 5
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 3.71,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#161622",
+      "element": "div#rs-symptomes > div.cd > div > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 26,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (timeline)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 16,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (twin)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver (zen)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 6
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 30,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (accomp)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 15
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 3.47,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#1c1c2e",
+      "element": "div.g2 > div > div > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 3,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 20,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (accueil)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 24
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (bot)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 6
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 22,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (chelation)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 12
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div.g3 > div > div"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 19,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (communaute)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 6
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 15
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 7,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 2.55,
+      "seuil": 4.5,
+      "texte": "#5a5a6c",
+      "fond": "#191928",
+      "element": "div.cd > div > div > div"
+     },
+     {
+      "rapport": 3.71,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#161622",
+      "element": "table.dt > tbody > tr > td"
+     },
+     {
+      "rapport": 4.4,
+      "seuil": 4.5,
+      "texte": "#818086",
+      "fond": "#191928",
+      "element": "div.cd > div > div > div"
+     },
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div > div > div"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 38,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (droits)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 13
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div.g2 > div > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 26,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (params)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 4
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 11,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 19,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (parcours)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 8
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 25,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (profil)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 17
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 3.71,
+      "seuil": 4.5,
+      "texte": "#dc2626",
+      "fond": "#161622",
+      "element": "table.dt > tbody > tr > td"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 24,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (signaler)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 1
+    },
+    {
+     "regle": "select-name",
+     "gravite": "critical",
+     "elements": 1
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 8
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 2,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (snap)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 6
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 18,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (suivi)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 15
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (symptomes)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 2
+    },
+    {
+     "regle": "label",
+     "gravite": "critical",
+     "elements": 3
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 12
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 4,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div.cd > div > div > span"
+     },
+     {
+      "rapport": 4.48,
+      "seuil": 4.5,
+      "texte": "#3b82f6",
+      "fond": "#172126",
+      "element": "div > div > span > strong"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 27,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (timeline)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "heading-order",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 6
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 17,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (twin)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 14
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 1,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 18,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "receiver démonstration (zen)",
+   "adresse": "/receiver/",
+   "titre": "BeeMyBlood™ — Espace Receveur",
+   "wcag": [
+    {
+     "regle": "color-contrast",
+     "gravite": "serious",
+     "elements": 2
+    }
+   ],
+   "bonnesPratiques": [
+    {
+     "regle": "page-has-heading-one",
+     "gravite": "moderate",
+     "elements": 1
+    },
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 7
+    },
+    {
+     "regle": "skip-link",
+     "elements": 1
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 3,
+    "exemplesContraste": [
+     {
+      "rapport": 2.26,
+      "seuil": 4.5,
+      "texte": "#ffffff",
+      "fond": "#c8a960",
+      "element": "body.bmb-alpha > nav > div.nr > div.av"
+     },
+     {
+      "rapport": 3.73,
+      "seuil": 4.5,
+      "texte": "#747488",
+      "fond": "#1a1a2a",
+      "element": "div.cd > div.playlist-item > div > div"
+     }
+    ],
+    "cliquablesHorsClavier": 3,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 32,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "recits (exemples fictifs)",
+   "adresse": "/recits/",
+   "titre": "Récits · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 12
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 3
+    },
+    {
+     "regle": "label-content-name-mismatch",
+     "elements": 2
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 2,
+    "exemplesContraste": [
+     {
+      "rapport": 3.25,
+      "seuil": 4.5,
+      "texte": "#0078a8",
+      "fond": "#d1d1d4",
+      "element": "div.leaflet-control-container > div.leaflet-bottom.leaflet-right > div.leaflet-control-attribution.leaflet-control > a"
+     }
+    ],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 37,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "recits-relecture (connecté, jeu d’essai)",
+   "adresse": "/recits/relecture/",
+   "titre": "Relecture des récits · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 10,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "recits-relecture",
+   "adresse": "/recits/relecture/",
+   "titre": "Relecture des récits · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 0,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 4,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "recits",
+   "adresse": "/recits/",
+   "titre": "Récits · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 12
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 1,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 19,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "referentiel",
+   "adresse": "/referentiel/",
+   "titre": "Référentiel · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [
+    {
+     "regle": "color-contrast",
+     "elements": 10
+    }
+   ],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 3,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 48,
+    "arretsSansFocusVisible": 0
+   }
+  },
+  {
+   "etat": "reseau",
+   "adresse": "/reseau/",
+   "titre": "Réseau · BeeMyBlood™",
+   "wcag": [],
+   "bonnesPratiques": [
+    {
+     "regle": "region",
+     "gravite": "moderate",
+     "elements": 1
+    }
+   ],
+   "aVerifier": [],
+   "complement": {
+    "contrasteSousLeSeuil": 0,
+    "exemplesContraste": [],
+    "cliquablesHorsClavier": 0,
+    "champsSansContour": 3,
+    "liensNouvelleFenetreNonAnnonces": 0,
+    "arretsDeTabulation": 160,
+    "arretsSansFocusVisible": 0
+   }
+  }
+ ]
+}

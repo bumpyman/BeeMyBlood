@@ -133,15 +133,18 @@
 
   // --- lexique complet ---
   function openLexique(){
+    var avant=document.activeElement;
     var m=document.createElement('div'); m.className='bmb-modal';
-    m.innerHTML='<div class="bmb-box"><header><h3>Lexique</h3><input type="search" placeholder="Rechercher un terme…" aria-label="Rechercher"><button aria-label="Fermer">×</button></header><dl class="bmb-list"></dl></div>';
+    m.innerHTML='<div class="bmb-box" role="dialog" aria-modal="true" aria-labelledby="bmb-lex-titre"><header><h3 id="bmb-lex-titre">Lexique</h3><input type="search" placeholder="Rechercher un terme…" aria-label="Rechercher"><button aria-label="Fermer">×</button></header><dl class="bmb-list"></dl></div>';
     var list=m.querySelector('.bmb-list');
     function render(q){ q=(q||'').toLowerCase(); list.innerHTML=TERMES.filter(function(t){return !q||t[0].toLowerCase().indexOf(q)>=0||t[1].toLowerCase().indexOf(q)>=0;})
       .sort(function(a,b){return a[0].localeCompare(b[0],'fr');}).map(function(t){return '<dt>'+t[0]+'</dt><dd>'+t[1]+'</dd>';}).join('')||'<dd style="margin-top:10px">Aucun terme trouvé.</dd>'; }
     render('');
     m.querySelector('input').addEventListener('input',function(){render(this.value);});
-    m.querySelector('button').addEventListener('click',function(){m.remove();});
-    m.addEventListener('click',function(e){ if(e.target===m) m.remove(); });
+    function fermer(){ m.remove(); if(avant&&avant.focus&&document.body.contains(avant)) avant.focus(); }
+    m.querySelector('button').addEventListener('click',fermer);
+    m.addEventListener('click',function(e){ if(e.target===m) fermer(); });
+    m.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); fermer(); } });
     document.body.appendChild(m); m.querySelector('input').focus();
   }
   var pill=document.createElement('button'); pill.className='bmb-pill'; pill.type='button'; pill.innerHTML='📖<span> Lexique</span>'; pill.title='Sigles et termes expliqués';
