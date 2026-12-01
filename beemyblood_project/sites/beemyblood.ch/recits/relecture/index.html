@@ -1,0 +1,170 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relecture des récits · BeeMyBlood™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#0a0a12;--card:#12121e;--line:rgba(200,169,96,.16);--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#b4b4c4;--muted:#8686A1}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:var(--gold)}
+nav{padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
+h1{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:6px}
+.lead{color:var(--dim);margin-bottom:22px}
+.boite{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.connexion{max-width:440px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input[type=email],input[type=text]{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #3a3a4d;border-radius:10px;padding:10px 12px;width:100%;margin-bottom:12px}
+.btn{display:inline-block;padding:9px 18px;border-radius:10px;border:1.5px solid rgba(200,169,96,.45);background:rgba(200,169,96,.1);color:var(--gold-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#0a0a12}
+.btn.plein{background:var(--gold);color:#0a0a12}
+.btn.refus{border-color:#ff6b6b;color:#ffc2c2;background:none}
+.btn.refus:hover{background:#ff6b6b;color:#0a0a12}
+.btn[disabled]{opacity:.5;cursor:default}
+input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+.info{font-size:15px;color:var(--dim);margin-top:10px;min-height:1.4em}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filtre{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
+.filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
+.fiche{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.fiche img{width:100%;border-radius:10px;display:block}
+.sans-photo{aspect-ratio:4/3;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.etat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.fiche h2{font-family:'Playfair Display',serif;font-size:22px;margin:2px 0 6px}
+.qui{font-size:14px;color:var(--dim);margin-bottom:10px}
+.texte{white-space:pre-line;margin-bottom:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:640px){.fiche{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../../a11y.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="../">🐝 BeeMyBlood™ · Récits</a>
+  <button class="btn" type="button" id="quitter" hidden>Se déconnecter</button>
+</nav>
+<main>
+  <h1>Relecture des récits</h1>
+  <p class="lead" id="lead">Espace réservé aux personnes chargées de la relecture.</p>
+
+  <div class="boite connexion" id="connexion" hidden>
+    <div id="etapeCourriel">
+      <label for="cCourriel">Votre courriel</label>
+      <input type="email" id="cCourriel" autocomplete="email">
+      <button class="btn plein" type="button" id="cEnvoyer">Recevoir un code</button>
+    </div>
+    <div id="etapeCode" hidden>
+      <label for="cCode">Code reçu par courriel</label>
+      <input type="text" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+      <button class="btn plein" type="button" id="cValider">Me connecter</button>
+    </div>
+    <p class="info" id="cInfo" role="status"></p>
+  </div>
+
+  <div id="espace" hidden>
+    <div class="filtres" id="filtres">
+      <button class="filtre" type="button" data-f="en_attente" aria-pressed="true">En attente</button>
+      <button class="filtre" type="button" data-f="publie" aria-pressed="false">Publiés</button>
+      <button class="filtre" type="button" data-f="refuse" aria-pressed="false">Refusés</button>
+      <button class="filtre" type="button" data-f="retire" aria-pressed="false">Retirés</button>
+    </div>
+    <div id="liste"></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var SUPABASE_URL = 'https://uyrpozgbfklqfltnduvv.supabase.co';
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function dt(s){ return s ? new Date(s).toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
+  if(!window.supabase || !window.supabase.createClient){ $('lead').textContent = 'La page n’a pas pu se charger. Rechargez-la.'; return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } });
+  var ROLES = { receveur:'A reçu du sang', proche:'Proche', donneur:'Donne son sang', soignant:'Soigne', benevole:'Bénévole' };
+  var ETATS = { en_attente:'En attente', publie:'Publié', refuse:'Refusé', retire:'Retiré' };
+  var recits = [], filtre = 'en_attente', courriel = '';
+
+  function dessiner(){
+    var rows = recits.filter(function(r){ return r.statut === filtre; });
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){
+      var n = recits.filter(function(r){ return r.statut === b.dataset.f; }).length;
+      b.setAttribute('aria-pressed', b.dataset.f === filtre ? 'true' : 'false');
+      b.textContent = { en_attente:'En attente', publie:'Publiés', refuse:'Refusés', retire:'Retirés' }[b.dataset.f] + ' (' + n + ')';
+    });
+    $('liste').innerHTML = rows.length ? rows.map(function(r){
+      var photo = r.photo_chemin ? '<img src="' + SUPABASE_URL + '/storage/v1/object/public/recits/' + esc(r.photo_chemin) + '" alt="' + esc(r.photo_alt || 'Photo sans description') + '">' : '<div class="sans-photo">Sans photo</div>';
+      var actions = (r.statut !== 'publie' ? '<button class="btn plein" type="button" data-a="publie" data-id="' + r.id + '">Publier</button>' : '')
+        + (r.statut === 'en_attente' ? '<button class="btn refus" type="button" data-a="refuse" data-id="' + r.id + '">Refuser</button>' : '')
+        + (r.statut === 'publie' ? '<button class="btn refus" type="button" data-a="retire" data-id="' + r.id + '">Retirer du site</button>' : '');
+      return '<article class="boite fiche"><div>' + photo + (r.photo_chemin ? '<p class="qui" style="margin-top:6px">' + esc(r.photo_alt || 'Description absente') + '</p>' : '') + '</div><div>'
+        + '<div class="etat">' + esc(ETATS[r.statut]) + ' · reçu le ' + dt(r.cree_le) + '</div>'
+        + '<h2>' + esc(r.titre) + '</h2>'
+        + '<p class="qui">' + esc(r.prenom) + ' · ' + esc(ROLES[r.role] || r.role) + ' · ' + esc(r.commune) + ' · <a href="mailto:' + esc(r.courriel) + '">' + esc(r.courriel) + '</a></p>'
+        + '<p class="texte">' + esc(r.texte) + '</p>'
+        + (r.note ? '<p class="qui">Note : ' + esc(r.note) + '</p>' : '')
+        + '<div class="actions">' + actions + '</div></div></article>';
+    }).join('') : '<p class="info">Aucun récit dans cette liste.</p>';
+  }
+
+  function charger(){
+    return sb.rpc('recits_relecture_lister').then(function(r){
+      if(r.error) throw r.error;
+      if(r.data === null){ $('espace').hidden = true; $('lead').textContent = 'Votre adresse ' + courriel + ' n’est pas encore inscrite pour la relecture. Écrivez à contact@beemyblood.ch.'; return; }
+      recits = r.data || []; $('lead').textContent = 'Lisez chaque récit, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner();
+    }).catch(function(){ $('lead').textContent = 'La relecture ouvre bientôt.'; });
+  }
+
+  function ouvrir(session){
+    courriel = (session.user && session.user.email) || '';
+    $('connexion').hidden = true; $('quitter').hidden = false; charger();
+  }
+
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; filtre = b.dataset.f; dessiner(); });
+  $('liste').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-a]'); if(!b) return;
+    var note = '';
+    if(b.dataset.a !== 'publie'){ note = prompt('Motif, pour l’équipe seulement :'); if(note === null) return; }
+    b.disabled = true;
+    sb.rpc('recit_decider', { p_id:b.dataset.id, p_statut:b.dataset.a, p_note:note }).then(function(r){ if(r.error) throw r.error; return charger(); }).catch(function(){ b.disabled = false; alert('La décision n’a pas pu être enregistrée. Réessayez.'); });
+  });
+  $('quitter').addEventListener('click', function(){ sb.auth.signOut().then(function(){ location.reload(); }); });
+
+  $('cEnvoyer').addEventListener('click', function(){
+    var email = $('cCourriel').value.trim().toLowerCase();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $('cInfo').textContent = 'Vérifiez votre adresse de courriel.'; return; }
+    this.disabled = true; var bouton = this; courriel = email;
+    sb.auth.signInWithOtp({ email:email, options:{ shouldCreateUser:true, emailRedirectTo: location.href.split('#')[0] } }).then(function(r){
+      bouton.disabled = false;
+      if(r.error){ $('cInfo').textContent = 'Le code n’a pas pu être envoyé. Réessayez dans une minute.'; return; }
+      $('etapeCourriel').hidden = true; $('etapeCode').hidden = false; $('cInfo').textContent = 'Un code vient d’être envoyé à ' + email + '.'; $('cCode').focus();
+    });
+  });
+  $('cValider').addEventListener('click', function(){
+    var token = $('cCode').value.replace(/\s/g, '');
+    if(!token){ $('cInfo').textContent = 'Saisissez le code reçu.'; return; }
+    sb.auth.verifyOtp({ email:courriel, token:token, type:'email' })
+      .then(function(r){ if(!r.error) return r; return sb.auth.verifyOtp({ email:courriel, token:token, type:'signup' }).then(function(r2){ return r2.error ? r : r2; }); })
+      .then(function(r){ if(r.error || !r.data || !r.data.session){ $('cInfo').textContent = 'Ce code n’est plus valable. Demandez-en un nouveau.'; $('etapeCourriel').hidden = false; $('etapeCode').hidden = true; return; } ouvrir(r.data.session); });
+  });
+
+  sb.auth.getSession().then(function(s){ if(s.data && s.data.session) ouvrir(s.data.session); else $('connexion').hidden = false; });
+})();
+</script>
+<script src="../../a11y.js" defer></script>
+</body>
+</html>
