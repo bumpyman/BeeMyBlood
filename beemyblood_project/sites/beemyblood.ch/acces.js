@@ -58,7 +58,7 @@
   var wrap = null;
   function ecran(html, large){
     if(!wrap){ wrap = document.createElement('div'); wrap.className='bmba-wrap'; document.body.appendChild(wrap); }
-    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">🐝 <span>BeeMyBlood</span>™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html+'</div>';
+    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html+'</div>';
     wrap.style.display='flex';
     var f = wrap.querySelector('input'); if(f) setTimeout(function(){ f.focus(); }, 50);
   }
