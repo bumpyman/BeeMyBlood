@@ -1,0 +1,3730 @@
+{
+ "verifie_le": "2026-12-01",
+ "fiches": [
+  {
+   "titre": "Programme hospitalier contre la destruction de poches",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un hôpital qui cherche pourquoi ses poches sont détruites sans avoir servi, puis corrige ces points un par un, en détruit nettement moins. Des mesures simples et peu coûteuses suffisent souvent.",
+   "pourquoi": "Chaque poche détruite sans avoir servi est un don qui n’a aidé personne et une dépense pour l’hôpital, alors que la plupart des causes se corrigent.",
+   "en_pratique": [
+    "Réunir laboratoire, soignants et anesthésistes pour relever la cause de chaque poche détruite (péremption, plus de 30 minutes hors réfrigérateur, conteneur de transport mal géré, commande excessive).",
+    "Former les personnes qui commandent et manipulent les poches, et rappeler les règles par des affiches et des messages.",
+    "Équiper le bloc opératoire et les soins intensifs de conteneurs de transport adaptés, avec contrôle de la température.",
+    "Au laboratoire, garder un stock visible, des procédures simples, un personnel formé et le contrôle électronique de compatibilité."
+   ],
+   "resume": "Dans un grand hôpital universitaire, une démarche Lean Sigma a fait passer la part de concentrés érythrocytaires détruits de 4,4 % à moins de 2 %, soit environ 4300 poches par an ; 87 % des poches détruites étaient restées plus de 30 minutes hors de la banque de sang ou venaient de conteneurs de transport. À Nîmes, sept mesures simples ont ramené ce taux de plus de 4 % à moins de 1 % en dix ans ; dans un réseau régional de soins, des actions d’un coût d’environ 310 dollars ont réduit les destructions de globules rouges et de plaquettes, pour 131 520 dollars économisés. Au Royaume-Uni, les hôpitaux qui détruisent peu doivent ce résultat à leur personnel et à des règles simples plus qu’à des modèles complexes.",
+   "limites": "Comparaisons avant-après sans groupe témoin ; dans une étude, les destructions de plasma ont augmenté malgré les mesures.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Stanger SH et al., Transfus Med Rev, 2012;26:153-63",
+     "pmid": "22018647",
+     "doi": "10.1016/j.tmrv.2011.09.001",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22018647/",
+     "type": "étude"
+    },
+    {
+     "citation": "Heitmiller ES et al., Transfusion, 2010;50(9):1887-96",
+     "pmid": "20456700",
+     "doi": "10.1111/j.1537-2995.2010.02679.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20456700/",
+     "type": "étude"
+    },
+    {
+     "citation": "Zoric L et al., Eur J Anaesthesiol, 2013;30(5):250-5",
+     "pmid": "23535198",
+     "doi": "10.1097/EJA.0b013e32835fadcf",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23535198/",
+     "type": "étude"
+    },
+    {
+     "citation": "Collins RA et al., Am J Clin Pathol, 2015;143:329-35",
+     "pmid": "25696790",
+     "doi": "10.1309/AJCP42WMHSSTPHXI",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25696790/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Délivrance des unités les plus anciennes d’abord",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Donner d’abord les poches les plus anciennes évite qu’elles périment en stock. Les patients ne s’en portent pas plus mal.",
+   "pourquoi": "Un concentré érythrocytaire qui dépasse sa date est détruit pour péremption, et demander du sang plus frais sans raison médicale augmente ce risque.",
+   "en_pratique": [
+    "Ranger le stock par date de péremption et délivrer la poche compatible la plus ancienne.",
+    "Limiter les demandes de sang « frais » aux situations prévues par le protocole local.",
+    "Faire tourner vers le laboratoire principal les poches des petits sites avant qu’elles vieillissent."
+   ],
+   "resume": "Une méta-analyse de 16 essais (31 359 patients) ne trouve pas de différence de mortalité entre sang plus frais et sang standard (risque relatif 1,04), et le sang plus frais s’accompagne de plus de réactions transfusionnelles. Une simulation en Colombie-Britannique montre qu’abaisser la durée de conservation de 42 à 28 jours ferait passer les péremptions de 0,52 % à 5,47 %. Dans un hôpital régional australien, un stock réduit d’un tiers et une rotation rigoureuse ont supprimé les péremptions pendant douze mois.",
+   "limites": "Les essais portent sur l’âge du sang transfusé ; le gain en péremption vient d’une simulation et d’un seul réseau hospitalier.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "McQuilten ZK et al., Transfus Med Rev, 2018;32:77-88",
+     "pmid": "29526337",
+     "doi": "10.1016/j.tmrv.2018.02.002",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29526337/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hutspardol S et al., Vox Sang, 2023;118(5):376-383",
+     "pmid": "36866649",
+     "doi": "10.1111/vox.13417",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36866649/",
+     "type": "étude"
+    },
+    {
+     "citation": "Ayyalil F et al., Transfusion, 2017;57(12):2870-2877",
+     "pmid": "28940216",
+     "doi": "10.1111/trf.14321",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28940216/",
+     "type": "étude"
+    },
+    {
+     "citation": "NHS Blood and Transplant, Group O red cell toolkit, page revue en août 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://hospital.blood.co.uk/patient-services/patient-blood-management/o-d-negative-red-cell-toolkit/",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Allongement de la conservation des plaquettes",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Garder les plaquettes 7 jours au lieu de 5, grâce à un contrôle bactérien renforcé ou à l’inactivation des agents pathogènes, réduit nettement les poches détruites pour péremption.",
+   "pourquoi": "Les plaquettes se conservent à 22 °C et périment en quelques jours, ce qui en fait le produit sanguin le plus souvent détruit pour péremption.",
+   "en_pratique": [
+    "Au centre de transfusion, associer le passage à 7 jours à une mesure de sécurité bactérienne, soit une culture de grand volume à prélèvement retardé, soit l’inactivation des agents pathogènes.",
+    "À l’hôpital, délivrer les plaquettes selon la règle « premier entré, premier sorti ».",
+    "Suivre le taux de péremption avant et après le changement, au centre de transfusion et dans les hôpitaux."
+   ],
+   "resume": "Au Canada, le passage à 7 jours avec un dépistage bactérien renforcé a fait baisser les péremptions de 18,9 % à 13,1 % pour le fournisseur et les hôpitaux réunis ; à Hamilton, elles sont passées de 8,1 % à 6,3 % sans effet clinique défavorable. À l’Hôpital universitaire de Bâle, les plaquettes inactivées conservées 7 jours ont ramené les destructions de 8,7 % à 1,5 %. Une simulation du réseau canadien prévoyait 38 % de péremptions en moins à 7 jours.",
+   "limites": "Comparaisons avant-après ; la remontée du taux de plaquettes après transfusion est un peu plus faible avec les poches plus âgées.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Ramirez-Arcos S et al., Transfusion, 2020;60(12):2918-2928",
+     "pmid": "33140420",
+     "doi": "10.1111/trf.16112",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33140420/",
+     "type": "étude"
+    },
+    {
+     "citation": "Ning S et al., Transfusion, 2023;63:480-493",
+     "pmid": "36744999",
+     "doi": "10.1111/trf.17272",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36744999/",
+     "type": "étude"
+    },
+    {
+     "citation": "Infanti L et al., Transfusion, 2019;59(11):3350-3361",
+     "pmid": "31574181",
+     "doi": "10.1111/trf.15511",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31574181/",
+     "type": "étude"
+    },
+    {
+     "citation": "Blake JT, Transfusion, 2017;57(12):3001-3008",
+     "pmid": "28880366",
+     "doi": "10.1111/trf.14305",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28880366/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Prévision de la demande en plaquettes",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un modèle calcule chaque jour le nombre de plaquettes à commander à partir de l’activité de l’hôpital. En simulation, les poches détruites pour péremption sont à peu près divisées par deux.",
+   "pourquoi": "Comme la demande de plaquettes varie beaucoup d’un jour à l’autre, trop commander conduit à des péremptions et trop peu à des ruptures pour les patients qui saignent.",
+   "en_pratique": [
+    "Alimenter le modèle avec des données déjà disponibles, comme le jour de la semaine, le nombre de patients ayant une numération sanguine anormale et l’occupation des services.",
+    "Prévoir à un horizon de 3 à 7 jours pour les plaquettes et commencer par un modèle statistique simple, qui fait souvent aussi bien qu’un réseau de neurones.",
+    "Tester d’abord le modèle sur les données passées de l’établissement, car les résultats d’un hôpital ne se transposent pas forcément à un autre."
+   ],
+   "resume": "Dans un grand hôpital de soins tertiaires, un modèle statistique aurait ramené les péremptions de 10,5 % à 3,2 % sans rupture. Dans un autre, sur onze ans de données, la prévision aurait fait passer les péremptions de 10,1 % à environ 5 % et les ruptures de 6,5 % à environ 2 %. Une revue systématique de 24 études conclut que la prévision à l’échelle de l’établissement divise à peu près par deux les péremptions de plaquettes.",
+   "limites": "Simulations rétrospectives pour l’essentiel ; peu de validations prospectives ou dans d’autres établissements, et la compatibilité ABO est souvent oubliée.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Guan L et al., Proc Natl Acad Sci U S A, 2017;114(43):11368-11373",
+     "pmid": "29073058",
+     "doi": "10.1073/pnas.1714097114",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29073058/",
+     "type": "étude"
+    },
+    {
+     "citation": "Schilling M et al., JMIR Med Inform, 2022;10(2):e29978",
+     "pmid": "35103612",
+     "doi": "10.2196/29978",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35103612/",
+     "type": "étude"
+    },
+    {
+     "citation": "Li N et al., Transfus Med Rev, 2023;37(4):150768",
+     "pmid": "37980192",
+     "doi": "10.1016/j.tmrv.2023.150768",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37980192/",
+     "type": "étude"
+    },
+    {
+     "citation": "Engelke M et al., Transfus Med Hemother, 2026 (publication en ligne)",
+     "pmid": "42541243",
+     "doi": "10.1159/000552969",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42541243/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Simulation de la chaîne d’approvisionnement",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Un modèle informatique rejoue la collecte, la préparation, le stockage et la distribution pour tester une décision avant de l’appliquer. Aucun jumeau numérique en service n’a encore été évalué.",
+   "pourquoi": "Tester sur ordinateur une nouvelle règle de stock ou un nouveau calendrier de collecte évite d’en découvrir les effets sur de vraies poches et de vrais patients.",
+   "en_pratique": [
+    "Construire le modèle avec les données réelles du service (collectes, production, stock, délivrances).",
+    "Tester une décision à la fois, par exemple une durée de conservation plus courte ou un autre rythme de commande, et comparer péremptions, commandes urgentes et ruptures.",
+    "Pour les collectes mobiles, combiner l’analyse géographique de l’accessibilité et un calcul d’optimisation pour choisir lieux et horaires."
+   ],
+   "resume": "Avec les données d’un centre colombien, un modèle couplé à une optimisation améliore ruptures, péremptions, nombre de donneurs requis et coûts ; un modèle italien compare de la même façon plusieurs organisations d’un centre de collecte. En Colombie-Britannique, une simulation montre qu’une conservation ramenée de 42 à 28 jours multiplierait les péremptions par dix environ. À Genève, une preuve de concept de jumeau numérique pour les collectes mobiles estime qu’un créneau du soir apporterait environ 25 % de dons de plus qu’un créneau de midi.",
+   "limites": "Travaux de modélisation sur données historiques ou scénarios illustratifs ; aucune évaluation après mise en œuvre.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Osorio AF et al., Health Care Manag Sci, 2017;20(4):548-564",
+     "pmid": "27262292",
+     "doi": "10.1007/s10729-016-9370-6",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27262292/",
+     "type": "étude"
+    },
+    {
+     "citation": "Doneda M et al., Vox Sang, 2021;116(10):1060-1075",
+     "pmid": "33955579",
+     "doi": "10.1111/vox.13111",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33955579/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hutspardol S et al., Vox Sang, 2023;118(5):376-383",
+     "pmid": "36866649",
+     "doi": "10.1111/vox.13417",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36866649/",
+     "type": "étude"
+    },
+    {
+     "citation": "Bouzo Cueva J et al., Stud Health Technol Inform, 2026;336:1795-1796",
+     "pmid": "42175209",
+     "doi": "10.3233/SHTI260538",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42175209/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Plan de pénurie par phases",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Le plan décrit des niveaux d’alerte selon l’état des stocks et ce que chaque hôpital doit faire à chaque niveau. Il repose sur l’expérience et la concertation.",
+   "pourquoi": "Quand le sang vient à manquer, des règles connues d’avance permettent de servir d’abord les patients qui ne peuvent pas attendre, de la même façon partout.",
+   "en_pratique": [
+    "Définir des phases communes à tout le pays, comme les phases verte, avis de phase verte, ambre, rouge et rétablissement au Canada, avec les actions attendues à chacune.",
+    "Faire déclarer leur stock par les hôpitaux, par produit et par groupe, dès le premier niveau d’alerte, car plus de la moitié du sang disponible se trouve dans les hôpitaux.",
+    "Préparer dans chaque hôpital un plan d’urgence porté par le comité de transfusion, avec les règles de tri des demandes.",
+    "Réviser le plan après chaque activation."
+   ],
+   "resume": "Le plan national canadien, révisé en novembre 2025, distingue cinq phases ; en phase ambre les hôpitaux doivent réduire leur consommation et, en phase rouge, le stock ne suffit plus pour toutes les transfusions non programmées. En Angleterre, une alerte ambre a été déclarée en octobre 2022 et les plans nationaux ont ensuite été révisés. L’Australie a un plan national qui demande aux laboratoires de déclarer leur stock chaque jour, et l’OMS a publié en 2023 un guide pour préparer ces plans.",
+   "limites": "Cadres fondés sur l’expérience et la concertation ; leur efficacité n’a pas été comparée à d’autres approches.",
+   "niveau": "Recommandation",
+   "references": [
+    {
+     "citation": "Nahirniak S et al. The National Plan for Management of Shortages of Labile Blood Components. Ottawa : National Advisory Committee on Blood and Blood Products ; 2009, révisé le 7 novembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://nacblood.ca/en/blood-shortage",
+     "type": "guide"
+    },
+    {
+     "citation": "Chowdhury F et al., Br J Haematol, 2024;204(5):1660-1671",
+     "pmid": "38419589",
+     "doi": "10.1111/bjh.19344",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38419589/",
+     "type": "étude"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, National Blood Supply Contingency Plan (NBSCP), page mise à jour en août 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/NBSCP",
+     "type": "guide"
+    },
+    {
+     "citation": "Organisation mondiale de la Santé, Guidance on ensuring a sufficient supply of safe blood and blood components during emergencies, 2023",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.who.int/publications/i/item/9789240068636",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Bon usage des concentrés O RhD négatif",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Le sang O RhD négatif convient à presque tout le monde en urgence, mais peu de donneurs en ont. Le réserver à ceux qui en ont besoin et réduire son stock évite d’en manquer et d’en détruire.",
+   "pourquoi": "Très peu de donneurs ont ce groupe et, s’il est utilisé sans nécessité ou détruit pour péremption, il manque aux femmes jeunes et aux urgences qui en dépendent.",
+   "en_pratique": [
+    "Réserver ces poches aux patientes O RhD négatif en âge d’avoir des enfants et aux urgences vitales chez une femme jeune de groupe inconnu.",
+    "En urgence, prélever l’échantillon de groupage le plus tôt possible, puis passer au groupe du patient dès que le résultat est connu.",
+    "Ramener le stock O RhD négatif au niveau réellement utile, pour ne plus donner ces poches à des patients d’un autre groupe juste avant leur péremption.",
+    "Transférer les poches proches de la péremption vers un autre laboratoire du réseau."
+   ],
+   "resume": "En Finlande, un audit national d’un mois (1105 poches) montre que 47,9 % des poches O RhD négatif vont à des patients d’un autre groupe, dont deux tiers hors urgence, le plus souvent pour éviter une péremption. Aux États-Unis, 6,8 % des donneurs sont O RhD négatif alors que ce groupe représentait 12,1 % des poches transfusées en 2023. Dans un hôpital, baisser le stock a fait reculer les transfusions inappropriées de 67 % à 54 % et épargné environ 185 poches en six mois.",
+   "limites": "Audits descriptifs et une comparaison avant-après dans un seul hôpital ; les recommandations professionnelles reposent sur des avis d’experts.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Ilmakunnas M et al., Vox Sang, 2022;117:1279-1286",
+     "pmid": "36102215",
+     "doi": "10.1111/vox.13357",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36102215/",
+     "type": "étude"
+    },
+    {
+     "citation": "Virk MS et al., Transfusion, 2020;60(4):739-746",
+     "pmid": "32077488",
+     "doi": "10.1111/trf.15713",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32077488/",
+     "type": "étude"
+    },
+    {
+     "citation": "AABB, Association Bulletin #19-02 : Recommendations on the Use of Group O Red Blood Cells, 2019, mis à jour en mars 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.aabb.org/docs/default-source/default-document-library/resources/association-bulletins/ab19-02.pdf",
+     "type": "guide"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Use of Group O RhD negative red cells, page mise à jour en avril 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/clinical-practice/use-of-blood-components/use-of-group-o-rhd-negative-red-cells",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Classer chaque poche détruite par cause",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Noter pour chaque poche détruite sans avoir servi la cause exacte montre où agir. Les causes relèvent de quatre familles (péremption, température ou manipulation, pratiques de commande, exclusions à la préparation ou pour la sécurité).",
+   "pourquoi": "Sans cause notée, personne ne sait si une poche a été détruite pour protéger un patient ou à cause d’un défaut d’organisation qui pouvait être évité.",
+   "en_pratique": [
+    "Enregistrer chaque poche détruite avec une cause choisie dans une liste fermée qui couvre la péremption, la température ou la manipulation (trop longtemps hors réfrigérateur, poche percée ou cassée), la commande (excès, erreur, patient sorti ou décédé) et la préparation ou la sécurité (fuite, volume, aspect, test réactif).",
+    "Séparer les destructions exigées par la sécurité des destructions évitables, et calculer un taux pour chacune.",
+    "Suivre à part les poches périmées et les poches détruites dans les services, car beaucoup de péremptions signalent un stock trop grand et beaucoup de destructions dans les services des pratiques à revoir.",
+    "Classer régulièrement les causes par fréquence et traiter d’abord les deux ou trois premières."
+   ],
+   "resume": "Dans un hôpital universitaire de Taïwan (424 197 produits délivrés en treize ans, 0,08 % détruits en moyenne), les causes principales étaient les commandes excessives (22,3 %), les poches impossibles à réattribuer avant la fin de leur délai (16,7 %) et les erreurs de commande (14,6 %) ; les poches percées par accident comptaient pour 7,7 %. Au centre de transfusion de Pékin, 3,05 % des produits ont été écartés en dix ans : les causes liées aux tests ont reculé, tandis que les autres (prélèvement, préparation, manipulation) ont augmenté jusqu’en 2021 avant de redescendre. Des auteurs proposent de distinguer les destructions exigées par la sécurité des destructions évitables, avec un indicateur pour chacune.",
+   "limites": "Études rétrospectives dans des établissements isolés ; les listes de causes ne sont pas harmonisées entre pays.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Chien JH et al., BMC Health Serv Res, 2025;25(1):67",
+     "pmid": "39806373",
+     "doi": "10.1186/s12913-024-12170-x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39806373/",
+     "type": "étude"
+    },
+    {
+     "citation": "Zhang D et al., Vox Sang, 2026;121(7):971-981",
+     "pmid": "41850872",
+     "doi": "10.1111/vox.70247",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41850872/",
+     "type": "étude"
+    },
+    {
+     "citation": "Kumar K et al., Transfus Med, 2026;36(2):194-198",
+     "pmid": "41065039",
+     "doi": "10.1111/tme.70031",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41065039/",
+     "type": "étude"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Suivi national des poches détruites",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un programme national recueille les stocks et les poches détruites de chaque hôpital et lui renvoie chaque mois une comparaison avec les autres. Les hôpitaux jugent cette comparaison utile ; son effet propre n’a pas été mesuré.",
+   "pourquoi": "Un hôpital seul ne sait pas si son taux de poches détruites est normal, et se comparer aux autres révèle les marges de progrès.",
+   "en_pratique": [
+    "Saisir régulièrement dans l’outil commun le stock et les poches détruites, par produit et par cause.",
+    "Lire le rapport comparatif en équipe et en tirer une action précise.",
+    "Demander au service de transfusion des données de comparaison et un avis sur les niveaux de stock.",
+    "Côté programme, relier les chiffres aux messages, souligner les progrès et proposer des actions concrètes dans chaque rapport."
+   ],
+   "resume": "Au Royaume-Uni, le programme de gestion des stocks de sang (BSMS) rapporte pour 2023 que 2,37 % des globules rouges et 4,85 % des plaquettes délivrés ont été détruits ; la péremption explique 65 % des destructions de globules rouges et 42 % de celles de plaquettes. Une évaluation de ses rapports mensuels montre que 5 critères de bon retour d’information sur 20 sont pleinement remplis. En Australie, l’autorité nationale fixe des objectifs suivis dans l’outil de commande BloodNet ; l’Australie-Occidentale détruisait 4,9 % de ses globules rouges en 2017-2018, pour une moyenne nationale de 2,2 %.",
+   "limites": "Données descriptives ; aucune étude ne compare des hôpitaux avec et sans programme de suivi.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Staples S et al., Transfusion, 2024;64(7):1223-1232",
+     "pmid": "38769631",
+     "doi": "10.1111/trf.17874",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38769631/",
+     "type": "étude"
+    },
+    {
+     "citation": "Blood Stocks Management Scheme (NHS Blood and Transplant), BSMS Annual Report 2023, publié en avril 2024",
+     "pmid": null,
+     "doi": null,
+     "url": "https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/33197/bsms-annual-report-2023-final.pdf",
+     "type": "guide"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    },
+    {
+     "citation": "Government of Western Australia, Department of Health, Reducing wastage of blood and blood products, page révisée le 9 novembre 2022",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.health.wa.gov.au/Articles/N_R/Reducing-wastage-of-blood-and-blood-products",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Procédure contre les destructions au centre de transfusion",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une procédure écrite de gestion des poches détruites, avec un stock de globules rouges plus bas, a fait reculer les destructions de plus d’un tiers dans tout un pays.",
+   "pourquoi": "Au centre de transfusion, les poches détruites coûtent cher et privent les hôpitaux de produits que des donneurs ont offerts.",
+   "en_pratique": [
+    "Rédiger une procédure de gestion des poches détruites et l’appliquer dans tous les sites.",
+    "Abaisser le niveau de stock de concentrés érythrocytaires quand la péremption est la première cause.",
+    "Faire contrôler l’application par des audits et par un retour régulier du siège vers chaque centre.",
+    "Revoir en même temps la sélection des donneurs et les règles de stock quand tests réactifs et péremption dominent."
+   ],
+   "resume": "À Yazd (Iran), après la procédure et la baisse du stock, la part de poches détruites est passée de 9,7 % à 2,9 % pour les globules rouges, de 18,5 % à 10,5 % pour les plaquettes et de 5,4 % à 2,3 % pour le plasma, soit environ 1,5 million de dollars économisés. Étendue à tous les centres du pays, la procédure a réduit les destructions de 37 % et évité plus de 250 000 poches détruites par an ; dans un hôpital saoudien, des mesures ciblées ont réduit les destructions de 36 %. La péremption dominait pour les globules rouges et les plaquettes ; pour le plasma, c’étaient la présence de globules rouges et les fuites ou ruptures de poche.",
+   "limites": "Comparaisons avant-après sans groupe témoin ; les taux de départ étaient élevés.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Javadzadeh Shahshahani H et al., Transfus Med, 2017;27 Suppl 5:348-353",
+     "pmid": "28661077",
+     "doi": "10.1111/tme.12433",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28661077/",
+     "type": "étude"
+    },
+    {
+     "citation": "Javadzadeh Shahshahani H et al., Arch Iran Med, 2024;27:89-95",
+     "pmid": "38619032",
+     "doi": "10.34172/aim.2024.14",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38619032/",
+     "type": "étude"
+    },
+    {
+     "citation": "Tounsi WA et al., Transfus Med, 2025;35(6):556-563",
+     "pmid": "40960076",
+     "doi": "10.1111/tme.70015",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40960076/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Niveaux de stock ajustés à la consommation",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Garder en stock ce que l’hôpital consomme en quelques jours réduit les poches détruites pour péremption, sans manquer de sang.",
+   "pourquoi": "Plus le stock est grand par rapport à la consommation, plus les poches vieillissent sur l’étagère et finissent détruites pour péremption.",
+   "en_pratique": [
+    "Calculer le stock en jours de consommation, par groupe sanguin, et le comparer à une cible.",
+    "Calculer la commande avec le système informatique plutôt qu’à l’œil.",
+    "Réévaluer les niveaux de stock au moins une fois par an.",
+    "Baisser le stock par étapes en surveillant le nombre de livraisons urgentes."
+   ],
+   "resume": "Au Royaume-Uni, les hôpitaux qui calculent leur commande par ordinateur ont moins de stock et moins de poches détruites que ceux qui procèdent par contrôle visuel, et le niveau de stock est lié au taux de destruction (corrélation de 0,61). En Australie, un réseau hospitalier a baissé son stock d’un tiers et n’a plus eu de péremption pendant douze mois, sans livraison urgente supplémentaire. Le plan canadien cite des indices de stock cibles de 10 jours pour les groupes Rh positif et de 15 pour les Rh négatif, et note que certains hôpitaux fonctionnent avec 6 à 8.",
+   "limites": "Études observationnelles ; la bonne cible dépend de la taille de l’hôpital, de son activité et des délais de livraison.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Perera G et al., Transfus Med, 2009;19(2):99-104",
+     "pmid": "19392951",
+     "doi": "10.1111/j.1365-3148.2009.00914.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19392951/",
+     "type": "étude"
+    },
+    {
+     "citation": "Ayyalil F et al., Transfusion, 2017;57(12):2870-2877",
+     "pmid": "28940216",
+     "doi": "10.1111/trf.14321",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28940216/",
+     "type": "étude"
+    },
+    {
+     "citation": "Nahirniak S et al. The National Plan for Management of Shortages of Labile Blood Components. Ottawa : National Advisory Committee on Blood and Blood Products ; 2009, révisé le 7 novembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://nacblood.ca/en/blood-shortage",
+     "type": "guide"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Réservation courte des poches compatibilisées",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une poche réservée pour un patient est bloquée pour les autres. Libérer après 24 heures les poches non utilisées, ou ne les attribuer qu’au moment du besoin, remet du sang en stock.",
+   "pourquoi": "Une poche réservée qui attend plusieurs jours dans le réfrigérateur vieillit sans servir et peut finir détruite pour péremption.",
+   "en_pratique": [
+    "Fixer à 24 heures la durée de réservation, sauf pour les patients porteurs d’anticorps.",
+    "Remplacer la réservation à l’avance par un groupage avec recherche d’anticorps, et attribuer la poche au moment du besoin.",
+    "Supprimer les doubles commandes et revoir les prescriptions préopératoires types.",
+    "Suivre le rapport entre poches compatibilisées et poches transfusées."
+   ],
+   "resume": "Au Royaume-Uni, les hôpitaux qui réservent 24 heures ont moins de stock et moins de poches détruites que ceux qui réservent 48 heures. Dans un hôpital, la fin de la réservation systématique et la révision des commandes ont fait passer le rapport entre poches compatibilisées et poches transfusées de 2,03 à 1,67, et les poches ont été délivrées plus jeunes (20,4 jours avant péremption au lieu de 17,5).",
+   "limites": "Études observationnelles ; l’effet sur le nombre de poches détruites n’est pas chiffré directement dans la seconde.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Perera G et al., Transfus Med, 2009;19(2):99-104",
+     "pmid": "19392951",
+     "doi": "10.1111/j.1365-3148.2009.00914.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19392951/",
+     "type": "étude"
+    },
+    {
+     "citation": "Virk MS et al., Transfusion, 2024;64(12):2279-2285",
+     "pmid": "39558744",
+     "doi": "10.1111/trf.18066",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39558744/",
+     "type": "étude"
+    },
+    {
+     "citation": "NHS Blood and Transplant, Group O red cell toolkit, page revue en août 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://hospital.blood.co.uk/patient-services/patient-blood-management/o-d-negative-red-cell-toolkit/",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Redistribution des poches proches de la péremption",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un petit hôpital envoie ses poches proches de la péremption vers un hôpital qui consomme beaucoup. Elles sont transfusées au lieu d’être détruites.",
+   "pourquoi": "Les petits hôpitaux et les sites isolés doivent garder du sang pour les urgences mais l’utilisent peu, si bien que ces poches périment faute d’échange.",
+   "en_pratique": [
+    "Fixer des délais de transfert, par exemple 7 à 14 jours avant péremption pour les globules rouges et 24 heures pour les plaquettes, ou selon l’accord passé avec le site receveur.",
+    "Transporter dans un conteneur validé, avec une limite de temps, et enregistrer chaque transfert pour garder la traçabilité.",
+    "Choisir un transporteur fiable, car les retards de transport sont la première cause d’échec.",
+    "Pour un site isolé, livrer quelques poches de groupe O dans un réfrigérateur de transport actif et les reprendre après une semaine pour un grand hôpital."
+   ],
+   "resume": "Dans une province canadienne, 130 services ont redistribué 15 499 produits en huit ans, évitant la péremption de produits valant 17,6 millions de dollars canadiens pour environ 45 000 dollars de frais ; 816 produits ont tout de même été détruits après un transport hors délai ou mal emballé. Sur une île japonaise, la rotation a ramené la part de poches détruites de 24,2 % à 10,2 %, et 98 % des poches reprises ont été transfusées ailleurs. Sur un archipel japonais à environ 1000 km du continent, 84,6 % des poches ont été réutilisées dans un autre hôpital, mais 12,1 % ont périmé après un retard de bateau dû à un typhon.",
+   "limites": "Programmes décrits sans groupe témoin ; le transport ajoute un risque de destruction pour retard ou rupture de la chaîne du froid.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Hajjaj OI et al., Transfusion, 2024;64(7):1207-1216",
+     "pmid": "38752381",
+     "doi": "10.1111/trf.17876",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38752381/",
+     "type": "étude"
+    },
+    {
+     "citation": "Nagai K et al., Vox Sang, 2024;119(6):548-555",
+     "pmid": "38566595",
+     "doi": "10.1111/vox.13626",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38566595/",
+     "type": "étude"
+    },
+    {
+     "citation": "Igarashi T et al., Transfusion, 2018;58(3):788-794",
+     "pmid": "29315622",
+     "doi": "10.1111/trf.14444",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29315622/",
+     "type": "étude"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Commande pilotée par le fournisseur",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Un logiciel calcule la commande de l’hôpital à partir de son stock et la transmet au centre de transfusion. Dans la seule étude trouvée, il fait gagner du temps sans réduire nettement les péremptions.",
+   "pourquoi": "Compter le stock à la main deux fois par jour prend du temps au laboratoire et expose à des erreurs de commande.",
+   "en_pratique": [
+    "Définir les niveaux de stock par catégorie de produit sur plusieurs mois de données avant de lancer l’outil.",
+    "Pendant une période pilote, comparer les péremptions et les commandes urgentes à celles de la méthode manuelle."
+   ],
+   "resume": "Dans un hôpital universitaire américain, un logiciel interne de commande a été testé pendant trois mois. Les poches périmées sont passées de 226 à 196 par mois, une différence non significative, et les commandes urgentes n’ont pas changé. Environ 7 heures de travail technique par semaine ont été libérées.",
+   "limites": "Une seule étude, courte, dans un seul hôpital.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Tsang HC et al., Transfusion, 2018;58(7):1718-1725",
+     "pmid": "29770454",
+     "doi": "10.1111/trf.14766",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29770454/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Prévision de la demande en globules rouges",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Prévoir la demande de globules rouges permet de commander moins et de garder un stock plus petit, donc plus jeune. Un hôpital qui l’a fait en routine a vu ses péremptions baisser de plus de moitié.",
+   "pourquoi": "Un stock trop grand vieillit et finit détruit pour péremption ; un stock trop petit oblige à des livraisons urgentes.",
+   "en_pratique": [
+    "Calculer la commande du jour à partir du stock présent, de la consommation passée, des groupes sanguins et des taux d’hémoglobine des patients hospitalisés.",
+    "Vérifier sur les données passées que la commande proposée couvre la demande sans rupture avant de l’appliquer.",
+    "À l’échelle du pays, suivre en continu l’évolution des dons et des transfusions selon l’âge.",
+    "Prévoir que la meilleure méthode de prévision peut changer quand le profil de la demande change."
+   ],
+   "resume": "À Hamilton (Canada), une stratégie de commande fondée sur la prévision aurait réduit le stock de 38,4 % sans rupture et les coûts de 43 %. Dans un autre établissement, un algorithme de commande mis en service a fait passer le stock moyen de 402 à 309 poches et les péremptions de 19,1 à 8,1 par mois. En Suisse, un modèle national publié en 2018 annonçait une demande égale à l’offre dès 2018 et un déficit possible de 77 000 concentrés en 2035.",
+   "limites": "Une évaluation rétrospective et une comparaison avant-après ; la projection suisse dépend d’hypothèses démographiques anciennes.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Li N et al., Transfusion, 2022;62(1):87-99",
+     "pmid": "34784053",
+     "doi": "10.1111/trf.16739",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34784053/",
+     "type": "étude"
+    },
+    {
+     "citation": "Quinn J et al., Transfusion, 2019;59(7):2203-2206",
+     "pmid": "30889280",
+     "doi": "10.1111/trf.15272",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30889280/",
+     "type": "étude"
+    },
+    {
+     "citation": "Volken T et al., Blood Transfus, 2018;16:73-82",
+     "pmid": "27723455",
+     "doi": "10.2450/2016.0079-16",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27723455/",
+     "type": "étude"
+    },
+    {
+     "citation": "Turkulainen EV et al., Transfusion, 2022;62:1261-1268",
+     "pmid": "35383944",
+     "doi": "10.1111/trf.16870",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35383944/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Gestion active du stock de plaquettes",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une équipe formée ajuste chaque jour la commande de plaquettes aux patients présents. Des hôpitaux tiennent ainsi leurs péremptions autour de 1 %, alors que 10 à 20 % sont souvent rapportés.",
+   "pourquoi": "Les plaquettes périment en 5 à 7 jours et, sans pilotage quotidien, une poche sur dix ou plus est détruite pour péremption.",
+   "en_pratique": [
+    "Confier le stock de plaquettes à une équipe formée qui anticipe les besoins à partir des patients hospitalisés et de leur historique transfusionnel.",
+    "Entretenir un échange régulier, dans les deux sens, avec le fournisseur.",
+    "Au centre de transfusion, piloter la production et le stock avec un logiciel pour éviter de trop produire.",
+    "Choisir une méthode que le responsable du stock peut comprendre et faire fonctionner lui-même."
+   ],
+   "resume": "Une revue systématique de 24 publications note que des taux de péremption de 10 à 20 % restent souvent rapportés, alors que les méthodes publiées prévoient moins de 4 % de péremptions et de ruptures ; les méthodes les plus performantes sont aussi les plus complexes. Un hôpital décrit environ 1 % de péremption par an pendant dix ans (128 207 transfusions) grâce à une équipe dédiée. En Aragon (Espagne), un logiciel de gestion de la production et du stock a ramené les plaquettes périmées à 0,2 %.",
+   "limites": "Résultats prévus par des modèles ou décrits par des établissements isolés, sans comparaison contrôlée.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Flint AW et al., Transfus Med Rev, 2020;34(1):42-50",
+     "pmid": "31685352",
+     "doi": "10.1016/j.tmrv.2019.08.006",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31685352/",
+     "type": "étude"
+    },
+    {
+     "citation": "Fuller AK et al., Transfusion, 2011;51(7):1469-76",
+     "pmid": "21303370",
+     "doi": "10.1111/j.1537-2995.2010.03039.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21303370/",
+     "type": "étude"
+    },
+    {
+     "citation": "Pérez Aliaga AI et al., Vox Sang, 2025;120:32-38",
+     "pmid": "39442933",
+     "doi": "10.1111/vox.13752",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39442933/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Inactivation des agents pathogènes des plaquettes",
+   "maillon": "Stocks et logistique",
+   "verdict": "Preuves mitigées",
+   "en_clair": "Un traitement des poches de plaquettes détruit les bactéries et les virus. Il supprime presque les infections bactériennes transmises, mais son effet sur les stocks dépend de la durée de conservation autorisée ensuite.",
+   "pourquoi": "Les plaquettes se gardent à température ambiante, où les bactéries se multiplient, ce qui limite leur conservation à quelques jours et conduit à en détruire beaucoup pour péremption.",
+   "en_pratique": [
+    "Avant de généraliser le traitement, simuler son effet sur le stock, car il faut collecter davantage si les poches traitées ne se gardent que 5 jours.",
+    "Prévoir un peu plus de poches par patient, car les poches traitées contiennent moins de plaquettes.",
+    "Suivre par l’hémovigilance les infections bactériennes et les réactions, avant et après le changement."
+   ],
+   "resume": "En Suisse, où toutes les plaquettes sont traitées depuis 2011, aucune infection bactérienne transmise n’a été déclarée pour 205 574 poches, contre 16 (dont 3 décès) pour 158 502 poches auparavant. En France, après la généralisation, la part de plaquettes périmées est passée de 3,7 % à 1,7 %, avec 13 % de poches en plus par patient. Une simulation canadienne prévoit à l’inverse plus de péremptions et de ruptures si les poches traitées ne se gardent que 5 jours, et une revue de 15 évaluations économiques, dont 8 sur ce traitement, lui trouve un coût par année de vie en bonne santé gagnée allant de 259 614 euros à plus de 36 millions.",
+   "limites": "Données d’hémovigilance et simulations ; le rapport entre coût et bénéfice est très incertain.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Jutzi M et al., Transfus Med Hemother, 2018;45(3):151-156",
+     "pmid": "29928168",
+     "doi": "10.1159/000489900",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29928168/",
+     "type": "étude"
+    },
+    {
+     "citation": "Andreu G et al., Transfus Med Rev, 2025;39(1):150875",
+     "pmid": "39919322",
+     "doi": "10.1016/j.tmrv.2025.150875",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39919322/",
+     "type": "étude"
+    },
+    {
+     "citation": "Blake JT et al., Transfusion, 2021;61(11):3150-3160",
+     "pmid": "34612539",
+     "doi": "10.1111/trf.16691",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34612539/",
+     "type": "étude"
+    },
+    {
+     "citation": "Laermans J et al., Pharmacoecon Open, 2023;7(5):679-708",
+     "pmid": "37365482",
+     "doi": "10.1007/s41669-023-00427-w",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37365482/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Plaquettes conservées au froid ou congelées",
+   "maillon": "Stocks et logistique",
+   "verdict": "Preuves mitigées",
+   "en_clair": "Gardées au réfrigérateur, les plaquettes arrêtent aussi bien le saignement en chirurgie cardiaque et se conservent jusqu’à 21 jours. Congelées, elles se gardent deux ans mais ont fait moins bien que les plaquettes habituelles.",
+   "pourquoi": "Des plaquettes qui se gardent plus longtemps seraient moins souvent détruites pour péremption et pourraient équiper les petits hôpitaux qui n’en ont pas.",
+   "en_pratique": [
+    "Réserver les plaquettes conservées au froid aux patients qui saignent, dans un stock distinct du stock habituel.",
+    "Informer et former soignants et techniciens avant le lancement, avec un algorithme simple qui dit quand délivrer ce produit.",
+    "Garder les plaquettes habituelles là où elles sont facilement disponibles, car les plaquettes congelées ne les remplacent pas.",
+    "Suivre dès le départ le taux de péremption du nouveau stock."
+   ],
+   "resume": "Un essai chez 1000 patients opérés du cœur, aux États-Unis et en Australie, montre que les plaquettes conservées au froid jusqu’à 21 jours ne sont pas inférieures aux plaquettes gardées à température ambiante pour arrêter le saignement. Un essai australien de plaquettes congelées (202 patients transfusés) n’a pas pu démontrer la non-infériorité ; les saignements autour de l’opération étaient plus importants, et le coût par patient plus élevé d’environ 15 000 dollars australiens, différence non significative. Dans un hôpital qui a tenu un double stock pendant la pandémie, 33 % des plaquettes conservées au froid ont tout de même périmé.",
+   "limites": "Essais limités à la chirurgie cardiaque ; l’effet réel sur les poches détruites n’a pas été mesuré, et un second stock peu utilisé périme lui aussi.",
+   "niveau": "Essai randomisé",
+   "references": [
+    {
+     "citation": "Spinella PC et al., JAMA, 2026;336(14):1216-1227",
+     "pmid": "42606886",
+     "doi": "10.1001/jama.2026.13328",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42606886/",
+     "type": "étude"
+    },
+    {
+     "citation": "Reade MC et al., JAMA, 2026;335(7):600-608",
+     "pmid": "41360717",
+     "doi": "10.1001/jama.2025.23355",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41360717/",
+     "type": "étude"
+    },
+    {
+     "citation": "Orman Z et al., JAMA Netw Open, 2025;8(12):e2554363",
+     "pmid": "41360729",
+     "doi": "10.1001/jamanetworkopen.2025.54363",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41360729/",
+     "type": "étude"
+    },
+    {
+     "citation": "Braathen H et al., Transfusion, 2022;62 Suppl 1:S193-S202",
+     "pmid": "35732490",
+     "doi": "10.1111/trf.16988",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35732490/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Conteneurs de transport validés pour le bloc",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Des glacières qui gardent les poches entre 1 et 6 °C pendant toute l’opération évitent de détruire les poches revenues trop chaudes.",
+   "pourquoi": "Au bloc, une poche sortie par précaution et non transfusée est détruite si elle revient hors température ; le bloc peut représenter jusqu’à 70 % des poches détruites d’un hôpital.",
+   "en_pratique": [
+    "Choisir un conteneur dont la tenue en température couvre la durée des interventions (18 heures entre 1 et 6 °C dans une étude) et le faire valider.",
+    "Afficher sur le conteneur une consigne d’utilisation simple.",
+    "Ajouter une alerte dans le dossier informatisé pour rappeler de rendre les poches.",
+    "Prévoir un conteneur et un protocole propres au plasma."
+   ],
+   "resume": "Dans un hôpital, de nouveaux conteneurs avec consigne et alerte informatique ont fait passer la part mensuelle de globules rouges détruits au bloc de 1,3 % à 0,07 % et celle de plasma de 0,4 % à 0 %. Dans un autre, un nouveau système a réduit de 60 % les poches de plasma détruites et de 28 % celles de globules rouges ; un troisième, avec des conteneurs suivis par radio-identification et une formation, est passé de 0,64 % à 0,17 % de concentrés détruits. La cause principale était le retour de poches non utilisées à une température inacceptable.",
+   "limites": "Études avant-après dans des hôpitaux isolés ; les règles de température au retour varient selon les pays.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Brown MJ et al., Transfusion, 2014;54(3):701-7",
+     "pmid": "23808486",
+     "doi": "10.1111/trf.12315",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23808486/",
+     "type": "étude"
+    },
+    {
+     "citation": "Metcalf RA et al., Am J Clin Pathol, 2016;146:18-24",
+     "pmid": "27357292",
+     "doi": "10.1093/ajcp/aqw082",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27357292/",
+     "type": "étude"
+    },
+    {
+     "citation": "Fadeyi EA et al., Transfusion, 2017;57(10):2477-2482",
+     "pmid": "28703889",
+     "doi": "10.1111/trf.14234",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28703889/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Règle des 30 ou 60 minutes hors réfrigérateur",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un concentré de globules rouges resté plus de 30 minutes hors du réfrigérateur est en principe détruit. Les études montrent qu’une limite de 60 minutes ne nuit ni à la qualité ni à la sécurité, et le Canada l’a adoptée.",
+   "pourquoi": "Beaucoup de poches sont détruites parce qu’elles ont dépassé de peu les 30 minutes hors du froid, alors qu’elles étaient encore bonnes.",
+   "en_pratique": [
+    "Garder le temps hors réfrigérateur le plus court possible, même quand la règle locale autorise 60 minutes.",
+    "Là où la règle des 60 minutes s’applique, attendre au moins 6 heures avant de délivrer à nouveau une poche rentrée et ne pas dépasser trois sorties par poche.",
+    "Vérifier la règle en vigueur auprès du service de transfusion ou de l’autorité avant de changer la pratique.",
+    "Enregistrer comme détruite pour conservation inadéquate toute poche restée dehors au-delà de la limite."
+   ],
+   "resume": "Une revue systématique de 23 études ne trouve pas d’effet néfaste de l’exposition à température ambiante sur la qualité des globules rouges ni de contamination bactérienne notable, tout en jugeant les données anciennes et hétérogènes. Deux études de laboratoire plus récentes, au Canada et au Royaume-Uni, montrent qu’une exposition de 60 minutes n’augmente pas la croissance des bactéries. La norme canadienne est passée de 30 à 60 minutes en 2016.",
+   "limites": "Études de laboratoire ; la baisse du nombre de poches détruites après le passage à 60 minutes n’a pas été mesurée.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Brunskill S et al., Transfus Med Rev, 2012;26(3):209-223.e3",
+     "pmid": "22119493",
+     "doi": "10.1016/j.tmrv.2011.09.005",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22119493/",
+     "type": "étude"
+    },
+    {
+     "citation": "Ramirez-Arcos S et al., Vox Sang, 2013;105(2):100-7",
+     "pmid": "23398307",
+     "doi": "10.1111/vox.12027",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23398307/",
+     "type": "étude"
+    },
+    {
+     "citation": "Aplin K et al., Vox Sang, 2019;114(3):189-197",
+     "pmid": "30834556",
+     "doi": "10.1111/vox.12747",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30834556/",
+     "type": "étude"
+    },
+    {
+     "citation": "Société canadienne du sang (Canadian Blood Services), What’s new with the 30-minute rule for red blood cells?, 2017",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.blood.ca/en/node/99993",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Indicateurs de température collés sur les poches",
+   "maillon": "Stocks et logistique",
+   "verdict": "Preuves mitigées",
+   "en_clair": "Une pastille change de couleur quand la poche dépasse 10 °C. Selon le modèle, elle peut faire détruire des poches encore bonnes ou, au contraire, en sauver.",
+   "pourquoi": "Savoir si une poche a vraiment eu trop chaud évite à la fois de transfuser un produit altéré et de détruire un produit sain.",
+   "en_pratique": [
+    "Tester le modèle d’indicateur en conditions réelles avant de l’adopter, car certains virent en quelques minutes à température ambiante.",
+    "Préférer un indicateur qui mesure le temps cumulé au-dessus de 10 °C à un indicateur qui vire au premier dépassement.",
+    "Si le retour des poches se décide sur la température mesurée, utiliser un thermomètre précis à 1 °C près et suivre l’effet sur les destructions."
+   ],
+   "resume": "Dans une étude, 94 à 100 % des pastilles viraient en moins de 30 minutes après la délivrance, avec un délai moyen de 6 à 19 minutes selon le modèle ; un indicateur de temps cumulé virait après 51 minutes. Dans un hôpital, accepter les retours selon la température mesurée plutôt que selon la règle des 30 minutes a augmenté les destructions de 13 %, mais la règle des 30 minutes aurait accepté 15,2 % de poches hors température. En Inde, un suivi de température de bout en bout a réduit de 68 % les poches détruites dans un centre de stockage.",
+   "limites": "Petites études ; les indicateurs ne sont pas standardisés et mesurent la température de surface de la poche.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Park M et al., Vox Sang, 2019;114(5):487-494",
+     "pmid": "31056755",
+     "doi": "10.1111/vox.12784",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31056755/",
+     "type": "étude"
+    },
+    {
+     "citation": "Park M et al., Vox Sang, 2022;117(3):354-360",
+     "pmid": "34319591",
+     "doi": "10.1111/vox.13182",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34319591/",
+     "type": "étude"
+    },
+    {
+     "citation": "DeSimone RA et al., Transfusion, 2018;58(6):1500-1505",
+     "pmid": "29624677",
+     "doi": "10.1111/trf.14615",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29624677/",
+     "type": "étude"
+    },
+    {
+     "citation": "Ashraf F et al., Cureus, 2025;17(8):e89255",
+     "pmid": "40901219",
+     "doi": "10.7759/cureus.89255",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40901219/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Plan de panne des réfrigérateurs à sang",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Une panne de réfrigérateur peut faire détruire tout un stock d’un coup. Selon les experts, un plan écrit, avec alarme, personne à prévenir et réfrigérateur de secours, limite ce risque.",
+   "pourquoi": "Une seule panne de froid non détectée peut faire détruire en une nuit toutes les poches d’un site.",
+   "en_pratique": [
+    "Écrire un plan de panne qui précise la surveillance de l’alarme, la personne à prévenir, le stockage de secours et le déplacement des poches.",
+    "Mettre en place une surveillance continue des températures et des audits de sécurité transfusionnelle.",
+    "Vérifier la température de conservation des plaquettes dans les services, cause fréquente de destruction."
+   ],
+   "resume": "Le service australien du sang recommande à chaque laboratoire un plan de panne de réfrigération couvrant l’alarme, l’alerte, le stockage de secours et le déplacement des produits. Dans un hôpital de Taïwan, la mise en place d’une surveillance des températures et d’audits en 2014 a accompagné une baisse de la part de produits détruits, jusqu’à 0,05 % en 2015 ; une mauvaise température de conservation des plaquettes expliquait encore 8,6 % des poches détruites.",
+   "limites": "Recommandation de terrain et une étude rétrospective ; aucun essai sur les plans de panne.",
+   "niveau": "Guide professionnel",
+   "references": [
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    },
+    {
+     "citation": "Chien JH et al., BMC Health Serv Res, 2025;25(1):67",
+     "pmid": "39806373",
+     "doi": "10.1186/s12913-024-12170-x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39806373/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Suivi des poches par étiquettes RFID",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une étiquette électronique sur chaque poche permet de voir le stock en continu sur un écran. Un laboratoire a ainsi presque supprimé ses péremptions de globules rouges.",
+   "pourquoi": "Une poche oubliée au fond d’une étagère périme sans que personne ne l’ait vue.",
+   "en_pratique": [
+    "Coder sur l’étiquette le numéro de don, le produit, le groupe, la date de péremption et les antigènes négatifs.",
+    "Équiper les étagères de lecteurs reliés à un tableau de bord que les techniciens consultent.",
+    "Suivre aussi par RFID les conteneurs de transport envoyés dans les services.",
+    "Prévoir le coût de départ et la sécurité des données, principaux freins rapportés."
+   ],
+   "resume": "Dans un laboratoire de transfusion, 4,0 à 4,3 % des concentrés érythrocytaires périmaient chaque année sur l’étagère ; après l’installation de la RFID, moins de 1 %. Dans un autre hôpital, des conteneurs de transport suivis par RFID, avec une formation, ont fait passer la part de concentrés détruits de 0,64 % à 0,17 %. Une revue de 52 sources conclut à des gains de temps et à moins d’erreurs, avec le coût initial comme principal obstacle.",
+   "limites": "Études avant-après dans des établissements isolés ; pas d’évaluation économique complète.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "da Souza AT et al., Transfusion, 2024;64:578-584",
+     "pmid": "38419577",
+     "doi": "10.1111/trf.17771",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38419577/",
+     "type": "étude"
+    },
+    {
+     "citation": "Fadeyi EA et al., Transfusion, 2017;57(10):2477-2482",
+     "pmid": "28703889",
+     "doi": "10.1111/trf.14234",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28703889/",
+     "type": "étude"
+    },
+    {
+     "citation": "Coustasse A et al., Perspect Health Inf Manag, 2015;12(Summer):1d",
+     "pmid": "26396555",
+     "doi": null,
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26396555/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Livraison par drone vers les sites isolés",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Livrer vite et à la demande évite de stocker des poches qui périment dans les petits établissements. Au Rwanda, les péremptions ont baissé des deux tiers.",
+   "pourquoi": "Un établissement éloigné qui ne peut pas être livré vite garde des poches en réserve, et beaucoup périment sans servir.",
+   "en_pratique": [
+    "Réserver ce mode de livraison aux établissements éloignés ou mal desservis par la route, où le gain de temps est le plus grand.",
+    "Contrôler que la température des poches reste entre 2 et 10 °C pendant le vol.",
+    "Suivre chaque mois les péremptions des établissements livrés."
+   ],
+   "resume": "Au Rwanda, 12 733 commandes ont été livrées par drone à 20 établissements en moins de trois ans, en 50 minutes en moyenne, soit 79 minutes de moins que par la route ; les poches périmées ont diminué de 7,1 par mois, soit 67 % de moins au bout de douze mois. Au Royaume-Uni, un essai de laboratoire sur dix paires de poches transportées sur 68 km ne trouve aucune différence de qualité entre drone et route.",
+   "limites": "Une étude dans un pays à faible revenu et un essai de laboratoire ; le rapport entre coût et bénéfice n’est pas connu.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Nisingizwe MP et al., Lancet Glob Health, 2022;10(4):e564-e569",
+     "pmid": "35303465",
+     "doi": "10.1016/S2214-109X(22)00048-1",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35303465/",
+     "type": "étude"
+    },
+    {
+     "citation": "Wiltshire M et al., Br J Haematol, 2024;205:2022-2030",
+     "pmid": "39118348",
+     "doi": "10.1111/bjh.19666",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39118348/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Barème de commande de sang par intervention",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une liste propre à l’hôpital indique, pour chaque opération, s’il faut préparer du sang et combien. Elle évite de commander et de sortir des poches qui ne serviront pas.",
+   "pourquoi": "Les poches envoyées au bloc sans être transfusées reviennent parfois trop tard ou trop chaudes, et sont alors détruites.",
+   "en_pratique": [
+    "Construire le barème à partir des transfusions réellement faites pour chaque intervention dans l’établissement.",
+    "L’intégrer au dossier informatisé pour que la prescription préopératoire le propose automatiquement.",
+    "Associer l’équipe chirurgicale à la décision de faire sortir les poches.",
+    "Suivre le rapport entre poches compatibilisées et poches transfusées, ainsi que les recours au sang d’urgence."
+   ],
+   "resume": "Dans un hôpital universitaire, un barème actualisé associé à la délivrance électronique à distance a réduit de 38 % les commandes inutiles et fait passer le rapport entre poches compatibilisées et transfusées de 2,11 à 1,54, pour environ 299 000 dollars économisés par an. Dans un autre, 72 % des concentrés envoyés au bloc revenaient sans avoir été transfusés. Aux États-Unis, un réseau de 18 hôpitaux a évité 4166 examens préopératoires la première année, sans incident de sécurité.",
+   "limites": "Études avant-après ; le nombre de poches détruites n’est pas mesuré directement, et les recours au sang d’urgence ont légèrement augmenté dans une étude.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Frank SM et al., Anesthesiology, 2014;121(3):501-9",
+     "pmid": "24932853",
+     "doi": "10.1097/ALN.0000000000000338",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24932853/",
+     "type": "étude"
+    },
+    {
+     "citation": "Frank SM et al., Anesthesiology, 2013;118(6):1286-97",
+     "pmid": "23695091",
+     "doi": "10.1097/ALN.0b013e3182923da0",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23695091/",
+     "type": "étude"
+    },
+    {
+     "citation": "Benzil DL et al., Vox Sang, 2025;120(4):411-418",
+     "pmid": "40000019",
+     "doi": "10.1111/vox.13804",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40000019/",
+     "type": "étude"
+    },
+    {
+     "citation": "Collins RA et al., Transfus Med, 2015;25(6):374-9",
+     "pmid": "26663506",
+     "doi": "10.1111/tme.12263",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26663506/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Délivrance électronique à distance des poches",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un réfrigérateur connecté, placé près du bloc ou des urgences, délivre la poche au moment où elle est nécessaire, après un contrôle informatique. Beaucoup moins de poches sortent pour rien.",
+   "pourquoi": "Quand la banque de sang est loin, les équipes commandent large et renvoient les poches non utilisées, au risque qu’elles soient détruites pour rupture de la chaîne du froid.",
+   "en_pratique": [
+    "Installer le réfrigérateur connecté près des services qui transfusent en urgence (bloc, soins intensifs, urgences).",
+    "Attribuer la poche au patient au moment de la sortie, par contrôle électronique de compatibilité.",
+    "Former les soignants à son usage et l’intégrer au déroulement des soins.",
+    "Suivre le rapport entre poches sorties et poches transfusées."
+   ],
+   "resume": "Dans un hôpital situé à 5 km du service de transfusion, les poches renvoyées sont passées de 48,9 % à 1,6 % des poches délivrées. Une étude dans cinq hôpitaux trouve un rapport entre poches délivrées et transfusées de 1,02 à 1,09 avec ce système, contre 1,48 à 1,58 avec la délivrance classique, et un délai de mise à disposition réduit d’environ 8 à 2 minutes. Aux urgences d’un autre hôpital, les activations excessives du protocole de transfusion massive sont passées de 4 à 1 par mois.",
+   "limites": "Une revue systématique de 2015 jugeait les preuves insuffisantes ; les études récentes sont des comparaisons avant-après, et l’effet sur les poches détruites n’est pas mesuré directement.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Sellen KM et al., Vox Sang, 2015;109:35-43",
+     "pmid": "25827223",
+     "doi": "10.1111/vox.12240",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25827223/",
+     "type": "étude"
+    },
+    {
+     "citation": "Staples S et al., Transfusion, 2019;59:1683-1691",
+     "pmid": "30860601",
+     "doi": "10.1111/trf.15231",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30860601/",
+     "type": "étude"
+    },
+    {
+     "citation": "Verlicchi F et al., Transfusion, 2018;58(2):372-378",
+     "pmid": "29193169",
+     "doi": "10.1111/trf.14418",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29193169/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hung S et al., Am J Clin Pathol, 2026;165(2)",
+     "pmid": "41705800",
+     "doi": "10.1093/ajcp/aqag003",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41705800/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Retour rapide des poches non utilisées",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une poche qui ne sera pas transfusée doit revenir au laboratoire tout de suite. Rappeler les services qui gardent des poches réservées en libère la moitié et réduit les destructions.",
+   "pourquoi": "Une poche rendue trop tard ne peut plus être donnée à un autre patient et doit être détruite.",
+   "en_pratique": [
+    "Vérifier que le patient est prêt (état clinique, voie veineuse) avant de faire sortir la poche.",
+    "Rendre au laboratoire dans les 30 minutes toute poche de globules rouges non transfusée, en notant l’heure de sortie et l’heure de retour.",
+    "Au laboratoire, appeler ou écrire aux services qui gardent des poches réservées non utilisées pour les faire libérer.",
+    "Écrire les conditions de remise en stock (poche intacte, délai respecté, contrôle visuel)."
+   ],
+   "resume": "Dans un hôpital, seuls 27 % des retours de poches se faisaient dans les 30 minutes, et 44,5 % auraient pu être évités par une évaluation du patient avant la sortie. Dans un hôpital américain, un simple contact entre médecins (2 à 15 minutes par cas) a fait libérer 52 % des produits réservés, et le nombre moyen de produits détruits est passé de 58 à 40. À Taïwan, la révision des critères de retour et de remise en stock a fait baisser la part de produits détruits de 0,29 % à 0,10 % en un an.",
+   "limites": "Études dans un seul établissement, avant-après ou descriptives.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Madkaiker D et al., Transfus Clin Biol, 2024;31(2):76-80",
+     "pmid": "38211935",
+     "doi": "10.1016/j.tracli.2024.01.003",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38211935/",
+     "type": "étude"
+    },
+    {
+     "citation": "Levin JH et al., Transfus Med, 2019;29(6):389-393",
+     "pmid": "31663197",
+     "doi": "10.1111/tme.12640",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31663197/",
+     "type": "étude"
+    },
+    {
+     "citation": "Chien JH et al., BMC Health Serv Res, 2025;25(1):67",
+     "pmid": "39806373",
+     "doi": "10.1186/s12913-024-12170-x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39806373/",
+     "type": "étude"
+    },
+    {
+     "citation": "Australian Red Cross Lifeblood, Monitoring wastage, page mise à jour en septembre 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Équipe dédiée lors des transfusions massives",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Pendant une hémorragie grave, beaucoup de poches sortent en même temps et certaines restent trop longtemps hors du froid. Confier leur gestion à des personnes dédiées et arrêter le protocole à temps réduit les destructions.",
+   "pourquoi": "En pleine réanimation, jusqu’à une poche sur dix peut être détruite, surtout pour rupture de la chaîne du froid.",
+   "en_pratique": [
+    "Désigner des soignants chargés uniquement de vérifier et de suivre les poches pendant la réanimation.",
+    "Lancer un minuteur à la réception des poches (17 minutes dans l’étude) et garder un téléphone direct avec la banque de sang.",
+    "Annoncer dès le début comment les poches seront demandées, utilisées et rendues.",
+    "Signaler sans délai la fin du protocole de transfusion massive et former toute l’équipe chaque année."
+   ],
+   "resume": "Dans un centre de traumatologie, l’équipe dédiée a fait passer la part de poches détruites de 1,7 % à 1,1 %, avec un nombre médian de poches transfusées par patient de 2 au lieu de 3. Dans un autre, l’arrêt tardif du protocole augmentait le risque de destruction de 48 % ; une chronologie numérique de chaque activation et une formation répétée ont réduit les destructions. Dans un hôpital pédiatrique, des critères d’activation clairs s’accompagnaient de 1,5 % de poches détruites.",
+   "limites": "Études avant-après ou descriptives dans un seul centre ; l’effet d’une meilleure communication seule n’a pas été démontré.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Mitra B et al., Scand J Trauma Resusc Emerg Med, 2025;33(1):136",
+     "pmid": "40790762",
+     "doi": "10.1186/s13049-025-01452-w",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40790762/",
+     "type": "étude"
+    },
+    {
+     "citation": "Paganini M et al., Int J Environ Res Public Health, 2021;18",
+     "pmid": "33401395",
+     "doi": "10.3390/ijerph18010274",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33401395/",
+     "type": "étude"
+    },
+    {
+     "citation": "Chong D et al., Children (Basel), 2022;9(12)",
+     "pmid": "36553244",
+     "doi": "10.3390/children9121799",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36553244/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Moins de plasma décongelé détruit",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Le plasma décongelé ne se garde que quelques jours. Utiliser du plasma liquide jamais congelé, qui se garde 26 jours, ou du plasma de groupe A pour les urgences réduit les poches détruites.",
+   "pourquoi": "Le plasma décongelé par précaution puis non transfusé est une source importante de poches détruites dans les hôpitaux qui traitent des hémorragies.",
+   "en_pratique": [
+    "Pour les urgences traumatiques, tenir prêt du plasma liquide plutôt que du plasma décongelé, là où ce produit est autorisé.",
+    "Utiliser du plasma décongelé de groupe A au début de la réanimation d’un blessé de groupe inconnu, pour épargner le plasma AB.",
+    "Transporter le plasma décongelé dans un conteneur validé, ce qui permet de le remettre en stock jusqu’à 6 heures après la décongélation.",
+    "Revoir l’emballage et l’expédition des poches congelées pour éviter la casse."
+   ],
+   "resume": "Dans un centre de traumatologie, 11,7 % des poches de plasma décongelé commandées étaient détruites, contre 2,9 % des poches de plasma liquide. Dans 17 centres, donner du plasma de groupe A à des blessés de groupe B ou AB n’a pas augmenté la mortalité ni la durée de séjour. Une étude de laboratoire montre que les facteurs de coagulation restent stables 6 heures dans un conteneur de transport validé, et un projet d’amélioration a réduit de moitié la casse des poches congelées.",
+   "limites": "Études rétrospectives ou de laboratoire ; le plasma liquide n’est pas disponible partout.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Smith S et al., J Trauma Acute Care Surg, 2020;89(5):867-870",
+     "pmid": "33105307",
+     "doi": "10.1097/TA.0000000000002765",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33105307/",
+     "type": "étude"
+    },
+    {
+     "citation": "Dunbar NM et al., Transfusion, 2017;57(8):1879-1884",
+     "pmid": "28597478",
+     "doi": "10.1111/trf.14139",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28597478/",
+     "type": "étude"
+    },
+    {
+     "citation": "Baykara Y et al., Transfusion, 2025;65(11):2153-2158",
+     "pmid": "41024710",
+     "doi": "10.1111/trf.18435",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41024710/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hyatt W et al., J Trauma Nurs, 2019;26(5):234-238",
+     "pmid": "31503194",
+     "doi": "10.1097/JTN.0000000000000460",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31503194/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "O RhD positif en urgence pour les hommes",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "En urgence, quand le groupe est inconnu, les hommes adultes et les femmes de plus de 50 ans peuvent recevoir du sang O RhD positif. Cela préserve le stock O RhD négatif.",
+   "pourquoi": "Le sang O RhD négatif est rare et doit rester disponible pour les femmes jeunes, chez qui un anticorps anti-D peut compliquer une future grossesse.",
+   "en_pratique": [
+    "Inscrire dans le protocole d’urgence le sang O RhD positif pour les hommes adultes et les femmes de 51 ans ou plus, et le sang O RhD négatif et K négatif pour les enfants et les femmes de moins de 51 ans.",
+    "Contrôler régulièrement les poches O RhD négatif d’urgence gardées dans les services.",
+    "Garder en RhD négatif les patients transfusés au long cours, les enfants opérés à répétition et les futurs greffés de cellules souches."
+   ],
+   "resume": "Une enquête dans 38 hôpitaux de 11 pays montre que 43,2 % des poches O RhD négatif sont transfusées à des patients d’un autre groupe. Dans un centre de traumatologie, 7,8 % de 129 adultes RhD négatif ayant reçu du sang RhD positif en urgence ont fabriqué un anti-D. Le bulletin de l’AABB juge cette pratique généralement sûre pour les hommes et les femmes ménopausées et rappelle que la réaction hémolytique aiguë est rare (moins de 1 %).",
+   "limites": "Recommandations d’experts appuyées sur des études rétrospectives ; le suivi sérologique des patients est souvent incomplet.",
+   "niveau": "Recommandation",
+   "references": [
+    {
+     "citation": "AABB, Association Bulletin #19-02 : Recommendations on the Use of Group O Red Blood Cells, 2019, mis à jour en mars 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.aabb.org/docs/default-source/default-document-library/resources/association-bulletins/ab19-02.pdf",
+     "type": "guide"
+    },
+    {
+     "citation": "NHS Blood and Transplant, Group O red cell toolkit, page revue en août 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://hospital.blood.co.uk/patient-services/patient-blood-management/o-d-negative-red-cell-toolkit/",
+     "type": "guide"
+    },
+    {
+     "citation": "Zeller MP et al., Transfusion, 2017;57(10):2329-2337",
+     "pmid": "28840943",
+     "doi": "10.1111/trf.14255",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28840943/",
+     "type": "étude"
+    },
+    {
+     "citation": "Raval JS et al., Transfusion, 2021;61 Suppl 1:S144-S149",
+     "pmid": "34269429",
+     "doi": "10.1111/trf.16493",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34269429/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Rotation des poches d’urgence préhospitalières",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Le sang emporté dans les hélicoptères et les véhicules de secours sert rarement. Le ramener à l’hôpital avant sa date, pour qu’il y soit transfusé, évite de le détruire.",
+   "pourquoi": "Les produits embarqués pour les hémorragies graves ont une durée de vie courte et un besoin imprévisible, si bien qu’une grande partie périme sans rotation.",
+   "en_pratique": [
+    "Reprendre les poches embarquées non utilisées après une à deux semaines et les faire transfuser à l’hôpital, par exemple aux urgences.",
+    "Ou préparer des concentrés érythrocytaires à partir du sang total non utilisé.",
+    "Livrer des poches jeunes selon un calendrier fixe, calé sur les jours de plus forte demande.",
+    "Mesurer la part de poches détruites et corriger par cycles d’amélioration."
+   ],
+   "resume": "En Suède, cinq centres qui fournissent du sang total rapportent 0 à 13 % de poches détruites dans quatre centres et 34 % dans le cinquième, selon la solution de rotation choisie. À Londres, un projet d’amélioration a fait passer la part de poches détruites d’un produit préhospitalier de 70 % à 27 % en deux ans, surtout en transférant aux urgences les poches proches de la péremption. Une revue de portée de 20 articles note que 9 services ont évité le problème par un système de rotation.",
+   "limites": "Descriptions de services sans groupe témoin ; résultats très dépendants de l’organisation locale.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Bäckström D et al., Transfusion, 2025;65(11):2014-2020",
+     "pmid": "40910764",
+     "doi": "10.1111/trf.18402",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40910764/",
+     "type": "étude"
+    },
+    {
+     "citation": "McCullagh J et al., BMJ Open Qual, 2021;10(3)",
+     "pmid": "34244177",
+     "doi": "10.1136/bmjoq-2021-001396",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34244177/",
+     "type": "étude"
+    },
+    {
+     "citation": "Turnbull C et al., Prehosp Emerg Care, 2025;29(5):645-658",
+     "pmid": "39159401",
+     "doi": "10.1080/10903127.2024.2386007",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39159401/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Moins de poches écartées à la préparation",
+   "maillon": "Stocks et logistique",
+   "verdict": "Probablement efficace",
+   "en_clair": "Une partie des poches est écartée avant même d’arriver à l’hôpital, pour une fuite, un volume insuffisant ou un plasma rouge, laiteux ou d’aspect anormal. L’automatisation de la préparation réduit ces défauts.",
+   "pourquoi": "Ces poches sont détruites à cause d’un défaut technique, et le donneur est venu pour rien.",
+   "en_pratique": [
+    "Suivre les destructions à la préparation par cause (fuite ou rupture, volume insuffisant, plasma hémolysé ou contenant des globules rouges, plasma laiteux, caillots) et par site.",
+    "Envisager un système de séparation entièrement automatisé quand ruptures de poche et faibles volumes sont fréquents.",
+    "Garder les concentrés érythrocytaires issus de dons au plasma laiteux quand leurs contrôles de qualité sont conformes.",
+    "Contacter le donneur après deux poches de suite écartées pour filtration lente, caillots ou hémolyse, et chercher une cause."
+   ],
+   "resume": "Une revue systématique de 23 études montre que l’automatisation réduit les destructions pour rupture de poche (1,2 % à 0,1 %), volume insuffisant (0,5 % à 0,03 %) et plasma hémolysé (2,1 % à 0,6 %). Dans un centre colombien, le plasma représentait 86,8 % des poches écartées, d’abord pour présence de globules rouges après séparation semi-automatisée (25 %), puis pour aspect laiteux ou anormal ; une étude de laboratoire ne trouve pourtant pas plus d’hémolyse en fin de conservation dans les globules rouges issus de dons au plasma laiteux. Aux Pays-Bas, 0,08 % des dons ont un composant rejeté pour filtration lente, hémolyse ou caillots, et ce suivi a identifié 24 donneurs porteurs d’un trait drépanocytaire.",
+   "limites": "Peu de publications par système de préparation ; les causes et leurs parts varient beaucoup d’un centre à l’autre.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Cid J et al., Vox Sang, 2023;118(4):263-271",
+     "pmid": "36626280",
+     "doi": "10.1111/vox.13400",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36626280/",
+     "type": "étude"
+    },
+    {
+     "citation": "Martinez Duarte HA et al., Transfus Med Rev, 2026;41:151058",
+     "pmid": "43103071",
+     "doi": "10.1016/j.tmrv.2026.151058",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43103071/",
+     "type": "étude"
+    },
+    {
+     "citation": "Winter KM et al., Vox Sang, 2022;117(12):1351-1359",
+     "pmid": "36214384",
+     "doi": "10.1111/vox.13366",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36214384/",
+     "type": "étude"
+    },
+    {
+     "citation": "Díaz Padilla N et al., Transfusion, 2024;64:572-577",
+     "pmid": "38380832",
+     "doi": "10.1111/trf.17763",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38380832/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Tests réactifs et rappels après le don",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Une poche dont un test d’infection réagit, ou dont le donneur signale après coup un risque, est écartée pour protéger le receveur. Ces destructions sont nécessaires ; on peut surtout en réduire le nombre en amont.",
+   "pourquoi": "Ces poches sont détruites pour la sécurité du patient ; les compter à part évite de les confondre avec du gaspillage et montre où améliorer la sélection des donneurs.",
+   "en_pratique": [
+    "Compter séparément les poches écartées pour test réactif, incompatibilité au contrôle croisé ou information reçue après le don, et les distinguer des destructions évitables.",
+    "Analyser les motifs des informations reçues après le don pour améliorer l’entretien et le questionnaire.",
+    "Régler le rappel des poches déjà livrées sur le risque réel pour le receveur, avec une information claire à l’hôpital."
+   ],
+   "resume": "Aux États-Unis, une information reçue après le don concerne environ 1 don sur 600, le plus souvent quand les produits ont déjà été transfusés ; les auteurs proposent de proportionner les rappels au risque. À Pékin, les poches écartées pour tests sont passées de 2,25 % à 1,66 % en cinq ans, et l’incompatibilité au contrôle croisé restait une cause notable pour les globules rouges. Une revue européenne souligne le peu d’études publiées sur ce sujet.",
+   "limites": "Très peu d’études d’intervention ; aucune ne mesure l’effet d’une meilleure sélection des donneurs sur le nombre de poches écartées.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Eder AF et al., Transfus Med Rev, 2014;28(4):226-34",
+     "pmid": "25311469",
+     "doi": "10.1016/j.tmrv.2014.09.002",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25311469/",
+     "type": "étude"
+    },
+    {
+     "citation": "Vuk T et al., Transfus Clin Biol, 2021;28(4):407-413",
+     "pmid": "34416375",
+     "doi": "10.1016/j.tracli.2021.08.006",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34416375/",
+     "type": "étude"
+    },
+    {
+     "citation": "Zhang D et al., Vox Sang, 2026;121(7):971-981",
+     "pmid": "41850872",
+     "doi": "10.1111/vox.70247",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41850872/",
+     "type": "étude"
+    },
+    {
+     "citation": "Kumar K et al., Transfus Med, 2026;36(2):194-198",
+     "pmid": "41065039",
+     "doi": "10.1111/tme.70031",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41065039/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Préparation aux grands événements et afflux de blessés",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Avant un grand rassemblement, le service de transfusion prévoit ses réserves, ses transports et son personnel. Pour les Jeux de Paris 2024, cette préparation a tenu les stocks stables.",
+   "pourquoi": "Un afflux de blessés crée d’un coup une forte demande, surtout en sang de groupe O, alors que les produits sanguins ne se stockent pas longtemps.",
+   "en_pratique": [
+    "Créer un comité de pilotage longtemps à l’avance (deux ans pour les Jeux de Paris), avec les autorités de santé.",
+    "Fixer une réserve cible, prévoir le renfort des autres régions, placer du matériel à l’avance et sécuriser les trajets.",
+    "Adapter les plannings du personnel et renforcer la sécurité informatique.",
+    "En cas d’afflux, compter environ 3 poches de groupe O par blessé admis et réserver le O RhD négatif aux femmes jeunes."
+   ],
+   "resume": "L’Établissement français du sang visait 90 000 concentrés érythrocytaires en réserve chaque jour et prévoyait un déficit de 25 % en Île-de-France, compensé par les autres régions ; les stocks sont restés stables. Une revue sur les afflux massifs de blessés rappelle que les produits labiles ne peuvent pas être accumulés et que la demande en groupe O est le point critique. L’AABB cite l’attentat de Manchester en 2017, où 69 % des personnes admises étaient des femmes.",
+   "limites": "Retours d’expérience et avis d’experts ; aucune comparaison entre modes de préparation.",
+   "niveau": "Recommandation",
+   "references": [
+    {
+     "citation": "Thibert JB et al., Vox Sang, 2026;121(10):1525-1535",
+     "pmid": "41781037",
+     "doi": "10.1111/vox.70226",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41781037/",
+     "type": "étude"
+    },
+    {
+     "citation": "Doughty H et al., Transfusion, 2016;56 Suppl 2:S208-16",
+     "pmid": "27100758",
+     "doi": "10.1111/trf.13488",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27100758/",
+     "type": "étude"
+    },
+    {
+     "citation": "AABB, Association Bulletin #19-02 : Recommendations on the Use of Group O Red Blood Cells, 2019, mis à jour en mars 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.aabb.org/docs/default-source/default-document-library/resources/association-bulletins/ab19-02.pdf",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Préparation de l’approvisionnement à une pandémie",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "en_clair": "Pendant la pandémie de COVID-19, les dons ont baissé mais la demande aussi. Les experts recommandent d’écrire à l’avance un plan qui prévoit qui sera transfusé en priorité.",
+   "pourquoi": "Une pandémie touche en même temps les donneurs, le personnel et les fournitures, et sans plan la réponse s’improvise au moment où le sang manque.",
+   "en_pratique": [
+    "Rédiger ou réviser un plan qui évalue vite le risque pour l’approvisionnement et prévoit le rappel rapide des donneurs.",
+    "Prévoir des règles de priorité entre patients en cas de pénurie annoncée.",
+    "Protéger donneurs et personnel sur les lieux de collecte et communiquer sur les besoins.",
+    "Organiser le partage de produits entre centres et hôpitaux."
+   ],
+   "resume": "Une revue systématique publiée en 2020 conclut que la baisse du nombre de donneurs a été en grande partie compensée par la baisse de la demande et recommande des règles de priorité préparées à l’avance. Un groupe d’experts de six pays a formulé sept recommandations pour préparer les systèmes transfusionnels. Une revue de 2023 insiste sur l’évaluation rapide du risque, le recrutement, la protection des personnes et le partage des ressources.",
+   "limites": "Synthèses d’expériences et consensus d’experts ; les plans n’ont pas été comparés entre eux.",
+   "niveau": "Recommandation",
+   "references": [
+    {
+     "citation": "Stanworth SJ et al., Lancet Haematol, 2020;7(10):e756-e764",
+     "pmid": "32628911",
+     "doi": "10.1016/S2352-3026(20)30186-1",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32628911/",
+     "type": "étude"
+    },
+    {
+     "citation": "Strengers P et al., Vox Sang, 2023;118:8-15",
+     "pmid": "36427057",
+     "doi": "10.1111/vox.13378",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36427057/",
+     "type": "étude"
+    },
+    {
+     "citation": "Van Denakker TA et al., Expert Rev Hematol, 2023;16(7):501-514",
+     "pmid": "37129864",
+     "doi": "10.1080/17474086.2023.2209716",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37129864/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement Rh et Kell des patients polytransfusés",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Pour les personnes atteintes de drépanocytose ou de thalassémie, choisir des poches compatibles aussi pour les groupes Rh (C, c, E, e) et Kell réduit le risque de fabriquer des anticorps. C’est la recommandation internationale.",
+   "pourquoi": "Un patient qui a fabriqué des anticorps devient difficile à transfuser, car il faut plus de temps pour trouver une poche compatible et une réaction grave est possible.",
+   "en_pratique": [
+    "Déterminer les groupes Rh complets et Kell du patient avant de commencer les transfusions.",
+    "Choisir pour chaque transfusion des poches compatibles ABO, RhD, C, c, E, e et K, même sans anticorps connu.",
+    "Chez un patient déjà immunisé, choisir en plus des poches négatives pour les antigènes visés par ses anticorps.",
+    "Surveiller de près les 20 premières poches, car la plupart des patients qui s’immunisent le font avant."
+   ],
+   "resume": "La recommandation internationale ICTMG de 2025 préconise cet appariement pour la drépanocytose et la thalassémie ; dans la thalassémie, une revue de 41 cohortes (9256 patients) trouve 11,4 % de patients immunisés, dont 78 % contre des antigènes Rh ou Kell. En région parisienne, sur 6496 patients drépanocytaires recevant des poches appariées Rh et Kell, 1742 ont tout de même fabriqué des anticorps, les trois quarts avant la 17e poche. Dès 2001, un essai multicentrique avait montré que cet appariement s’applique à grande échelle (1830 poches, 8 % d’enfants immunisés).",
+   "limites": "Recommandation fondée sur des études observationnelles hétérogènes, à risque de biais modéré à critique.",
+   "niveau": "Recommandation",
+   "references": [
+    {
+     "citation": "Wolf J et al., Br J Haematol, 2025;206(1):94-108",
+     "pmid": "39535318",
+     "doi": "10.1111/bjh.19837",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39535318/",
+     "type": "étude"
+    },
+    {
+     "citation": "Franchini M et al., Blood Transfus, 2019;17:4-15",
+     "pmid": "30653458",
+     "doi": "10.2450/2019.0229-18",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30653458/",
+     "type": "étude"
+    },
+    {
+     "citation": "Floch A et al., Blood Adv, 2023;7(24):7608-7620",
+     "pmid": "37699002",
+     "doi": "10.1182/bloodadvances.2022009328",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37699002/",
+     "type": "étude"
+    },
+    {
+     "citation": "Vichinsky EP et al., Transfusion, 2001;41(9):1086-92",
+     "pmid": "11552063",
+     "doi": "10.1046/j.1537-2995.2001.41091086.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11552063/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement étendu au-delà de Rh et Kell",
+   "maillon": "Compatibilité",
+   "verdict": "Preuves mitigées",
+   "en_clair": "On peut aussi tenir compte d’autres groupes sanguins (Duffy, Kidd, MNS). Cela semble réduire encore les anticorps, mais les preuves sont faibles et des réactions retardées surviennent malgré tout.",
+   "pourquoi": "Chaque anticorps supplémentaire réduit le nombre de donneurs compatibles pour un patient transfusé toute sa vie.",
+   "en_pratique": [
+    "Discuter l’appariement étendu pour les patients déjà immunisés ou à haut risque, selon les poches disponibles.",
+    "Accepter, quand il le faut, un écart sur les antigènes les moins importants pour respecter les plus importants.",
+    "Rester attentif aux signes d’hémolyse retardée (baisse de l’hémoglobine, douleurs, urines foncées), même avec des poches très bien appariées."
+   ],
+   "resume": "Une revue de 19 études sur la drépanocytose, sans essai randomisé, conclut à des preuves de faible qualité en faveur d’une baisse des anticorps avec l’appariement sérologique étendu, et à l’absence de données sur l’appariement génotypique préventif. Un centre rapporte 7 % de patients immunisés en quatorze ans d’appariement étendu (6946 poches). Dans une cohorte de 205 patients recevant des poches à l’appariement étendu, 10 réactions hémolytiques retardées, dont une mortelle, ont été observées.",
+   "limites": "Bénéfice, coût et faisabilité non établis ; les recommandations américaines de 2020 sont pour la plupart conditionnelles, faute de preuves directes.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Fasano RM et al., Transfus Med Rev, 2019;33(1):12-23",
+     "pmid": "30122266",
+     "doi": "10.1016/j.tmrv.2018.07.003",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30122266/",
+     "type": "étude"
+    },
+    {
+     "citation": "Chou ST et al., Blood Adv, 2020;4(2):327-355",
+     "pmid": "31985807",
+     "doi": "10.1182/bloodadvances.2019001143",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31985807/",
+     "type": "étude"
+    },
+    {
+     "citation": "Lasalle-Williams M et al., Transfusion, 2011;51(8):1732-9",
+     "pmid": "21332724",
+     "doi": "10.1111/j.1537-2995.2010.03045.x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21332724/",
+     "type": "étude"
+    },
+    {
+     "citation": "Gerritsma J et al., Br J Haematol, 2022;196(3):769-776",
+     "pmid": "34632580",
+     "doi": "10.1111/bjh.17875",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34632580/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Génotypage érythrocytaire des donneurs",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un test ADN détermine en une fois de nombreux groupes sanguins chez un donneur. Il permet de trouver beaucoup plus vite des poches compatibles pour les patients qui ont plusieurs anticorps.",
+   "pourquoi": "Sans typage étendu des donneurs, chercher une poche compatible pour un patient immunisé demande des heures de tests et échoue parfois.",
+   "en_pratique": [
+    "Génotyper en priorité les donneurs réguliers et ceux d’origines peu représentées.",
+    "Relier le résultat au système informatique pour que chaque poche porte son typage connu.",
+    "Confirmer par un test sérologique, quand c’est nécessaire, avant de délivrer une poche annoncée négative pour un antigène.",
+    "Signaler aux spécialistes les donneurs de groupe rare repérés."
+   ],
+   "resume": "Une puce validée sur près de 8000 donneurs atteint 99,91 % de concordance pour les antigènes érythrocytaires et identifie 2 à 6 fois plus de donneurs compatibles pour 3146 patients porteurs de plusieurs anticorps. Dans un grand centre régional, 43 066 donneurs ont été génotypés en quatre ans et 29 % du stock quotidien avait un génotype connu. En Suisse, le génotypage de plus de 37 000 donneurs a repéré 326 personnes de groupe rare, signalées aux spécialistes de la transfusion.",
+   "limites": "Validation surtout chez des donneurs européens ; l’effet sur l’immunisation des patients et le rapport entre coût et bénéfice ne sont pas mesurés.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Gleadall NS et al., Blood Adv, 2020;4(15):3495-3506",
+     "pmid": "32750130",
+     "doi": "10.1182/bloodadvances.2020001894",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32750130/",
+     "type": "étude"
+    },
+    {
+     "citation": "Flegel WA et al., Transfusion, 2015;55(11):2610-5",
+     "pmid": "26094790",
+     "doi": "10.1111/trf.13168",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26094790/",
+     "type": "étude"
+    },
+    {
+     "citation": "Gassner C et al., Transfus Med Hemother, 2018;45:239-250",
+     "pmid": "30283273",
+     "doi": "10.1159/000490714",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30283273/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Registres et réserves de sang rare",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Chaque pays recense ses donneurs de groupe très rare dans un registre. Quand un patient en a besoin, le registre permet de trouver un donneur ou une poche, parfois à l’étranger.",
+   "pourquoi": "Pour un patient de groupe très rare qui a fabriqué des anticorps, presque aucune poche ordinaire ne convient, et sans registre il peut ne pas être transfusé.",
+   "en_pratique": [
+    "Dépister les groupes rares chez les donneurs et inscrire au registre national ceux qui l’acceptent.",
+    "Tenir la liste à jour et transmettre les données au registre international.",
+    "Dépister davantage de donneurs plutôt que d’accumuler de gros stocks congelés.",
+    "Prévoir comment soigner le patient quand aucune poche rare n’est disponible."
+   ],
+   "resume": "Les pays transmettent leurs donneurs rares au registre international soutenu par l’OMS. La Suisse tient depuis 2005, à Berne, une base de donneurs de groupe rare, devenue le registre de la société allemande de médecine transfusionnelle (DGTI) ; le programme américain décrit vingt-cinq ans de demandes reçues et satisfaites (1998-2023). Une modélisation canadienne montre qu’un stock congelé devient nécessaire pour les groupes plus rares que 1 sur 3000, mais que pour 27 des 29 groupes suivis trop peu de donneurs sont connus.",
+   "limites": "Revues descriptives et un modèle national ; les seuils dépendent de la population et de l’organisation de chaque pays.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Nance S et al., Vox Sang, 2016;110(3):209-18",
+     "pmid": "26689301",
+     "doi": "10.1111/vox.12357",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26689301/",
+     "type": "étude"
+    },
+    {
+     "citation": "Blake JT et al., Transfusion, 2019;59(2):582-592",
+     "pmid": "30451305",
+     "doi": "10.1111/trf.15027",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30451305/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hustinx H, Transfus Med Hemother, 2014;41(5):338-41",
+     "pmid": "25538534",
+     "doi": "10.1159/000366106",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25538534/",
+     "type": "étude"
+    },
+    {
+     "citation": "Keller MA et al., Immunohematology, 2024;40(3):100-121",
+     "pmid": "39373302",
+     "doi": "10.2478/immunohematology-2024-015",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39373302/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": false,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Surveillance rapprochée des premières transfusions",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Les anticorps apparaissent surtout au cours des premières transfusions. Connaître les patients à risque permet de les suivre de près à ce moment, mais aucune étude n’a testé ce suivi.",
+   "pourquoi": "Repérer tôt un premier anticorps évite de transfuser ensuite une poche incompatible et d’aggraver la situation.",
+   "en_pratique": [
+    "Suivre de près les 20 premières poches d’un patient drépanocytaire, car la moitié des premiers anticorps apparaît avant la 8e poche.",
+    "Considérer comme plus exposés les patients transfusés pour la première fois après 5 ans, transfusés par épisodes ou pendant une poussée inflammatoire.",
+    "Faire porter l’appariement d’abord sur K, E, C, c et Jka, les antigènes qui provoquent le plus d’anticorps."
+   ],
+   "resume": "Chez les patients drépanocytaires, une revue de 21 études (20 636 personnes) rapporte de 4,4 à 76 % de patients immunisés selon les centres. Aux Pays-Bas, 18 % de 245 patients ont fabriqué un anticorps, la moitié avant la 8e poche, et le risque atteignait 35 % après 60 poches appariées seulement ABO et RhD. Chez 21 512 patients transfusés pour d’autres raisons, 2,2 % ont fabriqué un anticorps, et cinq antigènes (C, c, E, K, Jka) expliquaient 78 % des cas.",
+   "limites": "Études observationnelles ; elles décrivent le risque sans évaluer une stratégie de surveillance.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Sins JW et al., Am J Hematol, 2016;91(8):763-9",
+     "pmid": "27102719",
+     "doi": "10.1002/ajh.24397",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27102719/",
+     "type": "étude"
+    },
+    {
+     "citation": "Floch A et al., Blood Adv, 2023;7(24):7608-7620",
+     "pmid": "37699002",
+     "doi": "10.1182/bloodadvances.2022009328",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37699002/",
+     "type": "étude"
+    },
+    {
+     "citation": "da Cunha Gomes EG et al., Transfus Med, 2019;29(3):149-161",
+     "pmid": "29845661",
+     "doi": "10.1111/tme.12543",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29845661/",
+     "type": "étude"
+    },
+    {
+     "citation": "Evers D et al., Lancet Haematol, 2016;3(6):e284-92",
+     "pmid": "27264038",
+     "doi": "10.1016/S2352-3026(16)30019-9",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27264038/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement RH par génotype dans la drépanocytose",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Beaucoup de patients drépanocytaires et de donneurs d’origine africaine portent des variantes des gènes RH que les tests habituels ne voient pas. Apparier sur le génotype pourrait éviter des anticorps, mais cela reste à démontrer.",
+   "pourquoi": "Ces variantes expliquent qu’un patient fabrique des anticorps Rh alors que ses poches semblaient parfaitement compatibles.",
+   "en_pratique": [
+    "Envisager le génotypage RH des patients drépanocytaires transfusés régulièrement et des donneurs qui leur sont destinés.",
+    "Recruter des donneurs d’origine africaine, car apparier par génotype demande environ deux fois plus de donneurs que l’appariement sérologique.",
+    "Garder un stock de poches négatives pour C, E et K issues de ces donneurs, pour ne pas puiser dans le stock RhD négatif."
+   ],
+   "resume": "Dans un centre américain, 29 % des allèles RHD et 53 % des allèles RHCE étaient modifiés, chez les patients comme chez les donneurs afro-américains. Dans cinq centres (342 patients, plus de 90 000 poches), la part de patients immunisés variait de 5 à 41 % malgré l’appariement sérologique Rh et K. Une revue conclut qu’aucune méthode peu coûteuse et prouvée n’existe pour prévenir l’immunisation et que l’efficacité de l’appariement par génotype reste à démontrer.",
+   "limites": "Modélisation et études rétrospectives ; aucun essai ne compare l’appariement par génotype à l’appariement sérologique.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Chou ST et al., Blood, 2018;132(11):1198-1207",
+     "pmid": "30026182",
+     "doi": "10.1182/blood-2018-05-851360",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30026182/",
+     "type": "étude"
+    },
+    {
+     "citation": "Israelyan N et al., Transfusion, 2024;64(3):526-535",
+     "pmid": "38289184",
+     "doi": "10.1111/trf.17740",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38289184/",
+     "type": "étude"
+    },
+    {
+     "citation": "Gehrie EA et al., Transfusion, 2017;57(9):2267-2276",
+     "pmid": "28653325",
+     "doi": "10.1111/trf.14212",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28653325/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Génotypage des patients transfusés au long cours",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Un test ADN donne en une fois le profil complet des groupes sanguins d’un patient, y compris pour des groupes qu’aucun réactif classique ne permet de tester. L’Angleterre le propose aux personnes atteintes de drépanocytose ou de thalassémie.",
+   "pourquoi": "Connaître le profil complet du patient dès le départ permet de lui choisir des poches mieux assorties avant qu’il ne fabrique des anticorps.",
+   "en_pratique": [
+    "Prélever un tube en même temps qu’une prise de sang de routine, avec le consentement du patient, et l’adresser au laboratoire de référence.",
+    "Utiliser le résultat pour le choix des poches lors des transfusions suivantes.",
+    "Mener en parallèle le génotypage des donneurs, sans lequel le profil du patient ne peut pas être pleinement exploité."
+   ],
+   "resume": "En Angleterre, un programme financé par le service national de santé offre le génotypage des groupes sanguins aux personnes atteintes de drépanocytose, de thalassémie ou d’anémie rare dépendante des transfusions, avec une puce ADN mise au point par un consortium international ; un programme semblable concerne les donneurs. Une revue explique que le génotypage permet de typer des antigènes sans réactif disponible et aide les patients très immunisés. Chez 43 patients atteints de myélodysplasie, 17 présentaient des écarts entre leur profil génétique et les poches choisies par sérologie.",
+   "limites": "Le bénéfice clinique du génotypage systématique des patients n’a pas encore été mesuré.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "NHS Blood and Transplant, NHS England funded programme for blood group genotyping, page consultée en 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://ibgrl.blood.co.uk/services/molecular-diagnostics/nhs-england-programme-for-haemoglobinopathy-blood-group-genotyping",
+     "type": "guide"
+    },
+    {
+     "citation": "Westhoff CM, Blood, 2019;133(17):1814-1820",
+     "pmid": "30808639",
+     "doi": "10.1182/blood-2018-11-833954",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30808639/",
+     "type": "étude"
+    },
+    {
+     "citation": "Guelsin GA et al., Blood Transfus, 2015;13:53-8",
+     "pmid": "24960644",
+     "doi": "10.2450/2014.0332-13",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24960644/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Donneurs d’ascendance africaine pour un sang assorti",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Les patients drépanocytaires ont souvent des groupes sanguins fréquents en Afrique et rares en Europe. Recruter des donneurs de mêmes origines leur fournit des poches mieux assorties ; les actions de recrutement ciblées augmentent les dons.",
+   "pourquoi": "Quand les donneurs et les patients n’ont pas les mêmes origines, les poches bien assorties manquent et les patients fabriquent plus d’anticorps.",
+   "en_pratique": [
+    "Construire les messages avec les personnes concernées et leurs associations, puis généraliser ce qui a réussi.",
+    "Employer des mots simples comme « origines » et expliquer le besoin précis des patients drépanocytaires.",
+    "Répondre à la méfiance envers le système de santé et aux mauvaises expériences de don, et montrer des donneurs noirs dans la communication.",
+    "Recueillir l’origine des donneurs seulement avec leur accord et pour un usage justifié."
+   ],
+   "resume": "Une revue systématique de 8 études, la plupart aux États-Unis, trouve que toutes les interventions augmentent le don ou l’intention de donner dans les minorités visées, avec un niveau de preuve faible ; une action ponctuelle pourrait faire aussi bien qu’un programme communautaire. Au Canada et en Irlande, des groupes de discussion citent comme freins la méfiance, le manque d’information, les critères d’exclusion et les mauvaises expériences, et comme leviers la représentation et l’aide à sa communauté. Le comité d’éthique de l’Établissement français du sang juge justifiée une communication ciblée si elle vise la qualité des transfusions et se construit avec les intéressés.",
+   "limites": "Études de faible niveau de preuve, surtout américaines ; l’effet sur l’immunisation des patients n’est pas mesuré.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Makin JK et al., J Environ Public Health, 2019;2019:6810959",
+     "pmid": "31143209",
+     "doi": "10.1155/2019/6810959",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31143209/",
+     "type": "étude"
+    },
+    {
+     "citation": "Haw J et al., Transfusion, 2023;63(7):1324-1332",
+     "pmid": "37194707",
+     "doi": "10.1111/trf.17396",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37194707/",
+     "type": "étude"
+    },
+    {
+     "citation": "Waters A et al., Vox Sang, 2025;120(8):765-775",
+     "pmid": "40410539",
+     "doi": "10.1111/vox.70051",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40410539/",
+     "type": "étude"
+    },
+    {
+     "citation": "Établissement français du sang, Comité d’éthique et de déontologie, Avis sur les sangs rares, 5 mars 2025",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.efs.sante.fr/sites/default/files/2025-07/CED_avis%20sur%20les%20sangs%20rares_05032025_VD.pdf",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement c, E et K des femmes jeunes",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Donner aux femmes de moins de 45 ans des poches compatibles aussi pour les antigènes c, E et K réduit nettement les anticorps qui peuvent rendre malade un futur bébé.",
+   "pourquoi": "Un anticorps fabriqué après une transfusion peut, des années plus tard, détruire les globules rouges du fœtus pendant une grossesse.",
+   "en_pratique": [
+    "Inscrire dans la règle de délivrance des poches compatibles c, E et K pour toute femme de moins de 45 ans.",
+    "En urgence, quand l’appariement est impossible, tracer l’écart, principale cause de poches non assorties.",
+    "Si les moyens manquent, commencer par c et K, qui apportent l’essentiel du bénéfice."
+   ],
+   "resume": "Une méta-analyse de 10 études (91 221 patients) trouve 6,2 % de patients immunisés avec l’appariement ABO et RhD seul et 1,9 % quand c, E et K sont ajoutés (rapport de cotes 0,37). Aux Pays-Bas, où cette règle s’applique aux femmes de moins de 45 ans, 0,6 % d’entre elles ont fabriqué un anticorps anti-c, E ou K après 10 poches, contre 2,2 % des hommes du même âge. Une évaluation menée après plus de dix ans d’une telle règle montre que les anticorps anti-c pendant la grossesse ont baissé de 35 % et les anti-E de 26 %.",
+   "limites": "Études de cohortes sans essai randomisé ; l’appariement reste incomplet en urgence.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Sugrue RP et al., Obstet Gynecol, 2024;144:444-453",
+     "pmid": "39116441",
+     "doi": "10.1097/AOG.0000000000005701",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39116441/",
+     "type": "étude"
+    },
+    {
+     "citation": "Oud JA et al., Br J Haematol, 2021;195(4):604-611",
+     "pmid": "34346067",
+     "doi": "10.1111/bjh.17697",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34346067/",
+     "type": "étude"
+    },
+    {
+     "citation": "Luken JS et al., Br J Haematol, 2024;205(4):1599-1604",
+     "pmid": "39252551",
+     "doi": "10.1111/bjh.19740",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39252551/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement Rh et K hors hémoglobinopathies",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Chez d’autres patients transfusés à répétition, par exemple pour une maladie de la moelle osseuse, assortir les poches sur les groupes Rh et K réduit aussi les anticorps.",
+   "pourquoi": "Ces patients vivent longtemps avec des transfusions régulières, et chaque anticorps complique et retarde les suivantes.",
+   "en_pratique": [
+    "Déterminer les antigènes Rh (D, C, c, E, e) et K des patients qui vont être transfusés à répétition.",
+    "Leur attribuer des poches assorties sur ces antigènes, qui provoquent le plus d’anticorps."
+   ],
+   "resume": "Un essai randomisé publié en 2026 rapporte moins d’anticorps et moins de réactions avec des poches assorties sur les cinq antigènes Rh qu’avec l’appariement habituel ; le résumé ne donne pas les chiffres. Dans une cohorte néerlandaise de 21 512 patients, K, E et Cw étaient les antigènes qui provoquaient le plus d’anticorps. Chez 43 patients atteints de myélodysplasie, l’appariement Rh et K aurait suffi pour la plupart.",
+   "limites": "Un seul essai, dont le résumé ne chiffre pas l’effet ; les autres données sont observationnelles.",
+   "niveau": "Essai randomisé",
+   "references": [
+    {
+     "citation": "Xie X et al., Front Med (Lausanne), 2026;13:1795865",
+     "pmid": "42027821",
+     "doi": "10.3389/fmed.2026.1795865",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42027821/",
+     "type": "étude"
+    },
+    {
+     "citation": "Evers D et al., Lancet Haematol, 2016;3(6):e284-92",
+     "pmid": "27264038",
+     "doi": "10.1016/S2352-3026(16)30019-9",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27264038/",
+     "type": "étude"
+    },
+    {
+     "citation": "Guelsin GA et al., Blood Transfus, 2015;13:53-8",
+     "pmid": "24960644",
+     "doi": "10.2450/2014.0332-13",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24960644/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Appariement préventif ou après un premier anticorps",
+   "maillon": "Compatibilité",
+   "verdict": "Preuves mitigées",
+   "en_clair": "Assortir toutes les poches de tous les patients dès le départ évite des anticorps mais coûte cher. Certains centres n’étendent l’appariement qu’après un premier anticorps ; le meilleur choix n’est pas tranché.",
+   "pourquoi": "Les poches finement assorties sont rares, et les donner à tous ou seulement aux patients à risque change le coût et la disponibilité pour chacun.",
+   "en_pratique": [
+    "Chiffrer localement les deux stratégies (coût des poches typées, nombre d’anticorps évités).",
+    "Si l’appariement n’est étendu qu’après un premier anticorps, suivre de près le taux d’immunisation et les réactions hémolytiques retardées."
+   ],
+   "resume": "Un modèle économique estime qu’éviter un seul cas d’immunisation par l’appariement préventif coûterait de 369 482 à 769 284 dollars. Un centre qui n’étend l’appariement qu’après un premier anticorps rapporte 15,4 % de patients immunisés (0,29 anticorps pour 100 poches) et deux réactions hémolytiques retardées en cinq ans, pour un coût inférieur de moitié à celui d’un appariement préventif limité. Une revue rappelle qu’aucune stratégie peu coûteuse et prouvée n’existe.",
+   "limites": "Modèle économique et étude rétrospective d’un seul centre, qui a exclu une partie des patients immunisés ; les recommandations internationales préconisent l’appariement Rh et K préventif.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Kacker S et al., Transfusion, 2014;54(1):86-97",
+     "pmid": "23692415",
+     "doi": "10.1111/trf.12250",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23692415/",
+     "type": "étude"
+    },
+    {
+     "citation": "Crowe EP et al., Transfusion, 2025;65(11):2045-2054",
+     "pmid": "41065546",
+     "doi": "10.1111/trf.18412",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41065546/",
+     "type": "étude"
+    },
+    {
+     "citation": "Gehrie EA et al., Transfusion, 2017;57(9):2267-2276",
+     "pmid": "28653325",
+     "doi": "10.1111/trf.14212",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28653325/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Algorithme d’attribution des poches typées",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Un logiciel choisit dans le stock la poche qui expose le moins le patient à fabriquer des anticorps. En simulation, il éviterait la plupart des immunisations ; il n’a pas encore été évalué en service.",
+   "pourquoi": "Avec une quinzaine de groupes à comparer, aucun technicien ne peut trouver à la main la meilleure poche pour chaque patient sans vider le stock des autres.",
+   "en_pratique": [
+    "Disposer d’abord du typage étendu des donneurs et des patients, condition de tout calcul.",
+    "Pondérer chaque antigène par sa capacité à provoquer des anticorps et par la gravité des conséquences pour le groupe de patients.",
+    "Calculer l’attribution au niveau du centre de distribution, pour plusieurs hôpitaux, en tenant compte des transfusions programmées.",
+    "Évaluer l’outil sur des données réelles avant tout usage clinique."
+   ],
+   "resume": "Un modèle néerlandais estime qu’avec des donneurs et des patients typés pour 15 antigènes, 94 à 97 % des immunisations seraient évitées à partir d’un stock de 1000 poches, et près de la moitié avec 60 poches. Le modèle MINRAR réduit de 78 à 94 % les immunisations attendues par rapport à l’appariement ABO et RhD seul ; calculé pour plusieurs hôpitaux à la fois, il diminue de 30 % les écarts d’appariement et de 92 % les ruptures. À Genève, un prototype d’agent d’appariement relié aux stocks de plusieurs établissements a été testé sur des données synthétiques.",
+   "limites": "Simulations sur des populations surtout européennes ou sur des données synthétiques ; aucune évaluation chez des patients.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "van Sambeeck JHJ et al., Transfus Med, 2022;32:221-228",
+     "pmid": "34845765",
+     "doi": "10.1111/tme.12831",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34845765/",
+     "type": "étude"
+    },
+    {
+     "citation": "van de Weem RHG et al., Vox Sang, 2022;117(4):580-586",
+     "pmid": "34725840",
+     "doi": "10.1111/vox.13217",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34725840/",
+     "type": "étude"
+    },
+    {
+     "citation": "Wemelsfelder ML et al., Vox Sang, 2024;119(4):368-376",
+     "pmid": "38286764",
+     "doi": "10.1111/vox.13594",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38286764/",
+     "type": "étude"
+    },
+    {
+     "citation": "Albadri R et al., Stud Health Technol Inform, 2026;336:428-432",
+     "pmid": "42174867",
+     "doi": "10.3233/SHTI260191",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42174867/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Registre national des anticorps irréguliers",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Un anticorps peut devenir indétectable avec le temps, puis réapparaître après une nouvelle transfusion. Un registre partagé entre hôpitaux garde la trace des anticorps connus de chaque patient.",
+   "pourquoi": "Un patient transfusé dans un nouvel hôpital peut recevoir une poche dangereuse pour lui si son ancien anticorps n’est plus visible au test.",
+   "en_pratique": [
+    "Enregistrer chaque anticorps identifié dans la base commune.",
+    "Consulter la base avant toute transfusion, même si la recherche d’anticorps du jour est négative.",
+    "Remettre au patient une carte mentionnant ses anticorps."
+   ],
+   "resume": "Aux Pays-Bas, le registre TRIX a recueilli en dix ans 80 164 anticorps chez 62 110 personnes ; les anticorps anti-Jkb, s, Fyb et e disparaissent souvent des tests. Une méta-analyse rapporte jusqu’à 68,4 % d’anticorps devenus indétectables dans une étude. Dans neuf centres américains, un tiers des patients drépanocytaires ayant un anticorps connu avaient une recherche négative.",
+   "limites": "Données descriptives ; la baisse des réactions hémolytiques retardées grâce au registre n’a pas été mesurée directement.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "van Gammeren AJ et al., Transfusion, 2019;59(8):2559-2566",
+     "pmid": "31121075",
+     "doi": "10.1111/trf.15351",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31121075/",
+     "type": "étude"
+    },
+    {
+     "citation": "Powell Z et al., Blood Transfus, 2022;20:132-142",
+     "pmid": "35244534",
+     "doi": "10.2451/2021.0421-20",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35244534/",
+     "type": "étude"
+    },
+    {
+     "citation": "Covington ML et al., Transfusion, 2026;66(11):2132-2143",
+     "pmid": "41968490",
+     "doi": "10.1111/trf.70213",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41968490/",
+     "type": "étude"
+    },
+    {
+     "citation": "International Society of Blood Transfusion, Rare Donors Working Party, page consultée en 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.isbtweb.org/working-parties/rare-donors",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Reconnaître l’hémolyse retardée après transfusion",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Quelques jours après une transfusion, un patient drépanocytaire peut détruire les globules rouges reçus, et parfois les siens. Les signes ressemblent à une crise habituelle et sont souvent mal interprétés.",
+   "pourquoi": "Cette réaction peut tuer, et une nouvelle transfusion donnée par erreur peut l’aggraver.",
+   "en_pratique": [
+    "Après une transfusion ponctuelle, surveiller l’hémoglobine, les LDH, les douleurs et la couleur des urines.",
+    "Devant une crise douloureuse dans les jours qui suivent une transfusion, penser à cette réaction.",
+    "Si elle est suspectée, discuter avec le spécialiste la suspension de toute nouvelle transfusion."
+   ],
+   "resume": "Dans une cohorte de 205 patients recevant des poches à l’appariement étendu, 10 réactions ont été observées pour 580 épisodes transfusionnels (13,8 pour 1000), dont une mortelle ; 4 avaient d’abord été confondues avec une autre complication de la maladie. Une revue d’experts souligne que les anticorps sont souvent indétectables et que des règles de diagnostic précoce manquent.",
+   "limites": "Cohorte rétrospective et avis d’experts ; aucune stratégie de prévention n’a été testée par un essai.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Gerritsma J et al., Br J Haematol, 2022;196(3):769-776",
+     "pmid": "34632580",
+     "doi": "10.1111/bjh.17875",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34632580/",
+     "type": "étude"
+    },
+    {
+     "citation": "Pirenne F et al., Blood, 2018;131(25):2773-2781",
+     "pmid": "29724898",
+     "doi": "10.1182/blood-2018-02-785964",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29724898/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Congélation des concentrés de groupe rare",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Congelés avec du glycérol, les globules rouges se gardent très longtemps. Cette réserve sert surtout aux groupes très rares, en petite quantité.",
+   "pourquoi": "Un groupe très rare ne se trouve pas en stock ordinaire, et une poche congelée peut être la seule disponible le jour où un patient en a besoin.",
+   "en_pratique": [
+    "Réserver la congélation aux groupes les plus rares (moins de 1 personne sur 3000 dans le modèle canadien).",
+    "Limiter la réserve à quelques poches par groupe et investir dans le dépistage de nouveaux donneurs.",
+    "Tenir compte de la préparation, plus lourde, et de la courte durée de vie après décongélation (jusqu’à 21 jours avec un procédé en circuit fermé).",
+    "Déclarer la réserve congelée au registre international."
+   ],
+   "resume": "Une revue rappelle que les globules rouges congelés servent surtout aux opérations militaires et aux groupes rares, et que leur usage est freiné par une préparation lourde et une courte durée de vie après décongélation. Une modélisation canadienne montre qu’une réserve congelée est nécessaire pour les groupes plus rares que 1 sur 3000, mais que plus de deux poches par groupe n’améliorent pas l’accès. Le registre international recense les réserves des banques de sang congelé de plusieurs pays.",
+   "limites": "Revue narrative et modèle d’un seul pays ; le sang congelé coûte beaucoup plus cher que le sang liquide.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Henkelman S et al., Vox Sang, 2015;108(2):103-12",
+     "pmid": "25471135",
+     "doi": "10.1111/vox.12218",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/25471135/",
+     "type": "étude"
+    },
+    {
+     "citation": "Blake JT et al., Transfusion, 2019;59(2):582-592",
+     "pmid": "30451305",
+     "doi": "10.1111/trf.15027",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30451305/",
+     "type": "étude"
+    },
+    {
+     "citation": "International Blood Group Reference Laboratory (NHS Blood and Transplant), International Rare Donor Panel, page consultée en 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://ibgrl.blood.co.uk/services/international-rare-donor-panel/",
+     "type": "guide"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Repérage des donneurs rares par la génétique",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Les données génétiques déjà disponibles dans une biobanque de donneurs permettent de repérer des groupes rares sans dépistage coûteux. Les donneurs qui acceptent l’inscription au registre donnent ensuite plus souvent.",
+   "pourquoi": "Chercher un donneur rare par les tests classiques, un par un, est lent et coûteux, si bien que beaucoup de donneurs rares restent inconnus.",
+   "en_pratique": [
+    "Chercher dans les données génétiques des donneurs les variantes liées aux groupes rares, puis confirmer par les méthodes habituelles.",
+    "Estimer les besoins à partir des données des patients pour cibler les groupes à rechercher, notamment ceux plus fréquents chez les personnes d’origine africaine.",
+    "Écrire aux donneurs repérés pour leur proposer l’inscription au registre des donneurs rares."
+   ],
+   "resume": "En Finlande, le criblage des données génétiques de 56 997 donneurs a identifié 86 nouveaux donneurs rares, tous confirmés par les méthodes habituelles. Un modèle d’apprentissage automatique prédit 39 antigènes avec une exactitude médiane de 99,9 % en Finlande et de 97,1 % sur 111 667 donneurs danois. Aux États-Unis, la moitié des 270 donneurs rares sollicités ont accepté l’inscription au registre, et leurs dons ont ensuite augmenté.",
+   "limites": "Méthodes validées sur des populations nordiques ; l’exactitude baisse quand le modèle est appliqué à une autre population.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Sareneva I et al., Br J Haematol, 2026 (publication en ligne)",
+     "pmid": "42893901",
+     "doi": "10.1111/bjh.70893",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42893901/",
+     "type": "étude"
+    },
+    {
+     "citation": "Hyvärinen K et al., PLoS Comput Biol, 2024;20(3):e1011977",
+     "pmid": "38512997",
+     "doi": "10.1371/journal.pcbi.1011977",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38512997/",
+     "type": "étude"
+    },
+    {
+     "citation": "Anani WQ et al., Vox Sang, 2021;116(5):601-608",
+     "pmid": "33400261",
+     "doi": "10.1111/vox.13047",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33400261/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Demande internationale de sang rare",
+   "maillon": "Compatibilité",
+   "verdict": "Peu étudié",
+   "en_clair": "Quand aucun donneur compatible n’existe dans le pays, le laboratoire de référence interroge le registre international, qui regroupe les donneurs rares de 27 pays. C’est une procédure d’experts, peu évaluée.",
+   "pourquoi": "Certains groupes comptent moins de dix donneurs connus dans le monde, et seule l’entraide entre pays permet de transfuser ces patients.",
+   "en_pratique": [
+    "Passer par le laboratoire de référence, qui interroge le registre international tenu à Bristol.",
+    "Suivre le schéma de demande du groupe de travail de l’ISBT et renvoyer le formulaire de suivi après l’envoi.",
+    "Remettre au donneur rare et au patient immunisé la carte internationale prévue pour eux.",
+    "Documenter l’issue quand une poche non compatible a dû être transfusée faute de sang rare."
+   ],
+   "resume": "Le registre international des donneurs rares, créé en 1965 par l’OMS et l’ISBT, recense les donneurs de 27 pays et les réserves congelées ; il est tenu par le laboratoire international de référence de Bristol. L’ISBT considère comme rare un donneur à qui manque un antigène présent chez plus de 999 personnes sur 1000, ou plusieurs antigènes courants à la fois, et fournit schéma de demande, formulaire d’envoi et cartes. Une revue souligne que les pays doivent tenir leurs listes à jour et fournir les poches quand ils le peuvent.",
+   "limites": "Documents d’organisation et revue descriptive ; les délais et les taux de réussite des demandes n’y sont pas chiffrés.",
+   "niveau": "Guide professionnel",
+   "references": [
+    {
+     "citation": "International Blood Group Reference Laboratory (NHS Blood and Transplant), International Rare Donor Panel, page consultée en 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://ibgrl.blood.co.uk/services/international-rare-donor-panel/",
+     "type": "guide"
+    },
+    {
+     "citation": "International Society of Blood Transfusion, Rare Donors Working Party, page consultée en 2026",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.isbtweb.org/working-parties/rare-donors",
+     "type": "guide"
+    },
+    {
+     "citation": "Nance S et al., Vox Sang, 2016;110(3):209-18",
+     "pmid": "26689301",
+     "doi": "10.1111/vox.12357",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26689301/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Génotypage RHD des phénotypes D faible",
+   "maillon": "Compatibilité",
+   "verdict": "Probablement efficace",
+   "en_clair": "Certaines personnes ont un groupe RhD « faible » au test classique. Un test génétique montre que la plupart peuvent être traitées comme RhD positif, ce qui épargne des poches RhD négatif.",
+   "pourquoi": "Traiter par prudence ces personnes comme RhD négatif consomme un sang rare et des injections d’immunoglobulines inutiles.",
+   "en_pratique": [
+    "Proposer un génotypage RHD aux personnes dont le test RhD donne un résultat faible.",
+    "Traiter comme RhD positif les personnes dont le génotype le permet, pour la transfusion comme pour le suivi de grossesse."
+   ],
+   "resume": "Une enquête du Collège des pathologistes américains auprès de plus de 3100 laboratoires, complétée par l’analyse des études de génotypage, estime qu’environ 95 % des femmes au phénotype D faible pourraient être prises en charge sans risque comme RhD positif. Cela réduirait les injections inutiles d’immunoglobulines anti-D et les transfusions de globules rouges RhD négatif.",
+   "limites": "Enquête de pratiques et estimation tirée d’études de génotypage ; l’économie réelle de poches n’est pas chiffrée.",
+   "niveau": "Étude observationnelle",
+   "references": [
+    {
+     "citation": "Sandler SG et al., Arch Pathol Lab Med, 2014;138(5):620-5",
+     "pmid": "24786120",
+     "doi": "10.5858/arpa.2013-0141-CP",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/24786120/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Plaquettes de même groupe ABO",
+   "maillon": "Compatibilité",
+   "verdict": "Sans effet démontré",
+   "en_clair": "Donner des plaquettes du même groupe ABO que le patient est recommandé, mais aucune étude solide ne montre une différence sur les saignements. Utiliser un autre groupe aide à éviter des ruptures et des péremptions.",
+   "pourquoi": "Exiger toujours le même groupe ferait manquer des plaquettes à certains patients et en ferait périmer d’autres ; il faut donc savoir ce que l’on risque en assouplissant la règle.",
+   "en_pratique": [
+    "Préférer le même groupe ABO quand il est disponible, comme le recommandent les guides nationaux.",
+    "Accepter un autre groupe pour assurer la disponibilité et éviter une péremption, selon la règle locale."
+   ],
+   "resume": "Une revue systématique de 18 études, dont 3 essais randomisés, juge de très faible certitude les preuves d’une différence entre plaquettes de même groupe et plaquettes d’un autre groupe pour les saignements, la mortalité, les réactions et l’absence de réponse aux transfusions. Les auteurs notent que l’usage de plaquettes d’un autre groupe est largement adopté pour assurer la disponibilité et réduire les poches détruites.",
+   "limites": "Études hétérogènes centrées sur la remontée du taux de plaquettes ; peu de données cliniques.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Cain L et al., Transfus Med Rev, 2026;40(1):150928",
+     "pmid": "41046185",
+     "doi": "10.1016/j.tmrv.2025.150928",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41046185/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  },
+  {
+   "titre": "Plaquettes compatibles HLA",
+   "maillon": "Compatibilité",
+   "verdict": "Preuves mitigées",
+   "en_clair": "Pour les patients chez qui les plaquettes ordinaires ne font plus remonter le taux, des plaquettes choisies selon le typage HLA le font mieux remonter dans l’heure. Un bénéfice sur les saignements n’est pas démontré.",
+   "pourquoi": "Ces plaquettes coûtent environ cinq fois plus cher et mobilisent des donneurs précis, d’où l’intérêt de les réserver aux patients qui en tirent profit.",
+   "en_pratique": [
+    "Réserver les plaquettes HLA compatibles aux patients qui ne répondent plus aux plaquettes ordinaires.",
+    "Mesurer le taux de plaquettes une heure après la transfusion pour vérifier le bénéfice."
+   ],
+   "resume": "Une revue systématique de 30 études, pour la plupart antérieures à 2000, montre de meilleures remontées du taux une heure après la transfusion chez les patients réfractaires, avec un effet inconstant à 24 heures. Ces plaquettes ne réduisent pas l’immunisation ni l’état réfractaire au-delà de ce qu’apporte déjà la déleucocytation, et aucune étude n’avait la taille nécessaire pour juger de la mortalité ou des saignements.",
+   "limites": "Études anciennes, réalisées avec des techniques de typage dépassées.",
+   "niveau": "Revue systématique",
+   "references": [
+    {
+     "citation": "Pavenski K et al., Transfusion, 2013;53(10):2230-42",
+     "pmid": "23550773",
+     "doi": "10.1111/trf.12175",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23550773/",
+     "type": "étude"
+    }
+   ],
+   "nouvelle": true,
+   "verifie": "2026-12-01"
+  }
+ ],
+ "journal": [
+  {
+   "requete": "10.1111/tme.12433[doi]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 28661077"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "10.1186/s12913-024-12170-x[doi]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 39806373"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "blood wastage[ti] AND (systematic review[pt] OR review[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 41065039"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "jamanetwork.com 2842479",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 41360717"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "blood wastage[ti] JAMA[jour]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 0,
+   "retenus": [],
+   "note": "Aucun résultat."
+  },
+  {
+   "requete": "(blood product wastage OR blood wastage OR blood discard) AND JAMA[jour] AND 2025:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [
+    "PMID 42606886",
+    "PMID 41360717"
+   ],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood component*[ti] OR blood product*[ti] OR red blood cell*[ti] OR red cell*[ti]) AND (wastage[ti] OR discard*[ti] OR outdat*[ti]) AND (systematic review[pt] OR meta-analysis[pt] OR review[pt]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 33401395"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(wastage[ti] OR waste[ti] OR discard[ti]) AND (blood[ti] OR transfusion[ti] OR platelet*[ti] OR plasma[ti]) AND (reduc*[ti] OR decreas*[ti] OR minimi*[ti] OR intervention*[ti] OR improv*[ti]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 69,
+   "retenus": [
+    "PMID 40790762",
+    "PMID 27357292",
+    "PMID 40901219",
+    "PMID 38752381",
+    "PMID 33401395"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "blood wastage[tiab] AND hospital*[tiab] AND (causes[tiab] OR reasons[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 11,
+   "retenus": [
+    "PMID 38619032",
+    "PMID 39806373",
+    "PMID 23535198",
+    "PMID 25696790",
+    "PMID 38211935"
+   ],
+   "note": "Tri par pertinence ; 11 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(discard*[ti]) AND (blood donation*[tiab] OR blood centre[tiab] OR blood center[tiab] OR blood bank[tiab]) AND (reasons[tiab] OR causes[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 8,
+   "retenus": [
+    "PMID 38380832"
+   ],
+   "note": "Tri par pertinence ; 8 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "platelet*[ti] AND (wastage[ti] OR outdat*[ti] OR discard*[ti] OR expir*[ti]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 27,
+   "retenus": [
+    "PMID 31685352",
+    "PMID 21303370"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "plasma[ti] AND (wastage[ti] OR waste[ti] OR discard*[ti]) AND (thaw*[tiab] OR transfusion[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "PMID 31503194",
+    "PMID 33105307",
+    "PMID 23808486"
+   ],
+   "note": "Tri par pertinence ; 10 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(redistribution[tiab] OR sharing[ti] OR rotation[tiab] OR transshipment[tiab]) AND (blood[ti] OR red cell*[ti] OR platelet*[ti]) AND (outdat*[tiab] OR wastage[tiab]) AND hospital*[tiab] AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [
+    "PMID 38752381",
+    "PMID 40910764",
+    "PMID 29315622",
+    "PMID 38566595",
+    "PMID 28940216"
+   ],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Blood Stocks Management Scheme[tiab]) ",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 3,
+   "retenus": [
+    "PMID 38769631",
+    "PMID 19392951"
+   ],
+   "note": "Tri par pertinence ; 3 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(vendor managed inventory[tiab] OR vendor-managed[tiab]) AND blood[tiab]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 29770454"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(crossmatch*[ti] OR cross-match*[ti]) AND (reservation[tiab] OR release[tiab] OR crossmatch to transfusion ratio[tiab]) AND (wastage[tiab] OR outdat*[tiab] OR inventory[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 6,
+   "retenus": [
+    "PMID 39558744"
+   ],
+   "note": "Tri par pertinence ; 6 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(30-minute rule[tiab] OR 30 minute rule[tiab] OR 60-minute rule[tiab] OR out of controlled temperature[tiab]) AND (red cell*[tiab] OR red blood cell*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 13,
+   "retenus": [
+    "PMID 29624677",
+    "PMID 22119493",
+    "PMID 30834556",
+    "PMID 23398307",
+    "PMID 38211935"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(electronic crossmatch[tiab] OR electronic issue[tiab] OR remote issue[tiab] OR remote release[tiab] OR blood fridge*[tiab] OR smart refrigerator*[tiab]) AND (wastage[tiab] OR inventory[tiab] OR outdat*[tiab] OR crossmatch to transfusion[tiab]) AND 2005:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(RFID[tiab] OR radio frequency identification[tiab] OR radiofrequency identification[tiab]) AND (blood product*[tiab] OR blood bank[tiab] OR transfusion[tiab] OR blood bag*[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 25,
+   "retenus": [
+    "PMID 26396555",
+    "PMID 38419577"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(maximum surgical blood order schedule[tiab] OR maximum surgical blood ordering schedule[tiab] OR MSBOS[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 74,
+   "retenus": [
+    "PMID 40000019",
+    "PMID 26663506"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "massive transfusion protocol[tiab] AND (wastage[tiab] OR waste[ti]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 20,
+   "retenus": [
+    "PMID 33401395",
+    "PMID 36553244"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood[ti] OR transfusion[ti]) AND (return*[ti] OR unused[ti]) AND (units[tiab]) AND (wastage[tiab] OR waste[tiab]) AND (ward*[tiab] OR operating room[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 38211935"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(platelet*[ti]) AND (7-day[tiab] OR seven-day[tiab] OR extended shelf life[tiab] OR shelf-life extension[tiab]) AND (outdat*[tiab] OR wastage[tiab] OR expir*[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 20,
+   "retenus": [
+    "PMID 42606886",
+    "PMID 34612539",
+    "PMID 36744999",
+    "PMID 33140420",
+    "PMID 28880366"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 7 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "cold-stored platelets[ti] AND (review[pt] OR randomized controlled trial[pt] OR systematic review[pt]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 17,
+   "retenus": [],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(large volume delayed sampling[tiab] OR LVDS[tiab]) AND platelet*[tiab]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 23,
+   "retenus": [
+    "PMID 33140420"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "pathogen reduc*[ti] AND platelet*[ti] AND (wastage[tiab] OR outdat*[tiab] OR inventory[tiab] OR availability[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 23,
+   "retenus": [
+    "PMID 34612539",
+    "PMID 39919322"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood supply chain[ti] OR blood inventory[ti] OR blood product inventory[ti] OR perishable inventory[ti]) AND (review[pt] OR systematic review[pt] OR review[ti]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [
+    "PMID 41781037",
+    "PMID 22018647"
+   ],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood demand[ti] OR transfusion demand[ti] OR blood product demand[ti] OR red blood cell demand[ti] OR blood supply[ti]) AND (forecast*[ti] OR predict*[ti]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 26,
+   "retenus": [
+    "PMID 37980192",
+    "PMID 42541243"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(O RhD negative[tiab] OR O-negative[ti] OR O negative[ti] OR group O RhD-negative[tiab] OR O D-negative[tiab]) AND red*[tiab] AND (demand[tiab] OR stewardship[tiab] OR appropriate use[tiab] OR utilization[tiab] OR audit[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 9,
+   "retenus": [
+    "PMID 36102215",
+    "PMID 32077488"
+   ],
+   "note": "Tri par pertinence ; 9 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood shortage*[ti] OR blood supply[ti]) AND (COVID-19[ti] OR pandemic[ti]) AND (review[pt] OR systematic review[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [
+    "PMID 36427057"
+   ],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood shortage*[ti] OR shortage plan*[tiab] OR contingency plan*[tiab] OR emergency preparedness[tiab]) AND (blood supply[tiab] OR transfusion service*[tiab] OR blood product*[tiab]) AND 2012:2026[dp] AND (review[pt] OR guideline[pt] OR practice guideline[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 18,
+   "retenus": [
+    "PMID 27100758",
+    "PMID 37129864",
+    "PMID 38419589",
+    "PMID 32628911"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(cost*[ti] OR economic[ti]) AND (blood[ti] OR transfusion[ti] OR platelet*[ti]) AND (wastage[tiab] OR outdat*[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 15,
+   "retenus": [
+    "PMID 37365482",
+    "PMID 31663197"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(digital twin*[tiab]) AND (blood supply[tiab] OR blood bank[tiab] OR transfusion[tiab] OR blood donation[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 8,
+   "retenus": [
+    "PMID 42175209"
+   ],
+   "note": "Tri par pertinence ; 8 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood[ti] OR platelet*[ti] OR red blood cell*[ti]) AND inventory[ti] AND (simulation[tiab] OR optimi*[tiab] OR reinforcement learning[tiab] OR machine learning[tiab]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 21,
+   "retenus": [
+    "PMID 36866649",
+    "PMID 34612539",
+    "PMID 34784053",
+    "PMID 28880366"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(discard*[tiab] OR wastage[tiab]) AND (blood component*[tiab]) AND (leak*[tiab] OR lipemi*[tiab] OR lipaemi*[tiab] OR low volume[tiab] OR underweight[tiab] OR insufficient volume[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 11,
+   "retenus": [
+    "PMID 36626280",
+    "PMID 38619032",
+    "PMID 41850872",
+    "PMID 43103071"
+   ],
+   "note": "Tri par pertinence ; 11 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(discard*[ti] OR wastage[ti]) AND (blood[ti]) AND (seroreactiv*[tiab] OR transfusion-transmitted infection*[tiab] OR transfusion transmissible[tiab]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [
+    "PMID 40960076"
+   ],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(post-donation information[tiab] OR postdonation information[tiab] OR donor callback*[tiab] OR post donation information[tiab]) AND 2005:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 33,
+   "retenus": [
+    "PMID 34416375",
+    "PMID 25311469"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(lipemic[ti] OR lipaemic[ti] OR lipemia[ti]) AND (donation*[tiab] OR donor*[tiab]) AND (discard*[tiab] OR plasma[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 8,
+   "retenus": [
+    "PMID 36214384"
+   ],
+   "note": "Tri par pertinence ; 8 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(underweight[tiab] OR low-volume[tiab] OR underfilled[tiab] OR overweight units[tiab]) AND whole blood[tiab] AND (collection*[tiab]) AND (discard*[tiab] OR quality[tiab]) AND donor*[tiab] AND 2008:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(temperature indicator*[tiab] OR temperature-sensitive indicator*[tiab] OR temperature monitoring[ti] OR data logger*[tiab]) AND (blood bag*[tiab] OR red blood cell*[tiab] OR blood product*[tiab] OR blood component*[tiab]) AND 2008:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 20,
+   "retenus": [
+    "PMID 31056755",
+    "PMID 34319591"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(thawed plasma[tiab] OR liquid plasma[tiab]) AND (wastage[tiab] OR waste[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 39,
+   "retenus": [
+    "PMID 33105307",
+    "PMID 41024710"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(pneumatic tube[tiab] OR drone*[ti]) AND (blood product*[tiab] OR blood component*[tiab] OR red blood cell*[tiab]) AND (delivery[tiab] OR transport[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 31,
+   "retenus": [
+    "PMID 35303465",
+    "PMID 39118348"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(alloimmuni*[ti]) AND (sickle cell[ti]) AND (systematic review[pt] OR meta-analysis[pt] OR review[pt]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 23,
+   "retenus": [
+    "PMID 28653325",
+    "PMID 29845661"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(alloimmuni*[ti]) AND (thalassemia[ti] OR thalassaemia[ti]) AND (systematic review[pt] OR meta-analysis[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 4,
+   "retenus": [
+    "PMID 30653458"
+   ],
+   "note": "Tri par pertinence ; 4 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(antigen match*[tiab] OR phenotype match*[tiab] OR extended match*[tiab] OR prophylactic match*[tiab]) AND (sickle cell[tiab]) AND alloimmuni*[tiab] AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 72,
+   "retenus": [
+    "PMID 41065546",
+    "PMID 34632580",
+    "PMID 41968490"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 5 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(genotype-matched[tiab] OR genotype matched[tiab] OR genotypic matching[tiab] OR RH genotype*[ti]) AND (sickle cell[tiab]) AND transfus*[tiab] AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 9,
+   "retenus": [
+    "PMID 38289184",
+    "PMID 30122266",
+    "PMID 30026182"
+   ],
+   "note": "Tri par pertinence ; 9 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(African ancestry[tiab] OR Black donor*[tiab] OR African American donor*[tiab] OR minority donor*[tiab] OR ethnic minority[tiab]) AND blood don*[tiab] AND (recruit*[tiab] OR sickle cell[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 25,
+   "retenus": [
+    "PMID 37194707",
+    "PMID 31143209",
+    "PMID 40410539",
+    "PMID 38289184"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(rare donor*[ti] OR rare blood[ti]) AND (registry[tiab] OR program*[tiab] OR frozen[tiab] OR cryopreserv*[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 46,
+   "retenus": [
+    "PMID 25538534",
+    "PMID 39373302",
+    "PMID 30451305",
+    "PMID 33400261"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(blood group genotyping[ti] OR red cell genotyping[ti] OR donor genotyping[ti] OR mass-scale genotyping[tiab] OR high-throughput genotyping[ti]) AND donor*[tiab] AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 43,
+   "retenus": [
+    "PMID 30808639",
+    "PMID 33400261"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(extended match*[tiab] OR antigen match*[tiab]) AND (red blood cell*[tiab] OR red cell*[tiab]) AND (algorithm*[tiab] OR optimi*[tiab] OR simulation[tiab] OR allocation[tiab] OR mathematical[tiab]) AND (inventory[tiab] OR issuing[tiab] OR feasib*[tiab]) AND 2014:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [
+    "PMID 34845765",
+    "PMID 30026182"
+   ],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Switzerland[tiab] OR Swiss[tiab]) AND (blood donor*[tiab]) AND (genotyping[tiab] OR rare[tiab]) AND (blood group*[tiab] OR antigen*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 16,
+   "retenus": [
+    "PMID 25538534",
+    "PMID 30283273"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Switzerland[tiab] OR Swiss[tiab]) AND (sickle cell[tiab]) AND (transfus*[tiab] OR alloimmuni*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 3,
+   "retenus": [],
+   "note": "Tri par pertinence ; 3 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(national antibody registry[tiab] OR antibody registry[tiab] OR antibody registries[tiab] OR shared transfusion record*[tiab] OR TRIX[tiab]) AND (alloantibod*[tiab] OR transfusion[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 52,
+   "retenus": [
+    "PMID 35244534",
+    "PMID 42893901"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(delayed hemolytic transfusion reaction*[ti] OR delayed haemolytic transfusion reaction*[ti]) AND sickle[tiab] AND (prevent*[tiab] OR review[pt]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 20,
+   "retenus": [
+    "PMID 29724898"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(alloimmuni*[ti]) AND (red blood cell*[ti] OR red cell*[ti] OR erythrocyte*[ti]) AND (match*[tiab]) AND (randomized controlled trial[pt] OR systematic review[pt] OR meta-analysis[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 8,
+   "retenus": [
+    "PMID 30653458",
+    "PMID 30122266",
+    "PMID 27264038"
+   ],
+   "note": "Tri par pertinence ; 8 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(rare blood[tiab] OR rare units[tiab] OR rare donor*[tiab]) AND (international[ti] OR shipment*[tiab] OR exchange[tiab] OR cross-border[tiab] OR ISBT[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 36,
+   "retenus": [
+    "PMID 25538534",
+    "PMID 26689301"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(frozen red[tiab] OR cryopreserved red[tiab] OR frozen blood bank[tiab]) AND (rare[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [
+    "PMID 25471135"
+   ],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "elink pubmed_pubmed PMID 34845765",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 112,
+   "retenus": [
+    "PMID 34845765",
+    "PMID 24960644",
+    "PMID 34346067",
+    "PMID 27264038",
+    "PMID 34725840",
+    "PMID 21332724",
+    "PMID 38286764",
+    "PMID 11552063",
+    "PMID 30122266"
+   ],
+   "note": "Liens elink ; 15 résultat(s) examiné(s) sur titre, 10 résumé(s) lu(s), 9 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "elink pubmed_pubmed_citedin PMID 34845765",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [
+    "PMID 42027821",
+    "PMID 38512997"
+   ],
+   "note": "Liens elink ; 5 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "elink pubmed_pubmed_citedin PMID 30122266",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 41,
+   "retenus": [
+    "PMID 42027821",
+    "PMID 41065546"
+   ],
+   "note": "Liens elink ; 15 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(K-negative[tiab] OR Kell negative[tiab] OR K negative[tiab]) AND (women[tiab] OR females[tiab]) AND (childbearing[tiab]) AND transfus*[tiab] AND 2008:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 0,
+   "retenus": [],
+   "note": "Aucun résultat."
+  },
+  {
+   "requete": "(hemolytic disease of the fetus and newborn[tiab] OR haemolytic disease of the fetus and newborn[tiab]) AND (matched transfusion*[tiab] OR K-negative[tiab] OR preventive matching[tiab] OR prevent*[ti]) AND transfus*[tiab] AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 14,
+   "retenus": [
+    "PMID 39252551",
+    "PMID 39116441"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Ro[tiab] OR R0[tiab]) AND (sickle cell[tiab]) AND (donor*[tiab]) AND (demand[tiab] OR supply[tiab] OR recruit*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(next-generation sequencing[tiab] OR whole genome sequencing[tiab] OR array[tiab]) AND (blood group*[ti] OR blood typing[ti]) AND (donor*[tiab]) AND (validation[tiab] OR concordance[tiab]) AND 2018:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 4,
+   "retenus": [
+    "PMID 38512997"
+   ],
+   "note": "Tri par pertinence ; 4 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "electronic remote blood issue[tiab] OR (remote blood issue[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 11,
+   "retenus": [
+    "PMID 25827223",
+    "PMID 30860601",
+    "PMID 29193169",
+    "PMID 41705800"
+   ],
+   "note": "Tri par pertinence ; 11 résultat(s) examiné(s) sur titre, 5 résumé(s) lu(s), 4 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(end-to-end electronic[tiab] OR electronic transfusion management[tiab] OR electronic blood management[tiab] OR bedside barcode[tiab] OR electronic blood tracking[tiab]) AND transfusion[tiab] AND (wastage[tiab] OR cost*[tiab] OR time[tiab]) AND 2006:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 152,
+   "retenus": [],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(stock level*[tiab] OR inventory level*[tiab] OR days of inventory[tiab] OR issuable stock[tiab]) AND (red cell*[tiab] OR red blood cell*[tiab]) AND (wastage[tiab] OR outdat*[tiab]) AND hospital*[tiab] AND 2008:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 4,
+   "retenus": [
+    "PMID 34784053",
+    "PMID 30889280",
+    "PMID 28940216"
+   ],
+   "note": "Tri par pertinence ; 4 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(audit[ti] OR feedback[ti] OR benchmark*[ti] OR education*[ti]) AND (blood[ti] OR platelet*[ti]) AND (wastage[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 8,
+   "retenus": [
+    "PMID 38769631",
+    "PMID 28703889"
+   ],
+   "note": "Tri par pertinence ; 8 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(platelet*[ti]) AND (inventory[ti] OR ordering[ti] OR stock[ti]) AND (hospital[tiab]) AND (outdat*[tiab] OR wastage[tiab] OR expir*[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 3,
+   "retenus": [
+    "PMID 28880366",
+    "PMID 35732490"
+   ],
+   "note": "Tri par pertinence ; 3 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Switzerland[tiab] OR Swiss[tiab]) AND platelet*[ti] AND (pathogen inactivation[tiab] OR pathogen reduction[tiab] OR Intercept[tiab]) AND (outdat*[tiab] OR wastage[tiab] OR shelf[tiab] OR supply[tiab] OR haemovigilance[tiab] OR hemovigilance[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [
+    "PMID 29928168",
+    "PMID 31574181"
+   ],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(Switzerland[tiab] OR Swiss[tiab]) AND (blood supply[tiab] OR blood demand[tiab] OR red blood cell*[ti]) AND (forecast*[tiab] OR demograph*[tiab] OR trend*[tiab] OR wastage[tiab] OR inventory[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [
+    "PMID 27723455",
+    "PMID 42174867"
+   ],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "British Society for Haematology[tiab] AND guideline[ti] AND (administration of blood components[ti] OR blood transfusion laboratories[ti] OR pre-transfusion compatibility[ti])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(guideline*[ti]) AND (administration of blood components[ti])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 6,
+   "retenus": [],
+   "note": "Tri par pertinence ; 6 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(patient blood management[ti]) AND (wastage[tiab] OR discard*[tiab]) AND (red blood cell*[tiab]) AND (inventory[tiab] OR outdat*[tiab] OR supply[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 0,
+   "retenus": [],
+   "note": "Aucun résultat."
+  },
+  {
+   "requete": "(blood[ti] OR transfusion[ti]) AND (carbon footprint[tiab] OR environmental impact[tiab] OR life cycle assessment[tiab]) AND (wastage[tiab] OR waste[tiab]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(preoperative blood order*[tiab] OR blood ordering[ti]) AND (maximum surgical blood order schedule[tiab] OR MSBOS[tiab]) AND (cost*[tiab] OR crossmatch-to-transfusion[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 12,
+   "retenus": [
+    "PMID 40000019",
+    "PMID 24932853",
+    "PMID 23695091"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(weak D[ti] OR serologic weak D[tiab]) AND (genotyping[tiab]) AND (RhD-negative[tiab] OR Rh immune globulin[tiab]) AND (recommend*[tiab] OR work group[tiab] OR conserv*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [
+    "PMID 24786120"
+   ],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(HLA-matched platelet*[tiab] OR HLA matched platelet*[tiab]) AND (systematic review[pt] OR review[pt] OR guideline[pt]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "PMID 23550773"
+   ],
+   "note": "Tri par pertinence ; 10 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(ABO[ti]) AND platelet transfusion*[ti] AND (identical[tiab] OR compatible[tiab] OR mismatch*[tiab]) AND (systematic review[pt] OR meta-analysis[pt])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [
+    "PMID 41046185"
+   ],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(haemoglobinopathy[tiab] OR sickle cell[tiab]) AND (England[tiab] OR United Kingdom[tiab] OR France[tiab] OR Netherlands[tiab] OR Europe*[tiab]) AND alloimmuni*[ti] AND 2014:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 7,
+   "retenus": [
+    "PMID 37699002",
+    "PMID 27102719"
+   ],
+   "note": "Tri par pertinence ; 7 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(whole-genome sequencing[tiab] OR whole genome sequencing[tiab] OR exome[tiab]) AND (blood group typing[tiab] OR red cell antigen*[tiab] OR blood typing[tiab]) AND (algorithm[tiab] OR automated[tiab]) AND 2016:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(uncrossmatched[tiab] OR emergency release[tiab] OR emergency-release[tiab]) AND (O positive[tiab] OR RhD-positive[tiab] OR D-positive[tiab]) AND (males[tiab] OR trauma[tiab]) AND (alloimmuni*[tiab] OR anti-D[tiab]) AND 2014:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 4,
+   "retenus": [
+    "PMID 34269429"
+   ],
+   "note": "Tri par pertinence ; 4 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(electronic crossmatch*[ti] OR computer crossmatch*[ti] OR electronic cross-match*[ti]) AND 2005:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 14,
+   "retenus": [],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "elink pubmed_pubmed_citedin PMID 22018647",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 23,
+   "retenus": [
+    "PMID 40960076",
+    "PMID 39806373"
+   ],
+   "note": "Liens elink ; 15 résultat(s) examiné(s) sur titre, 4 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "elink pubmed_pubmed_citedin PMID 31685352",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 16,
+   "retenus": [
+    "PMID 41360729",
+    "PMID 39442933",
+    "PMID 38619032",
+    "PMID 35103612",
+    "PMID 34244177"
+   ],
+   "note": "Liens elink ; 15 résultat(s) examiné(s) sur titre, 6 résumé(s) lu(s), 5 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "elink pubmed_pubmed_citedin PMID 22119493",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 21,
+   "retenus": [
+    "PMID 40790762"
+   ],
+   "note": "Liens elink ; 15 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "platelet*[ti] AND (big data[tiab] OR machine learning[tiab] OR statistical model[tiab]) AND (wastage[tiab] OR outdat*[tiab]) AND (inventory[tiab] OR ordering[tiab]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [
+    "PMID 35103612",
+    "PMID 29073058"
+   ],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(group O[ti] OR O RhD[ti] OR type O[ti]) AND red blood cell*[tiab] AND (BEST collaborative[tiab] OR multicenter[tiab] OR multicentre[tiab] OR international[tiab]) AND (non-O[tiab] OR out-of-group[tiab] OR nonidentical[tiab]) AND 2015:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 28840943"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(TRIX[tiab] OR national database[tiab] OR regional database[tiab] OR shared database[tiab]) AND (irregular antibod*[tiab] OR alloantibod*[tiab] OR red cell antibod*[tiab]) AND transfus*[tiab] AND 2008:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 31121075"
+   ],
+   "note": "Tri par pertinence ; 1 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(group A plasma[tiab] OR type A plasma[tiab]) AND (AB plasma[tiab]) AND (wastage[tiab] OR supply[tiab] OR inventory[tiab]) AND trauma[tiab]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [
+    "PMID 28597478"
+   ],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "cryoprecipitate[ti] AND (wastage[tiab] OR waste[tiab]) AND 2012:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 14,
+   "retenus": [],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(prehospital[tiab] OR pre-hospital[tiab] OR helicopter[tiab]) AND (red blood cell*[tiab] OR blood product*[tiab]) AND (wastage[tiab]) AND 2014:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 19,
+   "retenus": [
+    "PMID 39159401",
+    "PMID 40910764"
+   ],
+   "note": "Tri par pertinence ; 12 résultat(s) examiné(s) sur titre, 2 résumé(s) lu(s), 2 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(rural[tiab] OR remote[tiab] OR small hospital*[tiab]) AND (red blood cell*[tiab] OR blood product*[tiab]) AND (wastage[tiab] OR outdat*[tiab]) AND (inventory[tiab] OR redistribution[tiab] OR rotation[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 4,
+   "retenus": [
+    "PMID 38566595"
+   ],
+   "note": "Tri par pertinence ; 4 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(refrigerator failure[tiab] OR cold chain[ti] OR equipment failure[tiab]) AND (blood bank[tiab] OR blood component*[tiab] OR blood product*[tiab]) AND (wastage[tiab] OR discard*[tiab] OR monitoring[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 2,
+   "retenus": [],
+   "note": "Tri par pertinence ; 2 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "(seasonal[tiab] OR holiday*[tiab] OR Christmas[tiab]) AND (blood supply[tiab] OR blood inventory[tiab] OR red cell stock*[tiab] OR platelet supply[tiab]) AND (shortage*[tiab] OR wastage[tiab]) AND 2010:2026[dp]",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 6,
+   "retenus": [
+    "PMID 35383944"
+   ],
+   "note": "Tri par pertinence ; 6 résultat(s) examiné(s) sur titre, 1 résumé(s) lu(s), 1 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(alloimmuni*[tiab]) AND (sickle cell[tiab] OR thalass*[tiab]) AND (cost-effectiveness[tiab] OR cost effectiveness[tiab] OR economic[tiab]) AND (matching[tiab] OR genotyp*[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 6,
+   "retenus": [
+    "PMID 28653325",
+    "PMID 23692415",
+    "PMID 39535318"
+   ],
+   "note": "Tri par pertinence ; 6 résultat(s) examiné(s) sur titre, 3 résumé(s) lu(s), 3 référence(s) retenue(s) dans les fiches."
+  },
+  {
+   "requete": "(dry matching[tiab] OR electronic matching[tiab] OR computer-assisted[tiab] OR software[tiab]) AND (antigen-negative[tiab] OR antigen negative[tiab]) AND (red blood cell*[tiab] OR red cell*[tiab]) AND (donor*[tiab] OR inventory[tiab])",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 5,
+   "retenus": [],
+   "note": "Tri par pertinence ; 5 résultat(s) examiné(s) sur titre, 0 résumé(s) lu(s), 0 référence(s) retenue(s) dans les fiches. Rien de retenu : hors sujet, redondant ou niveau de preuve insuffisant."
+  },
+  {
+   "requete": "Source citée par le commanditaire : lifeblood.com.au, Monitoring wastage",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "https://www.lifeblood.com.au/health-professionals/inventory-management/monitoring-wastage"
+   ],
+   "note": "Page ouverte et lue : familles de causes, délais de transfert, règle des 30 minutes, plan de panne de réfrigération."
+  },
+  {
+   "requete": "Source citée par le commanditaire : jamanetwork.com/journals/jama/fullarticle/2842479",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 41360717"
+   ],
+   "note": "Page ouverte : il s’agit de l’essai CLIP-II sur les plaquettes congelées (Reade et al., JAMA 2026). Lu aussi dans PubMed."
+  },
+  {
+   "requete": "Source citée par le commanditaire : health.wa.gov.au, Reducing wastage of blood and blood products",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "https://www.health.wa.gov.au/Articles/N_R/Reducing-wastage-of-blood-and-blood-products"
+   ],
+   "note": "Page ouverte et lue : taux de destruction des globules rouges 2017-2018, ressources recommandées."
+  },
+  {
+   "requete": "Source citée par le commanditaire : link.springer.com/article/10.1186/s12913-024-12170-x",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 0,
+   "retenus": [
+    "PMID 39806373"
+   ],
+   "note": "La page de l’éditeur renvoie vers une authentification et ne s’ouvre pas. L’article (Chien et al., BMC Health Serv Res 2025) a été lu par son résumé PubMed et son texte intégral sur PubMed Central (PMC11730163)."
+  },
+  {
+   "requete": "Source citée par le commanditaire : DOI 10.1111/tme.12433",
+   "source": "PubMed",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 28661077"
+   ],
+   "note": "Résumé lu dans PubMed (Javadzadeh Shahshahani et al., Transfus Med 2017)."
+  },
+  {
+   "requete": "Recherche web : National Blood Authority, Managing blood and blood product inventory, guidelines",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 18,
+   "retenus": [],
+   "note": "Les pages blood.gov.au (10 tips, Blood product wastage, National guidance for the management of red blood cell inventory 2025, stratégie 2018-2024) n’ont pas répondu (délai dépassé à plusieurs reprises). Non citées. Leur contenu n’est repris que par la page Lifeblood, qui a été ouverte."
+  },
+  {
+   "requete": "Recherche web : Blood Stocks Management Scheme, wastage categories, annual report",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 18,
+   "retenus": [
+    "https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/33197/bsms-annual-report-2023-final.pdf"
+   ],
+   "note": "Rapport annuel 2023 ouvert (PDF d’une page, texte extrait) : taux de destruction par produit et part de la péremption."
+  },
+  {
+   "requete": "Recherche web : National Blood Transfusion Committee, appropriate use of group O D negative red cells",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "https://hospital.blood.co.uk/patient-services/patient-blood-management/o-d-negative-red-cell-toolkit/",
+    "https://www.aabb.org/docs/default-source/default-document-library/resources/association-bulletins/ab19-02.pdf",
+    "https://www.lifeblood.com.au/health-professionals/clinical-practice/use-of-blood-components/use-of-group-o-rhd-negative-red-cells"
+   ],
+   "note": "Bulletin AABB #19-02 ouvert (PDF, 13 pages). Page « Group O red cell toolkit » de NHS Blood and Transplant ouverte. Page Lifeblood sur le O RhD négatif ouverte. La page d’annonce de la recommandation NBTC renvoie une erreur 404 : cibles chiffrées NBTC non citées."
+  },
+  {
+   "requete": "Recherche web : Blutspende SRK Schweiz, Jahresstatistik, verfallene Blutprodukte",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 16,
+   "retenus": [],
+   "note": "Aucune donnée publique suisse sur les poches détruites trouvée. Rapport d’hémovigilance Swissmedic 2024 : erreur 404. Rapport annuel 2023 de Transfusion CRS Suisse ouvert : pas de chiffre sur les destructions."
+  },
+  {
+   "requete": "Recherche web : NAC Canada, O Rh(D)-negative red blood cells utilization statement",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [],
+   "note": "Énoncé du comité canadien non trouvé en texte intégral ; avis de phase verte seulement signalés. Non cité."
+  },
+  {
+   "requete": "Recherche web : EDQM Blood Supply Contingency and Emergency Plan (B-SCEP)",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 16,
+   "retenus": [
+    "https://www.who.int/publications/i/item/9789240068636"
+   ],
+   "note": "Page EDQM : accès refusé (403), non citée. Page OMS du guide 2023 ouverte."
+  },
+  {
+   "requete": "Recherche web : BSMS inventory management best practice, Issuable Stock Index",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [],
+   "note": "Document de présentation BSMS sur transfusionguidelines.org : redirection, non ouvert."
+  },
+  {
+   "requete": "Recherche web : NHS Blood and Transplant, blood group genotyping programme, sickle cell, thalassaemia",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "https://ibgrl.blood.co.uk/services/molecular-diagnostics/nhs-england-programme-for-haemoglobinopathy-blood-group-genotyping"
+   ],
+   "note": "Page du programme ouverte et lue."
+  },
+  {
+   "requete": "Recherche web : Blutspende SRK Schweiz, seltene Blutgruppen, rare donor Register",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 17,
+   "retenus": [
+    "PMID 25538534"
+   ],
+   "note": "Renvoie à l’article de Hustinx (2014), lu dans PubMed."
+  },
+  {
+   "requete": "Recherche web : ISBT Working Party Rare Donors, International Rare Donor Panel, shipping",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "https://ibgrl.blood.co.uk/services/international-rare-donor-panel/",
+    "https://www.isbtweb.org/working-parties/rare-donors"
+   ],
+   "note": "Pages IBGRL et ISBT ouvertes et lues."
+  },
+  {
+   "requete": "Recherche web : Établissement français du sang, sang rare, Banque nationale de sang de phénotype rare",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 10,
+   "retenus": [
+    "https://www.efs.sante.fr/sites/default/files/2025-07/CED_avis%20sur%20les%20sangs%20rares_05032025_VD.pdf"
+   ],
+   "note": "Avis du comité d’éthique de l’EFS du 5 mars 2025 ouvert (PDF, 3 pages). Communiqué de presse de 2022 : erreur 404, non cité."
+  },
+  {
+   "requete": "Recherche web : JPAC, 60 minute rule, red cells out of temperature control",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 19,
+   "retenus": [
+    "https://www.blood.ca/en/node/99993"
+   ],
+   "note": "Pages du « Red Book » britannique : redirection vers l’accueil, non ouvertes, non citées. Page de la Société canadienne du sang ouverte et lue. Recommandation BSH sur l’administration des produits sanguins (PMID 29110357) : pas de résumé dans PubMed et texte intégral refusé (403), non citée."
+  },
+  {
+   "requete": "nacblood.ca/en/blood-shortage et PDF du plan national révisé le 7 novembre 2025",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "https://nacblood.ca/en/blood-shortage"
+   ],
+   "note": "Page et PDF ouverts ; définitions des cinq phases, indices de stock et part du stock détenue par les hôpitaux lues dans le PDF."
+  },
+  {
+   "requete": "lifeblood.com.au, National Blood Supply Contingency Plan (NBSCP)",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "https://www.lifeblood.com.au/health-professionals/inventory-management/NBSCP"
+   ],
+   "note": "Page ouverte et lue."
+  },
+  {
+   "requete": "PubMed Central, texte intégral PMC11730163 (Chien et al. 2025)",
+   "source": "site",
+   "date": "2026-12-01",
+   "resultats": 1,
+   "retenus": [
+    "PMID 39806373"
+   ],
+   "note": "Tableau des causes de destruction et jalons d’amélioration lus dans le texte intégral."
+  }
+ ],
+ "ecartes": [
+  {
+   "reference": "Robinson S et al., Transfus Med 2018;28(1):3-21 (recommandation BSH sur l’administration des produits sanguins), PMID 29110357",
+   "raison": "Pas de résumé dans PubMed et texte intégral inaccessible (403) : non citée, conformément à la règle."
+  },
+  {
+   "reference": "Flower R et al., Lancet Haematol 2018;5(6):e233-e234, PMID 29780002",
+   "raison": "Commentaire sans résumé."
+  },
+  {
+   "reference": "National Blood Authority (Australie), Managing blood and blood product inventory ; 10 tips ; National guidance for the management of red blood cell inventory (2025)",
+   "raison": "Site blood.gov.au inaccessible pendant la tâche (délai dépassé) : non cités."
+  },
+  {
+   "reference": "National Blood Transfusion Committee (Royaume-Uni), Appropriate use of group O D negative red cells",
+   "raison": "Document non ouvert (erreur 404 sur la page d’annonce) : cibles chiffrées non citées."
+  },
+  {
+   "reference": "EDQM, Blood Supply Contingency and Emergency Plan (B-SCEP)",
+   "raison": "Accès refusé (403) : non cité."
+  },
+  {
+   "reference": "JPAC, Guidelines for the Blood Transfusion Services in the UK (Red Book), section 7.3.1",
+   "raison": "Redirection vers la page d’accueil : non ouvert, non cité. La règle des 60 minutes est étayée par Aplin 2019 et par la page canadienne."
+  },
+  {
+   "reference": "Swissmedic, rapport annuel d’hémovigilance 2024",
+   "raison": "Erreur 404 à l’adresse trouvée : non cité."
+  },
+  {
+   "reference": "Transfusion CRS Suisse, rapport annuel 2023",
+   "raison": "Ouvert ; ne contient pas de données sur les poches détruites ni sur les stocks."
+  },
+  {
+   "reference": "Établissement français du sang, communiqué « Sangs rares » du 9 novembre 2022",
+   "raison": "Erreur 404 : non cité."
+  },
+  {
+   "reference": "Chapman JF et al., Vox Sang 2002;83(3):239-46, PMID 12366766",
+   "raison": "Description initiale du programme BSMS, hors période ; remplacée par l’évaluation de 2024 et le rapport annuel 2023."
+  },
+  {
+   "reference": "Gorria C et al., Vox Sang 2020;115(2):167-173, PMID 31729059",
+   "raison": "Simulation citée dans la fiche d’origine ; remplacée par des données réelles (Canada, Bâle), dans la limite de quatre références."
+  },
+  {
+   "reference": "Brixner V et al., Transfus Med Hemother 2024;51(6):393-401, PMID 39664458",
+   "raison": "Simulation allemande sur les ruptures de plaquettes ; résultat concordant, redondant."
+  },
+  {
+   "reference": "Mintz PD et al., Ann Clin Lab Sci 2020;50(3):404-407, PMID 32581035 ; Munyikwa R et al., Lab Med 2023;54(3):287-290, PMID 36242595",
+   "raison": "Test bactérien rapide avant délivrance : enquête auprès des utilisateurs d’un test commercial et un seul centre ; résultats concordants (péremptions en baisse), non retenus faute de place."
+  },
+  {
+   "reference": "Cheng A et al., Microorganisms 2023, PMID 37764190 ; Jacobs MR, Transfusion 2026, PMID 42313459",
+   "raison": "Sécurité bactérienne des plaquettes : hors du sujet des stocks."
+  },
+  {
+   "reference": "Mack JP et al., Transfus Med Rev 2020;34(4):221-226, PMID 33039263",
+   "raison": "Revue narrative sur les plaquettes conservées au froid, dépassée par l’essai CHIPS de 2026."
+  },
+  {
+   "reference": "Kasperska-Dębowska P et al., Transfus Med 2026, PMID 42549641",
+   "raison": "Revue narrative des obstacles à l’intelligence artificielle ; redondante avec les revues citées."
+  },
+  {
+   "reference": "Dankova M et al., Vox Sang 2026, PMID 42957183",
+   "raison": "Prévision du stock collecté à partir des rendez-vous : relève du maillon Collecte."
+  },
+  {
+   "reference": "Jimenez A et al., Transfusion 2026, PMID 42098975 ; Tomini F et al., Br J Haematol 2025, PMID 40494819",
+   "raison": "Enquêtes descriptives sur les réfrigérateurs connectés, sans mesure d’effet."
+  },
+  {
+   "reference": "Page J et al., Transfus Med 2014;24(2):109-13, PMID 24524291",
+   "raison": "Enquête régionale : pas de lien entre le nombre de réfrigérateurs d’urgence et les destructions ; non retenue faute de place."
+  },
+  {
+   "reference": "Smith GA et al., Br J Biomed Sci 2015;72(4):185-90, PMID 26738401",
+   "raison": "Audit dans un seul laboratoire (destructions de 6,4 % à 4,4 %) ; redondant."
+  },
+  {
+   "reference": "Alswied A et al., J Transl Med 2026, PMID 42855701 ; Beckman N et al., Transfus Med 2016, PMID 27138691",
+   "raison": "Données de contexte sur la demande en O RhD négatif ; redondantes avec l’audit finlandais et le bulletin AABB."
+  },
+  {
+   "reference": "Amini Kafi-Abad S et al., Transfus Apher Sci 2019, PMID 30477936 ; Zhu H et al., Indian J Hematol Blood Transfus 2025, PMID 39917511",
+   "raison": "Descriptions de taux de destruction sans intervention ; redondantes."
+  },
+  {
+   "reference": "Lippi G et al., Transfus Apher Sci 2013;49(2):181-4, PMID 23177791",
+   "raison": "Revue narrative sur les dons lipémiques (fréquence 0,31 à 0,35 %) ; aucun geste pratique évalué."
+  },
+  {
+   "reference": "Alcorn K et al., Arch Pathol Lab Med 2017, PMID 28234567 ; Robbins M et al., Transfusion 2024, PMID 39365871 ; Burk C et al., J Med Syst 2021, PMID 33566170",
+   "raison": "Plasma et cryoprécipité : enquêtes ou étude d’un seul centre, non retenues faute de place."
+  },
+  {
+   "reference": "Boateng LA et al., Transfus Med Rev 2019, PMID 31345590 ; Zhang X et al., Transfus Clin Biol 2023, PMID 36764573 ; Pirenne F et al., Lancet Haematol 2023, PMID 37060916 ; Linder GE et al., Haematologica 2021, PMID 33792218",
+   "raison": "Épidémiologie de l’allo-immunisation hors d’Europe ou revues narratives ; contexte utile, non retenu dans la limite de quatre références par fiche."
+  },
+  {
+   "reference": "Miller ST et al., Transfusion 2013, PMID 22804353 ; Furuseth MT et al., Transfus Apher Sci 2021, PMID 34420880",
+   "raison": "Prévalences dans de petites cohortes ; redondantes."
+  },
+  {
+   "reference": "Ferguson E et al., Transfus Med 2022, PMID 35499471",
+   "raison": "Étude sur la confiance des minorités envers le don ; relève de la fiche du maillon Recrutement."
+  },
+  {
+   "reference": "Denomme GA et al., Transfusion 2019, PMID 31246285",
+   "raison": "Commentaire court sans données."
+  },
+  {
+   "reference": "Ringel F et al., Transfus Med Hemother 2022, PMID 36159957",
+   "raison": "Sécurité du sang non compatibilisé chez des patients immunisés : hors sujet des fiches."
+  },
+  {
+   "reference": "Peysakhovich G et al., Front Med 2026, PMID 42523601",
+   "raison": "Modèle évalué sur des cas de démonstration ; preuve insuffisante."
+  },
+  {
+   "reference": "Park M et al., Ann Lab Med 2022, PMID 34907104 : Questionnaire Survey on Current Red Blood Cell Transport and Storage in Korea for Reducing Wastage.",
+   "raison": "Résumé lu ; non retenu (hors du périmètre des fiches, redondant avec une référence citée ou niveau de preuve plus faible)."
+  },
+  {
+   "reference": "Volken T et al., Transfus Med Hemother 2017, PMID 28924425 : Blood Group Distribution in Switzerland - a Historical Comparison.",
+   "raison": "Résumé lu ; non retenu (hors du périmètre des fiches, redondant avec une référence citée ou niveau de preuve plus faible)."
+  },
+  {
+   "reference": "Baker SA et al., Transfusion 2022, PMID 36084205 : Validated transport conditions maintain the quality of washed red blood cells.",
+   "raison": "Résumé lu ; non retenu (hors du périmètre des fiches, redondant avec une référence citée ou niveau de preuve plus faible)."
+  },
+  {
+   "reference": "Dhahan J et al., Transfus Med 2025, PMID 39961314 : Red blood cell inventory management: Insights from transfusion laboratory technologists in British Columbia, C",
+   "raison": "Résumé lu ; non retenu (hors du périmètre des fiches, redondant avec une référence citée ou niveau de preuve plus faible)."
+  }
+ ]
+}
