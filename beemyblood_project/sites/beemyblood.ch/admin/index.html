@@ -34,9 +34,10 @@ tr:last-child td{border-bottom:none}
 .wrap{overflow-x:auto}
 .mail{margin-top:8px;padding:10px;border-radius:10px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2);font-size:13px;line-height:1.5}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-size:13px;color:var(--dim)}
+.tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;color:var(--dim);background:none}
 .tab.on{background:rgba(200,169,96,.12);color:var(--gold-light);border-color:rgba(200,169,96,.4)}
 .hidden{display:none}
+td input[type=checkbox]{width:20px;height:20px;margin:2px}
 @media(max-width:640px){td,th{padding:6px 5px}}
 </style>
 <link rel="stylesheet" href="../a11y.css">
@@ -46,7 +47,7 @@ tr:last-child td{border-bottom:none}
 <main>
   <h1>Accès alpha</h1>
   <p class="lead">Demandes d’invitation, comptes activés, accords signés et journal des connexions.</p>
-  <div class="tabs"><span class="tab on" data-t="demandes">Demandes</span><span class="tab" data-t="acces">Comptes</span><span class="tab" data-t="signatures">Accords signés</span><span class="tab" data-t="journal">Journal</span><span class="tab" data-t="recits">Récits</span></div>
+  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Récits</button></div>
   <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><div class="wrap" id="demandes">Chargement…</div></div>
   <div class="card hidden" id="pan-acces"><h2>Comptes activés</h2><div class="wrap" id="acces"></div></div>
   <div class="card hidden" id="pan-signatures"><h2>Accords de confidentialité signés</h2><div class="wrap" id="signatures"></div></div>
@@ -68,7 +69,7 @@ var URLS={donneur:'https://beemyblood.ch/donor/',receveur:'https://beemyblood.ch
 function rolesDe(d){ return (d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:(d.roles&&d.roles.length?d.roles:(d.role?[d.role]:[])); }
 function libRoles(r){ return (r||[]).map(function(x){return ROLES[x]||x;}).join(', '); }
 var sb, codes={};
-document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);}); ['demandes','acces','signatures','journal','recits'].forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==t.dataset.t); }); }; });
+document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t); x.setAttribute('aria-pressed', x===t ? 'true' : 'false');}); ['demandes','acces','signatures','journal','recits'].forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==t.dataset.t); }); }; });
 
 function lienCourriel(d){
   var appr=(d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:rolesDe(d);
@@ -87,7 +88,7 @@ function chargerDemandes(){
     if(r.error) throw r.error;
     var rows=r.data||[]; var attente=rows.filter(function(d){return d.statut==='en_attente';}).length;
     document.getElementById('nbAttente').textContent=attente+' en attente';
-    document.getElementById('demandes').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th>Organisation / motif</th><th>Statut</th><th></th></tr>'
+    document.getElementById('demandes').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th>Organisation / motif</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
       + rows.map(function(d){
         var code=codes[d.id];
         var cases = ['donneur','receveur','pro','developpeur'].map(function(x){ return '<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;font-size:12px"><input type="checkbox" data-role="'+x+'" '+((d.roles||[]).indexOf(x)>=0?'checked':'')+'> '+ROLES[x]+'</label>'; }).join('');
@@ -102,7 +103,7 @@ function chargerTableau(){
   sb.rpc('admin_tableau').then(function(r){
     if(r.error||!r.data) throw (r.error||new Error('non admin'));
     var t=r.data;
-    document.getElementById('acces').innerHTML = t.acces.length ? '<table><tr><th>Activé le</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th></th></tr>'+t.acces.map(function(a){return '<tr><td class="muted">'+dt(a.active_le)+'</td><td>'+esc(a.nom)+'</td><td>'+esc(a.email)+'</td><td>'+libRoles(a.roles&&a.roles.length?a.roles:[a.role])+'</td><td><button class="b d" data-a="retirer" data-email="'+esc(a.email)+'">Retirer l’accès</button></td></tr>';}).join('')+'</table>' : '<p class="muted">Aucun compte activé.</p>';
+    document.getElementById('acces').innerHTML = t.acces.length ? '<table><tr><th>Activé le</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th><span class="sr-only">Actions</span></th></tr>'+t.acces.map(function(a){return '<tr><td class="muted">'+dt(a.active_le)+'</td><td>'+esc(a.nom)+'</td><td>'+esc(a.email)+'</td><td>'+libRoles(a.roles&&a.roles.length?a.roles:[a.role])+'</td><td><button class="b d" data-a="retirer" data-email="'+esc(a.email)+'">Retirer l’accès</button></td></tr>';}).join('')+'</table>' : '<p class="muted">Aucun compte activé.</p>';
     document.getElementById('signatures').innerHTML = t.signatures.length ? '<table><tr><th>Signé le</th><th>Nom signé</th><th>Courriel</th><th>Version</th></tr>'+t.signatures.map(function(s){return '<tr><td class="muted">'+dt(s.signe_le)+'</td><td>'+esc(s.nom_signe)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.version)+'</td></tr>';}).join('')+'</table>' : '<p class="muted">Aucune signature.</p>';
     document.getElementById('journal').innerHTML = t.journal.length ? '<table><tr><th>Quand</th><th>Courriel</th><th>Espace</th></tr>'+t.journal.map(function(j){return '<tr><td class="muted">'+dt(j.at)+'</td><td>'+esc(j.email)+'</td><td>'+esc(j.espace)+'</td></tr>';}).join('')+'</table>' : '<p class="muted">Journal vide.</p>';
   }).catch(function(e){ document.getElementById('acces').innerHTML='<p style="color:var(--red)">'+esc(e.message)+'</p>'; });
@@ -135,7 +136,7 @@ function chargerRecits(){
     if(r.error) throw r.error;
     var rows=r.data||[]; var attente=rows.filter(function(x){return x.statut==='en_attente';}).length;
     document.getElementById('nbRecits').textContent=attente+' en attente';
-    document.getElementById('recits').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Auteur</th><th>Récit</th><th>Photo</th><th>Statut</th><th></th></tr>'
+    document.getElementById('recits').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Auteur</th><th>Récit</th><th>Photo</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
       + rows.map(function(x){
         var photo = x.photo_chemin ? '<a href="'+sb.storage.from('recits').getPublicUrl(x.photo_chemin).data.publicUrl+'" target="_blank" rel="noopener">Voir la photo</a><br><span class="muted">'+esc(x.photo_alt||'sans description')+'</span>' : '<span class="muted">aucune</span>';
         var act = (x.statut!=='publie' ? '<button class="b p" data-r="publie" data-id="'+x.id+'">Publier</button> ' : '')
@@ -155,7 +156,7 @@ function chargerRelecteurs(){
   sb.rpc('admin_relecteurs').then(function(r){
     if(r.error) throw r.error;
     var rows=r.data||[];
-    document.getElementById('relecteurs').innerHTML = rows.length ? '<table><tr><th>Courriel</th><th>Nom et association</th><th>Depuis le</th><th></th></tr>'+rows.map(function(x){ return '<tr><td>'+esc(x.email)+'</td><td>'+esc(x.nom)+'</td><td class="muted">'+dt(x.ajoute_le)+'</td><td><button class="b d" data-rel="'+esc(x.email)+'">Retirer</button></td></tr>'; }).join('')+'</table>' : '<p class="muted">Seuls les comptes admin relisent pour le moment.</p>';
+    document.getElementById('relecteurs').innerHTML = rows.length ? '<table><tr><th>Courriel</th><th>Nom et association</th><th>Depuis le</th><th><span class="sr-only">Actions</span></th></tr>'+rows.map(function(x){ return '<tr><td>'+esc(x.email)+'</td><td>'+esc(x.nom)+'</td><td class="muted">'+dt(x.ajoute_le)+'</td><td><button class="b d" data-rel="'+esc(x.email)+'">Retirer</button></td></tr>'; }).join('')+'</table>' : '<p class="muted">Seuls les comptes admin relisent pour le moment.</p>';
   }).catch(function(){ document.getElementById('relecteurs').innerHTML=''; });
 }
 document.getElementById('relAjouter').addEventListener('click', function(){

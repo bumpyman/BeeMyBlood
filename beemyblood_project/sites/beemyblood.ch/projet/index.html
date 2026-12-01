@@ -67,8 +67,8 @@ section{padding:56px 24px}
 .more-btn:hover{border-color:rgba(200,169,96,.35);background:rgba(200,169,96,.03)}
 .more-btn .chev{transition:transform .3s}
 .more-btn.open .chev{transform:rotate(180deg)}
-.more-grid{max-height:0;overflow:hidden;transition:max-height .5s ease;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.more-grid.open{max-height:3000px;margin-top:14px}
+.more-grid{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .5s ease,visibility 0s .5s;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.more-grid.open{max-height:3000px;margin-top:14px;visibility:visible;transition:max-height .5s ease,visibility 0s}
 
 /* HACKATHON */
 
@@ -149,13 +149,14 @@ footer a{color:var(--gold)}
 <nav>
   <a href="../" class="nav-brand"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></a>
   <div class="nav-links">
-    <a href="#" class="active">Le projet</a>
+    <a href="#" class="active" aria-current="page">Le projet</a>
     <a href="faq/">FAQ</a>
     <a href="../acces/">Demander un accès</a>
     <a href="../">Accueil</a>
   </div>
 </nav>
 
+<main id="contenu">
 <section class="hero">
   <h1>Le projet <span class="gold">BeeMyBlood</span></h1>
 
@@ -173,7 +174,7 @@ footer a{color:var(--gold)}
 <!-- POURQUOI CE NOM -->
 <section id="nom" style="padding-top:24px">
   <div class="container">
-    <div class="stitle reveal">Pourquoi <span class="gold">BeeMyBlood</span> ?</div>
+    <h2 class="stitle reveal">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2>
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
     <div class="feat-grid">
       <div class="feat reveal reveal-d1"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
@@ -189,7 +190,7 @@ footer a{color:var(--gold)}
 <!-- FONCTIONNALITÉS -->
 <section style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
-    <div class="stitle reveal">En <span class="gold">pratique</span></div>
+    <h2 class="stitle reveal">En <span class="gold">pratique</span></h2>
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.</div>
 
     <div class="feat-grid">
@@ -203,9 +204,9 @@ footer a{color:var(--gold)}
 
     <!-- More features -->
     <div class="more-wrap reveal">
-      <button class="more-btn" onclick="toggleMore(this)">
+      <button class="more-btn" type="button" onclick="toggleMore(this)" aria-expanded="false" aria-controls="moreFeats">
         <span class="more-label">Voir toutes les fonctionnalités</span>
-        <span class="chev">▼</span>
+        <span class="chev" aria-hidden="true">▼</span>
       </button>
       <div class="more-grid" id="moreFeats">
         <div class="feat"><div class="feat-num">07</div><div class="feat-icon">📍</div><h3>Carte des centres</h3><p>Localiser les centres de collecte en réalité augmentée, avec horaires, disponibilité et itinéraire. 18 sites CTS en Suisse romande.</p></div>
@@ -224,11 +225,11 @@ footer a{color:var(--gold)}
 
 <section id="distinction">
   <div class="container">
-    <div class="stitle reveal">Ce qui nous <span class="gold">distingue</span></div>
+    <h2 class="stitle reveal">Ce qui nous <span class="gold">distingue</span></h2>
     <p class="sdesc reveal reveal-d1">La filière sang manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.</p>
     <div class="cmp-wrap reveal reveal-d2">
       <table class="cmp">
-        <tr><th></th><th>Applications de rendez-vous et logiciels de gestion des centres</th><th class="us">BeeMyBlood</th></tr>
+        <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col">Applications de rendez-vous et logiciels de gestion des centres</th><th scope="col" class="us">BeeMyBlood</th></tr>
         <tr><td>Donneur·se·s : éligibilité, rendez-vous, fidélisation</td><td>✔</td><td class="us">✔ + gamification, HémoRush™, parrainage</td></tr>
         <tr><td>Centre : agenda et réservations, accueil, consentement électronique, rappels, journal d'audit, rapports</td><td>✔</td><td class="us">✔ dans le portail professionnel, avec le journal chaîné et les exports Transfusion CRS et SoHO</td></tr>
         <tr><td>Receveur·se·s et patient·e·s</td><td class="no">—</td><td class="us">✔ espace dédié : transfusions, chélation, droits</td></tr>
@@ -248,7 +249,7 @@ footer a{color:var(--gold)}
 <!-- ECOSYSTEME -->
 <section>
   <div class="container" style="text-align:center">
-    <div class="stitle reveal">Écosystème</div>
+    <h2 class="stitle reveal">Écosystème</h2>
     <div class="sdesc reveal reveal-d1" style="margin-left:auto;margin-right:auto">BeeMyBlood est un projet du Convivens Lab (HES-SO Genève), développé en lien avec des acteurs de la chaîne transfusionnelle en Suisse.</div>
     <div class="eco-grid reveal reveal-d2">
       <a href="https://www.hug.ch/don-du-sang" target="_blank" class="eco"><span>🏥</span>Centre de Transfusion Sanguine — HUG</a>
@@ -262,7 +263,7 @@ footer a{color:var(--gold)}
 <!-- CONTRIBUER -->
 <section id="contribuer" style="background:var(--dark-surface)">
   <div class="container" style="text-align:center">
-    <div class="stitle reveal">Contribuer</div>
+    <h2 class="stitle reveal">Contribuer</h2>
     <div class="sdesc reveal reveal-d1" style="margin-left:auto;margin-right:auto">Le projet avance avec celles et ceux qui le testent, le critiquent et le complètent.</div>
     <div class="eco-grid reveal reveal-d2">
       <a href="../acces/" class="eco"><span>🧪</span>Tester le site (demande d’accès)</a>
@@ -271,17 +272,18 @@ footer a{color:var(--gold)}
       <a href="https://doi.org/10.5281/zenodo.22667009" target="_blank" rel="noopener" class="eco"><span>📚</span>Citer le projet (DOI)</a>
     </div>
     <div class="don reveal reveal-d3" id="don">
-      <div class="don-t">💛 Soutenir le projet</div>
+      <h3 class="don-t">💛 Soutenir le projet</h3>
       <p>Les dons financent le développement, l’hébergement et les tests avec les centres partenaires. Ils sont reçus par la HES-SO Genève et affectés au projet grâce à la mention « Projet BeeMyBlood » dans la communication du versement.</p>
       <div class="don-grid">
         <div><span>En faveur de</span>HES-SO Genève – HEG<br>Rue de la Tambourine 17, 1227 Carouge<span>Communication du versement</span><b>Projet BeeMyBlood</b></div>
         <div><span>IBAN</span><code>CH09 0900 0000 1760 7292 9</code><span>BIC</span>POFICHBEXXX<br>PostFinance SA, Mingerstrasse 20, 3030 Berne</div>
       </div>
-      <button type="button" class="don-copy" onclick="navigator.clipboard&&navigator.clipboard.writeText('CH0909000000176072929').then(function(){var b=document.querySelector('.don-copy');b.textContent='IBAN copié';setTimeout(function(){b.textContent='Copier l’IBAN';},2000);})">Copier l’IBAN</button>
+      <button type="button" class="don-copy" aria-live="polite" onclick="navigator.clipboard&&navigator.clipboard.writeText('CH0909000000176072929').then(function(){var b=document.querySelector('.don-copy');b.textContent='IBAN copié';setTimeout(function(){b.textContent='Copier l’IBAN';},2000);})">Copier l’IBAN</button>
     </div>
     <div class="infos reveal reveal-d3"><a href="faq/">❓ FAQ</a><a href="confidentialite/">🔒 Confidentialité</a><a href="mentions-legales/">⚖️ Mentions légales</a><a href="../pro/maturite/">📊 Maturité numérique de votre service</a></div>
   </div>
 </section>
+</main>
 
 <footer>
   🐝 <strong>BeeMyBlood™</strong> · Convivens Lab · <a href="https://www.hesge.ch/heg/" target="_blank">HEG Genève</a> · <a href="https://www.hug.ch" target="_blank">HUG</a> · <a href="https://www.unige.ch" target="_blank">UNIGE</a><br>
@@ -296,6 +298,7 @@ function toggleMore(btn){
   var grid=document.getElementById('moreFeats');
   btn.classList.toggle('open');
   grid.classList.toggle('open');
+  btn.setAttribute('aria-expanded', grid.classList.contains('open') ? 'true' : 'false');
   btn.querySelector('.more-label').textContent=grid.classList.contains('open')?'Moins de fonctionnalités':'Voir toutes les fonctionnalités';
 }
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
