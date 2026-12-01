@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0d">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -158,15 +158,15 @@
     <div class="card-header"><div class="card-title">✉️ Formulaire de contact</div></div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div>
-        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Votre nom</label>
+        <label for="contact-name" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Votre nom</label>
         <input type="text" id="contact-name" placeholder="Prénom Nom" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box">
       </div>
       <div>
-        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Email</label>
+        <label for="contact-email" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Email</label>
         <input type="email" id="contact-email" placeholder="votre@email.ch" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box">
       </div>
       <div>
-        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Sujet</label>
+        <label for="contact-subject" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Sujet</label>
         <select id="contact-subject" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box;appearance:auto">
           <option value="">— Choisir un sujet —</option>
           <option value="question">Question sur le don de sang</option>
@@ -180,7 +180,7 @@
         </select>
       </div>
       <div>
-        <label style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Message</label>
+        <label for="contact-msg" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Message</label>
         <textarea id="contact-msg" rows="5" placeholder="Votre message..." style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;resize:vertical;font-family:var(--font-body);box-sizing:border-box"></textarea>
       </div>
       <button class="btn btn-gold" id="contact-send-btn" onclick="sendContact()" style="align-self:flex-start">📤 Envoyer</button>
@@ -486,7 +486,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0d"></script>
+<script src="../assets/app.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('contact');
 // ===== CONTACT FORM (FormSubmit.co) =====

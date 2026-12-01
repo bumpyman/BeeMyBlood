@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0d">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -168,7 +168,7 @@
       <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark-surface);border-radius:var(--radius-sm);border:1px solid rgba(15,149,241,.2)"><span style="font-size:20px">📱</span><div style="flex:1"><div style="font-weight:600;font-size:14px">Compte Transfusion CRS Suisse</div><div style="font-size:12px;color:var(--text-muted)">Ton compte donneur officiel — historique, convocations, carte</div></div><span class="badge badge-blue" style="font-size:11px">Recommandé</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark-surface);border-radius:var(--radius-sm);border:1px solid rgba(15,149,241,.2)"><span style="font-size:20px">🔗</span><div style="flex:1"><div style="font-weight:600;font-size:14px">Concerto (HUG)</div><div style="font-size:12px;color:var(--text-muted)">Hub numérique HUG — dossier patient, résultats, RDV</div></div><span class="badge badge-green" style="font-size:11px">Connecté</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark-surface);border-radius:var(--radius-sm);border:1px solid rgba(242,169,59,.2)"><span style="font-size:20px">🐝</span><div style="flex:1"><div style="font-weight:600;font-size:14px">Compte BeeMyBlood</div><div style="font-size:12px;color:var(--text-muted)">Compte natif — pseudo, badges, historique, fratrie</div></div><span class="badge badge-gold" style="font-size:11px">Actif</span></div>
-      <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark-surface);border-radius:var(--radius-sm);opacity:.6"><span style="font-size:20px">🔑</span><div style="flex:1"><div style="font-weight:600;font-size:14px">SwissID / Google</div><div style="font-size:12px;color:var(--text-muted)">Identité numérique suisse ou compte Google</div></div><span class="badge" style="font-size:11px;background:rgba(255,255,255,.08);color:var(--text-muted)">Bientôt</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--dark-surface);border-radius:var(--radius-sm);color:var(--text-dim)"><span style="font-size:20px">🔑</span><div style="flex:1"><div style="font-weight:600;font-size:14px">SwissID / Google</div><div style="font-size:12px;color:var(--text-muted)">Identité numérique suisse ou compte Google</div></div><span class="badge" style="font-size:11px;background:rgba(255,255,255,.08);color:var(--text-dim)">Bientôt</span></div>
     </div>
   </div>
 
@@ -189,7 +189,7 @@
     <div class="card-header"><div class="card-title">🎨 Apparence</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <div onclick="setTheme('dark')" id="theme-dark-btn" style="flex:1;min-width:120px;padding:14px;background:var(--navy-panel);border:2px solid var(--gold);border-radius:var(--radius-sm);text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:4px">🌙</div><div style="font-size:13px;font-weight:600">Mode sombre</div><div style="font-size:11px;color:var(--text-muted)">Actuel</div></div>
-      <div onclick="setTheme('light')" id="theme-light-btn" style="flex:1;min-width:120px;padding:14px;background:rgba(255,255,255,.06);border:1px solid var(--dark-border);border-radius:var(--radius-sm);text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:4px">☀️</div><div style="font-size:13px;font-weight:600">Mode clair</div><div style="font-size:11px;color:var(--text-muted)">Cliquer pour activer</div></div>
+      <div onclick="setTheme('light')" id="theme-light-btn" style="flex:1;min-width:120px;padding:14px;background:rgba(255,255,255,.06);border:1px solid var(--dark-border);border-radius:var(--radius-sm);text-align:center;cursor:pointer"><div style="font-size:20px;margin-bottom:4px">☀️</div><div style="font-size:13px;font-weight:600">Mode clair</div><div style="font-size:11px;color:var(--text-dim)">Cliquer pour activer</div></div>
     </div>
   </div>
 
@@ -444,7 +444,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0d"></script>
+<script src="../assets/app.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('settings');
 // refonte-multipage : page reservee, meme garde qu'impact.html au chargement.
