@@ -106,11 +106,11 @@ module.exports = {
   "(licence": ["(licence", "(Lizenz", "(licenza", "(licenza"],
   "), données hébergées en Suisse et protégées (": ["), data hosted in Switzerland and protected (", "), in der Schweiz gehostete und geschützte Daten (", "), dati ospitati in Svizzera e protetti (", "), datas ospitadas en Svizra e protegidas ("],
   "nLPD": ["nFADP", "nDSG", "nLPD", "nLPD"],
-  "), compatible avec les standards d'échange de données des hôpitaux. Un système de compagnon IA qui s'ajoute à l'existant afin de répondre à toutes les questions de manière fiable.": [
-    "), compatible with hospital data exchange standards. An AI companion system that adds to what exists, to answer every question reliably.",
-    "), kompatibel mit den Standards für den Datenaustausch der Spitäler. Ein KI-Begleitsystem, das das Bestehende ergänzt, um alle Fragen zuverlässig zu beantworten.",
-    "), compatibile con gli standard di scambio dati degli ospedali. Un sistema di assistente IA che si aggiunge all'esistente per rispondere a tutte le domande in modo affidabile.",
-    "), cumpatibel cun ils standards per il barat da datas dals ospitals. In sistem d'accumpagnament cun IA che cumplettescha l'existent per respunder a tut las dumondas en moda fidada."],
+  "), compatible avec les standards d'échange de données des hôpitaux. Un système de compagnon IA qui s'ajoute à l'existant afin de répondre aux questions à partir de sources fiables.": [
+    "), compatible with hospital data exchange standards. An AI companion system that adds to what exists, to answer questions from reliable sources.",
+    "), kompatibel mit den Standards für den Datenaustausch der Spitäler. Ein KI-Begleitsystem, das das Bestehende ergänzt, um Fragen anhand verlässlicher Quellen zu beantworten.",
+    "), compatibile con gli standard di scambio dati degli ospedali. Un sistema di assistente IA che si aggiunge all'esistente per rispondere alle domande a partire da fonti affidabili.",
+    "), cumpatibel cun ils standards per il barat da datas dals ospitals. In sistem d'accumpagnament cun IA che cumplettescha l'existent per respunder a las dumondas sin basa da funtaunas fidadas."],
   "En savoir plus sur le projet": ["Learn more about the project", "Mehr über das Projekt erfahren", "Saperne di più sul progetto", "Savair dapli davart il project"],
   "Sa genèse, ses objectifs, les partenaires, la FAQ, comment contribuer et soutenir le projet.": [
     "Its origins, its goals, the partners, the FAQ, and ways to contribute to and support the project.",
