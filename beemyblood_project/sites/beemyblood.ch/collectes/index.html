@@ -1,0 +1,476 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collectes · BeeMyBlood™</title>
+<meta name="description" content="Les collectes de sang annoncées en Suisse romande, par localité et par commune, d’après le calendrier officiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#0a0a12;--card:#12121e;--line:rgba(200,169,96,.16);--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#b4b4c4;--muted:#8f8fa6;--bleu:#5aa9ff;--bleu-clair:#bcdcff}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:var(--gold-light)}
+nav{position:sticky;top:0;z-index:1000;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,10,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);text-decoration:none}
+header.tete,main,footer{max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
+header.tete{padding-top:44px;padding-bottom:18px}
+header.tete h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.1}
+header.tete p{font-size:18px;color:var(--dim);max-width:820px;margin-top:10px;text-wrap:balance}
+.cadre{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:20px;font-size:16px;color:var(--dim);max-width:820px}
+.cadre p+p{margin-top:6px}
+.outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.outils label{font-size:14px;font-weight:600}
+#recherche{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #6B6B89;border-radius:10px;padding:10px 12px;flex:1;min-width:220px}
+.outils select{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #6B6B89;border-radius:10px;padding:10px 12px;max-width:100%}
+#periode{font-size:16px;margin-bottom:14px}
+#periode strong{color:var(--gold-light)}
+#etatDonnees{font-size:14px;color:var(--muted);margin-bottom:14px}
+h2.titre{font-family:'Playfair Display',serif;font-size:26px;line-height:1.2;margin:26px 0 12px}
+#carte{height:460px;border:1px solid var(--line);border-radius:14px;background:#191926;z-index:1}
+.saut{position:absolute;left:-9999px}
+.saut:focus{position:static;display:inline-block;margin-bottom:8px;font-weight:600}
+h2[tabindex="-1"]:focus{outline:0}
+.leaflet-container{font:inherit}
+.leaflet-popup-content{font-size:14px;line-height:1.45;margin:12px 14px}
+.leaflet-popup-content ul{list-style:none;margin-top:6px}
+.leaflet-popup-content li{margin-top:6px}
+.pt{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--bleu);color:#0a0a12;border:2px solid #0a0a12;font-weight:700;font-size:13px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.pt.fixe{border-radius:6px;background:var(--gold)}
+.pt svg{width:16px;height:16px;display:block}
+.legende{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--dim);margin:10px 0 0}
+.legende li{display:flex;align-items:center;gap:8px}
+.legende .pt{width:24px;height:24px;flex:none}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
+.filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
+.filtre small{color:var(--muted);font-size:13px}
+#compte{font-size:14px;color:var(--muted);margin-bottom:12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;list-style:none}
+.fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px}
+.fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.fiche h3{font-family:'Playfair Display',serif;font-size:20px;line-height:1.3}
+.portee{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#1f1f2e;color:var(--dim)}
+.etat{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.etat.avec{border-color:var(--bleu);color:var(--bleu-clair)}
+.etat.sans{border-color:#8f8fa6;color:#c9c9d6}
+.etat.centre{border-color:var(--gold);color:var(--gold-light);border-style:dashed}
+.chiffres{font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.chiffres b{color:var(--text)}
+.dates{list-style:none;font-size:14px;color:var(--dim);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.dates li{margin-top:6px}
+.dates .quand{color:var(--text);font-weight:600}
+.dates .passee,.leaflet-popup-content .passee{font-style:italic}
+.suite{display:block;margin:16px auto 0;padding:10px 20px;border-radius:99px;border:1px solid var(--gold);background:none;color:var(--gold-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+details.methode{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:26px 0 10px;font-size:15px;color:var(--dim)}
+details.methode summary{cursor:pointer;color:var(--gold-light);font-weight:600}
+details.methode p{margin-top:8px}
+details.methode strong{color:var(--text)}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:640px){nav{padding:10px 16px}header.tete,main,footer{padding-left:18px;padding-right:18px}header.tete{padding-top:28px}#carte{height:340px}.grille{grid-template-columns:1fr}.outils select{width:100%}}
+</style>
+<link rel="stylesheet" href="../a11y.css">
+<script src="../i18n/i18n.js" data-version="20261203a"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Collectes · BeeMyBlood">
+<meta property="og:description" content="Les collectes de sang annoncées en Suisse romande, par localité et par commune.">
+<meta property="og:url" content="https://www.beemyblood.ch/collectes/">
+<meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
+<meta property="og:locale" content="fr_CH">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+</nav>
+
+<header class="tete">
+  <h1>Collectes</h1>
+  <p>Les collectes de sang annoncées en Suisse romande, par localité et par commune.</p>
+</header>
+
+<main>
+  <div class="cadre">
+    <p>Cette page montre les lieux où donner son sang selon le calendrier officiel. Le nombre de personnes qui donnent n’y figure pas.</p>
+    <p>Le calendrier annonce les dates à venir, neuf collectes mobiles au plus par canton. Une commune sans collecte annoncée peut en accueillir une plus tard.</p>
+    <p>Une petite commune accueille naturellement peu de collectes. Les centres de don fixes ne figurent pas tous dans ces données.</p>
+  </div>
+
+  <div class="outils">
+    <label for="recherche">Chercher</label>
+    <input type="search" id="recherche" autocomplete="off" placeholder="Commune, localité ou code postal">
+    <label for="canton">Canton</label>
+    <select id="canton">
+      <option value="">Tous</option>
+      <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option>
+    </select>
+  </div>
+  <p id="periode"></p>
+  <p id="etatDonnees"></p>
+
+  <h2 class="titre" id="titreCarte">Carte</h2>
+  <a class="saut" href="#communes">Passer la carte</a>
+  <div id="carte" role="region" aria-labelledby="titreCarte"></div>
+  <ul class="legende" id="legende">
+    <li><span class="pt" aria-hidden="true"></span><span>Collecte mobile. Le chiffre donne le nombre de dates annoncées.</span></li>
+    <li><span class="pt fixe" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="#0a0a12"/></svg></span><span>Centre de don fixe</span></li>
+  </ul>
+
+  <h2 class="titre" id="communes" tabindex="-1">Communes</h2>
+  <div class="outils">
+    <label for="tri">Tri</label>
+    <select id="tri">
+      <option value="peu">Moins de collectes d’abord</option>
+      <option value="plus">Plus de collectes d’abord</option>
+      <option value="date">Prochaine date</option>
+      <option value="nom">Nom de la commune</option>
+    </select>
+  </div>
+  <div class="filtres" id="filtres" role="group" aria-label="Communes à afficher">
+    <button class="filtre" type="button" data-e="">Toutes <small></small></button>
+    <button class="filtre" type="button" data-e="avec">Avec collecte annoncée <small></small></button>
+    <button class="filtre" type="button" data-e="centre">Avec centre fixe <small></small></button>
+    <button class="filtre" type="button" data-e="sans">Sans collecte annoncée <small></small></button>
+  </div>
+  <p id="compte" role="status">Chargement…</p>
+  <ul id="liste" class="grille"></ul>
+  <button class="suite" type="button" id="suite" hidden>Afficher la suite</button>
+
+  <details class="methode" open>
+    <summary>Méthode</summary>
+    <p><strong>Collectes.</strong> Calendrier de <a href="https://www.blutspende.ch/fr/dates-de-collecte-de-sang" target="_blank" rel="noopener">Transfusion CRS Suisse</a> et du <a href="https://www.hug.ch/don-sang/calendrier-collectes" target="_blank" rel="noopener">Centre de transfusion des HUG</a>.</p>
+    <p>Le calendrier publie les dates à venir. BeeMyBlood lit les neuf prochaines collectes mobiles de chaque canton. Données du <span id="mDonnees" data-no-i18n></span>.</p>
+    <p id="mDepuisBloc" hidden>BeeMyBlood garde chaque relevé. Le décompte commence le <span id="mDepuis" data-no-i18n></span>.</p>
+    <p><strong>Centres fixes.</strong> Le calendrier les annonce jour par jour. La carte les montre à part, sans les compter parmi les collectes. Leur liste peut être incomplète.</p>
+    <p><strong>Localités et communes.</strong> <a href="https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo-vd.ortschaftenverzeichnis_plz" target="_blank" rel="noopener">Répertoire officiel des localités avec le code postal et le périmètre</a>. <span>Office fédéral de topographie swisstopo. Utilisation libre, source obligatoire (© swisstopo). État du</span> <span id="mLoc" data-no-i18n></span>.</p>
+    <p>Une collecte est rattachée à une commune par son code postal. Une localité à cheval sur plusieurs communes est rattachée à celle qui compte le plus d’adresses. Un code postal de cases postales, absent du répertoire, est rattaché à la localité du même nom.</p>
+    <p><strong>Population.</strong> <a href="https://www.bfs.admin.ch/asset/fr/px-x-0102010000_101" target="_blank" rel="noopener">Population résidante permanente par commune</a>. <span>Office fédéral de la statistique (STATPOP). Utilisation libre, source obligatoire (OPEN-BY). État au</span> <span id="mPop" data-no-i18n></span>.</p>
+    <p>Collectes pour 10 000 habitants : nombre de collectes annoncées, divisé par la population de la commune.</p>
+    <p id="mEcartees" hidden><strong>Dates écartées.</strong> Date trop lointaine, à vérifier dans le calendrier officiel. <span id="mEcarteesListe"></span></p>
+    <p id="mOrphelines" hidden><strong>Lieux sans commune trouvée.</strong> Le code postal publié manque dans le répertoire. <span id="mOrphelinesListe"></span></p>
+    <p>Une erreur à signaler ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+  </details>
+</main>
+
+<footer>
+  © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener" data-no-i18n>HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  // nom de localité comparable : sans accents, sans parenthèses, sans sigle de canton final, « Saint » et « St » confondus
+  function cleNom(s){
+    return plat(s).replace(/\([^)]*\)/g,' ').replace(/\b(sainte|ste)\b\.?/g,'ste').replace(/\b(saint|sankt|st)\b\.?/g,'st')
+      .replace(/[^a-z0-9]+/g,' ').trim().replace(/ (ge|vd|vs|fr|ne|ju|be)$/,'');
+  }
+  function locale(){ return window.bmbLocale || 'fr-CH'; }
+  var RM_MOIS = ['schaner','favrer','mars','avrigl','matg','zercladur','fanadur','avust','settember','october','november','december'], RM_JOURS = ['du','gli','ma','me','gie','ve','so'];
+  var RM_CONNU = (function(){ try { return Intl.DateTimeFormat.supportedLocalesOf(['rm']).length > 0; } catch(e){ return false; } })();
+  function jour(iso, semaine){
+    var d = iso ? new Date(String(iso).slice(0,10) + 'T12:00:00') : null;
+    if(!d || isNaN(d)) return '';
+    // romanche : les navigateurs sans données pour cette langue écriraient la date dans une autre langue
+    if(window.bmbLangue === 'rm' && !RM_CONNU){ var mois = RM_MOIS[d.getMonth()]; return (semaine ? RM_JOURS[d.getDay()] + ', ' : '') + d.getDate() + (/^[aeiou]/.test(mois) ? ' d’' : ' da ') + mois + ' ' + d.getFullYear(); }
+    var o = { day:'numeric', month:'long', year:'numeric' }; if(semaine) o.weekday = 'short';
+    return d.toLocaleDateString(locale(), o);
+  }
+  function nombre(n, dec){ return Number(n).toLocaleString(locale(), { minimumFractionDigits:dec||0, maximumFractionDigits:dec||0 }); }
+  function npa(c){ return String(c.localite||'').trim().slice(0,4); }
+  function aujourdhui(){ var d = new Date(); return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+
+  var CANTONS = ['GE','VD','VS','FR','NE','JU','BE'];
+  var ECART_MAX = 730; // jours : au-delà, la date est tenue pour une erreur de saisie du calendrier
+  var PAS = 60;
+  var ref = null, pop = null, hist = null, direct = null, directEchec = false;
+  var communes = {}, ordre = [], localites = [], parNpa = {};
+  var collectes = [], ecartees = [], orphelines = [], lieux = [];
+  var etat = '', limite = PAS, carte = null, couche = null, cadres = {};
+
+  // ---------- référence : localités, communes, population ----------
+  function preparer(){
+    Object.keys(ref.communes).forEach(function(k){
+      var p = pop.communes[k];
+      if(p == null) return; // territoire sans population (forêt domaniale) : hors liste
+      communes[k] = { ofs:k, nom:ref.communes[k][0], canton:ref.communes[k][1], pop:p, localites:[], collectes:[], centres:[], texte:'' };
+    });
+    ref.localites.forEach(function(l){
+      var o = { npa:l[0], zz:l[1], nom:l[2], ofs:String(l[3]), part:l[4], lat:l[5], lon:l[6], cle:cleNom(l[2]) };
+      localites.push(o);
+      (parNpa[o.npa] = parNpa[o.npa] || []).push(o);
+      var c = communes[o.ofs]; if(c) c.localites.push(o);
+      var canton = (ref.communes[o.ofs] || [])[1];
+      if(canton){ var b = cadres[canton] = cadres[canton] || [[90,180],[-90,-180]]; b[0][0] = Math.min(b[0][0], o.lat); b[0][1] = Math.min(b[0][1], o.lon); b[1][0] = Math.max(b[1][0], o.lat); b[1][1] = Math.max(b[1][1], o.lon); }
+    });
+    ordre = Object.keys(communes).map(function(k){ return communes[k]; });
+  }
+
+  // Rattache un lieu du calendrier (« 1233 LULLY ») à une localité du répertoire officiel.
+  // 1. code postal connu : localité de même nom, sinon localité principale de ce code postal ;
+  // 2. code postal sans territoire (cases postales, entreprise) : localité de même nom dans le canton.
+  function rattacher(canton, etiquette){
+    var m = /^\s*(\d{4})\s*(.*)$/.exec(etiquette || ''); if(!m) return null;
+    var nom = cleNom(m[2]), cand = parNpa[m[1]] || [];
+    if(cand.length){
+      var exact = cand.filter(function(l){ return l.cle === nom; })[0];
+      var proche = exact || cand.filter(function(l){ return nom && l.cle && ((' ' + nom + ' ').indexOf(' ' + l.cle + ' ') >= 0 || (' ' + l.cle + ' ').indexOf(' ' + nom + ' ') >= 0); })[0];
+      return { loc: proche || cand[0], mode:'npa' };
+    }
+    var homonymes = localites.filter(function(l){ return l.cle === nom && (ref.communes[l.ofs] || [])[1] === canton; });
+    return homonymes.length ? { loc: homonymes[0], mode:'nom' } : null;
+  }
+
+  // ---------- collectes : relevés gardés par la veille, complétés par le calendrier du jour ----------
+  function assembler(){
+    var vus = {}, mobiles = [], centres = {}, douteuses = [];
+    function ajouter(c, douteuse){
+      var k = c.url || [c.canton, c.date_iso, c.localite, c.lieu].join('|');
+      if(vus[k]) return; vus[k] = c;
+      (douteuse ? douteuses : mobiles).push(c);
+    }
+    function centre(c){
+      var k = [c.canton, c.localite, c.lieu].join('|');
+      if(!centres[k]) centres[k] = { canton:c.canton, localite:c.localite, lieu:c.lieu, url:c.url };
+    }
+    if(hist){
+      (hist.collectes || []).forEach(function(c){ ajouter(c, false); });
+      (hist.ecartees || []).forEach(function(c){ ajouter(c, true); });
+      (hist.centres || []).forEach(centre);
+    }
+    if(direct && direct.collectes){
+      var repere = new Date(String(direct.maj || aujourdhui()).slice(0,10) + 'T12:00:00').getTime();
+      var loin = function(c){ var d = new Date(c.date_iso + 'T12:00:00').getTime(); return isNaN(d) || (d - repere) / 864e5 > ECART_MAX; };
+      var cantons = direct.collectes.cantons || {};
+      Object.keys(cantons).forEach(function(code){
+        if(CANTONS.indexOf(code) < 0) return;
+        (cantons[code].items || []).forEach(function(it){
+          if(!it.date_iso || !it.localite) return;
+          var c = { canton:code, date_iso:it.date_iso, localite:it.localite, lieu:it.lieu || '', horaire:it.horaire || '', url:it.url || '', source:'Transfusion CRS Suisse' };
+          if(it.mobile) ajouter(c, loin(c)); else centre(c);
+        });
+      });
+      (direct.collectes.geneve || []).forEach(function(it){
+        if(!it.date_iso) return;
+        var c = { canton:'GE', date_iso:it.date_iso, localite:((it.npa || '') + ' ' + (it.localite || '')).trim(), lieu:it.titre || '', adresse:it.adresse || '', horaire:[it.debut, it.fin].filter(Boolean).join(' – '), url:it.url || '', source:'HUG' };
+        ajouter(c, loin(c));
+      });
+    }
+    // Genève : une collecte publiée par les HUG et par Transfusion CRS Suisse (même jour, même code postal) compte une fois
+    var crs = {};
+    mobiles.forEach(function(c){ if(c.canton === 'GE' && c.source !== 'HUG') crs[c.date_iso + '|' + npa(c)] = c; });
+    mobiles = mobiles.filter(function(c){
+      if(c.source !== 'HUG') return true;
+      var j = crs[c.date_iso + '|' + npa(c)]; if(!j) return true;
+      if(!j.url_hug) j.url_hug = c.url; if(!j.adresse && c.adresse) j.adresse = c.adresse;
+      return false;
+    });
+
+    ordre.forEach(function(c){ c.collectes = []; c.centres = []; });
+    var parLoc = {}; orphelines = []; ecartees = douteuses;
+    function poser(c, fixe){
+      var r = rattacher(c.canton, c.localite);
+      if(!r || !communes[r.loc.ofs]){ orphelines.push(c); c.ofs = null; return; }
+      c.ofs = r.loc.ofs; c.mode = r.mode;
+      var k = r.loc.npa + r.loc.zz, l = parLoc[k] = parLoc[k] || { loc:r.loc, commune:communes[r.loc.ofs], collectes:[], centres:[] };
+      (fixe ? l.centres : l.collectes).push(c);
+      (fixe ? communes[c.ofs].centres : communes[c.ofs].collectes).push(c);
+    }
+    mobiles.sort(function(a, b){ return a.date_iso < b.date_iso ? -1 : a.date_iso > b.date_iso ? 1 : 0; });
+    mobiles.forEach(function(c){ poser(c, false); });
+    Object.keys(centres).forEach(function(k){ poser(centres[k], true); });
+    collectes = mobiles;
+    lieux = Object.keys(parLoc).map(function(k){ return parLoc[k]; });
+    ordre.forEach(function(c){
+      c.texte = plat(c.nom + ' ' + c.localites.map(function(l){ return l.npa + ' ' + l.nom; }).join(' ') + ' ' + c.collectes.concat(c.centres).map(function(x){ return x.localite + ' ' + x.lieu; }).join(' '));
+      var auj = aujourdhui(), suivantes = c.collectes.filter(function(x){ return x.date_iso >= auj; });
+      c.n = c.collectes.length;
+      c.prochaine = suivantes.length ? suivantes[0].date_iso : '';
+      c.derniere = c.n ? c.collectes[c.n - 1].date_iso : '';
+      c.taux = (c.n && c.pop > 0) ? c.n / c.pop * 10000 : null;
+    });
+  }
+
+  // ---------- affichage ----------
+  function base(){
+    var q = plat($('recherche').value.trim()), k = $('canton').value;
+    return ordre.filter(function(c){ return (!k || c.canton === k) && (!q || c.texte.indexOf(q) >= 0); });
+  }
+  function classe(c){ return c.centres.length ? 'centre' : c.n ? 'avec' : 'sans'; }
+  function trier(rows){
+    var t = $('tri').value, nom = function(a, b){ return a.nom.localeCompare(b.nom, 'fr'); };
+    var rang = { sans:0, avec:1, centre:2 };
+    return rows.slice().sort(function(a, b){
+      if(t === 'nom') return nom(a, b);
+      if(t === 'date') return (a.prochaine ? 0 : 1) - (b.prochaine ? 0 : 1) || (a.prochaine < b.prochaine ? -1 : a.prochaine > b.prochaine ? 1 : 0) || nom(a, b);
+      if(t === 'plus') return (b.n - a.n) || ((b.taux || 0) - (a.taux || 0)) || (b.centres.length - a.centres.length) || nom(a, b);
+      // « moins de collectes d'abord » : communes sans collecte annoncée (les plus peuplées en tête), puis collectes par habitant croissantes, puis centres fixes
+      var ra = rang[classe(a)], rb = rang[classe(b)];
+      if(ra !== rb) return ra - rb;
+      if(ra === 0) return (b.pop - a.pop) || nom(a, b);
+      return ((a.taux == null ? 1e9 : a.taux) - (b.taux == null ? 1e9 : b.taux)) || nom(a, b);
+    });
+  }
+  function nCollectes(n){ return n === 1 ? '1 collecte annoncée' : n + ' collectes annoncées'; }
+  // nombre dans son propre élément (jamais traduit), mot à côté (traduit tel quel)
+  function compter(n, un, plusieurs){ return '<span data-no-i18n>' + nombre(n) + '</span> ' + (n === 1 ? un : plusieurs); }
+  function liens(c, ou){
+    var cible = '<span class="sr-only" data-no-i18n>, ' + esc(ou) + '</span>';
+    return (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">Page officielle' + cible + '</a>' : '')
+      + (c.url_hug ? ' · <a href="' + esc(c.url_hug) + '" target="_blank" rel="noopener">Page des HUG' + cible + '</a>' : '');
+  }
+  function ligneCollecte(c){
+    return '<li><span class="quand" data-no-i18n>' + esc(jour(c.date_iso, true)) + '</span>'
+      + (c.horaire ? ' · <span data-no-i18n>' + esc(c.horaire) + '</span>' : '')
+      + '<br><span data-no-i18n>' + esc([c.lieu, c.adresse, c.localite].filter(Boolean).join(', ')) + '</span><br>' + liens(c, c.localite + ', ' + jour(c.date_iso)) + '</li>';
+  }
+  // dates à venir détaillées ; dates passées (gardées par les relevés) résumées en une ligne
+  function lignesCollectes(liste, auj){
+    var passees = liste.filter(function(c){ return c.date_iso < auj; }).length;
+    return liste.filter(function(c){ return c.date_iso >= auj; }).map(ligneCollecte).join('')
+      + (passees ? '<li class="passee">' + compter(passees, 'collecte passée', 'collectes passées') + '</li>' : '');
+  }
+  function ligneCentre(c){
+    return '<li><span class="quand">Centre de don fixe</span><br><span data-no-i18n>' + esc([c.lieu, c.localite].filter(Boolean).join(', ')) + '</span><br>' + liens(c, c.lieu) + '</li>';
+  }
+
+  function dessinerCarte(rows){
+    if(!window.L || !ref) { $('carte').hidden = true; $('legende').hidden = true; $('titreCarte').hidden = true; document.querySelector('.saut').hidden = true; return; }
+    if(!carte){
+      carte = L.map('carte', { scrollWheelZoom:false, zoomControl:false }).setView([46.6, 6.9], 8);
+      L.control.zoom({ zoomInTitle:'Agrandir la carte', zoomOutTitle:'Réduire la carte' }).addTo(carte);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:15 }).addTo(carte);
+      couche = L.layerGroup().addTo(carte);
+      if(carte.attributionControl) carte.attributionControl.getContainer().setAttribute('data-no-i18n', '');
+      carte.on('popupopen', function(e){ var x = e.popup.getElement() && e.popup.getElement().querySelector('.leaflet-popup-close-button'); if(x) x.setAttribute('aria-label', 'Fermer'); });
+      cadrer();
+    }
+    couche.clearLayers();
+    var gardees = {}, auj = aujourdhui(); rows.forEach(function(c){ gardees[c.ofs] = 1; });
+    lieux.forEach(function(l){
+      if(!gardees[l.commune.ofs]) return;
+      var n = l.collectes.length, fixe = l.centres.length > 0, cote = fixe && !n ? 26 : 24 + 4 * Math.min(Math.max(n, 1) - 1, 4);
+      var nom = l.loc.nom, titre = fixe ? (n ? nom + ', centre de don fixe, ' + nCollectes(n) : nom + ', centre de don fixe') : nom + ', ' + nCollectes(n);
+      var interieur = n ? n : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="#0a0a12"/></svg>';
+      var m = L.marker([l.loc.lat, l.loc.lon], { icon:L.divIcon({ className:'', html:'<div class="pt' + (fixe ? ' fixe' : '') + '" style="width:' + cote + 'px;height:' + cote + 'px">' + interieur + '</div>', iconSize:[cote, cote], iconAnchor:[cote/2, cote/2], popupAnchor:[0, -cote/2] }), title:titre, keyboard:true, riseOnHover:true });
+      m.bindPopup('<strong data-no-i18n>' + esc(l.loc.npa + ' ' + nom) + '</strong><br>Commune <span data-no-i18n>' + esc(l.commune.nom + ' (' + l.commune.canton + ')') + '</span><ul>'
+        + l.centres.map(ligneCentre).join('') + lignesCollectes(l.collectes, auj) + '</ul>', { maxWidth:270 });
+      m.on('add', function(){ var el = m.getElement(); if(el) el.setAttribute('aria-label', titre); });
+      m.addTo(couche);
+    });
+  }
+  function cadrer(){
+    if(!carte) return;
+    var k = $('canton').value, b = k ? cadres[k] : null;
+    if(!b){ b = [[90,180],[-90,-180]]; CANTONS.forEach(function(c){ var x = cadres[c]; if(!x) return; b[0][0] = Math.min(b[0][0], x[0][0]); b[0][1] = Math.min(b[0][1], x[0][1]); b[1][0] = Math.max(b[1][0], x[1][0]); b[1][1] = Math.max(b[1][1], x[1][1]); }); }
+    carte.invalidateSize();
+    carte.fitBounds(b, { animate:false, padding:[10,10] });
+  }
+
+  function dessiner(){
+    if(!ref || !pop) return;
+    var rows0 = base(), auj = aujourdhui(), k = $('canton').value, q = $('recherche').value.trim();
+    var comptes = { '':rows0.length, avec:0, centre:0, sans:0 };
+    rows0.forEach(function(c){ comptes[classe(c)]++; if(c.n && c.centres.length) comptes.avec++; });
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){
+      var e = b.dataset.e || '';
+      b.setAttribute('aria-pressed', e === etat ? 'true' : 'false');
+      b.querySelector('small').textContent = comptes[e];
+      b.style.opacity = comptes[e] ? '' : '.45';
+    });
+    var rows = trier(rows0.filter(function(c){ return !etat || (etat === 'avec' ? c.n > 0 : classe(c) === etat); }));
+
+    // période et décompte de la sélection
+    var dans = {}; rows0.forEach(function(c){ dans[c.ofs] = 1; });
+    var sel = collectes.filter(function(c){ return c.ofs ? dans[c.ofs] : (!q && (!k || c.canton === k)); });
+    var servies = rows0.filter(function(c){ return c.n > 0; }).length;
+    var attente = !collectes.length && !hist && !direct;
+    if(attente){
+      $('periode').textContent = '';
+    } else if(!sel.length){
+      $('periode').innerHTML = '<strong>Aucune collecte annoncée</strong> · <span>' + compter(rows0.length, 'commune', 'communes') + '</span>';
+    } else {
+      $('periode').innerHTML = '<strong>' + compter(sel.length, 'collecte annoncée', 'collectes annoncées') + '</strong> · <span>dans ' + servies + (servies > 1 ? ' communes' : ' commune') + ' sur ' + nombre(rows0.length) + '</span> · <span>période du ' + esc(jour(sel[0].date_iso)) + ' au ' + esc(jour(sel[sel.length - 1].date_iso)) + '</span>';
+    }
+    var jeune = hist && (new Date(auj + 'T12:00:00') - new Date(hist.depuis + 'T12:00:00')) / 864e5 < 365;
+    $('etatDonnees').innerHTML = attente ? '' : ((directEchec && hist) ? '<span>Calendrier du jour indisponible. Dernier relevé affiché.</span> ' : '')
+      + (hist ? '<span>Relevé chaque semaine depuis le</span> <span data-no-i18n>' + esc(jour(hist.depuis)) + '</span>.' + (jeune ? ' <span>Moins d’un an de relevés. La liste reste incomplète.</span>' : '') : '');
+
+    $('compte').innerHTML = attente ? (directEchec ? 'Le calendrier n’a pas pu se charger. Rechargez la page.' : 'Chargement…')
+      : rows.length ? compter(rows.length, 'commune', 'communes') : 'Aucune commune pour cette recherche.';
+    $('liste').innerHTML = attente ? '' : rows.slice(0, limite).map(function(c){
+      var cl = classe(c), html = '<li class="fiche"><div class="fiche-tete"><h3 data-no-i18n>' + esc(c.nom) + '</h3><span class="portee" data-no-i18n>' + esc(c.canton) + '</span></div><div class="fiche-tete">';
+      if(c.n) html += '<span class="etat avec">' + compter(c.n, 'collecte', 'collectes') + '</span>';
+      if(c.centres.length) html += '<span class="etat centre">Centre de don fixe</span>';
+      if(cl === 'sans') html += '<span class="etat sans">Aucune collecte annoncée</span>';
+      html += '</div><p class="chiffres"><span><b data-no-i18n>' + nombre(c.pop) + '</b> habitants</span>';
+      if(c.taux != null) html += '<span><b data-no-i18n>' + nombre(c.taux, c.taux >= 100 ? 0 : 1) + '</b> pour 10 000 habitants</span>';
+      if(c.prochaine) html += '<span>Prochaine date <b data-no-i18n>' + esc(jour(c.prochaine)) + '</b></span>';
+      else if(c.derniere) html += '<span>Dernière date <b data-no-i18n>' + esc(jour(c.derniere)) + '</b></span>';
+      html += '</p>';
+      if(c.n || c.centres.length) html += '<ul class="dates">' + c.centres.map(ligneCentre).join('') + lignesCollectes(c.collectes, auj) + '</ul>';
+      return html + '</li>';
+    }).join('');
+    $('suite').hidden = attente || rows.length <= limite;
+    dessinerCarte(rows0);
+    methode();
+  }
+
+  function methode(){
+    var donnees = (direct && direct.maj) || (hist && (hist.donnees_du || hist.releve_le)) || '';
+    $('mDonnees').textContent = jour(donnees);
+    $('mDepuisBloc').hidden = !hist; if(hist) $('mDepuis').textContent = jour(hist.depuis);
+    $('mLoc').textContent = jour(ref.etat);
+    $('mPop').textContent = jour(pop.jour_de_reference);
+    $('mEcartees').hidden = !ecartees.length;
+    $('mEcarteesListe').innerHTML = ecartees.map(function(c){ return '<span data-no-i18n>' + esc(c.localite + ', ' + jour(c.date_iso)) + '</span> (' + liens(c, c.localite) + ')'; }).join(' · ');
+    $('mOrphelines').hidden = !orphelines.length;
+    $('mOrphelinesListe').innerHTML = orphelines.map(function(c){ return '<span data-no-i18n>' + esc(c.localite + (c.date_iso ? ', ' + jour(c.date_iso) : '')) + '</span> (' + liens(c, c.localite) + ')'; }).join(' · ');
+  }
+
+  function rafraichir(){ assembler(); dessiner(); }
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; etat = b.dataset.e || ''; limite = PAS; dessiner(); });
+  $('recherche').addEventListener('input', function(){ limite = PAS; dessiner(); });
+  $('canton').addEventListener('change', function(){ limite = PAS; dessiner(); cadrer(); });
+  $('tri').addEventListener('change', function(){ limite = PAS; dessiner(); });
+  $('suite').addEventListener('click', function(){
+    var avant = $('liste').children.length; limite += PAS; dessiner();
+    var suivant = $('liste').children[avant]; if(suivant){ suivant.setAttribute('tabindex', '-1'); suivant.focus(); }
+  });
+  window.addEventListener('bmb-lang', dessiner);
+
+  function json(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error(url); return r.json(); }); }
+  Promise.all([json('localites.json?v=20261201'), json('population.json?v=20261201'), json('historique.json?t=' + aujourdhui()).catch(function(){ return null; })]).then(function(d){
+    ref = d[0]; pop = d[1]; hist = d[2] && d[2].collectes ? d[2] : null;
+    preparer(); rafraichir();
+    return json('../api/donnees.php').then(function(x){ direct = x; }).catch(function(){ directEchec = true; }).then(rafraichir);
+  }).catch(function(){ $('compte').textContent = 'Les données n’ont pas pu se charger. Rechargez la page.'; });
+
+  // diagnostic pour la veille : window.bmbCollectes.diagnostic()
+  window.bmbCollectes = { diagnostic:function(){
+    var parCanton = {};
+    CANTONS.forEach(function(k){ parCanton[k] = { collectes:0, localites:{}, communes:{}, centres:0, sansCommune:0, parNom:[] }; });
+    collectes.forEach(function(c){ var p = parCanton[c.canton]; if(!p) return; p.collectes++; if(c.ofs){ p.communes[c.ofs] = 1; } else p.sansCommune++; if(c.mode === 'nom') p.parNom.push(c.localite); });
+    lieux.forEach(function(l){ var p = parCanton[l.commune.canton]; if(!p) return; if(l.collectes.length) p.localites[l.loc.npa + l.loc.zz] = 1; p.centres += l.centres.length; l.centres.forEach(function(c){ if(c.mode === 'nom') p.parNom.push(c.localite); }); });
+    Object.keys(parCanton).forEach(function(k){ var p = parCanton[k]; p.localites = Object.keys(p.localites).length; p.communes = Object.keys(p.communes).length; });
+    return { parCanton:parCanton, sansCommune:orphelines.map(function(c){ return c.localite; }), ecartees:ecartees.map(function(c){ return c.localite + ' ' + c.date_iso; }),
+      horsCanton:collectes.filter(function(c){ return c.ofs && communes[c.ofs].canton !== c.canton; }).map(function(c){ return c.localite + ' (' + c.canton + ' > ' + communes[c.ofs].canton + ')'; }) };
+  } };
+})();
+</script>
+<script src="../a11y.js" defer></script>
+</body>
+</html>
