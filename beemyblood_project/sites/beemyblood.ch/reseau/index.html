@@ -116,12 +116,17 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 
   function dessiner(){
     var q = plat($('recherche').value.trim()), c = $('canton').value;
-    var rows = acteurs.filter(function(a){
-      if(categorie && a.categorie !== categorie) return false;
+    var base = acteurs.filter(function(a){
       if(c && a.portee.indexOf(c) < 0) return false;
       return !q || plat(a.nom + ' ' + a.role + ' ' + (roles[a.nom] || '') + ' ' + a.categorie).indexOf(q) >= 0;
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.m || '') === categorie ? 'true' : 'false'); });
+    var rows = base.filter(function(a){ return !categorie || a.categorie === categorie; });
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){
+      var m = b.dataset.m || '', n = m ? base.filter(function(a){ return a.categorie === m; }).length : base.length;
+      b.setAttribute('aria-pressed', m === categorie ? 'true' : 'false');
+      var petit = b.querySelector('small'); if(petit) petit.textContent = n;
+      b.style.opacity = n ? '' : '.45';
+    });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' organisations' : ' organisation') : 'Aucune organisation pour cette recherche.';
     $('liste').innerHTML = rows.map(function(a){
       return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(a.categorie) + '</span>'

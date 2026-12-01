@@ -132,13 +132,19 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   function dessiner(){
     var q = plat($('recherche').value.trim()), v = $('verdict').value;
     function tr(p){ var t = trad[p.titre]; return t ? { titre:t.titre || p.titre, en_clair:t.en_clair || p.en_clair, pourquoi:t.pourquoi || p.pourquoi, en_pratique:(t.en_pratique && t.en_pratique.length) ? t.en_pratique : p.en_pratique, resume:t.resume || p.resume, limites:t.limites || p.limites } : p; }
-    var rows = pratiques.filter(function(p){
-      if(maillon && p.maillon !== maillon) return false;
+    var base = pratiques.filter(function(p){
       if(v && p.verdict !== v) return false;
       var t = tr(p);
       return !q || plat([t.titre, t.en_clair, t.pourquoi, (t.en_pratique || []).join(' '), t.resume, t.limites, p.titre, p.en_clair, p.resume, (p.mots_cles || []).join(' '), p.maillon, p.references.map(function(r){ return r.citation; }).join(' ')].join(' ')).indexOf(q) >= 0;
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.m || '') === maillon ? 'true' : 'false'); });
+    var rows = base.filter(function(p){ return !maillon || p.maillon === maillon; });
+    if(q){ var poids = function(p){ var t = tr(p); return plat(t.titre + ' ' + p.titre).indexOf(q) >= 0 ? 0 : plat((p.mots_cles || []).join(' ')).indexOf(q) >= 0 ? 1 : plat(t.en_clair + ' ' + p.en_clair).indexOf(q) >= 0 ? 2 : 3; }; rows = rows.map(function(p, i){ return [poids(p), i, p]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; }).map(function(x){ return x[2]; }); }
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){
+      var m = b.dataset.m || '', n = m ? base.filter(function(p){ return p.maillon === m; }).length : base.length;
+      b.setAttribute('aria-pressed', m === maillon ? 'true' : 'false');
+      var petit = b.querySelector('small'); if(petit) petit.textContent = n;
+      b.style.opacity = n ? '' : '.45';
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.theme'), function(b){ b.setAttribute('aria-pressed', plat(b.dataset.q) === q ? 'true' : 'false'); });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' fiches' : ' fiche') : 'Aucune fiche pour cette recherche.';
     $('liste').innerHTML = rows.slice(0, limite).map(function(p){
