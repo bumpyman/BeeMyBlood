@@ -24,9 +24,9 @@
 <meta name="description" content="BeeMyBlood relie les personnes qui donnent leur sang, celles qui en reçoivent et les professionnel·le·s : assistants IA, simulation des stocks, sangs rares, accès équitable. Code ouvert, hébergé en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--dark:#0a0a12;--dark-card:#12121e;--gold:#C8A960;--gold-light:#E8D5A3;--red:#E63946;--red-soft:#ff6b6b;--text:#f0ece2;--text-dim:#8b8b9e;--text-muted:#8686A1;--radius:16px}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6;overflow-x:hidden}
 a{color:var(--gold);text-decoration:none;transition:color .2s}a:hover{color:var(--gold-light)}
@@ -74,7 +74,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .cta-projet::after{content:'';position:absolute;top:0;right:0;width:200px;height:100%;background:linear-gradient(90deg,transparent,rgba(200,169,96,.04));pointer-events:none}
 .cta-projet:hover{border-color:rgba(200,169,96,.55);transform:translateY(-3px);box-shadow:0 12px 40px rgba(200,169,96,.12);color:var(--text)}
 .cta-btn{display:inline-block;margin-top:12px;padding:10px 24px;border-radius:10px;background:linear-gradient(135deg,rgba(200,169,96,.12),rgba(200,169,96,.06));border:1.5px solid rgba(200,169,96,.3);font-size:14px;font-weight:600;color:var(--gold);transition:all .2s}
-.cta-projet:hover .cta-btn{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#0a0a12;border-color:var(--gold)}
+.cta-projet:hover .cta-btn{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--on-gold);border-color:var(--gold)}
 .cta-content{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
 .cta-left{text-align:left}
 .cta-title{display:block;font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);font-weight:800;margin-bottom:6px;background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -107,7 +107,7 @@ footer{padding:16px 24px 24px;text-align:center;font-size:13px;color:var(--text-
 footer a{color:var(--gold)}
 
 @media(max-width:640px){
-  nav{padding:12px 16px}.nav-links a{display:none}
+  nav{padding:12px 16px}.nav-links a{display:none}.nav-brand{font-size:17px}
   .portals{grid-template-columns:1fr;max-width:320px}
   .mission-grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
@@ -124,7 +124,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css">
-<script src="i18n/i18n.js" data-version="20261202b"></script>
+<script src="i18n/i18n.js" data-version="20261202c"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -137,7 +137,10 @@ footer a{color:var(--gold)}
 
 <nav>
   <div class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></div>
-  <a class="nav-don" href="projet/#don">💛 Soutenir le projet</a>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="recits/">Récits</a><a href="reseau/">Réseau</a><a href="referentiel/">Référentiel</a><a href="projet/">Le projet</a><a class="nav-don" href="projet/#don">💛 Soutenir le projet</a></div>
+  </details>
 </nav>
 
 <main id="contenu">

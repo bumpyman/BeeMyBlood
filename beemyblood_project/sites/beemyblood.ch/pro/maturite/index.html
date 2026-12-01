@@ -7,9 +7,10 @@
 <meta name="description" content="Auto-évaluation gratuite de la maturité numérique d’un service de transfusion, d’une banque de sang hospitalière ou d’un centre de collecte, sur une échelle de 0 à 7 et huit dimensions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--slate-900:#0a0a12;--slate-800:#12121e;--slate-700:#26263a;--slate-600:#3a3a52;--slate-500:#8686A1;--slate-400:#8b8b9e;--amber-400:#E8D5A3;--amber-500:#C8A960;--green-400:#60a5fa;--blue-400:#60a5fa;--red-400:#ff6b6b;--purple-400:#c084fc;--ink:#f0ece2}
+:root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:#26263a;--slate-600:#3a3a52;--slate-500:var(--muted);--slate-400:var(--text-dim);--amber-400:var(--gold-light);--amber-500:var(--gold);--green-400:var(--ok);--blue-400:var(--ok);--red-400:var(--crit);--purple-400:#c084fc;--ink:var(--text)}
 html{scroll-behavior:smooth}
 body{background:var(--slate-900);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
 a{color:var(--amber-400)}
@@ -37,7 +38,7 @@ select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;backgr
 .crit{list-style:none;margin-top:12px;display:none;gap:6px;flex-direction:column}
 .dim.open .crit{display:flex}
 .crit li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
-.crit li.ok{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.25)}
+.crit li.ok{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25)}
 .crit li.skip{opacity:.55}
 .zero-ligne{margin-top:6px;font-size:13.5px;color:var(--amber-400)}.zero-ligne b{font-weight:700}
 .crit li.zero{background:none;border-style:dashed}.crit li.zero .n{color:var(--slate-400)}.crit li.zero.ici{background:rgba(200,169,96,.08);border-color:rgba(200,169,96,.45);border-style:solid}.crit li.zero.ici .n{color:var(--amber-400)}.crit li.zero .txt{font-size:15px}.crit li.zero .txt small{display:block;color:var(--slate-400);font-size:13px;margin-top:2px}

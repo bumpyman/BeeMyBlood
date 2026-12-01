@@ -7,11 +7,12 @@
 <title>BeeMyBlood™ — Flux CTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--slate-900:#0a0a12;--slate-800:#12121e;--slate-700:#26263a;--slate-500:#8686A1;--slate-400:#8b8b9e;--amber-400:#E8D5A3;--amber-500:#C8A960;--green-400:#60a5fa;--blue-400:#60a5fa;--red-400:#ff6b6b;--purple-400:#c084fc}
+:root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:#26263a;--slate-500:var(--muted);--slate-400:#8b8b9e;--amber-400:var(--gold-light);--amber-500:var(--gold);--green-400:var(--ok);--blue-400:var(--ok);--red-400:var(--crit);--purple-400:#c084fc}
 html,body{height:100%}
-body{background:var(--slate-900);color:#f0ece2;font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+body{background:var(--slate-900);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 30px;border-bottom:1px solid rgba(200,169,96,.15)}
 .brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:800}.brand span{color:var(--amber-500)}
 .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--slate-400)}
@@ -26,7 +27,7 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:16px;padding:1
 .g b{display:block;font-family:'Playfair Display',serif;font-size:26px;font-weight:800}
 .g .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin:8px 0 6px;overflow:hidden}.g .bar i{display:block;height:100%;width:0;border-radius:4px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .g small{font-size:12px;color:var(--slate-400)}
-.g.green{border-color:rgba(74,222,128,.35)}.g.yellow{border-color:rgba(234,179,8,.45)}.g.red{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.08)}
+.g.green{border-color:rgba(96,165,250,.35)}.g.yellow{border-color:rgba(234,179,8,.45)}.g.red{border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.08)}
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .big div{border-radius:12px;padding:12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)}
 .big b{display:block;font-family:'Playfair Display',serif;font-size:38px;font-weight:800;line-height:1.05}.big span{font-size:12px;color:var(--slate-400)}
@@ -39,7 +40,7 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:16px;padding:1
 .it small{display:block;color:var(--slate-400);font-size:12px;margin-top:2px}
 .it b{color:var(--amber-400);font-weight:700}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-:root{--font-body:'DM Sans',system-ui,sans-serif;--font-display:'Playfair Display',serif;--font-mono:ui-monospace,Menlo,Consolas,monospace;--gold:#C8A960;--green:#2ECC71;--red:#E63946;--red-soft:#ff6b6b;--blue:#4FC3F7;--text-muted:#8b8b9e;--text-dim:#b9b4a8}
+:root{--font-body:'DM Sans',system-ui,sans-serif;--font-display:'Playfair Display',serif;--font-mono:ui-monospace,Menlo,Consolas,monospace;--green:#2ECC71;--blue:#4FC3F7;--text-muted:#8b8b9e;--text-dim:#b9b4a8}
 .vues{display:flex;gap:6px;margin-left:18px}.vues button{padding:6px 12px;border-radius:99px;border:1px solid var(--slate-700);background:var(--slate-800);color:#f0ece2;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.vues button.on{background:var(--amber-500);color:#0a0a12;border-color:var(--amber-500)}
 #vue-carte{display:none;flex:1;padding:18px 30px}#vue-carte.on{display:flex;flex-direction:column}main.off{display:none}
 .carte-wrap{position:relative;flex:1;min-height:420px;background:linear-gradient(180deg,#0a0e14,#111820);border-radius:18px;overflow:hidden;border:1px solid var(--slate-700)}
@@ -326,7 +327,7 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
     document.getElementById('lieu').textContent = (r.site? r.site+' · ' : '')+(r.name||selectedRegion);
     if(e && e.groupes){
       document.getElementById('stockSrc').textContent = 'baromètre officiel, '+h(e.label)+(e.date?' · '+e.date:'');
-      document.getElementById('stocks').innerHTML = GROUPES.map(function(g){ var x = e.groupes.filter(function(y){ return y.groupe.replace('-','−')===g; })[0]; if(!x) return ''; var taux = x.taux!=null? x.taux : ({green:80,blue:100,yellow:55,red:30,grey:60}[x.couleur]||60); var col = {green:'#4ade80',blue:'#60a5fa',yellow:'#eab308',red:'#ff6b6b',grey:'#8b8b9e'}[x.couleur]||'#8b8b9e'; return '<div class="g '+(x.couleur||'grey')+'"><b>'+g+'</b><div class="bar"><i data-w="'+Math.min(100,taux)+'" style="background:'+col+'"></i></div><small>'+(x.libelle||LIB[x.couleur]||'')+'</small></div>'; }).join('');
+      document.getElementById('stocks').innerHTML = GROUPES.map(function(g){ var x = e.groupes.filter(function(y){ return y.groupe.replace('-','−')===g; })[0]; if(!x) return ''; var taux = x.taux!=null? x.taux : ({green:80,blue:100,yellow:55,red:30,grey:60}[x.couleur]||60); var col = {green:'#60a5fa',blue:'#60a5fa',yellow:'#eab308',red:'#ff6b6b',grey:'#8b8b9e'}[x.couleur]||'#8b8b9e'; return '<div class="g '+(x.couleur||'grey')+'"><b>'+g+'</b><div class="bar"><i data-w="'+Math.min(100,taux)+'" style="background:'+col+'"></i></div><small>'+(x.libelle||LIB[x.couleur]||'')+'</small></div>'; }).join('');
       setTimeout(function(){ document.querySelectorAll('#stocks .bar i').forEach(function(i){ i.style.width = i.dataset.w+'%'; }); }, 50);
       tension = e.groupes.filter(function(x){ return x.couleur==='red'||x.couleur==='yellow'; }).map(function(x){ return x.groupe; }); document.getElementById('fx-stock').textContent = tension.length ? tension.join(' ') : 'aucun';
     } else { document.getElementById('stocks').innerHTML = '<div class="vide">Baromètre indisponible pour le moment.</div>'; }
