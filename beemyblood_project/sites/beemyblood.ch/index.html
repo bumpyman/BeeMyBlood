@@ -66,7 +66,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid rgba(200,169,96,.12);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
 .portal:hover{border-color:rgba(200,169,96,.4);background:rgba(200,169,96,.03);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
 .portal-icon{font-size:40px;margin-bottom:14px}
-.portal h3{font-size:18px;font-weight:700}
+.portal h2{font-size:18px;font-weight:700}
 .portal.coming{opacity:.55;pointer-events:none;position:relative}
 .portal.coming .coming-badge{display:block;margin-top:10px;font-size:13px;padding:4px 12px;border-radius:8px;background:rgba(200,169,96,.08);border:1px solid rgba(200,169,96,.15);color:var(--text-muted);font-weight:500}
 
@@ -114,7 +114,7 @@ footer a{color:var(--gold)}
   .portals{grid-template-columns:1fr;max-width:420px;gap:10px}
   .portal{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px}
   .portal-icon{font-size:30px;margin:0;line-height:1}
-  .portal h3{font-size:17px}
+  .portal h2{font-size:17px}
   .portal p{margin-top:2px}
   .hero{padding:96px 18px 36px}
   .hero-promise{margin:-6px auto 24px}
@@ -140,6 +140,7 @@ footer a{color:var(--gold)}
   <a class="nav-don" href="projet/#don">💛 Soutenir le projet</a>
 </nav>
 
+<main id="contenu">
 <section class="hero">
   <h1>🐝 Bee<span class="gold">My</span>Blood<sup style="font-size:.3em;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)">™</sup></h1>
   <p class="hero-sub">La médecine transfusionnelle, augmentée.</p>
@@ -148,17 +149,17 @@ footer a{color:var(--gold)}
   <div class="portals">
     <a href="donor/" class="portal">
       <div class="portal-icon">🩸</div>
-      <h3>Je donne</h3>
+      <h2>Je donne</h2>
       <p>Espace donneur·se</p>
     </a>
     <a href="receiver/" class="portal">
       <div class="portal-icon">💛</div>
-      <h3>Je reçois</h3>
+      <h2>Je reçois</h2>
       <p>Espace receveur·se</p>
     </a>
     <a href="pro/" class="portal">
       <div class="portal-icon">🏥</div>
-      <h3>Je soigne</h3>
+      <h2>Je soigne</h2>
       <p>Espace professionnel</p>
     </a>
   </div>
@@ -224,6 +225,7 @@ footer a{color:var(--gold)}
     </div>
   </a>
 </section>
+</main>
 
 <footer>
   © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.convivens.ch" target="_blank" rel="noopener">Convivens Lab</a>, <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>

@@ -28,9 +28,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 select option{background:#1e1e2e}
 textarea{min-height:90px;resize:vertical}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.role{padding:12px 8px;border-radius:12px;border:1px solid rgba(200,169,96,.25);background:var(--dark);text-align:center;cursor:pointer;font-size:13.5px}
-.role input{display:none}.role .ic{font-size:22px;display:block;margin-bottom:2px}
+.role{position:relative;padding:12px 8px;border-radius:12px;border:1px solid #6B6B89;background:var(--dark);text-align:center;cursor:pointer;font-size:13.5px}
+.role input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.role .ic{font-size:22px;display:block;margin-bottom:2px}
 .role.on{border-color:var(--gold);background:rgba(200,169,96,.1)}
+.role.on::after{content:'✓';position:absolute;top:4px;right:8px;font-weight:700;color:var(--gold-light)}
+.role:focus-within{outline:3px solid #E8D5A3;outline-offset:2px}
 .btn{width:100%;margin-top:18px;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),#B89730);color:#0a0a12;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:wait}
 .err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
@@ -60,16 +62,16 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
       <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="prenom.nom@exemple.ch">
       <label for="org">Organisation (facultatif)</label>
       <input id="org" autocomplete="organization" placeholder="Ex. CTS HUG, association, entreprise, particulier">
-      <label>Espaces souhaités (un ou plusieurs)</label>
-      <div class="roles" id="roles">
-        <label class="role"><input type="checkbox" name="role" value="donneur"><span class="ic">🩸</span>Donneur·se</label>
-        <label class="role"><input type="checkbox" name="role" value="receveur"><span class="ic">💛</span>Receveur·se</label>
-        <label class="role"><input type="checkbox" name="role" value="pro"><span class="ic">🏥</span>Professionnel·le</label>
+      <label id="rolesLbl">Espaces souhaités (un ou plusieurs)</label>
+      <div class="roles" id="roles" role="group" aria-labelledby="rolesLbl">
+        <label class="role"><input type="checkbox" name="role" value="donneur"><span class="ic" aria-hidden="true">🩸</span>Donneur·se</label>
+        <label class="role"><input type="checkbox" name="role" value="receveur"><span class="ic" aria-hidden="true">💛</span>Receveur·se</label>
+        <label class="role"><input type="checkbox" name="role" value="pro"><span class="ic" aria-hidden="true">🏥</span>Professionnel·le</label>
       </div>
       <label for="motif">Pourquoi souhaitez-vous tester BeeMyBlood ? (facultatif)</label>
       <textarea id="motif" placeholder="Votre lien avec le don ou la transfusion, ce que vous aimeriez évaluer…"></textarea>
       <button class="btn" id="btn" type="submit">Envoyer ma demande</button>
-      <div class="err" id="err"></div>
+      <div class="err" id="err" role="alert"></div>
     </form>
     <p class="small">Vos nom, courriel, organisation et rôle servent uniquement à gérer l’accès et à documenter le test. Hébergement en Suisse (site chez Infomaniak à Genève, comptes chez Supabase à Zurich), conservation trois ans au plus, suppression sur demande à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> (<a href="../projet/confidentialite/">détails</a>). Déjà invité·e ? <a href="../connexion/">Se connecter</a>.</p>
   </div>
@@ -94,10 +96,11 @@ document.getElementById('f').addEventListener('submit', function(e){
     .then(function(r){
       if(r.error) throw r.error;
       var deja = r.data && r.data.deja;
-      document.getElementById('box').innerHTML = '<h1>Merci, <span>'+nom.replace(/</g,'&lt;')+'</span></h1>'
+      document.getElementById('box').innerHTML = '<h1 id="merci" tabindex="-1">Merci, <span>'+nom.replace(/</g,'&lt;')+'</span></h1>'
         + '<div class="ok">'+(deja ? '<b>Une demande est déjà en cours</b> pour '+email+'. Inutile d’en refaire une : vous recevrez un courriel dès qu’elle sera approuvée.' : '<b>Votre demande est enregistrée.</b> Vous recevrez un courriel à <b>'+email+'</b> dès qu’elle sera approuvée, en général sous 48 h.')
         + '<br><br>Ensuite : <a href="../connexion/">connectez-vous</a> avec cette adresse, validez le code reçu par courriel et signez l’accord de confidentialité. C’est tout.</div>'
         + '<p class="small">Une question ? <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> · <a href="../">Retour à l’accueil</a></p>';
+      var merci = document.getElementById('merci'); if(merci) merci.focus();
     })
     .catch(function(ex){
       btn.disabled=false; btn.textContent='Envoyer ma demande';

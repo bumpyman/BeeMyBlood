@@ -39,7 +39,7 @@ header.tete p{font-size:18px;color:var(--dim);max-width:820px;margin-top:10px;te
 .puce small{font-weight:500}
 .puce.blue{border-color:#5aa9ff;color:#bcdcff}.puce.green{border-color:#52c27a;color:#b9ecc9}.puce.yellow{border-color:#f2c14e;color:#ffe3a1}.puce.red{border-color:#ff6b6b;color:#ffc2c2;background:rgba(230,57,70,.14)}.puce.grey{border-color:#666;color:#aaa}
 .baro-source{font-size:13px;color:var(--muted);width:100%}
-main{max-width:1120px;margin:0 auto;padding:0 24px 40px}
+.zone{max-width:1120px;margin:0 auto;padding:0 24px 40px}
 .scene{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:stretch}
 #carte{min-height:480px;border-radius:var(--radius);border:1px solid var(--line);background:#1a1a26;z-index:1}
 .recit{border-radius:var(--radius);border:1px solid var(--line);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
@@ -89,7 +89,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
 .epingle{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .epingle.active{background:var(--gold);width:28px;height:28px}
 [hidden]{display:none!important}
-@media(max-width:820px){.scene{grid-template-columns:1fr}#carte{min-height:300px}form{grid-template-columns:1fr}nav{padding:10px 16px}header.tete{padding:28px 18px 14px}main,.baro{padding-left:18px;padding-right:18px}}
+@media(max-width:820px){.scene{grid-template-columns:1fr}#carte{min-height:300px}form{grid-template-columns:1fr}nav{padding:10px 16px}header.tete{padding:28px 18px 14px}.zone,.baro{padding-left:18px;padding-right:18px}}
 </style>
 <link rel="stylesheet" href="../a11y.css">
 <script src="../i18n/i18n.js" data-version="20261202b"></script>
@@ -107,6 +107,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
   <a class="btn" href="#proposer">Proposer un récit</a>
 </nav>
 
+<main id="contenu">
 <header class="tete">
   <h1>Récits</h1>
   <p>Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
@@ -120,7 +121,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
   </div>
 </div>
 
-<main>
+<div class="zone">
   <div class="bandeau-ex" id="bandeauEx" hidden>
     <span><strong>Exemples fictifs.</strong> Ces six récits illustrent la page.</span>
     <button class="btn discret" type="button" id="quitterEx">Masquer les exemples</button>
@@ -151,7 +152,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
     <a class="btn plein" href="#proposer">Proposer un récit</a>
     <button class="btn discret" type="button" id="voirEx">Voir des exemples fictifs</button>
   </div>
-</main>
+</div>
 
 <section class="proposer" id="proposer">
   <h2>Proposer un récit</h2>
@@ -207,6 +208,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
     <div class="champ large"><button class="btn plein" type="submit" id="envoyer">Envoyer mon récit</button></div>
   </form>
 </section>
+</main>
 
 <footer>
   © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
@@ -283,7 +285,7 @@ footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted
     $('rang').textContent = (courant+1) + ' / ' + recits.length;
     Array.prototype.forEach.call(document.querySelectorAll('.vignette'), function(v, k){ if(k===courant) v.setAttribute('aria-current','true'); else v.removeAttribute('aria-current'); });
     marqueurs.forEach(function(m, k){ if(m && m.getElement()){ var e = m.getElement().querySelector('.epingle'); if(e) e.classList.toggle('active', k===courant); } });
-    if(typeof r.lat === 'number' && carte) carte.flyTo([r.lat, r.lng], 10, { duration:.8 });
+    if(typeof r.lat === 'number' && carte){ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) carte.setView([r.lat, r.lng], 10); else carte.flyTo([r.lat, r.lng], 10, { duration:.8 }); }
     if(defiler && window.innerWidth < 820) $('rTitre').scrollIntoView({ behavior:'smooth', block:'center' });
   }
 
