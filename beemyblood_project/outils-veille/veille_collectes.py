@@ -34,7 +34,8 @@ import sys
 import urllib.error
 import urllib.request
 
-SOURCE = 'https://www.beemyblood.ch/api/donnees.php'
+SOURCE = 'https://www.beemyblood.ch/api/collectes.php'      # calendrier complet, toutes les pages
+SECOURS = 'https://www.beemyblood.ch/api/donnees.php'     # premières dates seulement, si le premier ne répond pas
 UA = {'User-Agent': 'BeeMyBlood-veille/1.0 (+https://www.beemyblood.ch; contact@beemyblood.ch)'}
 ICI = os.path.dirname(os.path.abspath(__file__))
 DEPOT = os.path.join(ICI, '..', 'recherche', 'collectes')
@@ -105,8 +106,15 @@ def main():
     try:
         donnees = lire(origine)
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
-        print('Calendrier illisible (%s). Rien n\'est modifié.' % e)
-        return 2
+        if len(sys.argv) > 1:
+            print('Calendrier illisible (%s). Rien n\'est modifié.' % e)
+            return 2
+        try:
+            donnees = lire(SECOURS)
+            print('Calendrier complet injoignable (%s) : relevé partiel par %s.' % (e, SECOURS))
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e2:
+            print('Calendrier illisible (%s). Rien n\'est modifié.' % e2)
+            return 2
     vues, lues, erreurs = releve(donnees)
     if not vues:
         print('Aucune collecte dans le calendrier : la source a peut-être changé de structure. Rien n\'est modifié.')

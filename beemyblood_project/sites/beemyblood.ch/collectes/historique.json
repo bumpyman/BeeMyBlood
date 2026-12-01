@@ -1,9 +1,9 @@
 {
  "source": "Calendrier de Transfusion CRS Suisse (blutspende.ch) et du CTS des HUG (hug.ch), lu par api/donnees.php",
- "adresse": "https://www.beemyblood.ch/api/donnees.php",
+ "adresse": "https://www.beemyblood.ch/api/collectes.php",
  "depuis": "2026-12-01",
  "releve_le": "2026-12-01",
- "donnees_du": "2026-12-01T20:22:44+01:00",
+ "donnees_du": "2026-12-01T21:13:45+01:00",
  "nombre_de_releves": 1,
  "par_canton": {
   "GE": {
@@ -14,24 +14,24 @@
    "centres_fixes": 1
   },
   "VD": {
-   "collectes": 9,
-   "lieux": 8,
+   "collectes": 140,
+   "lieux": 46,
    "premiere_date": "2026-12-01",
-   "derniere_date": "2026-12-17",
+   "derniere_date": "2027-12-22",
    "centres_fixes": 1
   },
   "VS": {
-   "collectes": 9,
-   "lieux": 7,
+   "collectes": 106,
+   "lieux": 37,
    "premiere_date": "2026-12-02",
-   "derniere_date": "2027-01-05",
+   "derniere_date": "2027-12-28",
    "centres_fixes": 1
   },
   "FR": {
-   "collectes": 9,
-   "lieux": 9,
+   "collectes": 71,
+   "lieux": 32,
    "premiere_date": "2026-12-02",
-   "derniere_date": "2027-01-14",
+   "derniere_date": "2027-12-15",
    "centres_fixes": 1
   },
   "NE": {
@@ -42,18 +42,18 @@
    "centres_fixes": 0
   },
   "JU": {
-   "collectes": 9,
-   "lieux": 9,
+   "collectes": 28,
+   "lieux": 15,
    "premiere_date": "2026-12-07",
-   "derniere_date": "2027-02-24",
+   "derniere_date": "2027-12-15",
    "centres_fixes": 0
   },
   "BE": {
-   "collectes": 9,
-   "lieux": 9,
+   "collectes": 260,
+   "lieux": 114,
    "premiere_date": "2026-12-01",
-   "derniere_date": "2026-12-15",
-   "centres_fixes": 3
+   "derniere_date": "2027-12-30",
+   "centres_fixes": 5
   }
  },
  "collectes": [
@@ -305,6 +305,15 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "BE",
+   "date_iso": "2026-12-16",
+   "localite": "3510 Konolfingen",
+   "lieu": "Feuerwehrmagazin",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/am_rmnrnp7aam0b_azdbpq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "GE",
    "date_iso": "2026-12-16",
    "localite": "1228 PLAN-LES-OUATES",
@@ -334,6 +343,24 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "BE",
+   "date_iso": "2026-12-17",
+   "localite": "4942 Walterswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_6s8-ctlgmxx7tabmehhga",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2026-12-17",
+   "localite": "3655 Sigriswil",
+   "lieu": "Pfrundscheune",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ahqvnet8fpa9hq1jtdhawq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "VD",
    "date_iso": "2026-12-17",
    "localite": "1610 Oron-la-Ville",
@@ -352,12 +379,57 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2026-12-18",
+   "localite": "1863 Le Sépey",
+   "lieu": "Réfectoire",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/u0o9oapojkye7k53s4y1lg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2026-12-21",
+   "localite": "3800 Matten b. Interlaken",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/add8yw1khgbxs3jp3ousnq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2026-12-21",
+   "localite": "1003 Lausanne",
+   "lieu": "MAD Club",
+   "horaire": "15h30 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nhfsrzuep2sannrsy5y2aq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "VS",
    "date_iso": "2026-12-21",
    "localite": "1920 Martigny",
    "lieu": "Salle du Midi",
    "horaire": "16h00 – 20h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xjj53zdyaxkexex0mtzzhg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2026-12-22",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/3pfxtsmvnxkniupuz8-90g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2026-12-22",
+   "localite": "1005 Lausanne",
+   "lieu": "Hall des Auditoires César Roux CHUV",
+   "horaire": "12h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cxzqemtltpfq1cwdb-5y0a",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -370,6 +442,51 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2026-12-23",
+   "localite": "1820 Montreux",
+   "lieu": "Casino Barrière Salle Claude Nobs",
+   "horaire": "12h00 – 16h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/u8kiq_y3dyt3bpnl92wgua",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2026-12-28",
+   "localite": "3010 Bern",
+   "lieu": "Inselspital, Julie-von-Jenner-Haus, Etage A, Kursräume 1 & 3",
+   "horaire": "11h30 – 15h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cbrsdnbzaefmzmxeaca8xw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2026-12-28",
+   "localite": "1260 Nyon",
+   "lieu": "Salle Le Corjon",
+   "horaire": "15h00 – 18h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7aqw27zpqvyipetakh83vq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2026-12-29",
+   "localite": "3082 Schlosswil",
+   "lieu": "Gemeindehaus",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/try7t5zufbyc8tqllvtg6w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2026-12-29",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Hôpital d'Yverdon, Hall-principal",
+   "horaire": "13h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/x9txhgg7ic55t2yiicd9ug",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "VS",
    "date_iso": "2026-12-29",
    "localite": "1870 Monthey (Standort)",
@@ -379,12 +496,30 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "BE",
+   "date_iso": "2027-01-04",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/esjibe5wfygxthfpxzswza",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "VS",
    "date_iso": "2027-01-04",
    "localite": "1920 Martigny",
    "lieu": "Salle du Midi",
    "horaire": "14h30 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jnv8ruxogcoo5uwpe7g7iq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-05",
+   "localite": "1042 Bioley-Orjulaz",
+   "lieu": "Grande salle",
+   "horaire": "14h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/r923xxb9tm7boo65vxaxww",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -406,6 +541,87 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "BE",
+   "date_iso": "2027-01-07",
+   "localite": "3252 Worben",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ehk-0wba3to4zbmr1c_ija",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-07",
+   "localite": "1007 Lausanne",
+   "lieu": "Salle 17 Le Pavillon",
+   "horaire": "11h00 – 15h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/otxfqwt3rfodm_wfxwdbyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-07",
+   "localite": "1912 Leytron",
+   "lieu": "Halle polyvalente",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8cqdvhttkee1vl3-vp6dka",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-08",
+   "localite": "1884 Villars-sur-Ollon",
+   "lieu": "Grande salle de Villars",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/liyo8s1jp4ifxl5hukkftg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-11",
+   "localite": "3076 Worb",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9fcp3j32ws893lcfjry2w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-11",
+   "localite": "1860 Aigle",
+   "lieu": "Salle de l'Aiglon",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/d5o_evvkjlv-mdbnzx5hzq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-12",
+   "localite": "3145 Niederscherli",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7y9ypwypxogo1bj8eksmsw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-12",
+   "localite": "3086 Zimmerwald",
+   "lieu": "Schulhaus Wald, Aula",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/eka3vnityk1b_clk9a3ucq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-12",
+   "localite": "1373 Chavornay",
+   "lieu": "Foyer Salle polyvalente",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n5p_prkmsc_nv9zcn0ngiw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "FR",
    "date_iso": "2027-01-13",
    "localite": "1691 Villarimboud",
@@ -421,6 +637,24 @@
    "lieu": "Salle des Fêtes Alle",
    "horaire": "14h00 – 20h00",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/s1yuee008-c-cerf57hbwg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-13",
+   "localite": "1071 Chexbres",
+   "lieu": "Bâtiment du Coeur d'Or",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/05r7fkzn7g7lg49zagkcgg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-13",
+   "localite": "1934 Le Châble",
+   "lieu": "Salle St-Marc",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/3-3z4dp0znx3oresmoe4xa",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -442,12 +676,138 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-01-14",
+   "localite": "1660 Château-d'Oex",
+   "lieu": "Grande Salle",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xsuehsyaglhxady-gkgwa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-14",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/uwmuciqjjxwjc4fj8r90pg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-18",
+   "localite": "3132 Riggisberg",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qglwkbd0soc0b8463iwb5g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-01-18",
+   "localite": "1716 Plaffeien",
+   "lieu": "Plaffeien, Orientierungsschule",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fbnv6imh09lrtdd1ghctuw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "JU",
    "date_iso": "2027-01-18",
    "localite": "2340 Le Noirmont",
    "lieu": "Sous-l'Eglise",
    "horaire": "17h00 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rkz1invo-ofqqgkqbjmijw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-18",
+   "localite": "1110 Morges",
+   "lieu": "Hôpital de Morges",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cklmnlg_ijyzdqqkckegjg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-18",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qeruorrxmdiudtlb37jqnw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-19",
+   "localite": "4938 Rohrbach",
+   "lieu": "Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zle5cezlygavnzjso7i56g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-19",
+   "localite": "1196 Gland",
+   "lieu": "Salle polyvalente de Montoly",
+   "horaire": "14h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/c63r_rkscqesa9lgesstwg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-19",
+   "localite": "3975 Randogne",
+   "lieu": "Salle Polyvalente",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xmpzl2ousclnnjlchf69zw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-20",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bjeyntis78id2ncofohrtw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-20",
+   "localite": "3672 Oberdiessbach",
+   "lieu": "Sekundarschulhaus, Aula",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rlmgbjttmibrw72z9echza",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-20",
+   "localite": "1422 Grandson",
+   "lieu": "Salle des Quais",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n4-qwx1tl0pn1lhr_c3aca",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-01-20",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/93ghiylubxs6tcxv9jn3vw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-21",
+   "localite": "3714 Frutigen",
+   "lieu": "Dreifach-Sporthalle Widi, Foyer",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bqqlytn736gsdzjzlm-naq",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -460,12 +820,84 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "BE",
+   "date_iso": "2027-01-25",
+   "localite": "3427 Utzenstorf",
+   "lieu": "Mehrzweckgebäude, Turnhalle 1",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6ahsyxqgjt8szwgz5togvw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-01-25",
+   "localite": "1470 Estavayer-le-lac",
+   "lieu": "Estavayer-le-Lac, Salle La Prillaz",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yzup4ml-3y-oizjwv3tog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "JU",
    "date_iso": "2027-01-25",
    "localite": "2830 Courrendlin",
    "lieu": "Halle de gymnast.",
    "horaire": "16h00 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rijfqn4sh8nefdg3u3v6yq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-26",
+   "localite": "3250 Lyss",
+   "lieu": "Evang.-ref. Kirchgemeindehaus",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2qk9jcmdi9918jtccstwjq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-26",
+   "localite": "1347 Le Sentier",
+   "lieu": "Centre paroissial",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wwi4qu1jtesrj9l3njuifg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-01-27",
+   "localite": "2543 Lengnau",
+   "lieu": "Dorfschulhaus, Aula",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/z0tzqnvvqd427vnvcp0vmw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-01-27",
+   "localite": "1354 Montcherand",
+   "lieu": "Grande salle Montcherand",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/e3j-nzr91krlggfa7vduca",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-01",
+   "localite": "3365 Grasswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ppgvr5tnyees_6gz7ntuig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-01",
+   "localite": "1746 Prez-vers-Noréaz",
+   "lieu": "Prez-vers-Noréaz, Grande salle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/l9rl9rgiov8uevc05ervhw",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -478,12 +910,300 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-02-01",
+   "localite": "1807 Blonay",
+   "lieu": "Aula du Collège de Bahyse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hxhaewp0h56k14ofx0xuwq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-02",
+   "localite": "3043 Uettligen",
+   "lieu": "Reberhaus, kulturelles Zentrum",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8ikpjehh3cvkxnln4hqmkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-02",
+   "localite": "3766 Boltigen",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/u0knkpdergbt0w5smup5aw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-02",
+   "localite": "1131 Tolochenaz",
+   "lieu": "Salle polyvalente",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/orqop14wvpew6nk7saczeq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-03",
+   "localite": "3673 Linden",
+   "lieu": "Mehrzweckgebäude, Turnhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hroez6mlntov3y8l04m35a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-03",
+   "localite": "1697 La Joux",
+   "lieu": "La Joux, Salle communale",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ajwudh9mwjbehzqboggnmg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-03",
+   "localite": "1131 Tolochenaz",
+   "lieu": "Salle polyvalente",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nqtn90xr1iqhfkdachpfhq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-03",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nw-zgq31ef1jqaylfrkc6a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-04",
+   "localite": "4954 Wyssachen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4wnylfdsv9_rlhnkbuk8jq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-04",
+   "localite": "3115 Gerzensee",
+   "lieu": "Gemeindesaal Gerzensee",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/74bf-ikcii1wyxqohxutjg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-04",
+   "localite": "2720 Tramelan",
+   "lieu": "Salle de la Marelle.",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xug5tcryegkcmucycawhmw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-05",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cp5yfbqvzjqunuasgo0ing",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-05",
+   "localite": "1005 Lausanne",
+   "lieu": "Hall des Auditoires César Roux CHUV",
+   "horaire": "12h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ca49bionybdmuuja-yutsw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-08",
+   "localite": "3778 Schönried",
+   "lieu": "Schulanlage Schönried, Mehrzweckhalle",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/m4b8asybqrii17a6t6bftq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-08",
+   "localite": "1632 Riaz",
+   "lieu": "Riaz, Ecole primaire",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aioz7jrlqwiojxql45mwtq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-08",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/y6uolvz8ybbemjwi58hfuw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-08",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gsczs0tukehmaezsojfggw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-09",
+   "localite": "3150 Schwarzenburg",
+   "lieu": "Mehrzweckanlage Pöschen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rlqmgatlygfq3gvfabiyoa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-09",
+   "localite": "3532 Zäziwil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xkxkpmyy4rs-sxp-sn3xog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-09",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/luf21ncsssuv4cifeypueq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-09",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/g9aizglzk_polgdn4n6wja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-10",
+   "localite": "3454 Sumiswald",
+   "lieu": "Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xexmpsgftty9lcl_zytvda",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "JU",
    "date_iso": "2027-02-10",
    "localite": "2854 Bassecourt",
    "lieu": "Ecole primaire",
    "horaire": "15h00 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rcz3jk5kpsi0iubrrfl3pw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-10",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/exzknuzxsno92cz-figmkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-10",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/elth8g73m-cqlih0blq6-g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-11",
+   "localite": "3703 Aeschi",
+   "lieu": "Gemeindesaal",
+   "horaire": "17h45 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wtcr3grov-kw-zcvzlnhyg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-11",
+   "localite": "1867 Ollon",
+   "lieu": "Grande Salle du village",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/uobmtaciiqhabrs0ao5zhw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-12",
+   "localite": "1854 Leysin",
+   "lieu": "Collège du Suchet",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dpsyfubdn2udfzc_e1wbow",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-15",
+   "localite": "3176 Neuenegg",
+   "lieu": "Schul- und Kirchenzentrum, Aula",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/e_lw6k1sddpshr7jafgh1w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-15",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zlt16pbazykfaz8kidbbew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-16",
+   "localite": "3270 Aarberg",
+   "lieu": "Aarfit-Halle",
+   "horaire": "16h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bo2n47s6yakulvcr6exohq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-17",
+   "localite": "2552 Orpund",
+   "lieu": "Oberstufenzentrum, Turnhalle",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ie8msh3i7j1d-ydu-rvaa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-17",
+   "localite": "1712 Tafers",
+   "lieu": "Tafers, OS Turnhalle",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pkavgzlytuqm4gvpnqmwgq",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -496,12 +1216,849 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-02-17",
+   "localite": "1023 Crissier",
+   "lieu": "Salle du collège de La Romanellaz",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gxlie2mudukfxhhponwsrw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-18",
+   "localite": "3255 Rapperswil",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fsa3fyyv9w3qwtywgok89a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-18",
+   "localite": "3614 Unterlangenegg",
+   "lieu": "Oberstufenzentrum, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lkg4yxnglc4ns7w2ghm6rw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-18",
+   "localite": "1580 Avenches",
+   "lieu": "Grande Salle du Théâtre",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hgmke-l-8rhsvxvjcuxpna",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-19",
+   "localite": "3718 Kandersteg",
+   "lieu": "Gemeindesaal",
+   "horaire": "17h15 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/scbujxlzmej0eeyu7_ddkg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-19",
+   "localite": "1847 Rennaz",
+   "lieu": "Hôpital Riviera Chablais",
+   "horaire": "11h30 – 16h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n2ea0m-3j-8pkmtgu6v4cg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-22",
+   "localite": "3713 Reichenbach",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jcbblnsf4jr6la76itmjsq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-22",
+   "localite": "3053 Münchenbuchsee",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oq7j2c0lnvsg8uwrxgafqg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-23",
+   "localite": "3123 Belp",
+   "lieu": "Rest. Kreuz, Aaresaal",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iajiohnkugdqdhaw3_aocw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-23",
+   "localite": "2504 Biel/Bienne",
+   "lieu": "EHC Biel, Tissot Arena",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tipxkbmcegqoxw3h4c-zta",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-02-23",
+   "localite": "1880 Bex",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hcp-8lyqhykpiqdwjpyj-g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-24",
+   "localite": "3067 Boll",
+   "lieu": "Pfrundscheune Vechigen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dh0ywmtjinycqjetg8xd4a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-24",
+   "localite": "1630 Bulle",
+   "lieu": "Bulle, Espace Gruyère",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cfddeqaqf56edcvf4hsl-w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-02-24",
+   "localite": "3182 Ueberstorf",
+   "lieu": "Mehrzweckanlage",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oesig0qjw5ua6vkuzd04cw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "JU",
    "date_iso": "2027-02-24",
    "localite": "2800 Delémont",
    "lieu": "Halle gym. Château",
    "horaire": "15h00 – 20h00",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vwu6boqwl_wtqnrbjph19q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-24",
+   "localite": "1978 Lens",
+   "lieu": "Centre scolaire de Lens, Salle de gym",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/g2yl4ydtn6cjp7xqb5xhfq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-02-25",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/becofum6odircsfpwrb2ag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-02-27",
+   "localite": "3011 Bern",
+   "lieu": "Stadttheater Bern",
+   "horaire": "09h00 – 13h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fnfqctmgztckbqluz8taa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-01",
+   "localite": "3072 Ostermundigen",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "17h00 – 19h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ydsvq9d_dnnmdsieu_nyua",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-01",
+   "localite": "1784 Courtepin",
+   "lieu": "Courtepin, Salle paroissiale sous l'église",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hqidxbgkq3j715aucmlo1w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-01",
+   "localite": "1260 Nyon",
+   "lieu": "Salle de théorie SDIS Nyon-Dôle",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/e6zgreqwsp9qxmtbhu0cpw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-02",
+   "localite": "3700 Spiez",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oxpwhtjzuyzgkt56dgbqxw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-03",
+   "localite": "3232 Ins",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iqzt8hrf6zvqbb1j9we_aa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-03",
+   "localite": "3303 Jegenstorf",
+   "lieu": "Sägetschulhaus, Aula",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yqm8qv4_qafodz8y1al4vw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-03",
+   "localite": "1637 Charmey",
+   "lieu": "Charmey, Salle associative / Les Lévanches",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4fisr9e6q6dxmfmrnvwpqq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-03",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/etckb3-njcdrr01ypojgta",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-08",
+   "localite": "3432 Lützelflüh",
+   "lieu": "Mehrzweckanlage Emmenschachen",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6qhjbzbys94m6umd2r8zra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-08",
+   "localite": "3537 Eggiwil",
+   "lieu": "Mehrzweckhalle, Schulanlage",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ntp8l47wj3ahtyj5j5rchw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-08",
+   "localite": "1663 Epagny",
+   "lieu": "Epagny, Institut Duvillard",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/umj32aude__stub4xdrljq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-03-08",
+   "localite": "2345 Les Breuleux",
+   "lieu": "Salle de paroisse",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4a-u-mgirkhgf9nw6jmjpg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-09",
+   "localite": "3283 Kallnach",
+   "lieu": "alte Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wqq72rszhqxggxuyqa0l9q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-09",
+   "localite": "1083 Mézières",
+   "lieu": "Grande-Salle",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qbqhs8mqn_wiazs5w4gyhg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-10",
+   "localite": "3555 Trubschachen",
+   "lieu": "Mehrzweckanlage",
+   "horaire": "17h45 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/blgtdph0iopwkgku20bkdg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-10",
+   "localite": "4537 Wiedlisbach",
+   "lieu": "Saalbau zur Froburg",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zmgmkma9-zu-sm8xf1ota",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-10",
+   "localite": "1305 Penthalaz",
+   "lieu": "Salle du Verger",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jbcmgxuzcwqyktau4yhrug",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-11",
+   "localite": "3822 Lauterbrunnen",
+   "lieu": "Schulhaus Hohsteg",
+   "horaire": "17h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8p4u92dudkdknb9yj3zlxw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-11",
+   "localite": "2520 La Neuveville",
+   "lieu": "Salle Epancheurs",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hwbf6tbq3vsvefw4rzscxg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-11",
+   "localite": "1024 Ecublens",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/y2lvntyuwbsjraoe6lfmbq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-12",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/comkiiyepv_7codvduhktq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-12",
+   "localite": "3185 Schmitten",
+   "lieu": "Schulhaus Orange, Mehrzwecksaal",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bgxrn7xhp4ar_6cp8ooyog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-15",
+   "localite": "3295 Rüti bei Büren",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wu6jvux98w3pyxha8hyx6w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-15",
+   "localite": "1337 Vallorbe",
+   "lieu": "Salle des Sociétés, Casino",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yyfghcbltbnff7tjvonrfw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-15",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jcbtb1heiau4jcwfos-qza",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-16",
+   "localite": "3818 Grindelwald",
+   "lieu": "Kongresssaal",
+   "horaire": "18h00 – 21h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6m7fsppc6nlclhucpkdrsg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-16",
+   "localite": "1260 Nyon",
+   "lieu": "Salle Communale",
+   "horaire": "12h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gwkpoj-bdhapy0xdsr_q3a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-16",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wphcf7dkqspv7gvwxq1msg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-17",
+   "localite": "3052 Zollikofen",
+   "lieu": "Versammlungshaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qcsgacia5zgftikudi9wnw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-17",
+   "localite": "3110 Münsingen",
+   "lieu": "Aula Schlossmatt",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/s-0rgqovl4yx3pdc6jw1bg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-17",
+   "localite": "1669 Albeuve",
+   "lieu": "Albeuve, Grande Salle",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ij_5yarlok7fb5_ibryddg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-17",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/biumt8r2ek_yam0pa7nrww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-18",
+   "localite": "3001 Bern",
+   "lieu": "Stämpfli AG, Freizone, 1. OG",
+   "horaire": "11h00 – 16h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/f8nmyhi2v6biz3yi27r2hg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-18",
+   "localite": "2732 Reconvilier",
+   "lieu": "Salle des Fêtes",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pn42upig7tdfhuexepk7cq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-18",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bbspshirbgwmudwvd9xc9q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-19",
+   "localite": "3856 Brienzwiler",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nwnkfawquah3qhrsgq3doa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-19",
+   "localite": "3212 Gurmels",
+   "lieu": "Aula der Sekundarschule",
+   "horaire": "16h45 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wbljqq-zlkgojj3en8cxtw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-22",
+   "localite": "3800 Matten b. Interlaken",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/peqc5w7w8z2rkq6nul1lkg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-22",
+   "localite": "1670 Ursy",
+   "lieu": "Ursy, Salle communale",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xlm0_mdgvsxptkevzqqjlw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-23",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rtp262livfvfmlreh8rwig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-24",
+   "localite": "3436 Zollbrück",
+   "lieu": "Oberstufenzentrum, Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hamvcn7ylsalts1z8wzjag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-03-24",
+   "localite": "1735 Giffers",
+   "lieu": "Giffers, Mehrzweckraum, Sporthalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hbk9zgff5h0ys9ykv99hog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-03-24",
+   "localite": "2950 Courgenay",
+   "lieu": "Halle de gymnast.",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/anfuhd4thckibznmqs7yyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-25",
+   "localite": "3462 Weier",
+   "lieu": "EGW Träffpunkt Weier",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iryq7fh3usksifrhg4jirq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-25",
+   "localite": "3952 Susten",
+   "lieu": "Zentrum Sosta",
+   "horaire": "16h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6vbsloa-bscpoeh4mpkrya",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-30",
+   "localite": "3010 Bern",
+   "lieu": "Inselspital, Julie-von-Jenner-Haus, Etage A, Kursräume 1 & 3",
+   "horaire": "11h30 – 15h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/asnjtpztacmasmcc_jsvhg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-30",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9kklw88_erj3zo-vkjnjdq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-03-30",
+   "localite": "1922 Salvan",
+   "lieu": "Salle Polyvalente",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hsq2zhrjq9v-6jxfgzz9tq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-31",
+   "localite": "3205 Gümmenen",
+   "lieu": "Aula des OSZ, Allenlüften",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5pwuka9gtybf0c-vkeshbg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-03-31",
+   "localite": "3535 Schüpbach",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vzeasbqf8rzwo-fdylcxqa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-03-31",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zexqh1ucpw37pcdp2dckma",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-01",
+   "localite": "3510 Konolfingen",
+   "lieu": "Feuerwehrmagazin",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/knnsh8ub4yq3l-1ewjgwog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-01",
+   "localite": "1815 Clarens",
+   "lieu": "Paroisse Catholique Ste-Thérèse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nf7xcb6savul8wyfn4dw_q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-01",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/psej-0a_ljj8uhhq1pr38a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-02",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ocvdxopofodt3cbzw5kvsw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-05",
+   "localite": "3294 Büren a. Aare",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/doo4rexpe5tkaguo4ngbiw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-05",
+   "localite": "3465 Dürrenroth",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vuxbadofdqgdjt3btfqguq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-05",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vrkt1rm9wuhxuhbzpslvsa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-06",
+   "localite": "3512 Walkringen",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4np4950co8wjeetkgbzfsg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-06",
+   "localite": "3638 Blumenstein",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xts6mjdos53awnjmudusgg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-06",
+   "localite": "1033 Cheseaux-sur-Lausanne",
+   "lieu": "Maison de Commune",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/k2seshsmbs0p1jovwgysiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-07",
+   "localite": "3715 Adelboden",
+   "lieu": "Freizeit- und Sportarena",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zbq_zk259vk8shhoqzv_-a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-07",
+   "localite": "1814 La Tour-de-Peilz",
+   "lieu": "Réfectoire Collège des Mousquetaires",
+   "horaire": "16h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0mm0kkjmd34ac8oeyqukcg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-07",
+   "localite": "1966 St-Romain (Ayent)",
+   "lieu": "Salle Polyvalente",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yslggfzlrq0z32nqn3ggpg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-08",
+   "localite": "1844 Villeneuve",
+   "lieu": "Grande Salle de Gymnastique",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dwhub_kzpxiqdpyu6eahjg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-08",
+   "localite": "1943 Praz-de-Fort",
+   "lieu": "Ecole de Praz-de-Fort",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/eceoe8wmlurir4vp6tb5gw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-09",
+   "localite": "3860 Meiringen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5qg0crqloso5hsb-gplhww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-13",
+   "localite": "6197 Schangnau",
+   "lieu": "Turnhalle",
+   "horaire": "18h30 – 21h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5dskw3qj_k-jl90qhrzung",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-13",
+   "localite": "1042 Bioley-Orjulaz",
+   "lieu": "Grande salle",
+   "horaire": "14h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lml-sst_mrfk0sroutykvg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-13",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/l3yudlwj2_tkyhtrk4-3ra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-14",
+   "localite": "3655 Sigriswil",
+   "lieu": "Pfrundscheune",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/omupmce_wonfe2t0spcckq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-04-14",
+   "localite": "1482 Cugy",
+   "lieu": "Cugy, Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vgigxeqnjjl4-ytoxou11a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-04-14",
+   "localite": "2740 Moutier",
+   "lieu": "Sociét'Halle",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ydrrbf5f9wzfrdtuehpovq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-15",
+   "localite": "3550 Langnau im Emmental",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "16h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cqlc04sl8jhe6zngyxixyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-16",
+   "localite": "3763 Därstetten",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9vcji6eu_xx3easee_fopg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-19",
+   "localite": "3132 Riggisberg",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pzjn4bfyzi6ejlwjwfe6ra",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -514,12 +2071,723 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-04-19",
+   "localite": "1028 Préverenges",
+   "lieu": "Aula du site scolaire de Bâbord",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rzi7zlpqmirras-idrl7vg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-19",
+   "localite": "3944 Unterbäch",
+   "lieu": "Mehrzweckhalle, Gemeindekanzlei",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tp-kdlwqeomkoqwzu_itq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-20",
+   "localite": "3507 Biglen",
+   "lieu": "Schulhaus Feltschen",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/my8ecjulhs4jafb59diu-q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-04-20",
+   "localite": "3210 Kerzers",
+   "lieu": "Seelandhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/g4mly0g9el-v-fygwdopqa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-20",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4myt3mhybra7-bkhyygbjq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-21",
+   "localite": "3096 Oberbalm",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ynnlzwcfodpc7fv14uwrq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-21",
+   "localite": "1373 Chavornay",
+   "lieu": "Foyer Salle polyvalente",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tvlp4ctq8ticigyv4a7-tq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-21",
+   "localite": "3979 Grône",
+   "lieu": "Salle Recto-Verso",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ufkojpldtmoaxjdgyb0rwg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-22",
+   "localite": "3082 Schlosswil",
+   "lieu": "Gemeindehaus",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ukjk77tyz6rsgyzwzwh66w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-22",
+   "localite": "1660 Château-d'Oex",
+   "lieu": "Grande Salle",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ikdmuppis06ldbkj-aqrcq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-04-26",
+   "localite": "1470 Estavayer-le-lac",
+   "lieu": "Estavayer-le-Lac, Salle La Prillaz",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/eibbwx94f5lupqt2f3rulw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-04-26",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tlijozcyfrl91ex0iv7mbw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-04-28",
+   "localite": "1634 La Roche",
+   "lieu": "La Roche, Halle Sport et Culture",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/foxd66k8opjvi6ksohho_w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-04-29",
+   "localite": "2606 Corgémont",
+   "lieu": "Salle de spectacles",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ksztctfelq39paupol3dlg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-04-29",
+   "localite": "1462 Yvonand",
+   "lieu": "Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/kdbhl9tt97j3qvpabsqttq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-03",
+   "localite": "3778 Schönried",
+   "lieu": "Schulanlage Schönried, Mehrzweckhalle",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bnkkqr1fhkjbt4ay5gmsuq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-03",
+   "localite": "3114 Wichtrach",
+   "lieu": "Mehrzweckhalle am Bach",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qzuzppvewz7d8-w71rad8q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-05-03",
+   "localite": "1618 Châtel-Saint-Denis",
+   "lieu": "Châtel-Saint-Denis, Stade du Lussy 180",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pi6mlcdj3twipl6pqrneyw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-05-03",
+   "localite": "2362 Montfaucon",
+   "lieu": "Halle de gymnast.",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/kf9zxdhsg9fpceczahu_yg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-03",
+   "localite": "1510 Moudon",
+   "lieu": "Salle de la Douane",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dvonggm3ejthcgg9orcpcq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-03",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jjcscgzv3ey172cywxhilw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-04",
+   "localite": "4938 Rohrbach",
+   "lieu": "Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jfanvhadght8hx0uqklvtq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-04",
+   "localite": "3250 Lyss",
+   "lieu": "Evang.-ref. Kirchgemeindehaus",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sdmk4moyz1bc0cuf6j4rkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-05",
+   "localite": "3457 Wasen i.E.",
+   "lieu": "Oberstufenschulhaus, Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ifhzh4usy9w2yklwk-ch3q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-05",
+   "localite": "3156 Riffenmatt",
+   "lieu": "Mehrzweckhalle, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/w99j3qp9_bfl6i1bszc4ka",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-05",
+   "localite": "1180 Rolle",
+   "lieu": "salle communale de Rolle",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/f3x8_vsb0o5yfmc49ppila",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-05",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/e722mdbppaabkced81_tig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-10",
+   "localite": "3145 Niederscherli",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/je8_r5coedbucrxcuokejq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-10",
+   "localite": "3257 Grossaffoltern",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "17h30 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nvkoe3-altsmgnn3esax4g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-10",
+   "localite": "1860 Aigle",
+   "lieu": "Salle de l'Aiglon",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/htd1niaacrmw2vkhaoibow",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-10",
+   "localite": "3924 St. Niklaus",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cp3sdiygcq36hi9-ydzsrq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-11",
+   "localite": "4950 Huttwil",
+   "lieu": "Kirchgemeindesaal",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sgwvlrdafw_v_fwpiecl3w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-05-11",
+   "localite": "2853 Courfaivre",
+   "lieu": "Centre culture & sports",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wabwhyjmcgndsnr6cqzbiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-12",
+   "localite": "3054 Schüpfen",
+   "lieu": "Kirchgemeindehaus Hofmatt",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dyxivomvxbuse75twblwsa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-12",
+   "localite": "2543 Lengnau",
+   "lieu": "Dorfschulhaus, Aula",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xe7wuk_3zm9mtplupihmkq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-05-12",
+   "localite": "3186 Düdingen",
+   "lieu": "Düdingen, Begegnungszentrum",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_32fg7y9yiptzntv6hokrw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-12",
+   "localite": "1354 Montcherand",
+   "lieu": "Grande salle Montcherand",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/3c9i3vxg9axpfwprapkzog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-12",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ykzichb8oghrgeqh090icq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-13",
+   "localite": "3043 Uettligen",
+   "lieu": "Reberhaus, kulturelles Zentrum",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2aypzzu4m-pyq74owobxew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-13",
+   "localite": "1867 Ollon",
+   "lieu": "Grande Salle du village",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ugine_efp3vcqziaml_wng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-13",
+   "localite": "1934 Le Châble",
+   "lieu": "Salle St-Marc",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4xubkckrtwbcdurr-j8v5q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-14",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zlhm9lbd14ao1shryzakxw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-18",
+   "localite": "3775 Lenk i.S.",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/frdtequpvinjnvcepwdnng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-18",
+   "localite": "1196 Gland",
+   "lieu": "Salle polyvalente de Montoly",
+   "horaire": "14h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ghrupgqwoq3qpj3h95rgxw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-05-19",
+   "localite": "1726 Farvagny",
+   "lieu": "Farvagny, Salle communale",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/3_u79jvuf3kgcoivookuwq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "NE",
    "date_iso": "2027-05-19",
    "localite": "2024 St-Aubin",
    "lieu": "Salle de spectacles",
    "horaire": "16h30 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mmfsfpurmibz5vpvsnypwg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-21",
+   "localite": "3415 Rüegsauschachen",
+   "lieu": "Aula Rüegsauschachen",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/i5y5vaudglgk5uwtxa4b0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-24",
+   "localite": "3272 Walperswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/a5rewxnpzt65dagnjqupfg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-05-24",
+   "localite": "2830 Courrendlin",
+   "lieu": "Halle de gymnast.",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tzeowxejygfvurzgh8zq6a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-24",
+   "localite": "3998 Gluringen",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/earxy8cfzfm3piicgnjfiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-25",
+   "localite": "1083 Mézières",
+   "lieu": "Grande-Salle",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iwylzsagrofo0wek6s1gma",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-25",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/txjjz8eh-og4-zvbefwbfa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-26",
+   "localite": "3312 Fraubrunnen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6cknxltbn9qzh8nnxxqy2w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-26",
+   "localite": "3673 Linden",
+   "lieu": "Mehrzweckgebäude, Turnhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zgdxnwf9xvvzzbvu01yfja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-26",
+   "localite": "1422 Grandson",
+   "lieu": "Salle des Quais",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yabsr3kvsq8sru_q0cenqw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-26",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/h-dh1xhccxesqeujvywhgw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-27",
+   "localite": "3322 Urtenen-Schönbühl",
+   "lieu": "Zentrumssaal Schönbühl",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8ci3j3rsnf5g0qwkbdlhrq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-27",
+   "localite": "2518 Nods",
+   "lieu": "Halle de gymnast.",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ntgbtiyyortu2345fobntq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-27",
+   "localite": "3714 Frutigen",
+   "lieu": "Dreifach-Sporthalle Widi, Foyer",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vdtp3sdd1t5mf2i2hjix7q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-27",
+   "localite": "1610 Oron-la-Ville",
+   "lieu": "Gospel Center",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/denojpewebxpq0ljuer4mg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-28",
+   "localite": "3267 Seedorf",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aamhrcifohxda4xwrj-9wg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-28",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nqloliy90foaqmxzczqu6a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-05-31",
+   "localite": "2610 Saint-Imier",
+   "lieu": "Salle de spectacles",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n3ikmlizocnf6iizalqwlw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-05-31",
+   "localite": "3178 Bösingen",
+   "lieu": "Schulhaus, Aula",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0ndkv7jrcyscdkfri6nmbg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-05-31",
+   "localite": "1564 Domdidier",
+   "lieu": "Domdidier, Halle des sports Buvette",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rud3usrnm_dnf7uqbgsajq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-05-31",
+   "localite": "1807 Blonay",
+   "lieu": "Aula du Collège de Bahyse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ad3g68j7gujhygufgwea1q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-05-31",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vvlibmtskrgfj-tfn_wh_g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-01",
+   "localite": "3752 Wimmis",
+   "lieu": "Schulhaus Chrümig, Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ljgle-ar3qn_x_7yslrqqa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-01",
+   "localite": "1880 Bex",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/a0hwyifflmrwqephqzkfww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-01",
+   "localite": "3917 Kippel",
+   "lieu": "Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6mjqonhlcuy74owtu3klta",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-02",
+   "localite": "3476 Oschwand",
+   "lieu": "Gemeindeverwaltung Ochlenberg",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nh2ybwnqjb9l6pf0zn318q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-02",
+   "localite": "1071 Chexbres",
+   "lieu": "Bâtiment du Coeur d'Or",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/umn4gy2pkxdv-qkjdvpn5w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-02",
+   "localite": "1873 Val-d'Illiez",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/brxefebpr3l9r4qslxruva",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-03",
+   "localite": "3123 Belp",
+   "lieu": "Rest. Kreuz, Aaresaal",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zf9eicfsjvk8gpyjayhy5g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-03",
+   "localite": "1580 Avenches",
+   "lieu": "Grande Salle du Théâtre",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vam84cjpywyxnj_6qqpzog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-04",
+   "localite": "3713 Reichenbach",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yzxaze-td7srlehiif9ljg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-07",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2gpd23aeu9qtddaplwzf8g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-08",
+   "localite": "3532 Zäziwil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dp3nqw9l61mc3jdcend6ww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-08",
+   "localite": "1347 Le Sentier",
+   "lieu": "Centre paroissial",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/imwb11gu7jqaaik9eijphw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-09",
+   "localite": "3672 Oberdiessbach",
+   "lieu": "Sekundarschulhaus, Aula",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2t2ukrfqd1v8bphywesqpw",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -532,12 +2800,1227 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-06-09",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/j2d9et5znsc0xg5ljnq02w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-09",
+   "localite": "3920 Zermatt",
+   "lieu": "Triftbachhalle",
+   "horaire": "16h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vrdqtakiiqxl2ov2yqjpag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-10",
+   "localite": "3380 Wangen a/A",
+   "lieu": "Primarschulhaus, alte Turnhalle",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pn3_qk-uqiichfkku9z1ag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-10",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rmz8drpasjrd8vaxt0tfmg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-11",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tdzi_d5mcuwsoulo7fg5dg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-14",
+   "localite": "3177 Laupen",
+   "lieu": "Oekumenisches Zentrum",
+   "horaire": "17h00 – 19h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5rboy2yubnhjap6uzzl7hq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-14",
+   "localite": "3427 Utzenstorf",
+   "lieu": "Mehrzweckgebäude, Turnhalle 1",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pnjo3lamyenive6ppi36qw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-14",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fgdsfqf6swn8t8fa4coefg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-15",
+   "localite": "2577 Siselen",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/d-7dgaurrqndeileer0w3a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-15",
+   "localite": "3703 Aeschi",
+   "lieu": "Gemeindesaal",
+   "horaire": "17h45 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/odbjgotrsyr9vencczxpkq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-15",
+   "localite": "1260 Nyon",
+   "lieu": "Salle Communale",
+   "horaire": "12h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hwon6zfeavtv2tazx-ab7g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-15",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/b5lwdj36gu6ehkc9qhayig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-16",
+   "localite": "3067 Boll",
+   "lieu": "Pfrundscheune Vechigen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5shbkhuyuolh_matjgql9a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-06-16",
+   "localite": "1787 Motier",
+   "lieu": "Motier, Maison de paroisse",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wtj73axugywbzvt7nzsfcg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-06-16",
+   "localite": "2900 Porrentruy",
+   "lieu": "Aula Ecole de l'Oiselier",
+   "horaire": "14h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p1oyyfmuu_qav9jxrdkgcw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-16",
+   "localite": "1446 Baulmes",
+   "lieu": "Salle des Fêtes, sous ville",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pkt7zbzb6xebtq1pcxa6nq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-17",
+   "localite": "3462 Weier",
+   "lieu": "EGW Träffpunkt Weier",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/f6fzrhvto25yc1tdm5ikla",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-06-17",
+   "localite": "1713 St. Antoni",
+   "lieu": "Kath. Pfarrei, Saal",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/neucbcvwiwtdiaw99kznqq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-18",
+   "localite": "1009 Pully",
+   "lieu": "Maison Pulliérane",
+   "horaire": "11h30 – 15h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p5_yotcsx1ksv_inhvxcow",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-06-21",
+   "localite": "1716 Plaffeien",
+   "lieu": "Plaffeien, Orientierungsschule",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gqop-de8f2pcfglu-xuysw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-06-21",
+   "localite": "2340 Le Noirmont",
+   "lieu": "Sous-l'Eglise",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4ch3rdhcvwsumkafgzxqxa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-21",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "16h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6fvfjred09kjfvrbybt06q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-23",
+   "localite": "4942 Walterswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/20al8yuazx_uioraw575lq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-06-23",
+   "localite": "1691 Villarimboud",
+   "lieu": "Villarimboud, Salle communale",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/g3prjygfi6aswgknyev-mw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-23",
+   "localite": "3968 Veyras",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/3ib0ba-i-t1cctkb6fn4za",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-28",
+   "localite": "3076 Worb",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vrmvkttr2-1cusdh86eiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-28",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/kzllvfe5vvfe2afshlelbq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-29",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/r1enkdruzzpg0hjjzrdziq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-29",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gcdd-i2ytm5j45oy13jsdq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-06-29",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iwst5xbzada116fbvekmpg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-06-30",
+   "localite": "3800 Matten b. Interlaken",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bp9rutbhravinztofdc4yg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-06-30",
+   "localite": "1630 Bulle",
+   "lieu": "Bulle, Espace Gruyère",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ovmtnny83_pq1twxqkql6g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-06-30",
+   "localite": "2800 Delémont",
+   "lieu": "Halle gym. Château",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rhboonxjgaffq1ugqnklra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-06-30",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0llnbqqqtn-pq3g1jzirlg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-01",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0fmjiaxdu8mezuuoxqtn6a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-05",
+   "localite": "3296 Arch",
+   "lieu": "Kirchgemeindesaal,Gemeindeverwaltung",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xfuizyfd4hmnnw2nmebs4q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-05",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/k_aun4xt270n4k_sjd_rtq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-06",
+   "localite": "1040 Echallens",
+   "lieu": "Grande Salle",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/v1nkqy82m7mforlaaoud0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-06",
+   "localite": "1963 Vétroz",
+   "lieu": "Salle de Gym du Plantys",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/j8vn5qfxvoqdnqku9lxg0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-07",
+   "localite": "2552 Orpund",
+   "lieu": "Oberstufenzentrum, Turnhalle",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hqn317ar_him8qb9cb0zdq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-07-07",
+   "localite": "3280 Murten",
+   "lieu": "Primarschulhaus Längmatt, Aula",
+   "horaire": "18h00 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/v82sm0tehlm8h1fyv-2sja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-07",
+   "localite": "1844 Villeneuve",
+   "lieu": "Grande Salle de Gymnastique",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8kwvfg9jjcz8shvju44ueg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-09",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ktfrsgupwnpnf3whtanjna",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-09",
+   "localite": "1005 Lausanne",
+   "lieu": "Hall des Auditoires César Roux CHUV",
+   "horaire": "12h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2kpkxz3yvp6rmrfhxe9qba",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-07-12",
+   "localite": "1632 Riaz",
+   "lieu": "Riaz, Ecole primaire",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hvft-i5hqgqu60v4kf17gg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-12",
+   "localite": "1003 Lausanne",
+   "lieu": "MAD Club",
+   "horaire": "15h30 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2vz60hhf8imfpno3j1k8qw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-13",
+   "localite": "3638 Blumenstein",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aihv3m_4iuz8f73ax_ytbq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-13",
+   "localite": "3010 Bern",
+   "lieu": "Inselspital, Julie-von-Jenner-Haus, Etage A, Kursräume 1 & 3",
+   "horaire": "11h30 – 15h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wq5ioweafl__t9wubjknzg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-13",
+   "localite": "1922 Salvan",
+   "lieu": "Salle Polyvalente",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cfpxytspvacxau-7_xcvkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-14",
+   "localite": "3537 Eggiwil",
+   "lieu": "Mehrzweckhalle, Schulanlage",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gmrhfrcpejr1hbisst_dwa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-14",
+   "localite": "1305 Penthalaz",
+   "lieu": "Salle du Verger",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qtlxgm8agpwpokjygihg1a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-15",
+   "localite": "3614 Unterlangenegg",
+   "lieu": "Oberstufenzentrum, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/smvjpjks6cbb_gjds_ywva",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-15",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jbgwz5ydoa6k-yq76prokq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-16",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sxlim-f0fc35lzy7oiqztw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-16",
+   "localite": "1854 Leysin",
+   "lieu": "Collège du Suchet",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/po-x8vx5njpuqmsunxku2w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-19",
+   "localite": "3132 Riggisberg",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/t7ordnc5ouuze74d-sw7tg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-19",
+   "localite": "3294 Büren a. Aare",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/x1q9wpoja0sllds8nbgfiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-19",
+   "localite": "1510 Moudon",
+   "lieu": "Salle de la Douane",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ajvkjpftagjth1esx6x7mw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-20",
+   "localite": "3150 Schwarzenburg",
+   "lieu": "Mehrzweckanlage Pöschen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yyaihericpylleed7elyjw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-20",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xcnogqebsqmaxiejsv-4bw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-21",
+   "localite": "3072 Ostermundigen",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "17h00 – 19h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/obiobaljtdzwtqh6o-jx5q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-07-21",
+   "localite": "1814 La Tour-de-Peilz",
+   "lieu": "Réfectoire Collège des Mousquetaires",
+   "horaire": "16h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rw7opk8f6rgkd55-mpt4ua",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-21",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7fadtcdmutfsj8umgzpvuq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-22",
+   "localite": "3232 Ins",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mje8lqd6zy77ofpoaqgsyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-22",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n-cjixadz-ja2fpa6ujvfa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-23",
+   "localite": "3855 Brienz",
+   "lieu": "Gemeindehaus Dindlen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yzvw-pfa8uel2dn5cotjug",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-26",
+   "localite": "3550 Langnau im Emmental",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "16h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7x-1jaftw_detkgnzidaig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-26",
+   "localite": "3116 Kirchdorf",
+   "lieu": "Schulhaus",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dl8nkqzmylcki6fytago9g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-26",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wojjtixwk-jfpmczxy5pia",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-07-27",
+   "localite": "3250 Lyss",
+   "lieu": "Evang.-ref. Kirchgemeindehaus",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qnsskskajbr7-ix3ttleig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-07-27",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tjyouilu2c2-ebl2nlzghq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-07-29",
+   "localite": "3210 Kerzers",
+   "lieu": "Seelandhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nzggvrvrw1e6grlzwvfyig",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-02",
+   "localite": "3655 Sigriswil",
+   "lieu": "Pfrundscheune",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hrogfpazfo6ggir62xqerq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-02",
+   "localite": "3088 Rüeggisberg",
+   "lieu": "Schulanlage, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wmsysnzd6mcug0zhhfy_qg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-02",
+   "localite": "1847 Rennaz",
+   "lieu": "Hôpital Riviera Chablais",
+   "horaire": "11h30 – 16h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mkzmlbtnqw836oglzhqr_a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-02",
+   "localite": "1891 Vérossaz",
+   "lieu": "Salle de Gym du Bloc Scolaire",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ewvuzl2cbsd99z93kt1usg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-03",
+   "localite": "3154 Rüschegg Heubach",
+   "lieu": "Mehrzweckanlage",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ndvusoo2tuum2y8dtipceg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-03",
+   "localite": "4954 Wyssachen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nqoyiajjba6xz1yacx4ygg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-03",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/klogxmnahx3fog7y6-uf-w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-03",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ksdswuabf0zkk0jvcify1q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-04",
+   "localite": "3772 St. Stephan",
+   "lieu": "Moosschulhaus, Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/khukfhij_jtk2x-m6ijsya",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-04",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/26zt7jr0rtn9nmnc4yapia",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-04",
+   "localite": "1933 Sembrancher",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/66rfn3-pd1bcel9bvkd1lq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-06",
+   "localite": "3718 Kandersteg",
+   "lieu": "Gemeindesaal",
+   "horaire": "17h15 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ipyeitlkixaenyy6hxonjq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-09",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/drysgogv1jevywmb4kgovq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "NE",
    "date_iso": "2027-08-09",
    "localite": "2108 Couvet",
    "lieu": "Salle de spectacles",
    "horaire": "15h30 – 19h00",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xcxrx5x6blo-z5cuy1uxnq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-10",
+   "localite": "3510 Konolfingen",
+   "lieu": "Feuerwehrmagazin",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/kbzwce7mstobuvweeesekg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-10",
+   "localite": "1005 Lausanne",
+   "lieu": "Hall des Auditoires César Roux CHUV",
+   "horaire": "12h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jcyitkavo4jjw3mwahzysa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-10",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aedwwuqxj42_6wn_lljuiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-11",
+   "localite": "3436 Zollbrück",
+   "lieu": "Oberstufenzentrum, Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qc1qw85o_hfjm2ndmhbssg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-11",
+   "localite": "3963 Montana-Village",
+   "lieu": "Salle de gym Montana-Village",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fsirr-3sjtvjk2uoh8yc0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-14",
+   "localite": "3014 Bern",
+   "lieu": "YB, Stadion Wankdorf, Champions Lounge",
+   "horaire": "09h00 – 12h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6toapqcxudcjicv_tjv4jw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-16",
+   "localite": "1003 Lausanne",
+   "lieu": "MAD Club",
+   "horaire": "15h30 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5ohdhygs8qsftw8trotztg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-17",
+   "localite": "3206 Rizenbach",
+   "lieu": "Schulhaus Vogelbuch, Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/29wuaeepqch-yxoeu9qcja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-17",
+   "localite": "2575 Täuffelen",
+   "lieu": "Oberstufenzentrum, Aula",
+   "horaire": "17h00 – 19h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wyhi2rzqpu14lfptj93drw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-17",
+   "localite": "1033 Cheseaux-sur-Lausanne",
+   "lieu": "Maison de Commune",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/olvoykfiq7lmdwaj3b-4ba",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-17",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zy6vnobsnuurdu56gxs9jq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-18",
+   "localite": "3303 Jegenstorf",
+   "lieu": "Sägetschulhaus, Aula",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sqzpdmskoludgk77einrea",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-18",
+   "localite": "3454 Sumiswald",
+   "lieu": "Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tj1_pnyyd0muox2eig56ja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-08-18",
+   "localite": "2740 Moutier",
+   "lieu": "Sociét'Halle",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yyyz7a7sjtwp-an2pyjv2g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-18",
+   "localite": "1024 Ecublens",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/o_5af4r7a-a3ynidh3ltyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-18",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dozlsdengn0zve5k4hoyiq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-19",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7xa3d3meoorwu8stp48gcq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-20",
+   "localite": "3860 Meiringen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xuv5brezfdah7let9qepcg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-23",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9nx4wp9txj_atong7wza3g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-08-23",
+   "localite": "1609 St-Martin",
+   "lieu": "St-Martin, Salle polyvalente",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/x8tdfvpi-hg_wy4wquz9va",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-08-23",
+   "localite": "2345 Les Breuleux",
+   "lieu": "Salle de paroisse",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jgrrpqekhc9usdenattssq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-24",
+   "localite": "3508 Arni b. Biglen",
+   "lieu": "Primar- und Realschule, Mehrzweckhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6a7whqxfkawq_kesmpikoq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-24",
+   "localite": "3255 Rapperswil",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zegwd9j5f8sqm34xvyjczq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-24",
+   "localite": "1196 Gland",
+   "lieu": "Salle polyvalente de Montoly",
+   "horaire": "14h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/txl8mfn7e-qvpgfmhn5gbg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-08-24",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/srdsio52lgy53gxl0-iydw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-25",
+   "localite": "3123 Belp",
+   "lieu": "Rest. Kreuz, Aaresaal",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_z13jwi2qpiy0ldujfcyjq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-25",
+   "localite": "3110 Münsingen",
+   "lieu": "Aula Schlossmatt",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ivfeanv-xmz0cpog2ms2ka",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-08-25",
+   "localite": "1482 Cugy",
+   "lieu": "Cugy, Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7opvwa6m0cu8yzbr8whata",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-25",
+   "localite": "1610 Oron-la-Ville",
+   "lieu": "Gospel Center",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zxx6ybgjuxtrq5zay63fzg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-08-26",
+   "localite": "2350 Saignelégier",
+   "lieu": "Salle paroissiale cath.",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1alluzp3fnvyvciggi8scg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-26",
+   "localite": "1660 Château-d'Oex",
+   "lieu": "Grande Salle",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cli8rlok5hahlxd6vitmeq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-30",
+   "localite": "3053 Münchenbuchsee",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4odcsa2giovezn9umyxc1q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-08-30",
+   "localite": "1663 Epagny",
+   "lieu": "Epagny, Institut Duvillard",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xfbbzas2bm8d8brcw8bbfg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-30",
+   "localite": "1860 Aigle",
+   "lieu": "Salle de l'Aiglon",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/se4cbjh3lghuci51nxs_ka",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-08-31",
+   "localite": "3145 Niederscherli",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ykxglcinz5wigsbafexl_g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-08-31",
+   "localite": "1338 Ballaigues",
+   "lieu": "CEVI centre villageois",
+   "horaire": "13h30 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lxqdvbfguixurvdnh8ub2w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-01",
+   "localite": "1697 La Joux",
+   "lieu": "La Joux, Salle communale",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tebvze6x0r8raf8qmxxfng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-01",
+   "localite": "1180 Rolle",
+   "lieu": "salle communale de Rolle",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vmcdbu9ltmj9ppndl4utwq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-02",
+   "localite": "3506 Grosshöchstetten",
+   "lieu": "Sekundarschulhaus, Aula",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/exqaegfmwhttqqoybtpdla",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-02",
+   "localite": "2720 Tramelan",
+   "lieu": "Salle de la Marelle.",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/o_fillqkmnich7wqdmxsvg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-02",
+   "localite": "1462 Yvonand",
+   "lieu": "Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qn_ehswytkgy9i2sz04w_q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-02",
+   "localite": "3942 Raron",
+   "lieu": "Scheibenmoos",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5pmh33j6lcrowvbn-rqc9g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-04",
+   "localite": "1003 Lausanne",
+   "lieu": "JPDS | Journée Publique du Don de Sang",
+   "horaire": "10h00 – 16h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mglplya42yv3drewpm6v-g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-06",
+   "localite": "3257 Grossaffoltern",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "17h30 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/f_vjarvmsoz0diua5qfjkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-06",
+   "localite": "3476 Oschwand",
+   "lieu": "Gemeindeverwaltung Ochlenberg",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lvkwr1d9zmpielhp64o-kw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-06",
+   "localite": "1656 Jaun",
+   "lieu": "Jaun, Schulhaus Saal",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fxzq-fe4gniy_zstmchezw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-06",
+   "localite": "3961 Vissoie",
+   "lieu": "Centre scolaire d'Anniviers",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rbubkuftlao-siptuugwjg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-07",
+   "localite": "1880 Bex",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9ujunwnitcr36xw06keykg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-07",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/q7iuojtqxrjxuqv507ifha",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-08",
+   "localite": "2543 Lengnau",
+   "lieu": "Dorfschulhaus, Aula",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4ehrpbtehx2k6-4obmjfqg",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -550,12 +4033,1191 @@
    "source": "Transfusion CRS Suisse"
   },
   {
+   "canton": "VD",
+   "date_iso": "2027-09-08",
+   "localite": "1373 Chavornay",
+   "lieu": "Foyer Salle polyvalente",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oortgondu2hfyfl-t1nutw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-08",
+   "localite": "1971 Grimisuat",
+   "lieu": "Salle Multibleck",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8yrkusw9ohjsdttmcf5wpg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-09",
+   "localite": "1815 Clarens",
+   "lieu": "Paroisse Catholique Ste-Thérèse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qiomubumcqv5_qdmb01lka",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-13",
+   "localite": "1807 Blonay",
+   "lieu": "Aula du Collège de Bahyse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/j_mbktgemt8s3cjnyejylw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-13",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/smacaiqf9qx_xby5cdphlw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-14",
+   "localite": "3283 Kallnach",
+   "lieu": "alte Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nlhheqbuwcd3ddsduriwjw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-14",
+   "localite": "4938 Rohrbach",
+   "lieu": "Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/q2skrxunhrk_qzybg-lchq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-14",
+   "localite": "1260 Nyon",
+   "lieu": "Salle Communale",
+   "horaire": "12h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/e2y-9hmfhjlj2uidz2cqgg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-15",
+   "localite": "4537 Wiedlisbach",
+   "lieu": "Saalbau zur Froburg",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hblhbbfuwh_rturlcpuhua",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-15",
+   "localite": "3672 Oberdiessbach",
+   "lieu": "Sekundarschulhaus, Aula",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/y8zeu5dvvvv-ymypmhqx2g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-15",
+   "localite": "1618 Châtel-Saint-Denis",
+   "lieu": "Châtel-Saint-Denis, Stade du Lussy 180",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hyew2k7-wfocg7smous8zq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-15",
+   "localite": "1071 Chexbres",
+   "lieu": "Bâtiment du Coeur d'Or",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p30uktsyuvcw8mi73mtgmq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-15",
+   "localite": "3979 Grône",
+   "lieu": "Salle Recto-Verso",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/03mkask3eilwlnve8mxyag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-16",
+   "localite": "3714 Frutigen",
+   "lieu": "Dreifach-Sporthalle Widi, Foyer",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/32kibji0xhxo-xasxkhoq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-16",
+   "localite": "3822 Lauterbrunnen",
+   "lieu": "Schulhaus Hohsteg",
+   "horaire": "17h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_7dkyucuynu5gcbj1kr3rq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-16",
+   "localite": "2518 Nods",
+   "lieu": "Halle de gymnast.",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gi7s9tlsgbghyiniureelw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-16",
+   "localite": "1867 Ollon",
+   "lieu": "Grande Salle du village",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qnb1m22z1owiciufovixha",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-20",
+   "localite": "3434 Obergoldbach",
+   "lieu": "Mehrzweckanlage",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gnpnt3nie4p279yqelepdw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-20",
+   "localite": "3427 Utzenstorf",
+   "lieu": "Mehrzweckgebäude, Turnhalle 1",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ozd82d8yz9kw9ihp4gbrxa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-22",
+   "localite": "3535 Schüpbach",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nfslhjsllcykadnlm6rgra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-22",
+   "localite": "3184 Wünnewil",
+   "lieu": "Schulzentrum, Aula",
+   "horaire": "18h30 – 21h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ggzgitvvopwyqhbghwyjtw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-22",
+   "localite": "1470 Estavayer-le-lac",
+   "lieu": "Estavayer-le-Lac, Salle La Prillaz",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xzhnp-i-m_eqwujuldaimq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-09-22",
+   "localite": "2824 Vicques",
+   "lieu": "Centre communal",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fz1agzlkomunhxd_gefhng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-23",
+   "localite": "3043 Uettligen",
+   "lieu": "Reberhaus, kulturelles Zentrum",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0tez4jjjlirr78tkkzevuq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-23",
+   "localite": "3465 Dürrenroth",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/r8hoo9ywkmndbkxtml7coq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-24",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wsrxihgiioqwd2r2m4_6jg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-24",
+   "localite": "1028 Préverenges",
+   "lieu": "Aula du site scolaire de Bâbord",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wvvckwdl0fqcosl4bttmyq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-27",
+   "localite": "3556 Trub",
+   "lieu": "Schulhaus",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5uj4o_eg8ov1rgbzwbpbfw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-27",
+   "localite": "1746 Prez-vers-Noréaz",
+   "lieu": "Prez-vers-Noréaz, Grande salle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7u7fj05sqarubjgt9oej7q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-28",
+   "localite": "3638 Blumenstein",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p9wbxzkdomleadqvm0hghw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-28",
+   "localite": "1083 Mézières",
+   "lieu": "Grande-Salle",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1ftopg3mdk6riqu8wbszfa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-28",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pux1tmibjicllcjvpuzoga",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-09-29",
+   "localite": "3700 Spiez",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mnwfjgty9rkpn3fgoozcoq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-09-29",
+   "localite": "2942 Alle",
+   "lieu": "Salle des Fêtes Alle",
+   "horaire": "14h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/abywp0saahqaiu28zttt9g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-29",
+   "localite": "1422 Grandson",
+   "lieu": "Salle des Quais",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/olj5p35jatn6goukauh5xw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-30",
+   "localite": "3280 Murten",
+   "lieu": "Primarschulhaus Längmatt, Aula",
+   "horaire": "18h00 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8pwh2zujzfjg9r8tq6-soa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-09-30",
+   "localite": "1713 St. Antoni",
+   "lieu": "Kath. Pfarrei, Saal",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n825ft1lgfzoeaioh9_wta",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-09-30",
+   "localite": "1580 Avenches",
+   "lieu": "Grande Salle du Théâtre",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/czy3pgfykjpnxhykh_4kqw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-09-30",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vudmbhya105uyjyzb86wgw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-01",
+   "localite": "3185 Schmitten",
+   "lieu": "Schulhaus Orange, Mehrzwecksaal",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yp_wpbxvhfk3rryhmf9elq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-04",
+   "localite": "3778 Schönried",
+   "lieu": "Schulanlage Schönried, Mehrzweckhalle",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mdjin9g655kqneem7xp6gq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-04",
+   "localite": "1337 Vallorbe",
+   "lieu": "Salle des Sociétés, Casino",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lcb6g3mza4fxysahtgyn6a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-05",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/w0rjz8yxxpxgy_gxxspg_w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-05",
+   "localite": "1042 Bioley-Orjulaz",
+   "lieu": "Grande salle",
+   "horaire": "14h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5faeylpvxugp52t8xdbfew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-05",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/y9dcmaa6nj285ofsynds8g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-06",
+   "localite": "1630 Bulle",
+   "lieu": "Bulle, Espace Gruyère",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p1u0omcpweitxv6b2bek2a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-06",
+   "localite": "1814 La Tour-de-Peilz",
+   "lieu": "Réfectoire Collège des Mousquetaires",
+   "horaire": "16h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/48zx5fk-0pklbgkrkp9bmw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-06",
+   "localite": "3920 Zermatt",
+   "lieu": "Triftbachhalle",
+   "horaire": "16h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/epbc1imadz91fp2jmtj1mw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-07",
+   "localite": "3763 Därstetten",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/x5yugdgf-qqzeuyznvfzza",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-08",
+   "localite": "3212 Gurmels",
+   "lieu": "Aula der Sekundarschule",
+   "horaire": "16h45 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9awn8ul0ce-ptevwgxt4ew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-08",
+   "localite": "1009 Pully",
+   "lieu": "Maison Pulliérane",
+   "horaire": "11h30 – 15h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_wioqubekwsvb4fz9pghjg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-11",
+   "localite": "3076 Worb",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/brrjfdq0l22upg_q0wkng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-11",
+   "localite": "1784 Courtepin",
+   "lieu": "Courtepin, Salle paroissiale sous l'église",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/h_dtcmbbhjlyzkpvzjbdra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-11",
+   "localite": "1854 Leysin",
+   "lieu": "Collège du Suchet",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ltpafdhhvesrxwiws4w9ta",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-11",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/7mx1o4xs9ei5m84xn9hfrq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-12",
+   "localite": "3150 Schwarzenburg",
+   "lieu": "Mehrzweckanlage Pöschen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ddtbftssfonsiexsby85aq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-12",
+   "localite": "3270 Aarberg",
+   "lieu": "Aarfit-Halle",
+   "horaire": "16h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vzn8buisbl5oi6fw6twl4q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-12",
+   "localite": "1347 Le Sentier",
+   "lieu": "Centre paroissial",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jryckq24jz-zmzvtvhsv0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-12",
+   "localite": "1913 Saillon",
+   "lieu": "Centre scolaire de Saillon - Salle de l'Envol",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pc_f8yhdkicxat5iahdk1g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-13",
+   "localite": "1616 Attalens",
+   "lieu": "Attalens, Salle de gym / Le Baobab",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tqn8buq73lvkc8fx-uk6pa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-15",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nhf8ok6ezpfykldqnpoozw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-18",
+   "localite": "3176 Neuenegg",
+   "lieu": "Schul- und Kirchenzentrum, Aula",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/asfejhiobkgwj3xuexc0yg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-18",
+   "localite": "3132 Riggisberg",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xm5m51ewjq7o5jj32wtyra",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-18",
+   "localite": "1670 Ursy",
+   "lieu": "Ursy, Salle communale",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oncpxh4eotjejkniedrgcq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-18",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9opyovrgcohmprtlks_pqa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-19",
+   "localite": "3532 Zäziwil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n_pmnq0of7isknmpdjwzuw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-19",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tj01-axbdxbrq1vo_usy-a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-20",
+   "localite": "3232 Ins",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fuzfc8spka2eloj16rls4w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-20",
+   "localite": "3673 Linden",
+   "lieu": "Mehrzweckgebäude, Turnhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/qdaeur9rervdrjqa1qnk9a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
    "canton": "NE",
    "date_iso": "2027-10-20",
    "localite": "2053 Cernier",
    "lieu": "Halle de gymnast.",
    "horaire": "16h30 – 19h30",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bpkpzecr_2uvgme15tu2fw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-20",
+   "localite": "1400 Yverdon-les-Bains",
+   "lieu": "Maison de Paroisse",
+   "horaire": "13h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zpoxupdlwdbnr0ir0_n3wq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-20",
+   "localite": "3973 Venthône",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gx9pivnjpch6aqlqbxsfhq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-21",
+   "localite": "3462 Weier",
+   "lieu": "EGW Träffpunkt Weier",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/iwno-s5otsaxkbrtqc_krq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-21",
+   "localite": "1908 Riddes",
+   "lieu": "Salle du Centre scolaire",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wczkgxxzyjkoe99tn25gbg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-22",
+   "localite": "3715 Adelboden",
+   "lieu": "Freizeit- und Sportarena",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9ayosv8txxurzws03cyjaw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-22",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yw4mxlbj_u-epjrwfevckw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-25",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pchpa7kbbkbm4aije5xi0q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-26",
+   "localite": "3818 Grindelwald",
+   "lieu": "Kongresssaal",
+   "horaire": "18h00 – 21h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/b3aipzpstwykmiflcwaqva",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-26",
+   "localite": "3614 Unterlangenegg",
+   "lieu": "Oberstufenzentrum, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ukbkha39s73rorsj8k63xa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-26",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/uy0dfrmswl_iydnmhp4nag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-26",
+   "localite": "3960 Sierre (Standort)",
+   "lieu": "Technopôle Salle Capella",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/o_9dofxevrjvofqoododdg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-27",
+   "localite": "3067 Boll",
+   "lieu": "Pfrundscheune Vechigen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/eu6imqm92alkb_7pm2pajg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-27",
+   "localite": "3436 Zollbrück",
+   "lieu": "Oberstufenzentrum, Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tdz1xlty4g_ku7krkdh1qq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-10-27",
+   "localite": "1564 Domdidier",
+   "lieu": "Domdidier, Halle des sports Buvette",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8jop0lei6knsbufsikzx2q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-10-27",
+   "localite": "2854 Bassecourt",
+   "lieu": "Ecole primaire",
+   "horaire": "15h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rz6g-vlgjb1nmfi_5ecojg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-27",
+   "localite": "1530 Payerne",
+   "lieu": "Salle de Guillermaux",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wqtulb9e_ryzn2k6nu5fmw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-28",
+   "localite": "3252 Worben",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hdswlm1or46x08fmyexsva",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-10-28",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lqlycuwq53avnfe-nbzefq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-29",
+   "localite": "3415 Rüegsauschachen",
+   "lieu": "Aula Rüegsauschachen",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/b4n7cclhzcxbpg4wry4pag",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-10-29",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nlsi_c3zjavvootz0rpqza",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-10-29",
+   "localite": "1847 Rennaz",
+   "lieu": "Hôpital Riviera Chablais",
+   "horaire": "11h30 – 16h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mwwmsjbiqk2eharudbbu-g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-01",
+   "localite": "3114 Wichtrach",
+   "lieu": "Mehrzweckhalle am Bach",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1ziqf6fy2klhsn1djtnwqg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-01",
+   "localite": "3072 Ostermundigen",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "17h00 – 19h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yd6j7z3q0yxx6kxxzbhbva",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-02",
+   "localite": "3250 Lyss",
+   "lieu": "Evang.-ref. Kirchgemeindehaus",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aqhnnai9l943qmuvbhwcqg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-02",
+   "localite": "2610 Saint-Imier",
+   "lieu": "Salle de spectacles",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/slxmcf-5rgxgr7swvexnhq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-02",
+   "localite": "1873 Val-d'Illiez",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4c-n6xdqogg3cwdpmxnyqq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-03",
+   "localite": "4950 Huttwil",
+   "lieu": "Kirchgemeindesaal",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5xkrrxgucwol9taxqst8ea",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-03",
+   "localite": "3312 Fraubrunnen",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ti0w4ivd1hkrpq5uar7yew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-11-03",
+   "localite": "1634 La Roche",
+   "lieu": "La Roche, Halle Sport et Culture",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ypj2raojfkgymrbeathmew",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-03",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2du_ly50gq_odgjfh-bkya",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-04",
+   "localite": "3770 Zweisimmen",
+   "lieu": "Gemeindesaal, Dorf",
+   "horaire": "17h15 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nqygmxsran_xwzrx986lcw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-05",
+   "localite": "1005 Lausanne",
+   "lieu": "Hall des Auditoires César Roux CHUV",
+   "horaire": "12h00 – 17h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dwsao_wgs56kf-cxpof5_g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-08",
+   "localite": "2710 Tavannes",
+   "lieu": "Salle communale",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/t6y8epydiq3ndzosqj0twa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-11-08",
+   "localite": "1712 Tafers",
+   "lieu": "Tafers, OS Turnhalle",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fyjxzqttqdh7cxdzubm4ca",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-08",
+   "localite": "1969 St-Martin",
+   "lieu": "Salle de Gym",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jcyrstacmelaejyy6kh6rw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-11-10",
+   "localite": "1669 Albeuve",
+   "lieu": "Albeuve, Grande Salle",
+   "horaire": "17h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mxoleva9i6mwfn_urfeloq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-10",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ujjrdxkehcvjr1m6hpgknq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-10",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ny7cfe608xgee9t4mogafg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-11",
+   "localite": "2606 Corgémont",
+   "lieu": "Salle de spectacles",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9phvxdnn6mmkbq-t62zdwq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-11",
+   "localite": "1800 Vevey",
+   "lieu": "Centre Paroissial Ste-Claire",
+   "horaire": "13h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vobw7mp0uwf6s6oj8evosq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-15",
+   "localite": "3053 Münchenbuchsee",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ie3jyzsmofcix2jjesnlgg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-15",
+   "localite": "3932 Visperterminen",
+   "lieu": "Pfarreisaal",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/60naguo3rwmkxeoqtp-zfa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-16",
+   "localite": "3703 Aeschi",
+   "lieu": "Gemeindesaal",
+   "horaire": "17h45 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/w-nz9rd0hnqirawskuouaa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-16",
+   "localite": "1033 Cheseaux-sur-Lausanne",
+   "lieu": "Maison de Commune",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tfuptxzxqtdfhaaf1k1gow",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-17",
+   "localite": "3457 Wasen i.E.",
+   "lieu": "Oberstufenschulhaus, Aula",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/jlgd-iyxomwmv0-fbmlz9g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-11-17",
+   "localite": "1726 Farvagny",
+   "lieu": "Farvagny, Salle communale",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xjwytbwr3van0o8axt2_eg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-11-17",
+   "localite": "2950 Courgenay",
+   "lieu": "Halle de gymnast.",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/6vngajaftmatn7ncbyb0vq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-17",
+   "localite": "1933 Sembrancher",
+   "lieu": "Salle polyvalente",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nax_nmayxapysz0j4mdbsw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-18",
+   "localite": "3952 Susten",
+   "lieu": "Zentrum Sosta",
+   "horaire": "16h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dabcn0ddaokuskwawunqha",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-19",
+   "localite": "3855 Brienz",
+   "lieu": "Gemeindehaus Dindlen",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/cynnetg6bxmcwpykfwsmrw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-22",
+   "localite": "3294 Büren a. Aare",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/_i7xrlyyncpygerlof_yba",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-22",
+   "localite": "3272 Walperswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/oasaoz1b9hb7cmoaa4f2wa",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-24",
+   "localite": "3054 Schüpfen",
+   "lieu": "Kirchgemeindehaus Hofmatt",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wv9ihqanjze8w-tm5o37-q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-11-24",
+   "localite": "3186 Düdingen",
+   "lieu": "Düdingen, Begegnungszentrum",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/b7481qc0mfifxfgpitwdkw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-11-24",
+   "localite": "2800 Delémont",
+   "lieu": "Halle gym. Château",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/glchnqzy-fcg7bvnigutha",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-24",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/0w1yngsvvanxqq4oyfmvfg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-25",
+   "localite": "3538 Röthenbach i.E.",
+   "lieu": "Mehrzweckgebäude Hübeli",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/k39a33adoh85cqczye-waq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-25",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vitov8ul5yon398defbjww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-25",
+   "localite": "1815 Clarens",
+   "lieu": "Paroisse Catholique Ste-Thérèse",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zr75j63dxmxj7acd76snow",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-26",
+   "localite": "3713 Reichenbach",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lbiuz9velf17kbxzklynja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-29",
+   "localite": "3257 Grossaffoltern",
+   "lieu": "Mehrzweckgebäude",
+   "horaire": "17h30 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/4p6qx350avs04ym9mvnamq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-11-29",
+   "localite": "3156 Riffenmatt",
+   "lieu": "Mehrzweckhalle, Turnhalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zgrl4qbjdbdf7zu1e4zjyw",
    "source": "Transfusion CRS Suisse"
   },
   {
@@ -566,6 +5228,384 @@
    "horaire": "15h30 – 19h00",
    "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/uyicivlwpx39ywzx4vdaqq",
    "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-11-29",
+   "localite": "1260 Nyon",
+   "lieu": "Salle de théorie SDIS Nyon-Dôle",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8u6_mepnboln7bokass7yg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-11-30",
+   "localite": "3930 Visp",
+   "lieu": "Bildungshaus St. Jodern",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1d6ddy6nejiiikbicm5fgg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-01",
+   "localite": "3110 Münsingen",
+   "lieu": "Aula Schlossmatt",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/s9jcn3jo-ygpbwsa9srjbq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-01",
+   "localite": "3205 Gümmenen",
+   "lieu": "Aula des OSZ, Allenlüften",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xw0lwnfevjhlm_wpbq2fng",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-01",
+   "localite": "1735 Giffers",
+   "lieu": "Giffers, Mehrzweckraum, Sporthalle",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/o19rva8fxzkzekqlrqkpua",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-01",
+   "localite": "1024 Ecublens",
+   "lieu": "Grande Salle",
+   "horaire": "16h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/f-in8qa1cmhdfzh2kptwsq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-12-01",
+   "localite": "1965 Savièse",
+   "lieu": "Halle des fêtes de Savièse",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8sq5thyzyi97q18pxciiyg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-02",
+   "localite": "3123 Belp",
+   "lieu": "Rest. Kreuz, Aaresaal",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/zuqlh8hrzvpgklhvwgvada",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-02",
+   "localite": "1462 Yvonand",
+   "lieu": "Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/hsox-fv4wbdcrhxztr1fwg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-03",
+   "localite": "3862 Innertkirchen",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "17h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/bqd-zm4g4icskrdrhbr01a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-06",
+   "localite": "1609 St-Martin",
+   "lieu": "St-Martin, Salle polyvalente",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ai4m1ilauf5bdzfbvfwa3q",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-06",
+   "localite": "1003 Lausanne",
+   "lieu": "MAD Club",
+   "horaire": "15h30 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tkemahkgqocnd_xo5kkkmg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-07",
+   "localite": "3297 Leuzigen",
+   "lieu": "Alte Post",
+   "horaire": "17h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5qyes46tuizgr7bxvgh7sq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-07",
+   "localite": "3507 Biglen",
+   "lieu": "Schulhaus Feltschen",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ckj9qv9xqm3zo9v7uvdn1a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-12-07",
+   "localite": "2350 Saignelégier",
+   "lieu": "Salle paroissiale cath.",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/p0_uufpkunsowrbiunq8ea",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-07",
+   "localite": "1260 Nyon",
+   "lieu": "Salle Communale",
+   "horaire": "12h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/me6tk79caqsjuzrkzukraq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-12-07",
+   "localite": "3904 Naters",
+   "lieu": "Zentrum Missione",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/dm88mqrissp2vqoqgzgada",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-08",
+   "localite": "3550 Langnau im Emmental",
+   "lieu": "Kirchgemeindehaus",
+   "horaire": "16h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pcpzlbtea8sfn8gadqmggg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-08",
+   "localite": "3510 Konolfingen",
+   "lieu": "Feuerwehrmagazin",
+   "horaire": "17h00 – 19h45",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/xgar3rw3qquizdgtqv_ueq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-08",
+   "localite": "1038 Bercher",
+   "lieu": "Salle communale",
+   "horaire": "15h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gx2qogje0upszupqvfmvpq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-09",
+   "localite": "3210 Kerzers",
+   "lieu": "Seelandhalle",
+   "horaire": "17h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ff35a0xw97gu93adh8asrw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-10",
+   "localite": "2577 Siselen",
+   "lieu": "Schulhaus, Turnhalle",
+   "horaire": "18h00 – 20h15",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sikbkiqe2wvkyiirbhc7za",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-13",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rofayod4nymliclq0md1ja",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-13",
+   "localite": "1482 Cugy",
+   "lieu": "Cugy, Salle Polyvalente",
+   "horaire": "16h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/2vms37xdx0fkly7ba-8i1g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-13",
+   "localite": "3184 Wünnewil",
+   "lieu": "Schulzentrum, Aula",
+   "horaire": "18h30 – 21h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/efobbjrpbmsnvcfdkfbjdg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-14",
+   "localite": "4704 Niederbipp",
+   "lieu": "Katholische Kirche",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1dozuzwfk2wrqnyxtpde_w",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-15",
+   "localite": "3800 Matten b. Interlaken",
+   "lieu": "Ref. Kirchgemeindehaus",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/5hqyvlikqzln2ec_fw1ldw",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "FR",
+   "date_iso": "2027-12-15",
+   "localite": "1787 Motier",
+   "lieu": "Motier, Maison de paroisse",
+   "horaire": "18h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/w2qrbyrjhsmp6r9qwdanhq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "JU",
+   "date_iso": "2027-12-15",
+   "localite": "2740 Moutier",
+   "lieu": "Sociét'Halle",
+   "horaire": "15h30 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/pzwsje2zvbttmmaqtzwbbq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-15",
+   "localite": "1610 Oron-la-Ville",
+   "lieu": "Gospel Center",
+   "horaire": "16h00 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/r5kytlgfrtuit9f5hepn1g",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-16",
+   "localite": "3655 Sigriswil",
+   "lieu": "Pfrundscheune",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8ihft5rgzrjw6je_jbqqww",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-12-16",
+   "localite": "1996 Basse-Nendaz",
+   "lieu": "Salle de Gym du centre scolaire de la Biolette",
+   "horaire": "17h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/otgvo9c3zw1xdymkdbdxxg",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-20",
+   "localite": "3555 Trubschachen",
+   "lieu": "Mehrzweckanlage",
+   "horaire": "17h45 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/q_4ejtmd_xitr4mouefnxq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-12-20",
+   "localite": "1920 Martigny",
+   "lieu": "Salle du Midi",
+   "horaire": "16h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/8ghqjbgyat8puw_l2qvdla",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-21",
+   "localite": "3752 Wimmis",
+   "lieu": "Schulhaus Chrümig, Turnhalle",
+   "horaire": "17h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tbbuo5mizrscpyunxvpxsq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-22",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/axa72pz3ahvqdzla5mfdoq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VD",
+   "date_iso": "2027-12-22",
+   "localite": "1305 Penthalaz",
+   "lieu": "Salle du Verger",
+   "horaire": "15h00 – 20h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/tct3h4ll9b6qwqff9q78yq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-23",
+   "localite": "4942 Walterswil",
+   "lieu": "Mehrzweckhalle",
+   "horaire": "18h30 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/yjr4qwjhuiymcqv_3urwog",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-27",
+   "localite": "3010 Bern",
+   "lieu": "Inselspital, Julie-von-Jenner-Haus, Etage A, Kursräume 1 & 3",
+   "horaire": "11h30 – 15h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/vspnjzsayrozeny3we_r0a",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-28",
+   "localite": "3082 Schlosswil",
+   "lieu": "Gemeindehaus",
+   "horaire": "18h00 – 20h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fyy5uxoul8f43lfgiaxhxq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "VS",
+   "date_iso": "2027-12-28",
+   "localite": "1870 Monthey (Standort)",
+   "lieu": "Salle des Mangettes",
+   "horaire": "14h30 – 19h30",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/gtbjax7vja4cidg46jzwnq",
+   "source": "Transfusion CRS Suisse"
+  },
+  {
+   "canton": "BE",
+   "date_iso": "2027-12-30",
+   "localite": "3008 Bern",
+   "lieu": "Welle 7, Eventraum",
+   "horaire": "15h00 – 19h00",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/n-pclqixbwugzcpvfb8l_w",
+   "source": "Transfusion CRS Suisse"
   }
  ],
  "centres": [
@@ -575,7 +5615,7 @@
    "lieu": "Centre de prélèvements Bienne (4e étage)",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/9z7lxajrwerfpgvl02vbuw"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/1twjlkb1fexj5z-t4hgmjw"
   },
   {
    "canton": "BE",
@@ -583,7 +5623,7 @@
    "lieu": "Centre de prélèvements de Berne",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/sajlbihhq9nlep2ilgjwnw"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/d5fce3h69opjieuju8h8_q"
   },
   {
    "canton": "BE",
@@ -591,7 +5631,23 @@
    "lieu": "Centre de prélèvements Berthoud Mergele-Zentrum",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/aryzrtwesltbjpq_onaxpg"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/utymrqgiatrsxkevn2xrew"
+  },
+  {
+   "canton": "BE",
+   "localite": "3600 Thun",
+   "lieu": "Centre de prélèvements Thoune Haus F (vis à vis Haupteingang Spital)",
+   "premiere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-01",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/mzdm3nxwja-drnyowgjpiw"
+  },
+  {
+   "canton": "BE",
+   "localite": "4900 Langenthal",
+   "lieu": "Centre de prélèvements de Langenthal",
+   "premiere_vue": "2026-12-01",
+   "derniere_vue": "2026-12-01",
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/wsehlg9dvsldjnlhqa7vuq"
   },
   {
    "canton": "FR",
@@ -599,7 +5655,7 @@
    "lieu": "Transfusion CRS Fribourg",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/nbn6irjigmt-fmuaixnvoa"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/rc4kgn9vjwrnlj9ssfuesa"
   },
   {
    "canton": "GE",
@@ -615,7 +5671,7 @@
    "lieu": "Centre de prélèvements Epalinges BIOPÔLE, Secteur Croisettes - Bâtiment Metio (SC-B)",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/fl3fgmw1jg4yc8-ntwjg7a"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/w-tyacxva_j-87nlzk1n9a"
   },
   {
    "canton": "VS",
@@ -623,7 +5679,7 @@
    "lieu": "Centre de prélèvements de Sion",
    "premiere_vue": "2026-12-01",
    "derniere_vue": "2026-12-01",
-   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/ld4hnnd9r-dkikqdau0qpa"
+   "url": "https://www.blutspende.ch/fr/dates-de-collecte-de-sang/dates/lh4swyyeqr-mh5swrahcjw"
   }
  ],
  "ecartees": [

@@ -11,11 +11,21 @@ module.exports = {
     "Diese Seite zeigt die Orte, an denen man laut offiziellem Kalender Blut spenden kann. Die Zahl der Spenderinnen und Spender steht hier nicht.",
     "Questa pagina mostra i luoghi dove donare il sangue secondo il calendario ufficiale. Il numero di persone che donano non vi figura.",
     "Questa pagina mussa ils lieus nua ch'ins po dar sang tenor il chalender uffizial. Il dumber da persunas che dattan sang na figurescha betg qua."],
-  "Le calendrier annonce les dates à venir, neuf collectes mobiles au plus par canton. Une commune sans collecte annoncée peut en accueillir une plus tard.": [
-    "The calendar announces upcoming dates, nine mobile drives at most per canton. A municipality with no announced drive may host one later.",
-    "Der Kalender kündigt die kommenden Termine an, höchstens neun mobile Aktionen pro Kanton. Eine Gemeinde ohne angekündigte Aktion kann später eine erhalten.",
-    "Il calendario annuncia le prossime date, al massimo nove raccolte mobili per cantone. Un comune senza raccolta annunciata può ospitarne una più tardi.",
-    "Il chalender annunzia las proximas datas, il pli nov collectas mobilas per chantun. Ina vischnanca senza collecta annunziada po retschaiver ina pli tard."],
+  "Le calendrier annonce les dates à venir. Une commune sans collecte annoncée peut en accueillir une plus tard.": [
+    "The calendar announces upcoming dates. A municipality with no announced drive may host one later.",
+    "Der Kalender kündigt die kommenden Termine an. Eine Gemeinde ohne angekündigte Aktion kann später eine erhalten.",
+    "Il calendario annuncia le prossime date. Un comune senza raccolta annunciata può ospitarne una più tardi.",
+    "Il chalender annunzia las proximas datas. Ina vischnanca senza collecta annunziada po retschaiver ina pli tard."],
+  "Relevé partiel aujourd’hui. Seules les prochaines dates de chaque canton sont lues.": [
+    "Partial record today. Only the next dates of each canton are read.",
+    "Heute nur teilweise erfasst. Es werden nur die nächsten Termine jedes Kantons gelesen.",
+    "Rilevamento parziale oggi. Sono lette solo le prossime date di ogni cantone.",
+    "Registraziun parziala oz. I vegnan legidas mo las proximas datas da mintga chantun."],
+  "Genève et Neuchâtel publient peu de dates à l’avance. Leur image reste partielle.": [
+    "Geneva and Neuchâtel publish few dates in advance. Their picture remains partial.",
+    "Genf und Neuenburg veröffentlichen nur wenige Termine im Voraus. Ihr Bild bleibt unvollständig.",
+    "Ginevra e Neuchâtel pubblicano poche date in anticipo. La loro immagine resta parziale.",
+    "Genevra e Neuchâtel publitgeschan paucas datas ordavant. Lur maletg resta parzial."],
   "Une petite commune accueille naturellement peu de collectes. Les centres de don fixes ne figurent pas tous dans ces données.": [
     "A small municipality naturally hosts few drives. Some fixed donation centres are missing from these data.",
     "Eine kleine Gemeinde hat naturgemäss wenige Aktionen. Einige feste Blutspendezentren fehlen in diesen Daten.",
@@ -95,11 +105,11 @@ module.exports = {
   "Transfusion CRS Suisse": ["Swiss Transfusion SRC", "Blutspende SRK Schweiz", "Trasfusione CRS Svizzera", "Transfusiun CRS Svizra"],
   "et du": ["and of the", "und des", "e del", "e dal"],
   "Centre de transfusion des HUG": ["HUG blood transfusion centre", "Blutspendezentrum der HUG", "Centro trasfusionale degli HUG", "Center da transfusiun dals HUG"],
-  "Le calendrier publie les dates à venir. BeeMyBlood lit les neuf prochaines collectes mobiles de chaque canton. Données du": [
-    "The calendar publishes upcoming dates. BeeMyBlood reads the next nine mobile drives of each canton. Data of",
-    "Der Kalender veröffentlicht die kommenden Termine. BeeMyBlood liest die nächsten neun mobilen Aktionen jedes Kantons. Daten vom",
-    "Il calendario pubblica le prossime date. BeeMyBlood legge le prossime nove raccolte mobili di ogni cantone. Dati del",
-    "Il chalender publitgescha las proximas datas. BeeMyBlood legia las proximas nov collectas mobilas da mintga chantun. Datas dals"],
+  "Le calendrier publie les dates à venir. BeeMyBlood lit toutes les collectes annoncées de chaque canton. Données du": [
+    "The calendar publishes upcoming dates. BeeMyBlood reads all announced drives of each canton. Data of",
+    "Der Kalender veröffentlicht die kommenden Termine. BeeMyBlood liest alle angekündigten Aktionen jedes Kantons. Daten vom",
+    "Il calendario pubblica le prossime date. BeeMyBlood legge tutte le raccolte annunciate di ogni cantone. Dati del",
+    "Il chalender publitgescha las proximas datas. BeeMyBlood legia tut las collectas annunziadas da mintga chantun. Datas dals"],
   "BeeMyBlood garde chaque relevé. Le décompte commence le": [
     "BeeMyBlood keeps every record. The count starts on",
     "BeeMyBlood bewahrt jede Erhebung auf. Die Zählung beginnt am",

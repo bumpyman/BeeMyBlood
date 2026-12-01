@@ -102,8 +102,9 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 <main>
   <div class="cadre">
     <p>Cette page montre les lieux où donner son sang selon le calendrier officiel. Le nombre de personnes qui donnent n’y figure pas.</p>
-    <p>Le calendrier annonce les dates à venir, neuf collectes mobiles au plus par canton. Une commune sans collecte annoncée peut en accueillir une plus tard.</p>
+    <p>Le calendrier annonce les dates à venir. Une commune sans collecte annoncée peut en accueillir une plus tard.</p>
     <p>Une petite commune accueille naturellement peu de collectes. Les centres de don fixes ne figurent pas tous dans ces données.</p>
+    <p>Genève et Neuchâtel publient peu de dates à l’avance. Leur image reste partielle.</p>
   </div>
 
   <div class="outils">
@@ -130,8 +131,8 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   <div class="outils">
     <label for="tri">Tri</label>
     <select id="tri">
-      <option value="peu">Moins de collectes d’abord</option>
       <option value="plus">Plus de collectes d’abord</option>
+      <option value="peu">Moins de collectes d’abord</option>
       <option value="date">Prochaine date</option>
       <option value="nom">Nom de la commune</option>
     </select>
@@ -149,7 +150,8 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   <details class="methode" open>
     <summary>Méthode</summary>
     <p><strong>Collectes.</strong> Calendrier de <a href="https://www.blutspende.ch/fr/dates-de-collecte-de-sang" target="_blank" rel="noopener">Transfusion CRS Suisse</a> et du <a href="https://www.hug.ch/don-sang/calendrier-collectes" target="_blank" rel="noopener">Centre de transfusion des HUG</a>.</p>
-    <p>Le calendrier publie les dates à venir. BeeMyBlood lit les neuf prochaines collectes mobiles de chaque canton. Données du <span id="mDonnees" data-no-i18n></span>.</p>
+    <p>Le calendrier publie les dates à venir. BeeMyBlood lit toutes les collectes annoncées de chaque canton. Données du <span id="mDonnees" data-no-i18n></span>.</p>
+    <p id="mPartiel" hidden>Relevé partiel aujourd’hui. Seules les prochaines dates de chaque canton sont lues.</p>
     <p id="mDepuisBloc" hidden>BeeMyBlood garde chaque relevé. Le décompte commence le <span id="mDepuis" data-no-i18n></span>.</p>
     <p><strong>Centres fixes.</strong> Le calendrier les annonce jour par jour. La carte les montre à part, sans les compter parmi les collectes. Leur liste peut être incomplète.</p>
     <p><strong>Localités et communes.</strong> <a href="https://data.geo.admin.ch/browser/index.html#/collections/ch.swisstopo-vd.ortschaftenverzeichnis_plz" target="_blank" rel="noopener">Répertoire officiel des localités avec le code postal et le périmètre</a>. <span>Office fédéral de topographie swisstopo. Utilisation libre, source obligatoire (© swisstopo). État du</span> <span id="mLoc" data-no-i18n></span>.</p>
@@ -456,7 +458,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   Promise.all([json('localites.json?v=20261201'), json('population.json?v=20261201'), json('historique.json?t=' + aujourdhui()).catch(function(){ return null; })]).then(function(d){
     ref = d[0]; pop = d[1]; hist = d[2] && d[2].collectes ? d[2] : null;
     preparer(); rafraichir();
-    return json('../api/donnees.php').then(function(x){ direct = x; }).catch(function(){ directEchec = true; }).then(rafraichir);
+    return json('../api/collectes.php').catch(function(){ return json('../api/donnees.php'); }).then(function(x){ direct = x; var pa = document.getElementById('mPartiel'); if(pa) pa.hidden = !!x.complet || !!hist; }).catch(function(){ directEchec = true; }).then(rafraichir);
   }).catch(function(){ $('compte').textContent = 'Les données n’ont pas pu se charger. Rechargez la page.'; });
 
   // diagnostic pour la veille : window.bmbCollectes.diagnostic()

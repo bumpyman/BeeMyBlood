@@ -47,7 +47,7 @@ Le territoire « Staatswald Galm » (FR, n° 2391) n'a pas de population dans ST
 ### Collectes
 
 - Calendrier de Transfusion CRS Suisse, https://www.blutspende.ch/fr/dates-de-collecte-de-sang, et calendrier du Centre de transfusion des HUG, https://www.hug.ch/don-sang/calendrier-collectes.
-- Les deux calendriers sont lus par `api/donnees.php`. Pour chaque canton, ce script lit la première page de la liste officielle : les neuf prochaines collectes mobiles, puis des jours d'ouverture des centres fixes, douze lignes au plus.
+- Le calendrier de Transfusion CRS Suisse est lu en entier par `api/collectes.php` (toutes les pages de la liste officielle de chaque canton, environ 70 requêtes, relevé gardé douze heures). `api/donnees.php` n'en lit que la première page et sert de secours ; il fournit aussi le calendrier des HUG.
 - Le calendrier ne montre que l'avenir. `veille_collectes.py` garde chaque relevé (voir `outils-veille/REVISION.md`, section 1). Premier relevé : 1er décembre 2026.
 
 ## Règles de calcul
@@ -55,14 +55,14 @@ Le territoire « Staatswald Galm » (FR, n° 2391) n'a pas de population dans ST
 - Une collecte est comptée une fois, par son adresse officielle. À Genève, une collecte publiée par les HUG et par Transfusion CRS Suisse (même jour, même code postal) compte une fois.
 - Rattachement à une commune : par le code postal publié. Si le code postal couvre plusieurs localités, la localité du même nom est retenue, sinon la localité principale. Une localité à cheval sur plusieurs communes est rattachée à la commune qui réunit le plus d'adresses (colonne « Adressenanteil » du répertoire).
 - Code postal absent du répertoire (cases postales, entreprise) : rattachement à la localité du même nom dans le canton. Cas du premier relevé : « 1211 Genève » (Centre de transfusion) et « 1708 Fribourg » (Transfusion CRS Fribourg). Le point sur la carte est celui de la localité (1201 Genève, 1700 Fribourg), pas celui du bâtiment.
-- Les centres fixes paraissent dans le calendrier jour par jour. Ils sont montrés à part et ne comptent pas parmi les collectes. Leur liste est incomplète : le calendrier lu est coupé à douze lignes par canton.
+- Les centres fixes paraissent dans le calendrier jour par jour. Ils sont montrés à part et ne comptent pas parmi les collectes. Leur liste peut être incomplète : le calendrier ne les annonce que pour les jours à venir.
 - Une date placée plus de deux ans après le relevé est écartée du décompte et signalée dans le bloc « Méthode » (premier relevé : Fleurier, 30 novembre 2206).
 - Collectes pour 10 000 habitants = collectes relevées ÷ population de la commune × 10 000.
 
 ## Limites
 
 - La page décrit l'offre annoncée, pas le nombre de dons.
-- Neuf collectes mobiles sont lues par canton. Au premier relevé, elles couvraient environ deux semaines dans les cantons de Berne et de Vaud, et l'année 2027 seule dans le canton de Neuchâtel. L'image se complète au fil des relevés hebdomadaires.
+- Le premier relevé complet (2 décembre 2026) compte 616 collectes mobiles annoncées jusqu'en décembre 2027. Les cantons de Genève (3 collectes, deux semaines) et de Neuchâtel (8 collectes) publient peu de dates à l'avance : un petit nombre de collectes annoncées n'y signifie pas qu'il y a peu de collectes. L'image se complète au fil des relevés hebdomadaires.
 - Une petite commune accueille peu de collectes. Le chiffre pour 10 000 habitants varie fortement quand la population est faible.
 
 ## Mise à jour
