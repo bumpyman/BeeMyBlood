@@ -79,5 +79,15 @@
     if((e.key !== 'Enter' && e.key !== ' ') || !t || !t.getAttribute || t.matches('a[href],button,input,select,textarea,summary')) return;
     if((t.getAttribute('data-a11y-clic') && t.getAttribute('tabindex') === '0') || t.hasAttribute('data-clavier')){ e.preventDefault(); t.click(); }
   });
+  // menu du site (assets/bmb.css) : Échap le referme et rend le focus à son bouton, un clic ailleurs le referme
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    var m = document.querySelector('details.bmb-menu[open]'); if(!m) return;
+    var s = m.querySelector('summary'); m.open = false; if(s && s.offsetParent !== null) s.focus();
+  });
+  document.addEventListener('click', function(e){
+    var m = document.querySelector('details.bmb-menu[open]');
+    if(m && !m.contains(e.target)) m.open = false;
+  });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
