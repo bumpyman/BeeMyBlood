@@ -11,6 +11,7 @@ Source : https://vorschriften.blutspende.ch/fr/downloads/ (articles, annexes, d�
 3. Repérer les conséquences. Les documents qui touchent le public sont en priorité : Article 7 et ses annexes (7.1 médicaments, 7.2 Travelcheck, 7.3 Vaccine-Check, 7.4 prélèvement, 7.5 critères d'aptitude, 7.6 questionnaire médical, 7.7 formulaire d'information), Article 18 (vigilance), Article 6 (gestion de crise). Chercher dans le site (`sites/beemyblood.ch`, y compris les textes des assistants dans les fichiers `api*.php`, `donor/`, `receiver/`, `pro/`) tout passage contredit par la nouvelle version : âge, poids, délais entre deux dons, délais après un voyage, un vaccin, un médicament, etc.
 4. Noter aussi les versions annoncées avec une date d'entrée en vigueur future : elles servent à préparer le site avant le changement.
 5. Écrire le rapport `recherche/veille/rapport_prescriptions_AAAA-MM-JJ.md` : documents changés, passages du site à corriger avec le fichier et la ligne, texte proposé. Ne pas modifier la page d'accueil ni la page projet sans validation de David-Zacharie Issom.
+6. Lancer aussi `python veille_collectes.py` : il relève le calendrier des collectes, ajoute les dates nouvelles à `recherche/collectes/historique.json` et met à jour `sites/beemyblood.ch/collectes/historique.json`, à mettre en ligne avec la page Collectes.
 
 ## 2. Référentiel de pratiques (chaque mois)
 
