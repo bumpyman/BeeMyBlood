@@ -39,6 +39,7 @@ select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;backgr
 .crit li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
 .crit li.ok{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.25)}
 .crit li.skip{opacity:.55}
+.zero-ligne{margin-top:6px;font-size:13.5px;color:var(--amber-400)}.zero-ligne b{font-weight:700}
 .crit li.zero{background:none;border-style:dashed}.crit li.zero .n{color:var(--slate-400)}.crit li.zero.ici{background:rgba(200,169,96,.08);border-color:rgba(200,169,96,.45);border-style:solid}.crit li.zero.ici .n{color:var(--amber-400)}.crit li.zero .txt{font-size:15px}.crit li.zero .txt small{display:block;color:var(--slate-400);font-size:13px;margin-top:2px}
 .crit input{width:22px;height:22px;accent-color:var(--amber-500);margin-top:2px;cursor:pointer}
 .crit .n{font-family:'Playfair Display',serif;font-size:18px;color:var(--amber-400);font-weight:800;display:flex;align-items:center;gap:6px}
@@ -265,7 +266,7 @@ try { etat = JSON.parse(localStorage.getItem(CLE) || '{}'); } catch (e) { etat =
 function rendre() {
   var h = '';
   DIMS.forEach(function (d) {
-    h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
+    h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p><p class="zero-ligne" id="z-' + d.id + '"><b>Stade 0.</b> ' + d.zero[0] + '. ' + d.zero[1] + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
     h += '<li class="zero" id="li-' + d.id + '-0"><span class="n">0</span><div class="txt">' + d.zero[0] + '<small>' + d.zero[1] + '</small></div></li>';
     d.crit.forEach(function (c, i) {
       var id = d.id + '-' + (i + 1); var chk = (etat[d.id] || [])[i] ? ' checked' : '';
@@ -285,6 +286,7 @@ function stade(id) { var a = etat[id] || []; var s = 0; for (var i = 0; i < 7; i
 function majDim(id) {
   var s = stade(id); document.getElementById('st-' + id).textContent = s;
   document.getElementById('li-' + id + '-0').classList.toggle('ici', s === 0);
+  document.getElementById('z-' + id).style.display = s === 0 ? '' : 'none';
   var a = etat[id] || [];
   for (var i = 0; i < 7; i++) { var li = document.getElementById('li-' + id + '-' + (i + 1)); li.classList.toggle('ok', i < s); li.classList.toggle('skip', !!a[i] && i >= s); }
 }
