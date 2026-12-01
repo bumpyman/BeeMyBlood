@@ -4,7 +4,7 @@
     Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
 -->
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="bmb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,64 +12,21 @@
 <meta name="description" content="Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées : recrutement, fidélisation, collecte, stocks, compatibilité, usage clinique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--dark:#0a0a12;--card:#12121e;--line:rgba(200,169,96,.16);--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#b4b4c4;--muted:#8f8fa6}
-html{scroll-behavior:smooth}
-body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
-a{color:var(--gold-light)}
-nav{position:sticky;top:0;z-index:1000;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,10,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);text-decoration:none}
-header.tete,main,footer{max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
-header.tete{padding-top:44px;padding-bottom:18px}
-header.tete h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.1}
-header.tete p{font-size:18px;color:var(--dim);max-width:820px;margin-top:10px;text-wrap:balance}
-.outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
-.outils label{font-size:14px;font-weight:600}
-#recherche{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #6B6B89;border-radius:10px;padding:10px 12px;flex:1;min-width:220px}
-.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
-.filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
-.filtre small{color:var(--muted);font-size:13px}
 .themes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 18px}
 .themes-titre{font-size:13px;color:var(--muted);margin-right:4px}
 .theme{padding:4px 11px;border-radius:8px;border:1px dashed var(--line);background:none;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
 .theme:hover,.theme[aria-pressed="true"]{color:var(--gold-light);border-color:var(--gold);border-style:solid}
 .fiche .revisions{font-size:14px;color:var(--dim);margin:0 0 0 18px}
-#compte{font-size:14px;color:var(--muted);margin-bottom:12px}
-.fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
-.fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
-.maillon{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.verdict{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px;border:1.5px solid;display:inline-flex;gap:6px;align-items:center}
-.verdict.v1{border-color:#52c27a;color:#c9f2d6;background:rgba(82,194,122,.12)}.verdict.v2{border-color:#5aa9ff;color:#cfe5ff;background:rgba(90,169,255,.1)}.verdict.v3{border-color:#f2c14e;color:#ffe9b0;background:rgba(242,193,78,.1)}.verdict.v4{border-color:#ff8a8a;color:#ffd0d0;background:rgba(230,57,70,.12)}.verdict.v5{border-color:#9a9ab0;color:#d6d6e2}
-.niveau{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid}
-.niveau.n1{border-color:#52c27a;color:#b9ecc9}.niveau.n2{border-color:#5aa9ff;color:#bcdcff}.niveau.n3{border-color:var(--gold);color:var(--gold-light)}.niveau.n4{border-color:#8f8fa6;color:#c9c9d6}
-.fiche h2{font-family:'Playfair Display',serif;font-size:21px;line-height:1.3;margin-bottom:8px}
-.fiche p{font-size:16px;margin-bottom:10px}
 .fiche .clair{font-size:17px}
 .fiche h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px}
 .fiche ol{margin:0 0 6px 22px;font-size:16px}.fiche ol li{margin-bottom:5px}
-.fiche details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-.fiche details summary{cursor:pointer;color:var(--gold-light);font-weight:600;font-size:15px}
 .fiche .meta{font-size:13px;color:var(--muted);margin-top:8px}
-.fiche .guide{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:#1f1f2e;color:var(--dim);margin-left:6px}
-#plus{display:block;margin:14px auto 0;padding:10px 22px;border-radius:10px;border:1.5px solid rgba(200,169,96,.45);background:rgba(200,169,96,.1);color:var(--gold-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.outils select{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #3a3a4d;border-radius:10px;padding:10px 12px}
-.fiche .etiquette{font-weight:700;color:var(--gold-light)}
-.fiche .limites{color:var(--dim);font-size:15px}
-.fiche ul{list-style:none;font-size:14px;color:var(--dim)}
-.fiche li{margin-top:4px}
-details.methode{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:22px 0 10px;font-size:15px;color:var(--dim)}
-details.methode summary{cursor:pointer;color:var(--gold-light);font-weight:600}
-details.methode p{margin-top:8px}
-.note-langue{font-size:14px;color:var(--muted);margin-bottom:12px}
-input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
-footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;color:var(--muted)}
-[hidden]{display:none!important}
-@media(max-width:640px){nav{padding:10px 16px}header.tete,main,footer{padding-left:18px;padding-right:18px}header.tete{padding-top:28px}}
+#plus{display:block;margin:14px auto 0;padding:10px 22px}
 </style>
 <link rel="stylesheet" href="../a11y.css">
-<script src="../i18n/i18n.js" data-version="20261202b"></script>
+<script src="../i18n/i18n.js" data-version="20261202c"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Référentiel · BeeMyBlood">
 <meta property="og:description" content="Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.">
@@ -81,6 +38,10 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 
 <nav>
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../reseau/">Réseau</a><a href="../referentiel/" aria-current="page">Référentiel</a><a href="../projet/">Le projet</a></div>
+  </details>
 </nav>
 
 <header class="tete">
@@ -88,8 +49,8 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   <p>Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.</p>
 </header>
 
-<main>
-  <p class="note-langue" id="noteLangue" hidden>Les fiches sont rédigées en français.</p>
+<main class="page">
+  <p class="note" id="noteLangue" hidden>Les fiches sont rédigées en français.</p>
   <div class="outils">
     <label for="recherche">Chercher</label>
     <input type="search" id="recherche" autocomplete="off">
@@ -101,9 +62,9 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   </div>
   <div class="filtres" id="filtres" role="group" aria-label="Maillon de la chaîne"></div>
   <div class="themes" id="themes" role="group" aria-label="Thèmes fréquents"><span class="themes-titre">Thèmes fréquents</span></div>
-  <p id="compte" role="status"></p>
+  <p class="note" id="compte" role="status"></p>
   <div id="liste"></div>
-  <button type="button" id="plus" hidden>Afficher plus de fiches</button>
+  <button class="btn" type="button" id="plus" hidden>Afficher plus de fiches</button>
 
   <details class="methode">
     <summary>Méthode</summary>
@@ -125,7 +86,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
   function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   var MAILLONS = ['Recrutement','Fidélisation et sécurité des donneurs','Collecte','Stocks et logistique','Compatibilité','Usage clinique','Vigilance et qualité','Outils numériques'];
-  var VERDICTS = { 'Efficace':['v1','✓'], 'Probablement efficace':['v2','↗'], 'Preuves mitigées':['v3','≈'], 'Sans effet démontré':['v4','✕'], 'Peu étudié':['v5','?'] };
+  var VERDICTS = { 'Efficace':['est-ok','✓'], 'Probablement efficace':['est-probable','↗'], 'Preuves mitigées':['est-alerte','≈'], 'Sans effet démontré':['est-critique','✕'], 'Peu étudié':['est-neutre','?'] };
   var pratiques = [], maillon = '', verifie = '', limite = 30, trad = {}, tradLangue = 'fr';
   function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
 
@@ -148,7 +109,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
     Array.prototype.forEach.call(document.querySelectorAll('.theme'), function(b){ b.setAttribute('aria-pressed', plat(b.dataset.q) === q ? 'true' : 'false'); });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' fiches' : ' fiche') : 'Aucune fiche pour cette recherche.';
     $('liste').innerHTML = rows.slice(0, limite).map(function(p){
-      var vd = VERDICTS[p.verdict] || ['v5', '?'], t = tr(p);
+      var vd = VERDICTS[p.verdict] || ['est-neutre', '?'], t = tr(p);
       return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(p.maillon) + '</span><span class="verdict ' + vd[0] + '"><span aria-hidden="true">' + vd[1] + '</span><span>' + esc(p.verdict) + '</span></span></div>'
         + '<h2 data-no-i18n>' + esc(t.titre) + '</h2><p class="clair" data-no-i18n>' + esc(t.en_clair) + '</p>'
         + '<h3>En pratique</h3><ol data-no-i18n>' + (t.en_pratique || []).map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>'
