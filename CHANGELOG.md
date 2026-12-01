@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — December 2026: network, evidence library, blood-drive map, translations, shared style
+
+- `reseau/`: directory of 147 real organisations of the transfusion chain in French-speaking Switzerland and around it, in 12 categories, with territory filter and counts that follow the filters.
+- `referentiel/`: evidence library, edition 3, 317 sheets across eight links of the chain. Each sheet gives a verdict, a plain-language summary, practical steps, limits and sources, with dated revisions. Keyword and author search with relevance ranking, theme buttons, counts that follow the verdict filter. New PubMed references are checked independently (first author and year) by `outils-veille/integrer_v3.py` before publication; research logs are in `recherche/`.
+- `collectes/`: map and table of announced blood drives by locality and commune, from the full official calendar read by `api/collectes.php` (all pages, 12-hour cache).
+- Interface of the landing page, Récits, Réseau, Référentiel and Collectes in French, English, German, Italian and Romansh (`i18n/`, sources in `outils-i18n/`); sheets and roles translated in separate data files. Sheets added or rewritten since the last translation pass are shown in French.
+- Landing page: block « Notre rôle » (digital orchestrator of the blood chain) and a discreet site menu, present on every public page.
+- Maturity tool: stage 0 for each dimension, grid version 1.1.
+- Shared stylesheet `assets/bmb.css` for the pages outside the donor space: verified colour tokens (`assets/outils/verifier-contraste.js`), shared components, blue for positive states.
+- Accessibility: pages outside the donor space brought to 0 WCAG A/AA violations under axe-core (`audits-accessibilite/rapport-toutes-pages-2026-12.md`); donor space keyboard access, dialogs, menus, links and contrasts fixed in both themes (`audits-accessibilite/rapport-espace-donneur-2026-12.md`).
+- Two-colour wordmark on every page.
+- Deployment: GitHub Actions workflow `deploiement.yml` uploads the site to the host over FTPS on every merge into `main`; nothing is deleted on the server, `config.php` and `api/cache/` are never sent.
+- Watch tools in `outils-veille/`: weekly retrieval of the Transfusion CRS Suisse prescriptions, monthly literature review of the evidence library.
+
 ## Unreleased — Récits, participatory story maps
 
 - New public page `recits/`: people who received blood, relatives, donors, caregivers and volunteers tell their story, pinned on the map of French-speaking Switzerland and shown as a photo gallery. The official stock barometer of the day sits above the stories. The page starts empty; six examples marked « Exemple fictif » appear only on request.
