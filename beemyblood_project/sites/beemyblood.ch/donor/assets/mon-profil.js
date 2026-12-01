@@ -93,9 +93,11 @@
 
   function blocParcours(v){
     var n = +v.nbDons || 0, atteints = PALIERS.filter(function(x){ return n >= x[0]; }), suivant = PALIERS.filter(function(x){ return n < x[0]; })[0];
+    // Palier à venir : seul le pictogramme (décoratif) est estompé. Le texte garde les teintes de la palette,
+    // car l'opacité appliquée à tout le bloc faisait tomber « 1 don », « 2 dons »… à 2,5:1.
     var pastilles = PALIERS.slice(0, Math.max(6, atteints.length + 3)).map(function(x){ var ok = n >= x[0];
-      return '<div style="text-align:center;min-width:74px;opacity:'+(ok?1:.55)+'"><div aria-hidden="true" style="width:46px;height:46px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid '+(ok?'var(--gold)':'var(--dark-border)')+';background:'+(ok?'rgba(242,169,59,.12)':'transparent')+'">'+x[2]+'</div><div style="font-size:12px;margin-top:4px;line-height:1.25">'+x[1]+'<br><span style="color:var(--text-muted)">'+(ok?'atteint':x[0]+' don'+(x[0]>1?'s':''))+'</span></div></div>'; }).join('');
-    var corps = '<div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">'+pastilles+'</div>';
+      return '<div style="text-align:center;min-width:74px"><div aria-hidden="true" style="width:46px;height:46px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:'+(ok?1:.55)+';border:2px solid '+(ok?'var(--gold)':'var(--dark-border)')+';background:'+(ok?'rgba(242,169,59,.12)':'transparent')+'">'+x[2]+'</div><div style="font-size:12px;margin-top:4px;line-height:1.25;color:'+(ok?'var(--text)':'var(--text-dim)')+'">'+x[1]+'<br><span style="color:var(--text-muted)">'+(ok?'atteint':x[0]+' don'+(x[0]>1?'s':''))+'</span></div></div>'; }).join('');
+    var corps = '<div role="group" aria-label="Paliers du parcours" tabindex="0" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px">'+pastilles+'</div>'; // défile au clavier quand les paliers dépassent la largeur
     corps += '<div style="font-size:14px;margin-top:10px">'+(suivant ? (n === 0 ? 'Ton parcours commence avec ton premier don.' : 'Encore <strong>'+(suivant[0]-n)+' don'+(suivant[0]-n>1?'s':'')+'</strong> avant le palier « '+suivant[1]+' ».') : 'Tu as atteint tous les paliers. Merci.')+'</div>';
     var b = badges(); if(b.length) corps += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">'+b.map(function(x){ return '<span class="badge" style="font-size:12px">'+x+'</span>'; }).join('')+'</div>';
     return carte('🦸 Mon parcours', corps, v.anciennete ? '<span class="badge badge-gold">'+esc(v.anciennete)+'</span>' : '');

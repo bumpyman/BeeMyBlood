@@ -77,6 +77,7 @@ const TEXT_PAIRS = [
 // sur bouton fonce (boutons .btn-gold / .btn-red, seuil texte 4.5:1).
 const INVERSE_PAIRS = [
   ['dark on gold (texte du bouton .btn-gold)', 'dark', 'gold'],
+  ['dark on gold-glow (fin du degrade .btn-gold)', 'dark', 'gold-glow'],
   ['white on red (bouton .btn-red, 1er stop degrade)', 'white', 'red'],
   ['white on red-bright (bouton .btn-red, 2e stop degrade)', 'white', 'red-bright'],
 ];
@@ -91,6 +92,23 @@ const BORDER_PAIRS = [
   ['blue (pastille/legende) sur dark-surface', 'blue', 'dark-surface'],
   ['white (bouton toggle .on, sur track green)', 'white', 'green'],
 ];
+
+// Pastilles .badge-* : texte de couleur pose sur une teinte a 12 % de cette meme couleur
+// (rgba ecrit en dur dans styles.css, identique dans les deux themes), elle-meme posee
+// sur l'une des 3 surfaces. Le fond reel est donc compose avant le calcul du ratio.
+const TINT_ALPHA = 0.12;
+const TINT_PAIRS = [
+  ['green-soft', 'teinte bleue (.badge-green, .badge-blue, .badge-purple)', '#0F95F1'],
+  ['red-soft', 'teinte rouge (.badge-red)', '#B3261E'],
+  ['gold', 'teinte orange (.badge-gold, .badge-orange)', '#F2A93B'],
+];
+
+function composeOver(hexTop, alpha, hexBottom) {
+  const t = hexToRgb(hexTop);
+  const b = hexToRgb(hexBottom);
+  const mixed = ['r', 'g', 'b'].map((k) => Math.round(t[k] * alpha + b[k] * (1 - alpha)));
+  return '#' + mixed.map((n) => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
 
 const TEXT_THRESHOLD = 4.5;
 const BORDER_THRESHOLD = 3;
@@ -113,6 +131,15 @@ function runTheme(themeName, vars) {
     const ok = ratio >= TEXT_THRESHOLD;
     if (!ok) failed = true;
     rows.push({ label, fg: v(fg), bg: v(bg), ratio, threshold: TEXT_THRESHOLD, ok });
+  }
+  for (const [role, label, tint] of TINT_PAIRS) {
+    for (const surface of ['dark', 'dark-card', 'dark-surface']) {
+      const bg = composeOver(tint, TINT_ALPHA, v(surface));
+      const ratio = contrastRatio(v(role), bg);
+      const ok = ratio >= TEXT_THRESHOLD;
+      if (!ok) failed = true;
+      rows.push({ label: `${role} sur ${label.split(' (')[0]} / ${surface}`, fg: v(role), bg, ratio, threshold: TEXT_THRESHOLD, ok });
+    }
   }
   for (const [label, fg, bg] of BORDER_PAIRS) {
     const ratio = contrastRatio(v(fg), v(bg));

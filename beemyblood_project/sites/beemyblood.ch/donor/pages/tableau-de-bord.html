@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0d">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
 </head>
 <body data-profil-demander>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -187,12 +187,12 @@
   </div>
 
   <!-- DAILY BLOOD FACT -->
-  <div class="daily-fact" id="daily-fact" onclick="nextDailyFact()">
-    <div style="font-size:24px;flex-shrink:0" id="df-icon">💡</div>
+  <div class="daily-fact" id="daily-fact">
+    <div style="font-size:24px;flex-shrink:0" id="df-icon" aria-hidden="true">💡</div>
     <div>
       <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:700;margin-bottom:2px">Le savais-tu ?</div>
-      <div style="font-size:14px;color:var(--text);line-height:1.5" id="df-text">Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C'est pourquoi les dons réguliers sont si critiques — il n'y a pas de « stock tampon ».</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Touche pour un autre fait → <span id="df-counter">1/12</span></div>
+      <div style="font-size:14px;color:var(--text);line-height:1.5" id="df-text" aria-live="polite">Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C'est pourquoi les dons réguliers sont si critiques — il n'y a pas de « stock tampon ».</div>
+      <button type="button" class="df-suivant" onclick="nextDailyFact()">Touche pour un autre fait → <span id="df-counter">1/12</span></button>
     </div>
   </div>
 
@@ -423,13 +423,13 @@
 
     <!-- Gene therapy enabler -->
     <div style="padding:14px;background:linear-gradient(135deg,rgba(15,149,241,.08),rgba(242,169,59,.06));border:1px solid rgba(15,149,241,.2);border-radius:var(--radius);margin-bottom:14px">
-      <div style="font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧪 Tu rends possible la thérapie génique</div>
-      <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Les nouvelles thérapies géniques contre la drépanocytose et la thalassémie (Casgevy™, Lyfgenia™) nécessitent <strong style="color:var(--purple)">jusqu'à 20 transfusions</strong> avant et après le traitement. Sans donneurs, pas de guérison possible.</div>
+      <div style="font-size:12px;font-weight:700;color:var(--green-soft);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🧪 Tu rends possible la thérapie génique</div>
+      <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Les nouvelles thérapies géniques contre la drépanocytose et la thalassémie (Casgevy™, Lyfgenia™) nécessitent <strong style="color:var(--green-soft)">jusqu'à 20 transfusions</strong> avant et après le traitement. Sans donneurs, pas de guérison possible.</div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px">
         <div style="text-align:center;padding:8px;background:rgba(0,0,0,.2);border-radius:var(--radius-sm)"><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--purple)">~2.1M CHF</div><div style="font-size:11px;color:var(--text-muted)">Coût d'une thérapie génique</div></div>
         <div style="text-align:center;padding:8px;background:rgba(0,0,0,.2);border-radius:var(--radius-sm)"><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--gold)">20 poches</div><div style="font-size:11px;color:var(--text-muted)">Nécessaires par patient</div></div>
       </div>
-      <div style="font-size:12px;color:var(--purple);margin-top:8px;text-align:center;font-style:italic">Aujourd'hui, le manque de sang phénotypé est un goulet d'étranglement. Ton don débloque l'accès à la guérison.</div>
+      <div style="font-size:12px;color:var(--green-soft);margin-top:8px;text-align:center;font-style:italic">Aujourd'hui, le manque de sang phénotypé est un goulet d'étranglement. Ton don débloque l'accès à la guérison.</div>
     </div>
 
     <!-- Social costs -->
@@ -440,10 +440,10 @@
 
     <!-- Total -->
     <div style="text-align:center;padding:18px;background:linear-gradient(135deg,rgba(242,169,59,.15),rgba(242,169,59,.06));border:2px solid rgba(242,169,59,.3);border-radius:var(--radius)">
-      <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Impact économique total estimé · 3 dons</div>
+      <div style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px">Impact économique total estimé · 3 dons</div>
       <div style="font-family:var(--font-display);font-size:44px;font-weight:700;color:var(--gold);margin:6px 0">~CHF 105'000</div>
       <div style="font-size:13px;color:var(--text-dim)">9 PSL · ~9 vies · Production 1'890 CHF + coûts de santé évités ~103'000 CHF</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:6px">Hors thérapie génique et coûts sociaux indirects · Estimations OFSP</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:6px">Hors thérapie génique et coûts sociaux indirects · Estimations OFSP</div>
     </div>
 
     <!-- Hero message -->
@@ -500,7 +500,7 @@
         <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--gold)">Jusqu'à 9 vies sauvées</div>
         <div style="font-size:14px;color:var(--text-dim);margin-top:4px">1 don = 3 produits (CE + CP + PFC) = jusqu'à 3 vies</div>
       </div>
-      <div class="tl-item"><div class="tl-dot gold">🩸</div><div><div class="tl-title">Don #3 — 14 janv. 2026</div><div class="tl-sub">Centre de transfusion des HUG</div><span class="tl-tag" style="background:rgba(15,149,241,.1);color:var(--green)">✓ Transfusé — chirurgie cardiaque</span></div></div>
+      <div class="tl-item"><div class="tl-dot gold">🩸</div><div><div class="tl-title">Don #3 — 14 janv. 2026</div><div class="tl-sub">Centre de transfusion des HUG</div><span class="tl-tag" style="background:rgba(15,149,241,.1);color:var(--green-soft)">✓ Transfusé — chirurgie cardiaque</span></div></div>
       <div class="tl-item"><div class="tl-dot">🩸</div><div><div class="tl-title">Don #2 — 3 nov. 2025</div><div class="tl-sub">Collecte mobile Uni Dufour</div><span class="tl-tag" style="background:rgba(242,169,59,.1);color:var(--gold)">✓ Transfusé — oncologie</span></div></div>
       <div class="tl-item"><div class="tl-dot">🩸</div><div><div class="tl-title">Don #1 — 9 juin 2025</div><div class="tl-sub">Collecte mobile Uni Mail</div><span class="tl-tag" style="background:rgba(242,169,59,.1);color:var(--gold)">🏅 Première Goutte</span></div></div>
     </div>
@@ -712,7 +712,7 @@
   <button class="acc-toggle" onclick="toggleAcc(this)" data-target="dash-twin-acc" style="font-size:13px;padding:6px 10px;margin:8px 0">🧬 BeeMyTwin™ — Ton jumeau sanguin <span class="acc-arrow">▼</span></button>
   <div class="acc-body" id="dash-twin-acc">
   <div class="card" style="border:1px solid rgba(15,149,241,.2);background:linear-gradient(135deg,rgba(15,149,241,.04),rgba(242,169,59,.04))">
-    <div class="card-header"><div class="card-title">🧬 BeeMyTwin™</div><span class="badge" style="background:rgba(15,149,241,.15);color:var(--purple)">Unique</span></div>
+    <div class="card-header"><div class="card-title">🧬 BeeMyTwin™</div><span class="badge" style="background:rgba(15,149,241,.12);color:var(--green-soft)">Unique</span></div>
     <div style="font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:14px">Ton phénotype <strong style="color:var(--gold)">B+ Fy(a−b−)</strong> est partagé par <strong style="color:var(--purple)">47 donneurs recensés</strong> dans le réseau BeeMyBlood. Un phénotype rare estimé à ~0.05% de la population suisse.</div>
     <div style="padding:14px;background:linear-gradient(135deg,rgba(15,149,241,.08),rgba(242,169,59,.05));border:1px solid rgba(15,149,241,.15);border-radius:var(--radius);margin-bottom:10px">
       <div style="font-size:12px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">🤝 Ton jumeau donneur</div>
@@ -720,7 +720,7 @@
         <div style="width:50px;height:50px;border-radius:50%;background:rgba(242,169,59,.15);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--gold)">🪨</div>
         <div style="flex:1">
           <div style="font-weight:700;font-size:15px">Granite-723</div>
-          <div style="font-size:13px;color:var(--text-muted)">B+ Fy(a−b−) · 15 dons · CTS HUG</div>
+          <div style="font-size:13px;color:var(--text-dim)">B+ Fy(a−b−) · 15 dons · CTS HUG</div>
           <div style="font-size:12px;color:var(--purple);margin-top:2px">« On est 47 recensés dans le réseau. Chaque don compte double. »</div>
         </div>
       </div>
@@ -735,7 +735,7 @@
         <div style="width:50px;height:50px;border-radius:50%;background:rgba(179,38,30,.1);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--red-soft)">💛</div>
         <div style="flex:1">
           <div style="font-weight:700;font-size:15px">Amina, 24 ans</div>
-          <div style="font-size:13px;color:var(--text-muted)">Vit avec une drépanocytose · Échanges transfusionnels mensuels</div>
+          <div style="font-size:13px;color:var(--text-dim)">Vit avec une drépanocytose · Échanges transfusionnels mensuels</div>
           <div style="font-size:12px;color:var(--red-soft);margin-top:2px;font-style:italic">« Ton sang me permet de vivre normalement. Merci. »</div>
         </div>
       </div>
@@ -756,15 +756,15 @@
     <div class="card-header"><div class="card-title">📡 Pulse Alert™</div><span class="badge badge-red" style="animation:pulseG 2s infinite">● Actif</span></div>
     <div style="font-size:14px;color:var(--text-dim);line-height:1.6;margin-bottom:12px">Convocation IA croisée : <strong>phénotype × calendrier × stock prédictif × localisation</strong>.</div>
     <div style="padding:14px;background:linear-gradient(135deg,rgba(179,38,30,.1),rgba(242,169,59,.06));border:2px solid rgba(179,38,30,.3);border-radius:var(--radius);margin-bottom:10px;position:relative;overflow:hidden">
-      <div style="position:absolute;top:0;right:0;background:var(--red-soft);color:var(--white);font-size:11px;font-weight:700;padding:3px 10px;border-radius:0 0 0 8px">URGENT</div>
+      <div style="position:absolute;top:0;right:0;background:var(--red);color:var(--white);font-size:11px;font-weight:700;padding:3px 10px;border-radius:0 0 0 8px">URGENT</div>
       <div style="font-size:16px;font-weight:700;color:var(--red-soft);margin-bottom:6px">🚨 Ton B+ Fy(a−b−) est demandé</div>
-      <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Échange transfusionnel prévu dans <strong style="color:var(--gold)">72h</strong>. Tu es <strong style="color:var(--red-soft)">1 des 3 donneurs compatibles</strong> du canton.</div>
+      <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Échange transfusionnel prévu dans <strong style="color:var(--text)">72h</strong>. Tu es <strong style="color:var(--red-soft)">1 des 3 donneurs compatibles</strong> du canton.</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0">
         <div style="text-align:center;padding:8px;background:rgba(0,0,0,.2);border-radius:var(--radius-sm)"><div style="font-size:11px;color:var(--text-muted)">📍 Lieu</div><div style="font-size:13px;font-weight:600">CTS Morier</div></div>
         <div style="text-align:center;padding:8px;background:rgba(0,0,0,.2);border-radius:var(--radius-sm)"><div style="font-size:11px;color:var(--text-muted)">📅 Créneau</div><div style="font-size:13px;font-weight:600">Mar. 14h</div></div>
         <div style="text-align:center;padding:8px;background:rgba(0,0,0,.2);border-radius:var(--radius-sm)"><div style="font-size:11px;color:var(--text-muted)">📊 Impact</div><div style="font-size:13px;font-weight:600;color:var(--gold)">×5</div></div>
       </div>
-      <div style="font-size:12px;color:var(--green);margin-bottom:8px">✅ Google Calendar : mardi après-midi libre</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px">✅ Google Calendar : mardi après-midi libre</div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-gold btn-sm" onclick="alert('✅ RDV confirmé ! Mardi 18 fév. 14h, CTS Morier.')">✅ Je viens mardi</button>
         <button class="btn btn-outline btn-sm" onclick="alert('📅 Proposer un autre créneau')">📅 Autre créneau</button>
@@ -788,7 +788,7 @@
     <div style="padding:16px;background:linear-gradient(135deg,rgba(15,149,241,.08),rgba(15,149,241,.06));border:1px solid rgba(15,149,241,.15);border-radius:var(--radius);margin-bottom:12px;text-align:center">
       <div style="font-size:48px;margin-bottom:6px">🧑‍💻</div>
       <div style="font-size:18px;font-weight:700;color:var(--blue)">Faucon-283 · BeeMyMirror</div>
-      <div style="font-size:13px;color:var(--text-muted);margin-top:4px">B+ · Fy(a−b−) · 3 dons · Actif depuis sept. 2025</div>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:4px">B+ · Fy(a−b−) · 3 dons · Actif depuis sept. 2025</div>
     </div>
     <!-- Predictions -->
     <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
@@ -812,7 +812,7 @@
     <!-- Simulation -->
     <div style="text-align:center;padding:12px;background:linear-gradient(135deg,rgba(15,149,241,.06),rgba(242,169,59,.04));border:1px solid rgba(15,149,241,.1);border-radius:var(--radius)">
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Score de santé donneur</div>
-      <div style="font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--blue)">87<span style="font-size:16px;color:var(--text-muted)">/100</span></div>
+      <div style="font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--blue)">87<span style="font-size:16px;color:var(--text-dim)">/100</span></div>
       <div style="font-size:12px;color:var(--green)">↑ +5 pts depuis le dernier don · Tendance ↗</div>
     </div>
     <div style="text-align:center;margin-top:10px"><button class="btn btn-outline btn-sm" onclick="alert('🔮 Simulation : +30 vies si tu passes en don 4x/an')">🔮 Simuler mon impact futur</button></div>
@@ -832,8 +832,8 @@
         <div style="width:50px;height:50px;border-radius:50%;background:rgba(15,149,241,.15);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--green)">🌿</div>
         <div style="flex:1">
           <div style="font-weight:700;font-size:15px">Mousse-614 <span style="font-size:12px;color:var(--gold)">· Bro Gold 🥇</span></div>
-          <div style="font-size:13px;color:var(--text-muted)">28 dons · CERN · Parrain de 7 nouveaux donneurs</div>
-          <div style="font-size:12px;color:var(--green);margin-top:2px">« Mon 1er filleul vient de faire son don #5. Fier ! »</div>
+          <div style="font-size:13px;color:var(--text-dim)">28 dons · CERN · Parrain de 7 nouveaux donneurs</div>
+          <div style="font-size:12px;color:var(--green-soft);margin-top:2px">« Mon 1er filleul vient de faire son don #5. Fier ! »</div>
         </div>
       </div>
     </div>
@@ -907,13 +907,13 @@
     <div class="grid-4-resp" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px">
       <div style="padding:10px;background:rgba(224,137,6,.06);border:1px solid rgba(224,137,6,.2);border-radius:var(--radius-sm);text-align:center">
         <div style="font-size:20px">🥉</div>
-        <div style="font-size:13px;font-weight:700;color:rgb(224,137,6)">Bronze</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold)">Bronze</div>
         <div style="font-size:12px;color:var(--text-muted)">1-9 dons</div>
         <div style="font-size:12px;color:var(--text-muted)">0-3k XP</div>
       </div>
       <div style="padding:10px;background:rgba(149,145,140,.06);border:1px solid rgba(149,145,140,.2);border-radius:var(--radius-sm);text-align:center">
         <div style="font-size:20px">🥈</div>
-        <div style="font-size:13px;font-weight:700;color:silver">Argent</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text-dim)">Argent</div>
         <div style="font-size:12px;color:var(--text-muted)">10-24 dons</div>
         <div style="font-size:12px;color:var(--text-muted)">3k-15k XP</div>
       </div>
@@ -934,8 +934,8 @@
     <div style="display:flex;flex-direction:column;gap:6px">
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">☕</span><span style="flex:1"><strong>Café & collation offerts</strong><br><span style="color:var(--text-muted)">À chaque don — lounge post-don premium</span></span><span style="color:var(--green);font-weight:600;white-space:nowrap">Chaque don</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">🚌</span><span style="flex:1"><strong>Transport gratuit TPG</strong><br><span style="color:var(--text-muted)">Attestation pour le jour du don</span></span><span style="color:var(--green);font-weight:600;white-space:nowrap">Chaque don</span></div>
-      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">👕</span><span style="flex:1"><strong>Tote bag BeeMyBlood™</strong><br><span style="color:var(--text-muted)">Sac collector édition limitée</span></span><span style="color:rgb(224,137,6);font-weight:600;white-space:nowrap">5 dons</span></div>
-      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">🎬</span><span style="flex:1"><strong>Places de cinéma Pathé</strong><br><span style="color:var(--text-muted)">2 places offertes par le programme fidélité</span></span><span style="color:silver;font-weight:600;white-space:nowrap">10 dons</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">👕</span><span style="flex:1"><strong>Tote bag BeeMyBlood™</strong><br><span style="color:var(--text-muted)">Sac collector édition limitée</span></span><span style="color:var(--gold);font-weight:600;white-space:nowrap">5 dons</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">🎬</span><span style="flex:1"><strong>Places de cinéma Pathé</strong><br><span style="color:var(--text-muted)">2 places offertes par le programme fidélité</span></span><span style="color:var(--text-dim);font-weight:600;white-space:nowrap">10 dons</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">🎧</span><span style="flex:1"><strong>Bon Fnac / Spotify</strong><br><span style="color:var(--text-muted)">CHF 30.- en bon d'achat ou abonnement</span></span><span style="color:var(--gold);font-weight:600;white-space:nowrap">25 dons</span></div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-size:18px;flex-shrink:0">🏅</span><span style="flex:1"><strong>Médaille officielle CRS</strong><br><span style="color:var(--text-muted)">Distinction Croix-Rouge Suisse + certificat signé</span></span><span style="color:var(--red-soft);font-weight:600;white-space:nowrap">50 dons</span></div>
     </div>
@@ -963,15 +963,15 @@
         <div style="font-size:13px;color:var(--text-dim);line-height:1.8">
           🩸 Ton sang a été transfusé dans <strong style="color:var(--white)">3 services</strong> : chirurgie cardiaque, néonatologie, urgences<br>
           🧬 Tu es parmi les <strong style="color:var(--gold)"><1%</strong> de donneurs Duffy négatif en Suisse romande<br>
-          🌳 Ton arbre de parrainage : <strong style="color:var(--green)">1 filleul</strong> qui a donné 2 fois<br>
-          🎮 HémoRush™ : <strong style="color:var(--blue)">4'820 pts</strong> · Top 12% des joueurs<br>
-          🔥 Série : <strong style="color:var(--red-soft)">3 dons consécutifs</strong> sans interruption
+          🌳 Ton arbre de parrainage : <strong style="color:var(--text)">1 filleul</strong> qui a donné 2 fois<br>
+          🎮 HémoRush™ : <strong style="color:var(--text)">4'820 pts</strong> · Top 12% des joueurs<br>
+          🔥 Série : <strong style="color:var(--gold)">3 dons consécutifs</strong> sans interruption
         </div>
       </div>
 
       <div style="background:rgba(255,255,255,.05);border-radius:var(--radius-sm);padding:12px;margin-bottom:14px">
         <div style="font-size:14px;color:var(--white);font-style:italic;line-height:1.5">« En 2025, tu as donné l'équivalent de 3 bouteilles de vin en sang. Sauf que ton vin sauve des vies. Tu es top. »</div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:6px">— BeeMyBlood™ · Ton récap personnalisé</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-top:6px">— BeeMyBlood™ · Ton récap personnalisé</div>
       </div>
 
       <!-- THANK YOU VIDEO MESSAGES -->
@@ -1012,7 +1012,7 @@
           <div class="wv-dot" onclick="goWrappedVid(3)" style="width:8px;height:8px;border-radius:50%;background:var(--dark-border);cursor:pointer;transition:all .3s"></div>
           <div class="wv-dot" onclick="goWrappedVid(4)" style="width:8px;height:8px;border-radius:50%;background:var(--dark-border);cursor:pointer;transition:all .3s"></div>
         </div>
-        <div style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:6px">← Glisse pour voir les autres messages →</div>
+        <div style="font-size:11px;color:var(--text-dim);text-align:center;margin-top:6px">← Glisse pour voir les autres messages →</div>
       </div>
 
       <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
@@ -1264,7 +1264,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0d"></script>
+<script src="../assets/app.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('dashboard');
 // refonte-multipage : page reservee, meme garde qu'impact.html au chargement.
@@ -1436,7 +1436,7 @@ function shareCard(target){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../acces.js" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
 <script src="../../profil.js?v=0.7.0d" data-espace="donneur" defer></script>
-<script src="../assets/mon-profil.js?v=0.7.0d" defer></script>
+<script src="../assets/mon-profil.js?v=0.7.0e" defer></script>
 <script src="../../partage.js?v=0.7.0d" defer></script>
 <script src="../../lexique.js" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();

@@ -6,8 +6,8 @@
      or >=3:1 (UI/large text) with tools/check-contrast.js. */
   --gold:#F2A93B;--gold-light:#F7C167;--gold-glow:#E08906;
   --dark:#1A1A1A;--dark-card:#212121;--dark-surface:#282828;--dark-border:#716D68;
-  --red:#B3261E;--red-soft:#E56A63;--green:#0F95F1;--green-soft:#369CE2;
-  --orange:#F2A93B;--blue:#0F95F1;--purple:#0F95F1;--teal:#369CE2;
+  --red:#B3261E;--red-soft:#E66E67;--green:#0F95F1;--green-soft:#42A2E4;
+  --orange:#F2A93B;--blue:#0F95F1;--purple:#0F95F1;--teal:#42A2E4;
   --text:#F2F0EC;--text-dim:#AEACA7;--text-muted:#95918C;
   --font-display:'Playfair Display',Georgia,serif;
   --font-body:'DM Sans',-apple-system,sans-serif;
@@ -28,8 +28,13 @@
 }
 
 /* ===== LIGHT MODE ===== */
-body.light-mode{--dark:#F5F4F2;--dark-card:#FFFFFF;--dark-surface:#EFEDE9;--dark-border:#5D5A56;--text:#1A1A1A;--text-dim:#56534F;--text-muted:#6C6863;--gold:#965E0A;--gold-light:#F2A93B;--gold-glow:#B87A12;--red:#B3261E;--red-soft:#B3261E;--green:#0B6EB3;--green-soft:#0B6EB3;--orange:#965E0A;--blue:#0B6EB3;--purple:#0B6EB3;--teal:#0B6EB3}
+body.light-mode{--dark:#F5F4F2;--dark-card:#FFFFFF;--dark-surface:#EFEDE9;--dark-border:#5D5A56;--text:#1A1A1A;--text-dim:#56534F;--text-muted:#6C6863;--gold:#925B0A;--gold-light:#F2A93B;--gold-glow:#99650F;--red:#B3261E;--red-soft:#B3261E;--green:#0A67A8;--green-soft:#0A67A8;--orange:#925B0A;--blue:#0A67A8;--purple:#0A67A8;--teal:#0A67A8;--stock-yellow:#925B0A}
 body.light-mode{background:#F5F4F2;color:var(--text)}
+/* Blocs dont le fond reste bleu nuit ou noir dans les deux thèmes (carte de donneur, récapitulatif, message vidéo,
+   aperçu du mode sombre) : en thème clair ils gardent les jetons du thème sombre. Sans cela leur texte, prévu clair,
+   devenait sombre sur fond sombre (1:1 à 3:1). */
+body.light-mode :is(.wrapped-card,.donor-card,#wrapped-vid,#theme-dark-btn){--dark:#1A1A1A;--dark-card:#212121;--dark-surface:#282828;--dark-border:#716D68;--text:#F2F0EC;--text-dim:#AEACA7;--text-muted:#95918C;--gold:#F2A93B;--gold-light:#F7C167;--gold-glow:#E08906;--red-soft:#E66E67;--green:#0F95F1;--green-soft:#42A2E4;--orange:#F2A93B;--blue:#0F95F1;--purple:#0F95F1;--teal:#42A2E4;--stock-yellow:#F7C167;color:var(--text)}
+body.light-mode :is(.wrapped-card,.donor-card,#wrapped-vid,#theme-dark-btn) [style*="color:#fff"]{color:#fff!important}
 body.light-mode nav{background:rgba(245,244,242,.92);border-bottom-color:var(--dark-border)}
 body.light-mode .nav-tab.active{background:var(--gold);color:#fff}
 body.light-mode .card{box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -38,6 +43,8 @@ body.light-mode .mob-menu{background:rgba(245,244,242,.97)}
 body.light-mode .modal-overlay{background:rgba(0,0,0,.3)}
 body.light-mode .modal-box{background:#fff}
 body.light-mode .leaflet-container{background:#EFEDE9!important}
+/* Mention de source de la carte : fond opaque, pour que ses liens gardent 4,5:1 sur la carte sombre */
+.leaflet-container .leaflet-control-attribution{background:#fff}
 body.light-mode .leaflet-tile-pane{background:#EFEDE9!important}
 body.light-mode .leaflet-tile{background:#EFEDE9!important}
 body.light-mode input,body.light-mode select,body.light-mode textarea{background:var(--dark-surface);border-color:var(--dark-border);color:var(--text)}
@@ -54,11 +61,11 @@ body.light-mode .badge-item.earned{background:rgba(150,94,10,.04);border-color:r
 /* Light mode: Gate page */
 body.light-mode #gate-overlay{background:#F5F4F2!important}
 body.light-mode #gate-overlay div,body.light-mode #gate-overlay span,body.light-mode #gate-overlay p{color:#1A1A1A!important}
-body.light-mode #gate-overlay div[style*="color:var(--gold)"]{color:#965E0A!important}
+body.light-mode #gate-overlay div[style*="color:var(--gold)"]{color:#925B0A!important}
 body.light-mode #gate-overlay div[style*="color:var(--text-muted)"]{color:#6C6863!important}
 body.light-mode #gate-overlay input{background:#fff!important;border-color:rgba(150,94,10,.35)!important;color:#1A1A1A!important}
 body.light-mode #gate-overlay input::placeholder{color:#6C6863!important}
-body.light-mode #gate-overlay button[onclick="checkGate()"]{color:#1A1A1A!important;background:linear-gradient(135deg,#965E0A,#F2A93B)!important}
+body.light-mode #gate-overlay button[onclick="checkGate()"]{color:#1A1A1A!important;background:linear-gradient(135deg,#925B0A,#F2A93B)!important}
 
 /* Light mode: Hero text */
 body.light-mode .hero h1{color:#1A1A1A}
@@ -78,13 +85,13 @@ body.light-mode #flux-map g[stroke] path,
 body.light-mode #flux-map g[stroke] line{stroke:rgba(0,0,0,.1)!important}
 /* SVG ALL text — override inline fills */
 body.light-mode #flux-map text{fill:#333!important}
-body.light-mode #flux-map text[fill*="rgba(242,169,59"]{fill:#965E0A!important}
+body.light-mode #flux-map text[fill*="rgba(242,169,59"]{fill:#925B0A!important}
 body.light-mode #flux-map text[fill*="rgba(179,38,30"]{fill:#B3261E!important}
-body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0B6EB3!important}
-body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0B6EB3!important}
-body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0B6EB3!important}
-body.light-mode #flux-map text[fill*="rgba(247,193,103"]{fill:#965E0A!important}
-body.light-mode #flux-map text[fill="#F2A93B"]{fill:#965E0A!important}
+body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0A67A8!important}
+body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0A67A8!important}
+body.light-mode #flux-map text[fill*="rgba(15,149,241"]{fill:#0A67A8!important}
+body.light-mode #flux-map text[fill*="rgba(247,193,103"]{fill:#925B0A!important}
+body.light-mode #flux-map text[fill="#F2A93B"]{fill:#925B0A!important}
 /* SVG rects (buildings) — transparent colored fills → more opaque */
 body.light-mode #flux-map rect[fill*="rgba(242,169,59"]{fill:rgba(150,94,10,.08)!important;stroke:rgba(150,94,10,.35)!important}
 body.light-mode #flux-map rect[fill*="rgba(179,38,30"]{fill:rgba(179,38,30,.08)!important;stroke:rgba(179,38,30,.35)!important}
@@ -121,6 +128,10 @@ body.light-mode .flux-legend-mob{background:rgba(255,255,255,.9);border:1px soli
 /* Light mode: HémoRush */
 body.light-mode #v-hemorush .card{background:#fff}
 body.light-mode .game-wrap{background:#fff!important;border-color:var(--gold)}
+/* Bandeau de score : le voile noir à 20 % donnait un gris sur lequel les libellés tombaient à 3,4:1 */
+body.light-mode .game-hud{background:var(--dark-surface)}
+/* Encarts assombris par un voile noir à 20 % : en thème clair le voile donnait un gris moyen (texte à 2,6:1) ; ils prennent le fond de carte */
+body.light-mode [style*="background:rgba(0,0,0,.2)"]{background:var(--dark-card)!important}
 body.light-mode .game-wrap.fullscreen{background:#F5F4F2!important}
 body.light-mode .game-start-overlay{background:rgba(255,255,255,.98)!important}
 body.light-mode .game-start-overlay *{color:#1A1A1A!important}
@@ -130,6 +141,8 @@ body.light-mode .game-start-overlay div[style*="color:var(--text-muted)"]{color:
 body.light-mode .game-start-overlay div[style*="color:var(--red-soft)"]{color:var(--red)!important}
 body.light-mode .game-start-overlay div[style*="color:var(--green)"]{color:var(--green)!important}
 body.light-mode .game-start-overlay span[style*="color:#fff"]{color:#1A1A1A!important}
+/* Le bouton doré garde le texte prévu pour son dégradé : le texte sombre imposé ci-dessus y tombait à 3,2:1 */
+body.light-mode .game-start-overlay .btn-gold,body.light-mode .game-start-overlay .btn-gold *{color:var(--dark)!important}
 body.light-mode .game-start-overlay strong[style*="color:#fff"]{color:#1A1A1A!important}
 body.light-mode .mode-card{background:#EFEDE9!important;border-color:#5D5A56!important;color:#1A1A1A!important}
 body.light-mode .mode-card.sel{border-color:var(--gold)!important;background:#FFF8EC!important}
@@ -138,13 +151,13 @@ body.light-mode .gameover{background:rgba(255,255,255,.95)!important}
 body.light-mode .gameover *{color:#1A1A1A!important}
 body.light-mode .game-over-overlay{background:rgba(245,244,242,.97)!important;color:#1A1A1A!important}
 body.light-mode .game-over-overlay *{color:#1A1A1A!important}
-body.light-mode .game-over-overlay .btn-gold{color:#1A1A1A!important}
+body.light-mode .game-over-overlay .btn-gold{color:var(--dark)!important}
 body.light-mode .game-over-overlay .btn-outline{color:#1A1A1A!important;border-color:rgba(20,35,46,.3)!important}
 .hr-rule-text{color:var(--white)}
 body.light-mode .hr-rule-text{color:#1A1A1A!important}
 /* Broad light mode: override common inline dark patterns */
 body.light-mode .sec-header .sec-title,body.light-mode .card-title,body.light-mode .card-header .card-title{color:#1A1A1A!important}
-body.light-mode .card-header .badge{color:#965E0A}
+body.light-mode .card-header .badge:not(.badge-red):not(.badge-green):not(.badge-blue):not(.badge-purple):not(.badge-orange):not(.badge-gold){color:#925B0A}
 body.light-mode div[style*="background:var(--dark-surface)"]{background-color:#EFEDE9}
 body.light-mode span[style*="background:var(--dark-surface)"]{background-color:#EFEDE9!important}
 body.light-mode div[style*="background:var(--dark-card)"]{background-color:#fff}
@@ -189,6 +202,11 @@ body{font-family:var(--font-body);background:var(--dark);color:var(--text);min-h
 body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:2}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+/* Liens placés dans un texte : soulignés, pour que la couleur ne soit pas leur seul signal (WCAG 1.4.1).
+   Les liens qui ont une classe (onglets, boutons, tuiles) et les liens isolés (titres d'une liste) gardent leur
+   apparence. app.js repère les liens entourés de texte hors des paragraphes et des listes (data-lien="texte") ;
+   !important parce que plusieurs de ces liens portent text-decoration:none dans leur attribut style. */
+:is(p,li,td,dd,small,figcaption,blockquote) a:not([class]),a[data-lien="texte"]{text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:2px}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--dark-border);padding:0 20px;height:56px;display:flex;align-items:center;gap:12px;overflow:visible}
@@ -286,6 +304,10 @@ html:has(body.has-fullscreen),body.has-fullscreen{overflow:hidden!important;heig
 .daily-fact{background:linear-gradient(135deg,rgba(15,149,241,.06),rgba(242,169,59,.06));border:1px solid rgba(15,149,241,.15);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all .3s}
 .daily-fact:hover{border-color:rgba(15,149,241,.3);background:linear-gradient(135deg,rgba(15,149,241,.1),rgba(242,169,59,.08))}
 .daily-fact:active{transform:scale(.99)}
+/* Le bloc se commande par un vrai bouton, dont la zone cliquable couvre tout le bloc */
+.daily-fact{position:relative}
+.df-suivant{font:inherit;font-size:11px;color:var(--text-muted);margin-top:4px;padding:0;background:none;border:none;cursor:pointer;text-align:left}
+.df-suivant::after{content:'';position:absolute;inset:0;border-radius:var(--radius)}
 
 /* SHAREABLE DONOR CARD */
 .donor-card{position:relative;width:100%;max-width:380px;aspect-ratio:1.6/1;margin:0 auto;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--navy-panel) 0%,var(--card-navy) 40%,var(--navy-panel) 100%);border:1px solid rgba(242,169,59,.3);box-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(242,169,59,.15)}
@@ -321,7 +343,7 @@ html:has(body.has-fullscreen),body.has-fullscreen{overflow:hidden!important;heig
 .bc-bar{background:rgba(26,26,26,.88);border-bottom:1px solid var(--dark-border);color:var(--text-muted)}
 body.light-mode .bc-bar{background:rgba(250,249,247,.95)!important;border-bottom:1px solid #5D5A56!important;color:#666!important}
 body.light-mode .bc-bar span{color:#555!important}
-body.light-mode .bc-bar span[style*="color:var(--gold)"]{color:#965E0A!important}
+body.light-mode .bc-bar span[style*="color:var(--gold)"]{color:#925B0A!important}
 body.light-mode #bc-current{color:#1A1A1A!important}
 .hero-tagline{color:var(--white)}
 body.light-mode .hero-tagline{color:#1A1A1A}
@@ -375,7 +397,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:6px}
 .card-title{font-size:18px;font-weight:600}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:600}
-.badge-red{background:rgba(179,38,30,.12);color:var(--red-soft)}.badge-green{background:rgba(15,149,241,.12);color:var(--green-soft)}.badge-orange{background:rgba(242,169,59,.12);color:var(--orange)}.badge-gold{background:rgba(242,169,59,.12);color:var(--gold)}.badge-blue{background:rgba(15,149,241,.12);color:var(--blue)}.badge-purple{background:rgba(15,149,241,.12);color:var(--purple)}
+.badge-red{background:rgba(179,38,30,.12);color:var(--red-soft)}.badge-green{background:rgba(15,149,241,.12);color:var(--green-soft)}.badge-orange{background:rgba(242,169,59,.12);color:var(--orange)}.badge-gold{background:rgba(242,169,59,.12);color:var(--gold)}.badge-blue{background:rgba(15,149,241,.12);color:var(--green-soft)}.badge-purple{background:rgba(15,149,241,.12);color:var(--green-soft)}
 .news-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .2s}.news-dot.active{background:var(--gold);width:20px;border-radius:4px}
 
 /* GRIDS */
@@ -524,7 +546,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .xp-txt{font-size:10px;color:var(--text-muted);text-align:center;margin-top:3px}
 
 /* BLOOD GROUP */
-.blood-big{font-family:var(--font-display);font-size:56px;font-weight:700;background:linear-gradient(135deg,var(--red),var(--red-soft));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.blood-big{font-family:var(--font-display);font-size:56px;font-weight:700;background:linear-gradient(135deg,var(--red-soft),var(--red-soft));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 
 /* TIMELINE */
 .tl-item{display:flex;gap:14px;padding:14px 0;position:relative}
@@ -694,7 +716,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .hud-combo{color:var(--green-soft);font-size:18px}
 .hud-combo.hot{color:var(--gold-glow);animation:pulseG .5s ease}
 @keyframes pulseG{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
-@keyframes glowText{0%,100%{text-shadow:0 0 8px rgba(242,169,59,.3);opacity:.85}50%{text-shadow:0 0 20px rgba(242,169,59,.7),0 0 40px rgba(242,169,59,.3);opacity:1}}
+@keyframes glowText{0%,100%{text-shadow:0 0 8px rgba(242,169,59,.3)}50%{text-shadow:0 0 20px rgba(242,169,59,.7),0 0 40px rgba(242,169,59,.3)}}
 @keyframes bounceBtn{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes shimmerRule{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .game-zone{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:5px 10px;min-height:0;overflow:hidden}
@@ -807,7 +829,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .elig-q{font-size:17px;font-weight:600;margin-bottom:20px;line-height:1.5}
 .elig-q .num{color:var(--gold);font-family:var(--font-mono)}
 .elig-opts{display:flex;flex-direction:column;gap:10px}
-.elig-opt{padding:14px 18px;background:var(--dark-surface);border:2px solid var(--dark-border);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font-size:15px;display:flex;align-items:center;gap:10px}
+.elig-opt{padding:14px 18px;background:var(--dark-surface);border:2px solid var(--dark-border);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);font:inherit;font-size:15px;color:var(--text);text-align:left;width:100%;display:flex;align-items:center;gap:10px}
 .elig-opt:hover{border-color:var(--gold)}
 .elig-opt.selected{border-color:var(--gold);background:rgba(242,169,59,.08)}
 .elig-opt .check{width:20px;height:20px;border-radius:50%;border:2px solid var(--dark-border);display:flex;align-items:center;justify-content:center;transition:var(--transition);font-size:12px;flex-shrink:0}
@@ -815,7 +837,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .elig-nav{display:flex;justify-content:space-between;margin-top:24px}
 .elig-result{text-align:center;padding:20px 0}
 .elig-result-icon{font-size:64px;margin-bottom:16px}
-.elig-result h3{font-family:var(--font-display);font-size:24px;margin-bottom:8px}
+.elig-result h2,.elig-result h3{font-family:var(--font-display);font-size:24px;margin-bottom:8px}
 .elig-result p{color:var(--text-dim);font-size:14px;line-height:1.6}
 
 /* FORM GEN */
@@ -845,7 +867,12 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .badge-item{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:var(--radius-sm);padding:18px 10px;text-align:center;transition:var(--transition)}
 .badge-item:hover{border-color:var(--gold);transform:translateY(-2px)}
 .badge-item.earned{border-color:rgba(242,169,59,.25);background:rgba(242,169,59,.04)}
-.badge-item.locked{opacity:.35;filter:grayscale(1)}
+/* Badge à débloquer : seul le pictogramme est estompé ; l'opacité sur tout le bloc faisait tomber son texte sous 3:1.
+   Le cadenas reprend la convention des modes verrouillés d'HémoRush (.mode-card.verrou). */
+.badge-item.locked{filter:grayscale(1)}
+.badge-item.locked .badge-emoji{opacity:.35}
+.badge-item.locked .badge-name{color:var(--text-dim)}
+.badge-item.locked .badge-name::after{content:" 🔒";font-size:.8em}
 .badge-emoji{font-size:32px;margin-bottom:6px}.badge-name{font-size:10px;font-weight:600}.badge-desc{font-size:11px;color:var(--text-muted);margin-top:3px}
 
 /* NOTIFICATION CENTER */
@@ -857,6 +884,8 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .modal-box{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:16px;max-width:420px;width:92%;max-height:80vh;overflow-y:auto;padding:0;transform:translateY(20px);transition:transform .3s}
 .modal-overlay.show .modal-box{transform:translateY(0)}
 .modal-header{padding:20px 16px 10px;text-align:center;background:linear-gradient(135deg,rgba(242,169,59,.08),rgba(15,149,241,.04))}
+/* Compteur d'étape posé sur l'en-tête teinté : --text-muted y tombe à 4,4:1 */
+.modal-header [id$="-counter"]{color:var(--text-dim)!important}
 .modal-step{display:none;padding:14px 16px}
 .modal-step.active{display:block}
 .modal-dots{display:flex;justify-content:center;gap:6px;padding:12px}
@@ -876,7 +905,8 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 /* STOCK GAUGE */
 .stock-gauge{position:relative;width:100%;height:24px;background:var(--dark-surface);border-radius:12px;overflow:hidden}
 .stock-gauge-fill{height:100%;border-radius:12px;transition:width 1s cubic-bezier(.4,0,.2,1)}
-.stock-gauge-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--white);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* Libellé de jauge : pastille sur fond de carte, lisible quelle que soit la couleur du remplissage (le blanc ombré tombait à 2:1 sur l'orange) */
+.stock-gauge-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:1px 8px;border-radius:8px;background:var(--dark-card);white-space:nowrap;font-size:10px;font-weight:700;color:var(--text)}
 
 /* BLOOD CELLS BACKGROUND */
 .hero-cells{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -889,8 +919,8 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .kbd{display:inline-block;padding:1px 5px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:3px;font-family:var(--font-mono);font-size:11px;margin:0 2px}
 
 /* SCROLL INDICATOR */
-.scroll-top{position:fixed;bottom:70px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .3s;z-index:100;font-size:18px;box-shadow:0 4px 12px rgba(242,169,59,.3)}
-.scroll-top.show{opacity:1}
+.scroll-top{position:fixed;bottom:70px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s;z-index:100;font-size:18px;font-family:inherit;border:none;padding:0;box-shadow:0 4px 12px rgba(242,169,59,.3)}
+.scroll-top.show{opacity:1;visibility:visible}
 .notif-dropdown.open{display:block;animation:fadeSlide .2s ease}
 @media(max-width:640px){.notif-dropdown{width:calc(100vw - 24px)!important;right:-60px!important;max-height:70vh!important}}
 .notif-head{padding:14px 16px;border-bottom:1px solid var(--dark-border);display:flex;justify-content:space-between;align-items:center}
@@ -1121,8 +1151,8 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .crs-cat-head::after{content:'▸';color:var(--text-muted);font-size:12px;transition:transform .2s ease}
 .crs-cat.open .crs-cat-head::after{transform:rotate(90deg)}
 .crs-cat.open .crs-cat-head{background:rgba(242,169,59,.05);color:var(--gold)}
-.crs-cat-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
-.crs-cat.open .crs-cat-body{max-height:800px}
+.crs-cat-body{max-height:0;overflow:hidden;visibility:hidden;transition:max-height .3s ease,visibility 0s linear .3s}
+.crs-cat.open .crs-cat-body{max-height:800px;visibility:visible;transition:max-height .3s ease,visibility 0s}
 .crs-row{display:flex;gap:12px;padding:8px 16px;border-top:1px solid var(--dark-border);font-size:12px;line-height:1.5}
 .crs-k{font-weight:600;min-width:200px;flex-shrink:0;color:var(--text)}
 .crs-v{color:var(--text-dim);flex:1}
@@ -1152,8 +1182,9 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .acc-toggle:hover{background:rgba(242,169,59,.08);border-color:rgba(242,169,59,.4);border-left-color:var(--gold)}
 .acc-toggle .acc-arrow{transition:transform .3s;font-size:11px;color:var(--gold);flex-shrink:0;background:rgba(242,169,59,.1);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .acc-toggle.open .acc-arrow{transform:rotate(180deg);background:rgba(242,169,59,.2)}
-.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease;opacity:0}
-.acc-body.open{max-height:none;overflow:visible;opacity:1}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease,visibility 0s linear .4s;opacity:0;visibility:hidden}
+.acc-body.open{max-height:none;overflow:visible;opacity:1;visibility:visible;transition:max-height .4s ease,opacity .3s ease,visibility 0s}
+/* Replié, le contenu d'un accordéon sort de l'ordre de tabulation et de la lecture d'écran (visibility), après l'animation de fermeture */
 .canton-btn{padding:5px 12px;border-radius:20px;border:1.5px solid rgba(242,169,59,.2);background:transparent;color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body)}
 .canton-btn:hover{border-color:rgba(242,169,59,.4);color:var(--text)}
 .canton-btn.active{background:rgba(242,169,59,.12);border-color:rgba(242,169,59,.5);color:var(--gold)}
@@ -1264,7 +1295,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .wrapped-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(242,169,59,.1),transparent 50%),radial-gradient(circle at 80% 20%,rgba(179,38,30,.1),transparent 50%)}
 .wrapped-stat{display:flex;flex-direction:column;align-items:center;padding:12px}
 .wrapped-stat .ws-num{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:1}
-.wrapped-stat .ws-lbl{font-size:13px;color:var(--text-muted);margin-top:4px}
+.wrapped-stat .ws-lbl{font-size:13px;color:var(--text-dim);margin-top:4px}
 
 /* Countdown */
 .cd-ring{width:100px;height:100px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
@@ -1278,6 +1309,8 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .beebot-panel{position:fixed;bottom:136px;right:16px;width:340px;max-height:480px;background:var(--dark-card);border:1px solid var(--gold);border-radius:var(--radius);z-index:1500;display:none;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.5);overflow:hidden}
 .beebot-panel.open{display:flex}
 .beebot-header{padding:12px 16px;background:linear-gradient(135deg,rgba(242,169,59,.15),rgba(242,169,59,.05));border-bottom:1px solid var(--dark-border);display:flex;align-items:center;gap:8px}
+/* Sous-titre et croix posés sur l'en-tête teinté : --text-muted y tombe à 3,8:1 */
+.beebot-header [style*="color:var(--text-muted)"]{color:var(--text-dim)!important}
 .beebot-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:340px}
 .beebot-msg{padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5;max-width:85%}
 .beebot-msg.bot{background:var(--dark-surface);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
@@ -1337,6 +1370,9 @@ html:not(.bmb-demo) [data-demo]{display:none!important}
 html.bmb-demo [data-reel]{display:none!important}
 /* Alerte : la croix de fermeture doit recevoir le clic */
 .live-toast.show{pointer-events:auto}
+/* Masquée, l'alerte sort de l'ordre de tabulation : son bouton de fermeture ne reçoit plus le focus */
+.live-toast{visibility:hidden;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s ease,visibility 0s linear .5s}
+.live-toast.show{visibility:visible;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s ease,visibility 0s}
 .live-toast .lt-x{min-width:40px;min-height:40px}
 /* HémoRush : modes verrouillés avant le premier passage en Apprentissage */
 .mode-card.verrou{opacity:.45;cursor:not-allowed}

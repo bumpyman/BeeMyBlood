@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0d">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
 <style>
 .qh-page{position:relative;background:#fff;aspect-ratio:595.22/842;width:100%;max-width:900px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .qh-page img,.qh-page svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -210,7 +210,7 @@
         <input type="checkbox" id="qhug-read-cb" style="width:18px;height:18px;accent-color:var(--green)">
         <span>J'ai lu le Formulaire d'information ANH Art.7.7 et je suis informé(e)</span>
       </label>
-      <button class="btn btn-gold" id="qhug-step1-next" onclick="qhugGoStep(2)" style="opacity:.5;pointer-events:none">Continuer → Consentement</button>
+      <button class="btn btn-gold" id="qhug-step1-next" onclick="qhugGoStep(2)" disabled style="opacity:.5;pointer-events:none">Continuer → Consentement</button>
     </div>
 
     <!-- ====== ÉTAPE 2 : Consentement ====== -->
@@ -227,7 +227,7 @@
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn btn-outline" onclick="qhugGoStep(1)">← Retour</button>
-        <button class="btn btn-gold" id="qhug-step2-next" onclick="qhugGoStep(3)" style="opacity:.5;pointer-events:none">Continuer → Questionnaire</button>
+        <button class="btn btn-gold" id="qhug-step2-next" onclick="qhugGoStep(3)" disabled style="opacity:.5;pointer-events:none">Continuer → Questionnaire</button>
       </div>
     </div>
 
@@ -505,7 +505,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0d"></script>
+<script src="../assets/app.js?v=0.7.0e"></script>
 <script src="../assets/questionnaire-hug.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('questionnaire');
@@ -514,14 +514,14 @@ updateBreadcrumb('questionnaire');
 // ===== QUESTIONNAIRE HUG — 3-STEP FLOW =====
 document.getElementById('qhug-read-cb')?.addEventListener('change',function(){
   var btn=document.getElementById('qhug-step1-next');
-  if(btn){btn.style.opacity=this.checked?'1':'.5';btn.style.pointerEvents=this.checked?'auto':'none';}
+  if(btn){btn.disabled=!this.checked;btn.style.opacity=this.checked?'1':'.5';btn.style.pointerEvents=this.checked?'auto':'none';} // désactivé pour le clavier aussi, et annoncé comme tel
 });
 document.querySelectorAll('.qhug-consent-cb').forEach(function(cb){
   cb.addEventListener('change',function(){
     var all=document.querySelectorAll('.qhug-consent-cb');
     var ok=Array.from(all).every(function(c){return c.checked;});
     var btn=document.getElementById('qhug-step2-next');
-    if(btn){btn.style.opacity=ok?'1':'.5';btn.style.pointerEvents=ok?'auto':'none';}
+    if(btn){btn.disabled=!ok;btn.style.opacity=ok?'1':'.5';btn.style.pointerEvents=ok?'auto':'none';}
   });
 });
 function qhugGoStep(n){

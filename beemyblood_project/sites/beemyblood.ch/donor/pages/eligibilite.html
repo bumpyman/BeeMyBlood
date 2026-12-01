@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0d">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -542,7 +542,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0d"></script>
+<script src="../assets/app.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('eligibilite');
 const ELIG_QS=[
@@ -562,17 +562,27 @@ function renderElig(){
   if(eligStep>=ELIG_QS.length){renderEligResult();return;}
   const q=ELIG_QS[eligStep];
   let h='<div class="elig-progress">'+ELIG_QS.map((_,i)=>'<div class="elig-step'+(i<eligStep?' done':i===eligStep?' current':'')+'"></div>').join('')+'</div>';
-  h+='<div class="elig-q"><span class="num">'+(eligStep+1)+'/'+ELIG_QS.length+'</span> — '+q.q+'</div>';
-  h+='<div class="elig-opts">'+q.opts.map((o,i)=>'<div class="elig-opt" onclick="eligAnswer('+i+')"><div class="check"></div><span>'+o+'</span></div>').join('')+'</div>';
+  h+='<div class="elig-q" id="elig-q" tabindex="-1"><span class="num">'+(eligStep+1)+'/'+ELIG_QS.length+'</span> — '+q.q+'</div>';
+  h+='<div class="elig-opts" role="group" aria-labelledby="elig-q">'+q.opts.map((o,i)=>'<button type="button" class="elig-opt" aria-pressed="false" onclick="eligAnswer('+i+')"><span class="check" aria-hidden="true"></span><span>'+o+'</span></button>').join('')+'</div>';
   if(eligStep>0)h+='<div class="elig-nav"><button class="btn btn-outline btn-sm" onclick="eligStep--;renderElig()">← Retour</button><div></div></div>';
   card.innerHTML=h;
+  eligFocus('#elig-q');
+}
+// Après une réponse, la carte est redessinée : le focus va sur la nouvelle question ou sur le résultat,
+// pour que la personne au clavier ou au lecteur d'écran ne reparte pas du haut de la page.
+let eligSuivi=false;
+function eligFocus(sel){
+  if(!eligSuivi)return;
+  const el=document.querySelector('#elig-card '+sel);
+  if(el){el.setAttribute('tabindex','-1');el.focus();}
 }
 function eligAnswer(i){
   eligAnswers[eligStep]=i;
   const q=ELIG_QS[eligStep];
   const opts=document.querySelectorAll('.elig-opt');
-  opts[i].classList.add('selected');opts[i].querySelector('.check').textContent='✓';
-  
+  opts[i].classList.add('selected');opts[i].setAttribute('aria-pressed','true');opts[i].querySelector('.check').textContent='✓';
+  eligSuivi=true;
+
   // If answer is NOT ok and there's a ko message → stop immediately
   if(!q.ok.includes(i)&&q.ko){
     opts[i].style.borderColor='var(--orange)';opts[i].style.background='rgba(242,169,59,.08)';
@@ -586,7 +596,7 @@ function renderEligStop(reason){
   const answered=eligStep+1;
   card.innerHTML='<div class="elig-progress">'+ELIG_QS.map((_,i)=>'<div class="elig-step'+(i<eligStep?' done':i===eligStep?' current':'')+'"></div>').join('')+'</div>'+
     '<div class="elig-result"><div class="elig-result-icon">⚠️</div>'+
-    '<h3 style="color:var(--orange)">Éligibilité à vérifier</h3>'+
+    '<h2 style="color:var(--orange)">Éligibilité à vérifier</h2>'+
     '<p style="font-size:15px;color:var(--text-dim);line-height:1.6;margin:12px 0">'+reason+'</p>'+
     '<p style="font-size:14px;color:var(--text-dim);margin:8px 0">Cela ne veut pas forcément dire que vous ne pouvez pas donner — le médecin du CTS pourra vous confirmer.</p>'+
     '<div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+
@@ -594,6 +604,7 @@ function renderEligStop(reason){
     '<a href="https://www.hug.ch/don-du-sang/donner-mon-sang" target="_blank" aria-describedby="ext-link-notice" class="btn btn-outline" style="text-decoration:none">🏥 Contacter le CTS HUG</a>'+
     '<button class="btn btn-outline btn-sm" onclick="initElig()">🔄 Refaire le test</button></div></div>';
   window._eligWarnings=[reason];
+  eligFocus('h2');
 }
 function renderEligResult(){
   let pass=true,warnings=[];
@@ -603,13 +614,14 @@ function renderEligResult(){
   });
   const card=document.getElementById('elig-card');
   if(pass){
-    card.innerHTML='<div class="elig-result"><div class="elig-result-icon">🎉</div><h3 style="color:var(--green)">Vous êtes probablement éligible !</h3><p>Tous les voyants sont au vert. La validation finale se fera avec le médecin du centre de transfusion.</p><div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="https://www.onedoc.ch/fr/infirmier/geneve/pb5bt/centre-de-transfusion-sanguine-1" onclick="bmbReserver(this.href,&quot;onedoc&quot;,&quot;geneve&quot;)" target="_blank" aria-describedby="ext-link-notice" class="btn btn-gold" style="text-decoration:none">📅 Prendre RDV sur OneDoc</a><button class="btn btn-outline" onclick="generateForm()">📝 Remplir mon questionnaire HUG</button><button class="btn btn-outline btn-sm" onclick="initElig()">🔄 Refaire le test</button></div></div>';
+    card.innerHTML='<div class="elig-result"><div class="elig-result-icon">🎉</div><h2 style="color:var(--green)">Vous êtes probablement éligible !</h2><p>Tous les voyants sont au vert. La validation finale se fera avec le médecin du centre de transfusion.</p><div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="https://www.onedoc.ch/fr/infirmier/geneve/pb5bt/centre-de-transfusion-sanguine-1" onclick="bmbReserver(this.href,&quot;onedoc&quot;,&quot;geneve&quot;)" target="_blank" aria-describedby="ext-link-notice" class="btn btn-gold" style="text-decoration:none">📅 Prendre RDV sur OneDoc</a><button class="btn btn-outline" onclick="generateForm()">📝 Remplir mon questionnaire HUG</button><button class="btn btn-outline btn-sm" onclick="initElig()">🔄 Refaire le test</button></div></div>';
   }else{
-    card.innerHTML='<div class="elig-result"><div class="elig-result-icon">⚠️</div><h3 style="color:var(--orange)">Éligibilité à vérifier</h3><p>Quelques points nécessitent une vérification avec le médecin :</p><ul style="text-align:left;margin:12px 0;padding-left:20px;font-size:15px;color:var(--text-dim);line-height:1.8">'+warnings.map(w=>'<li>'+w+'</li>').join('')+'</ul><p>Cela ne veut pas forcément dire que vous ne pouvez pas donner — le médecin du CTS pourra vous confirmer.</p><div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-gold" onclick="goChat()">🤖 Vérifier avec le chatbot IA</button><a href="https://www.hug.ch/don-du-sang/donner-mon-sang" target="_blank" aria-describedby="ext-link-notice" class="btn btn-outline" style="text-decoration:none">🏥 Contacter le CTS HUG</a><button class="btn btn-outline btn-sm" onclick="initElig()">🔄 Refaire le test</button></div></div>';
+    card.innerHTML='<div class="elig-result"><div class="elig-result-icon">⚠️</div><h2 style="color:var(--orange)">Éligibilité à vérifier</h2><p>Quelques points nécessitent une vérification avec le médecin :</p><ul style="text-align:left;margin:12px 0;padding-left:20px;font-size:15px;color:var(--text-dim);line-height:1.8">'+warnings.map(w=>'<li>'+w+'</li>').join('')+'</ul><p>Cela ne veut pas forcément dire que vous ne pouvez pas donner — le médecin du CTS pourra vous confirmer.</p><div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-gold" onclick="goChat()">🤖 Vérifier avec le chatbot IA</button><a href="https://www.hug.ch/don-du-sang/donner-mon-sang" target="_blank" aria-describedby="ext-link-notice" class="btn btn-outline" style="text-decoration:none">🏥 Contacter le CTS HUG</a><button class="btn btn-outline btn-sm" onclick="initElig()">🔄 Refaire le test</button></div></div>';
     // Store warnings for chatbot context
     window._eligWarnings=warnings;
   }
   document.getElementById('form-area').style.display=pass?'block':'none';
+  eligFocus('h2');
 }
 // refonte-multipage : generateForm() ouvrait l'accordéon du questionnaire dans la même page.
 // Devenu une vraie page (questionnaire.html) : on transmet juste le sexe repéré par le pré-test
