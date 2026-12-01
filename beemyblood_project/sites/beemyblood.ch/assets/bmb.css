@@ -1,0 +1,179 @@
+/*
+ * BeeMyBlood — Feuille de style commune aux pages hors espace donneur
+ * Sur le modèle de donor/assets/styles.css (travail de Bachelor d'Oscar Sirgado Dias Novo, HEG-Genève, 2026) :
+ * des jetons de couleur déclarés une seule fois, vérifiés par un script, et des composants partagés.
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * 1. Jetons (:root) : valables sur toute page qui charge cette feuille.
+ * 2. Menu du site (.bmb-menu) : valable sur toute page qui charge cette feuille.
+ * 3. Composants : actifs seulement si la page porte <html class="bmb">.
+ *    Une page ancienne peut ainsi charger la feuille pour ses jetons sans que ses propres règles bougent.
+ *
+ * Ordre de chargement : polices, cette feuille, le <style> de la page (mise en page propre à la page), puis a11y.css.
+ * Appeler la feuille avec un numéro de version : assets/bmb.css?v=AAAAMMJJ, à changer à chaque modification.
+ * Mode d'emploi : assets/LISEZMOI-style.md.
+ */
+
+:root{
+  /* ===== Palette des pages hors espace donneur : or sur noir bleuté =====
+     Rôles : or = identité et accent ; bleu = positif, « efficace », « normal » ; ambre = alerte ;
+     rouge = critique ; gris = neutre ou non communiqué. Le vert est écarté, comme dans l'espace donneur
+     (daltonisme). Un texte ou un symbole accompagne toujours une couleur d'état.
+     Chaque jeton de texte est vérifié à 4,5:1 au moins sur les fonds où il sert, chaque jeton d'interface
+     à 3:1 au moins, par assets/outils/verifier-contraste.js. Après tout changement : node assets/outils/verifier-contraste.js */
+
+  /* Fonds */
+  --dark:#0a0a12;--card:#12121e;--field:#191926;--tag:#1f1f2e;--bar:rgba(10,10,18,.92);
+  /* Or */
+  --gold:#C8A960;--gold-light:#E8D5A3;--gold-deep:#B89730;--on-gold:#0a0a12;
+  --tint:rgba(200,169,96,.1);--tint-strong:rgba(200,169,96,.14);
+  /* Texte : principal, secondaire, secondaire des pages d'origine, discret */
+  --text:#f0ece2;--dim:#b4b4c4;--text-dim:#8b8b9e;--muted:#8686A1;
+  /* Traits : --line et --line-strong sont décoratifs (sous 3:1) ; --field-line borde les champs (3:1 au moins) */
+  --line:rgba(200,169,96,.16);--line-strong:rgba(200,169,96,.45);--field-line:#6B6B89;--focus:#E8D5A3;
+  /* États : couleur du trait et du texte seul, texte sur fond teinté, fond teinté */
+  --ok:#60a5fa;--ok-text:#cfe5ff;--ok-bg:rgba(96,165,250,.12);
+  --warn:#f2c14e;--warn-text:#ffe9b0;--warn-bg:rgba(242,193,78,.1);
+  --crit:#ff6b6b;--crit-text:#ffd0d0;--crit-bg:rgba(230,57,70,.12);--red:#E63946;
+  --neutral:#9a9ab0;--neutral-text:#d6d6e2;
+  /* Anciens noms, gardés pour les pages d'origine */
+  --dark-card:var(--card);--text-muted:var(--muted);--red-soft:var(--crit);
+  /* Polices, rayon, largeur de colonne */
+  --font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+  --radius:16px;--col:1040px;
+}
+
+/* ===== Menu du site : liens discrets dans la barre, repliés derrière « Menu » sur écran étroit =====
+   <details class="bmb-menu"><summary>Menu</summary><div class="bmb-menu-liens"><a href="…">Récits</a>…</div></details>
+   Placé dans la barre après le nom du site. La page courante porte aria-current. Un lien qui porte une classe
+   (bouton d'action de la page) garde son style et suit le menu quand il se replie. */
+.bmb-menu{position:relative;margin:0 0 0 auto;padding:0;border:0;border-radius:0;background:none}
+nav>.bmb-menu:not(:last-child){margin-right:12px}
+.bmb-menu>summary{display:block;list-style:none;cursor:pointer;white-space:nowrap;font-family:var(--font-body);font-size:14px;font-weight:600;line-height:1.4;color:var(--gold-light);background:var(--card);border:1.5px solid var(--field-line);border-radius:10px;padding:7px 9px;margin:-6px 0}
+.bmb-menu>summary::-webkit-details-marker{display:none}
+.bmb-menu>summary::after{content:'▾';margin-left:6px;font-size:12px;font-weight:inherit;color:inherit}
+.bmb-menu[open]>summary::after{content:'▴'}
+.bmb-menu-liens{position:absolute;top:calc(100% + 10px);right:0;z-index:1100;display:flex;flex-direction:column;align-items:stretch;min-width:210px;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--field-line);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.bmb-menu-liens a:not([class]){display:block;padding:10px 12px;border-radius:8px;font-family:var(--font-body);font-size:14px;font-weight:500;line-height:1.4;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.bmb-menu-liens a:not([class]):hover,.bmb-menu-liens a[aria-current]:not([class]){color:var(--gold)}
+.bmb-menu-liens a[aria-current]:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.bmb-menu-liens>[class]{align-self:flex-start;margin:6px 10px 8px}
+@media (min-width:1024px){
+  /* Écran large : les liens s'affichent à plat, sans le bouton. Un navigateur qui ne connaît pas
+     ::details-content garde le bouton « Menu », qui fonctionne à toutes les largeurs. */
+  @supports selector(::details-content){
+    .bmb-menu>summary{display:none}
+    .bmb-menu::details-content{content-visibility:visible;display:block}
+    .bmb-menu-liens{position:static;flex-direction:row;align-items:center;gap:22px;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+    .bmb-menu-liens a:not([class]){padding:0;border-radius:0}
+    .bmb-menu-liens>a:not([class]):last-child{margin-right:8px}
+    .bmb-menu-liens>[class]{align-self:auto;margin:0}
+    nav>.bmb-menu:not(:last-child){margin-right:22px}
+  }
+}
+/* Le sélecteur de langue (i18n/i18n.js) rejoint le menu dans la barre : sur un écran très étroit, c'est lui qui se resserre */
+nav>span:has(>.bmb-langue){min-width:0;flex-shrink:1}
+nav .bmb-langue{min-width:0;max-width:100%}
+
+/* ===== Composants : pages qui portent <html class="bmb"> =====
+   Les sélecteurs passent par :where() : ils ne pèsent pas plus que ceux d'une page, qui peut donc les ajuster. */
+
+/* Base */
+:where(html.bmb),:where(html.bmb) *{margin:0;padding:0;box-sizing:border-box}
+:where(html.bmb){scroll-behavior:smooth}
+:where(html.bmb) body{background:var(--dark);color:var(--text);font-family:var(--font-body);line-height:1.6}
+:where(html.bmb) [hidden]{display:none!important}
+:where(html.bmb) :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* Liens : dorés ; a11y.css souligne ceux qui sont placés dans un texte */
+:where(html.bmb) a{color:var(--gold)}
+
+/* Barre de navigation et nom du site. Le « My » doré du nom reste écrit dans la page. */
+:where(html.bmb>body)>nav{position:sticky;top:0;z-index:1000;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bar);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+:where(html.bmb) .brand{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+
+/* Titres : en-tête de page (titre et accroche), titres en Playfair Display, surtitre */
+:where(html.bmb) :where(h1,h2){font-family:var(--font-display)}
+:where(html.bmb) :where(header.tete,main.page){max-width:var(--col);margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+:where(html.bmb) header.tete{padding-top:44px;padding-bottom:18px}
+:where(html.bmb) header.tete h1{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.1}
+:where(html.bmb) header.tete p{font-size:18px;color:var(--dim);max-width:820px;margin-top:10px;text-wrap:balance}
+:where(html.bmb) .maillon{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+:where(html.bmb) footer{padding:18px 24px 28px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* Boutons : .btn (secondaire), .btn.plein (principal), .btn.discret, .btn.refus */
+:where(html.bmb) .btn{display:inline-block;padding:10px 20px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--tint);color:var(--gold-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+:where(html.bmb) .btn:hover,:where(html.bmb) .btn:focus-visible{background:var(--gold);color:var(--on-gold)}
+:where(html.bmb) .btn.plein{background:var(--gold);color:var(--on-gold)}
+:where(html.bmb) .btn.discret{border-color:var(--line);background:none;color:var(--dim);font-weight:500}
+:where(html.bmb) .btn.refus{border-color:var(--crit);color:var(--crit-text);background:none}
+:where(html.bmb) .btn.refus:hover{background:var(--crit);color:var(--on-gold)}
+:where(html.bmb) .btn[disabled]{opacity:.5;cursor:default}
+:where(html.bmb) nav .btn{white-space:nowrap;padding:8px 14px}
+
+/* Champs : contour à 3:1 au moins, libellé au-dessus ou à côté */
+:where(html.bmb) :where(input[type=text],input[type=email],input[type=search],select,textarea){font:inherit;font-size:16px;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:10px;padding:10px 12px}
+:where(html.bmb) label{font-size:14px;font-weight:600}
+:where(html.bmb) label small{font-weight:400;color:var(--muted)}
+:where(html.bmb) .outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+:where(html.bmb) .outils input[type=search]{flex:1;min-width:220px}
+
+/* Filtres : pastilles à bascule (aria-pressed), avec un nombre dans <small> */
+:where(html.bmb) .filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+:where(html.bmb) .filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
+:where(html.bmb) .filtre[aria-pressed="true"]{background:var(--tint-strong);color:var(--gold-light);border-color:var(--gold)}
+:where(html.bmb) .filtre small{color:var(--muted);font-size:13px}
+
+/* Cartes : .boite (carte simple), .fiche (carte de contenu avec en-tête, titre, texte, listes) */
+:where(html.bmb) .boite{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+:where(html.bmb) .fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
+:where(html.bmb) .fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+:where(html.bmb) .fiche h2{font-size:21px;line-height:1.3;margin-bottom:8px}
+:where(html.bmb) .fiche p{font-size:16px;margin-bottom:10px}
+:where(html.bmb) .fiche .limites{color:var(--dim);font-size:15px}
+:where(html.bmb) .fiche ul{list-style:none;font-size:14px;color:var(--dim)}
+:where(html.bmb) .fiche li{margin-top:4px}
+
+/* Pastilles d'état : .puce (baromètre) et .verdict (référentiel), toujours avec un libellé.
+   Efficace et Probablement efficace sont bleus tous les deux : le premier est plein, le second en contour,
+   et chacun porte son symbole. Le baromètre officiel nomme ses niveaux par une couleur : son « green » (normal)
+   s'affiche en bleu, comme son « blue » (élevé) ; le libellé les distingue. */
+:where(html.bmb) :where(.puce,.verdict){display:inline-flex;gap:6px;align-items:center;border:1.5px solid;border-radius:99px;font-weight:700}
+:where(html.bmb) .puce{font-size:13px;padding:4px 10px}
+:where(html.bmb) .puce small{font-weight:500}
+:where(html.bmb) .verdict{font-size:12.5px;padding:3px 11px}
+:where(html.bmb) :where(.est-ok,.puce.blue,.puce.green){border-color:var(--ok);color:var(--ok-text)}
+:where(html.bmb) .est-ok{background:var(--ok-bg)}
+:where(html.bmb) .est-probable{border-color:var(--ok);color:var(--ok-text)}
+:where(html.bmb) :where(.est-alerte,.puce.yellow){border-color:var(--warn);color:var(--warn-text)}
+:where(html.bmb) .est-alerte{background:var(--warn-bg)}
+:where(html.bmb) :where(.est-critique,.puce.red){border-color:var(--crit);color:var(--crit-text);background:var(--crit-bg)}
+:where(html.bmb) :where(.est-neutre,.puce.grey){border-color:var(--neutral);color:var(--neutral-text)}
+/* Étiquettes neutres */
+:where(html.bmb) :where(.portee,.guide){font-weight:700;border-radius:6px;background:var(--tag);color:var(--dim)}
+:where(html.bmb) .portee{font-size:12px;padding:2px 8px}
+:where(html.bmb) .guide{font-size:11px;padding:1px 7px;margin-left:6px}
+
+/* Blocs dépliables */
+:where(html.bmb) summary{cursor:pointer;color:var(--gold-light);font-weight:600}
+:where(html.bmb) details.methode{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:22px 0 10px;font-size:15px;color:var(--dim)}
+:where(html.bmb) :where(details.methode,details.regles) p{margin-top:8px}
+:where(html.bmb) .fiche details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+:where(html.bmb) .fiche details summary{font-size:15px}
+
+/* Messages d'état : à placer dans un élément role="status" ou role="alert" ; le texte dit l'état, la couleur l'appuie */
+:where(html.bmb) .message{font-size:15px;padding:12px 14px;border-radius:10px;display:none}
+:where(html.bmb) .message.ok{display:block;border:1px solid var(--ok);background:var(--ok-bg)}
+:where(html.bmb) .message.err{display:block;border:1px solid var(--crit);background:var(--crit-bg)}
+:where(html.bmb) .info{font-size:15px;color:var(--dim);margin-top:10px;min-height:1.4em}
+:where(html.bmb) .note{font-size:14px;color:var(--muted);margin-bottom:12px}
+
+@media (max-width:640px){
+  :where(html.bmb>body)>nav{padding:10px 16px}
+  :where(html.bmb) :where(header.tete,main.page){padding-left:18px;padding-right:18px}
+  :where(html.bmb) header.tete{padding-top:28px}
+  :where(html.bmb) footer{padding-left:18px;padding-right:18px}
+}
+@media (max-width:480px){
+  :where(html.bmb) .brand{font-size:17px}
+}

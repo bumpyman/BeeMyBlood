@@ -1,0 +1,162 @@
+#!/usr/bin/env node
+// Vérifie les rapports de contraste WCAG des jetons de assets/bmb.css, la feuille de style commune
+// aux pages hors espace donneur. Même principe que donor/tools/check-contrast.js :
+// chaque couple texte/fond ou trait/fond réellement utilisé est listé, et le script échoue
+// dès qu'un couple passe sous son seuil (4,5:1 pour un texte, 3:1 pour un composant d'interface).
+// Il contrôle aussi que a11y.css emploie les mêmes couleurs que les jetons --focus, --field-line et --muted.
+// Usage : node verifier-contraste.js   (aucune dépendance externe)
+
+const fs = require('fs');
+const path = require('path');
+
+const CSS = fs.readFileSync(path.join(__dirname, '..', 'bmb.css'), 'utf8');
+const A11Y = fs.readFileSync(path.join(__dirname, '..', '..', 'a11y.css'), 'utf8');
+
+// ---------- Lecture des jetons ----------
+const bloc = CSS.match(/:root\{([\s\S]*?)\n\}/);
+if (!bloc) throw new Error('Bloc :root introuvable dans bmb.css');
+const bruts = {};
+bloc[1].replace(/\/\*[\s\S]*?\*\//g, '').split(';').forEach((d) => {
+  const m = d.match(/^\s*--([a-z0-9-]+)\s*:\s*([\s\S]+?)\s*$/);
+  if (m) bruts[m[1]] = m[2];
+});
+
+function couleur(nom, vus) {
+  if (!(nom in bruts)) throw new Error('Jeton --' + nom + ' absent de bmb.css');
+  const v = bruts[nom];
+  const alias = v.match(/^var\(--([a-z0-9-]+)\)$/);
+  if (alias) {
+    if ((vus || []).indexOf(nom) >= 0) throw new Error('Jetons en boucle : --' + nom);
+    return couleur(alias[1], (vus || []).concat(nom));
+  }
+  let m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (m) {
+    let h = m[1]; if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    const n = parseInt(h, 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1, ecrit: v };
+  }
+  m = v.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/i);
+  if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4], ecrit: v };
+  throw new Error('Jeton --' + nom + ' : « ' + v + ' » n’est pas une couleur');
+}
+
+// ---------- Calcul ----------
+function poser(dessus, dessous) { // couleur translucide posée sur un fond opaque
+  const a = dessus.a;
+  return { r: dessus.r * a + dessous.r * (1 - a), g: dessus.g * a + dessous.g * (1 - a), b: dessus.b * a + dessous.b * (1 - a), a: 1 };
+}
+function luminance(c) {
+  const k = [c.r, c.g, c.b].map((x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+  return 0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2];
+}
+function rapport(a, b) { const la = luminance(a), lb = luminance(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
+function hex(c) { return '#' + [c.r, c.g, c.b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); }
+function fond(couches) { // première couche opaque, les suivantes posées dessus
+  return couches.map((n) => couleur(n)).reduce((acc, c) => (acc ? poser(c, acc) : c), null);
+}
+
+// ---------- Couples vérifiés ----------
+// [libellé, jeton du texte ou du trait, [fond, teinte posée dessus…]]
+const TEXTE = [
+  ['text sur dark (texte courant)', 'text', ['dark']],
+  ['text sur card (texte d’une carte)', 'text', ['card']],
+  ['text sur field (texte saisi dans un champ)', 'text', ['field']],
+  ['text sur ok-bg (message de succès)', 'text', ['dark', 'ok-bg']],
+  ['text sur crit-bg (message d’erreur)', 'text', ['dark', 'crit-bg']],
+  ['dim sur dark (accroche, texte secondaire)', 'dim', ['dark']],
+  ['dim sur card', 'dim', ['card']],
+  ['dim sur tag (étiquette neutre)', 'dim', ['tag']],
+  ['text-dim sur dark (texte secondaire des pages d’origine, menu)', 'text-dim', ['dark']],
+  ['text-dim sur card (menu replié)', 'text-dim', ['card']],
+  ['muted sur dark (légende, pied de page)', 'muted', ['dark']],
+  ['muted sur card', 'muted', ['card']],
+  ['muted sur field (texte d’exemple d’un champ)', 'muted', ['field']],
+  ['muted sur tint-strong (nombre d’un filtre actif)', 'muted', ['dark', 'tint-strong']],
+  ['gold sur dark (lien, surtitre)', 'gold', ['dark']],
+  ['gold sur card', 'gold', ['card']],
+  ['gold-light sur dark', 'gold-light', ['dark']],
+  ['gold-light sur card (bouton « Menu »)', 'gold-light', ['card']],
+  ['gold-light sur tint (bouton secondaire)', 'gold-light', ['dark', 'tint']],
+  ['gold-light sur tint, dans une carte', 'gold-light', ['card', 'tint']],
+  ['gold-light sur tint-strong (filtre actif)', 'gold-light', ['dark', 'tint-strong']],
+  ['on-gold sur gold (bouton principal)', 'on-gold', ['gold']],
+  ['on-gold sur gold-deep (fin du dégradé des boutons d’origine)', 'on-gold', ['gold-deep']],
+  ['on-gold sur gold-light (lien d’évitement)', 'on-gold', ['gold-light']],
+  ['on-gold sur crit (bouton de refus survolé)', 'on-gold', ['crit']],
+  ['ok sur dark (texte bleu seul)', 'ok', ['dark']],
+  ['ok sur card', 'ok', ['card']],
+  ['ok-text sur dark (pastille en contour)', 'ok-text', ['dark']],
+  ['ok-text sur card', 'ok-text', ['card']],
+  ['ok-text sur ok-bg (pastille pleine)', 'ok-text', ['dark', 'ok-bg']],
+  ['ok-text sur ok-bg, dans une carte', 'ok-text', ['card', 'ok-bg']],
+  ['warn sur dark (texte ambre seul)', 'warn', ['dark']],
+  ['warn sur card', 'warn', ['card']],
+  ['warn-text sur warn-bg', 'warn-text', ['dark', 'warn-bg']],
+  ['warn-text sur warn-bg, dans une carte', 'warn-text', ['card', 'warn-bg']],
+  ['crit sur dark (message d’erreur en texte seul)', 'crit', ['dark']],
+  ['crit sur card', 'crit', ['card']],
+  ['crit-text sur crit-bg', 'crit-text', ['dark', 'crit-bg']],
+  ['crit-text sur crit-bg, dans une carte', 'crit-text', ['card', 'crit-bg']],
+  ['neutral-text sur dark', 'neutral-text', ['dark']],
+  ['neutral-text sur card', 'neutral-text', ['card']],
+];
+const INTERFACE = [
+  ['field-line sur dark (contour d’un champ, vu de la page)', 'field-line', ['dark']],
+  ['field-line sur card (contour d’un champ dans une carte)', 'field-line', ['card']],
+  ['field-line sur field (contour d’un champ, vu de l’intérieur)', 'field-line', ['field']],
+  ['focus sur dark (contour de focus)', 'focus', ['dark']],
+  ['focus sur card', 'focus', ['card']],
+  ['gold sur dark (contour d’un filtre actif, d’une vignette choisie)', 'gold', ['dark']],
+  ['gold sur card', 'gold', ['card']],
+  ['ok sur dark (contour d’une pastille)', 'ok', ['dark']],
+  ['ok sur card', 'ok', ['card']],
+  ['warn sur dark', 'warn', ['dark']],
+  ['warn sur card', 'warn', ['card']],
+  ['crit sur dark', 'crit', ['dark']],
+  ['crit sur card', 'crit', ['card']],
+  ['neutral sur dark', 'neutral', ['dark']],
+  ['neutral sur card', 'neutral', ['card']],
+  ['red sur field (épingle de carte, avant l’arrivée du fond de carte)', 'red', ['field']],
+];
+// Traits décoratifs : affichés pour mémoire, sans seuil (WCAG 1.4.11 ne les vise pas).
+// Ne pas s'en servir pour le contour d'un champ : prendre --field-line.
+const DECOR = [
+  ['line sur dark (bord d’une carte, d’un filtre au repos)', 'line', ['dark']],
+  ['line sur card', 'line', ['card']],
+  ['line-strong sur dark (bord d’un bouton secondaire)', 'line-strong', ['dark']],
+];
+
+let echec = false;
+function ligne(etat, lib, c1, c2, r, seuil) {
+  console.log('[' + etat + '] ' + lib.padEnd(66) + ' ' + hex(c1) + ' / ' + hex(c2) + '  ' + r.toFixed(2) + ':1' + (seuil ? ' (seuil ' + seuil + ':1)' : ''));
+}
+function verifier(titre, couples, seuil) {
+  console.log('\n' + titre + '\n');
+  couples.forEach(([lib, jeton, couches]) => {
+    const f = fond(couches), c = poser(couleur(jeton), f), r = rapport(c, f);
+    const ok = !seuil || r >= seuil;
+    if (!ok) echec = true;
+    ligne(seuil ? (ok ? 'OK  ' : 'FAIL') : 'info', lib, c, f, r, seuil);
+  });
+}
+
+console.log('Vérification des contrastes WCAG - BeeMyBlood, feuille commune assets/bmb.css');
+verifier('Textes (seuil 4,5:1)', TEXTE, 4.5);
+verifier('Composants d’interface : contours de champ, focus, pastilles (seuil 3:1)', INTERFACE, 3);
+verifier('Traits décoratifs (pour mémoire, sans seuil)', DECOR, 0);
+
+// ---------- a11y.css emploie les mêmes couleurs ----------
+console.log('\nAccord avec a11y.css\n');
+[
+  ['contour de focus', /:focus-visible\{outline:3px solid (#[0-9a-f]{6})/i, 'focus'],
+  ['contour des champs', /textarea[^{]*\{border-color:(#[0-9a-f]{6})/i, 'field-line'],
+  ['texte d’exemple des champs', /::placeholder\{color:(#[0-9a-f]{6})/i, 'muted'],
+].forEach(([lib, re, jeton]) => {
+  const m = A11Y.match(re), attendu = hex(couleur(jeton));
+  const ok = !!m && m[1].toLowerCase() === attendu;
+  if (!ok) echec = true;
+  console.log('[' + (ok ? 'OK  ' : 'FAIL') + '] ' + (lib + ' : a11y.css ' + (m ? m[1] : 'introuvable') + ', jeton --' + jeton + ' ' + attendu));
+});
+
+console.log('\n' + (echec ? 'ÉCHEC : au moins un couple est sous son seuil, ou a11y.css s’écarte des jetons.' : 'OK : tous les couples vérifiés respectent leur seuil WCAG.'));
+process.exit(echec ? 1 : 0);
