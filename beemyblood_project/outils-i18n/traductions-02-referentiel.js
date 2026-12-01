@@ -1,11 +1,11 @@
 // Traductions BeeMyBlood, lot 2 : interface de la page Référentiel (les fiches elles-mêmes restent en français pour l'instant).
 module.exports = {
   "Référentiel": ["Evidence library", "Evidenzsammlung", "Repertorio delle evidenze", "Repertori da las cumprovas"],
-  "Les pratiques du don de sang et de la transfusion, avec leurs preuves publiées.": [
-    "Practices in blood donation and transfusion, with their published evidence.",
-    "Praktiken der Blutspende und der Transfusion, mit ihren publizierten Belegen.",
-    "Le pratiche della donazione di sangue e della trasfusione, con le prove pubblicate.",
-    "Las praticas da la donaziun da sang e da la transfusiun, cun lur cumprovas publitgadas."],
+  "Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.": [
+    "Good practices in blood donation and transfusion, and the verdict of the published evidence.",
+    "Bewährte Praktiken der Blutspende und der Transfusion, und das Urteil der publizierten Belege.",
+    "Le buone pratiche della donazione di sangue e della trasfusione, e il verdetto delle prove pubblicate.",
+    "Las bunas praticas da la donaziun da sang e da la transfusiun, ed il giudicat da las cumprovas publitgadas."],
   "Les fiches sont rédigées en français.": ["The sheets are written in French.", "Die Merkblätter sind auf Französisch verfasst.", "Le schede sono redatte in francese.", "Ils fegls èn scrits en franzos."],
   "Chercher": ["Search", "Suchen", "Cercare", "Tschertgar"],
   "Toutes": ["All", "Alle", "Tutte", "Tuttas"],

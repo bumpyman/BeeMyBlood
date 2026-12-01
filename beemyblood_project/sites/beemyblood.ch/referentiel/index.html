@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Référentiel · BeeMyBlood™</title>
-<meta name="description" content="Les pratiques du don de sang et de la transfusion, avec leurs preuves publiées : recrutement, fidélisation, collecte, stocks, compatibilité, usage clinique.">
+<meta name="description" content="Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées : recrutement, fidélisation, collecte, stocks, compatibilité, usage clinique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +31,11 @@ header.tete p{font-size:18px;color:var(--dim);max-width:820px;margin-top:10px;te
 .filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
 .filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
 .filtre small{color:var(--muted);font-size:13px}
+.themes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 18px}
+.themes-titre{font-size:13px;color:var(--muted);margin-right:4px}
+.theme{padding:4px 11px;border-radius:8px;border:1px dashed var(--line);background:none;color:var(--dim);font:inherit;font-size:13.5px;cursor:pointer}
+.theme:hover,.theme[aria-pressed="true"]{color:var(--gold-light);border-color:var(--gold);border-style:solid}
+.fiche .revisions{font-size:14px;color:var(--dim);margin:0 0 0 18px}
 #compte{font-size:14px;color:var(--muted);margin-bottom:12px}
 .fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
 .fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
@@ -64,10 +69,10 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 @media(max-width:640px){nav{padding:10px 16px}header.tete,main,footer{padding-left:18px;padding-right:18px}header.tete{padding-top:28px}}
 </style>
 <link rel="stylesheet" href="../a11y.css">
-<script src="../i18n/i18n.js" data-version="20261202a"></script>
+<script src="../i18n/i18n.js" data-version="20261202b"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Référentiel · BeeMyBlood">
-<meta property="og:description" content="Les pratiques du don de sang et de la transfusion, avec leurs preuves publiées.">
+<meta property="og:description" content="Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.">
 <meta property="og:url" content="https://www.beemyblood.ch/referentiel/">
 <meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
 <meta property="og:locale" content="fr_CH">
@@ -80,7 +85,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 
 <header class="tete">
   <h1>Référentiel</h1>
-  <p>Les pratiques du don de sang et de la transfusion, avec leurs preuves publiées.</p>
+  <p>Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.</p>
 </header>
 
 <main>
@@ -95,6 +100,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
     </select>
   </div>
   <div class="filtres" id="filtres" role="group" aria-label="Maillon de la chaîne"></div>
+  <div class="themes" id="themes" role="group" aria-label="Thèmes fréquents"><span class="themes-titre">Thèmes fréquents</span></div>
   <p id="compte" role="status"></p>
   <div id="liste"></div>
   <button type="button" id="plus" hidden>Afficher plus de fiches</button>
@@ -130,9 +136,10 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
       if(maillon && p.maillon !== maillon) return false;
       if(v && p.verdict !== v) return false;
       var t = tr(p);
-      return !q || plat([t.titre, t.en_clair, t.pourquoi, (t.en_pratique || []).join(' '), t.resume, t.limites, p.titre, p.maillon].join(' ')).indexOf(q) >= 0;
+      return !q || plat([t.titre, t.en_clair, t.pourquoi, (t.en_pratique || []).join(' '), t.resume, t.limites, p.titre, p.en_clair, p.resume, (p.mots_cles || []).join(' '), p.maillon, p.references.map(function(r){ return r.citation; }).join(' ')].join(' ')).indexOf(q) >= 0;
     });
     Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.m || '') === maillon ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.theme'), function(b){ b.setAttribute('aria-pressed', plat(b.dataset.q) === q ? 'true' : 'false'); });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' fiches' : ' fiche') : 'Aucune fiche pour cette recherche.';
     $('liste').innerHTML = rows.slice(0, limite).map(function(p){
       var vd = VERDICTS[p.verdict] || ['v5', '?'], t = tr(p);
@@ -144,6 +151,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
         + '<h3>Preuves</h3><p data-no-i18n>' + esc(t.resume) + '</p>'
         + '<h3>Limites</h3><p class="limites" data-no-i18n>' + esc(t.limites) + '</p>'
         + '<h3>Sources</h3><ul>' + p.references.map(function(r){ return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener" data-no-i18n>' + esc(r.citation) + '</a>' + (r.type === 'guide' ? '<span class="guide">Guide professionnel</span>' : '') + '</li>'; }).join('') + '</ul>'
+        + ((p.revisions && p.revisions.length) ? '<h3>Révisions</h3><ul class="revisions" data-no-i18n>' + p.revisions.map(function(r){ return '<li>' + esc(jour(r.date)) + ' · ' + esc(r.note) + '</li>'; }).join('') + '</ul>' : '')
         + '<p class="meta"><span>Niveau de preuve</span> · <span>' + esc(p.niveau) + '</span> · <span>Fiche revue le</span> <span data-no-i18n>' + esc(jour(p.revise_le || p.verifie)) + '</span></p>'
         + '</details></article>';
     }).join('');
@@ -162,6 +170,9 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
 
   $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; maillon = b.dataset.m || ''; limite = 30; dessiner(); });
   $('recherche').addEventListener('input', function(){ limite = 30; dessiner(); });
+  var THEMES = [['Premier don','premier don'],['Remerciement','remerci'],['Don utilisé','utilisation du don'],['Groupe sanguin','groupe sanguin'],['Rappels','rappel'],['Jeunes','jeunes'],['Réseaux sociaux','reseaux sociaux'],['Pénurie','penurie'],['Fer','ferritine'],['Malaises','malaise'],['Péremption','peremption'],['Plaquettes','plaquettes'],['Sang rare','sang rare'],['Drépanocytose','drepanocyt'],['Seuils','seuil'],['Hémovigilance','hemovigilance'],['Communes','commune'],['Études suisses','suisse']];
+  $('themes').insertAdjacentHTML('beforeend', THEMES.map(function(t){ return '<button class="theme" type="button" data-q="' + t[1] + '">' + t[0] + '</button>'; }).join(''));
+  $('themes').addEventListener('click', function(e){ var b = e.target.closest('.theme'); if(!b) return; var actif = plat($('recherche').value.trim()) === plat(b.dataset.q); $('recherche').value = actif ? '' : b.dataset.q; maillon = ''; limite = 30; dessiner(); });
   $('verdict').addEventListener('change', function(){ limite = 30; dessiner(); });
   $('plus').addEventListener('click', function(){ limite += 30; dessiner(); });
   function traduire(){
@@ -174,7 +185,7 @@ footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;col
   }
   window.addEventListener('bmb-lang', traduire);
 
-  fetch('pratiques.json?v=20261202').then(function(r){ return r.json(); }).then(function(d){
+  fetch('pratiques.json?v=20261202c').then(function(r){ return r.json(); }).then(function(d){
     pratiques = d.pratiques || []; verifie = d.verifie_le || '';
     var m = /[?&]maillon=([^&]+)/.exec(location.search); if(m){ var v = decodeURIComponent(m[1]); if(MAILLONS.indexOf(v) >= 0) maillon = v; }
     filtres(); traduire();
