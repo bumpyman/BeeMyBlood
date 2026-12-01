@@ -1,0 +1,84 @@
+# Mise en ligne de beemyblood.ch chez Infomaniak.
+#
+# Envoie le contenu de beemyblood_project/sites/beemyblood.ch par FTP sécurisé (FTPS).
+# Rien n'est supprimé sur le serveur : config.php (clé de l'assistant) et api/cache/ ne sont
+# ni envoyés ni touchés. Les identifiants viennent des secrets du dépôt :
+#   FTP_USER, FTP_PASSWORD, FTP_DIR (dossier du site sur le serveur).
+# L'hôte FTP est la variable de dépôt FTP_HOST ; à défaut, l'adresse Infomaniak déduite de l'identifiant
+# (xxxx.ftp.infomaniak.com), pour que le certificat du serveur soit vérifié.
+#
+# Déclenchement : à chaque changement du site fusionné dans main, ou à la main
+# (onglet Actions, « Mise en ligne », « Run workflow »).
+
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'beemyblood_project/sites/beemyblood.ch/**'
+  workflow_dispatch:
+
+concurrency:
+  group: mise-en-ligne
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deployer:
+    name: Envoyer le site
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoyer les fichiers
+        env:
+          FTP_HOST: ${{ vars.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          set -euo pipefail
+          test -n "$FTP_USER" && test -n "$FTP_PASSWORD" && test -n "$FTP_DIR"
+          # Hôte : la variable FTP_HOST si elle existe ; sinon l'adresse Infomaniak déduite de l'identifiant
+          # (préfixe avant le tiret bas), dont le certificat est valable ; sinon l'entrée générale d'Infomaniak.
+          if [ -z "${FTP_HOST:-}" ]; then
+            candidat="${FTP_USER%%_*}.ftp.infomaniak.com"
+            if getent hosts "$candidat" > /dev/null; then FTP_HOST="$candidat"; else FTP_HOST="ftp.infomaniak.com"; fi
+          fi
+          echo "::add-mask::$FTP_HOST"
+          cd beemyblood_project/sites/beemyblood.ch
+          echo "Fichiers à envoyer : $(find . -type f ! -path './obsolete/*' | wc -l)"
+          lftp -c "
+            set cmd:fail-exit yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            set ftp:ssl-force yes;
+            set ftp:ssl-protect-data yes;
+            set ssl:verify-certificate yes;
+            open -u \"$FTP_USER\",\"$FTP_PASSWORD\" \"$FTP_HOST\";
+            mirror --reverse --no-perms --parallel=4 \
+              --exclude-glob config.php \
+              --exclude api/cache/ \
+              --exclude obsolete/ \
+              --exclude-glob '*.stackdump' \
+              . \"$FTP_DIR\";
+            bye
+          "
+
+      - name: Vérifier le site en ligne
+        run: |
+          set -e
+          sleep 5
+          for chemin in "" "referentiel/" "reseau/" "recits/" "collectes/"; do
+            code=$(curl -s -o /dev/null -m 30 -w "%{http_code}" "https://www.beemyblood.ch/$chemin")
+            echo "https://www.beemyblood.ch/$chemin : $code"
+            test "$code" = "200"
+          done
