@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Récits, participatory story maps
+
+- New public page `recits/`: people who received blood, relatives, donors, caregivers and volunteers tell their story, pinned on the map of French-speaking Switzerland and shown as a photo gallery. The official stock barometer of the day sits above the stories. The page starts empty; six examples marked « Exemple fictif » appear only on request.
+- Anyone can propose a story (first name or pseudonym, commune, title, text, optional photo, two consents). Photos are downscaled and re-encoded in the browser, which removes location metadata. The e-mail address stays private.
+- Nothing is published without review. Reviewers are admins or people designated by an admin, for instance from a patient organisation; they sign in at `recits/relecture/` with an e-mail code and can publish, refuse or withdraw a story, with no other right on the site. Admins manage reviewers in the new « Récits » tab of the administration page.
+- Database: `supabase/2026-11-27-recits.sql` (table, functions, photo storage), to run once.
+- Landing page: a block leading to the stories.
+
 ## v0.7.0 — 2026-09-30 — accessible multi-page donor space, the person's own data by default, stock sharing
 
 ### Donor space rebuilt for accessibility (Bachelor thesis of Oscar Sirgado Dias Novo, HEG-Genève, branch Oscar_TB)

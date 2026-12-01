@@ -1,0 +1,157 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réseau · BeeMyBlood™</title>
+<meta name="description" content="Les organisations de la chaîne du sang en Suisse romande : services de transfusion, hôpitaux, associations, bénévoles, écoles, communes, fournisseurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#0a0a12;--card:#12121e;--line:rgba(200,169,96,.16);--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#b4b4c4;--muted:#8f8fa6}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
+a{color:var(--gold-light)}
+nav{position:sticky;top:0;z-index:1000;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,10,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);text-decoration:none}
+header.tete,main,footer{max-width:1040px;margin:0 auto;padding-left:24px;padding-right:24px}
+header.tete{padding-top:44px;padding-bottom:18px}
+header.tete h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.1}
+header.tete p{font-size:18px;color:var(--dim);max-width:640px;margin-top:10px}
+.outils{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.outils label{font-size:14px;font-weight:600}
+#recherche{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #3a3a4d;border-radius:10px;padding:10px 12px;flex:1;min-width:220px}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
+.filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
+.filtre small{color:var(--muted);font-size:13px}
+#compte{font-size:14px;color:var(--muted);margin-bottom:12px}
+.fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
+.fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.maillon{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.niveau{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid}
+.niveau.n1{border-color:#52c27a;color:#b9ecc9}.niveau.n2{border-color:#5aa9ff;color:#bcdcff}.niveau.n3{border-color:var(--gold);color:var(--gold-light)}.niveau.n4{border-color:#8f8fa6;color:#c9c9d6}
+.fiche h2{font-family:'Playfair Display',serif;font-size:21px;line-height:1.3;margin-bottom:8px}
+.fiche p{font-size:16px;margin-bottom:10px}
+.fiche .etiquette{font-weight:700;color:var(--gold-light)}
+.fiche .limites{color:var(--dim);font-size:15px}
+.fiche ul{list-style:none;font-size:14px;color:var(--dim)}
+.fiche li{margin-top:4px}
+.portee{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:#1f1f2e;color:var(--dim)}
+.relais{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px dashed var(--gold);color:var(--gold-light)}
+.fiche h2 a{color:var(--text);text-decoration:none}.fiche h2 a:hover,.fiche h2 a:focus-visible{color:var(--gold-light);text-decoration:underline}
+.fiche p.role{margin-bottom:0;color:var(--dim)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.grille .fiche{margin-bottom:0}
+.outils select{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #3a3a4d;border-radius:10px;padding:10px 12px}
+details.methode{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:22px 0 10px;font-size:15px;color:var(--dim)}
+details.methode summary{cursor:pointer;color:var(--gold-light);font-weight:600}
+details.methode p{margin-top:8px}
+.note-langue{font-size:14px;color:var(--muted);margin-bottom:12px}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+footer{padding-top:18px;padding-bottom:28px;text-align:center;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:640px){nav{padding:10px 16px}header.tete,main,footer{padding-left:18px;padding-right:18px}header.tete{padding-top:28px}}
+</style>
+<link rel="stylesheet" href="../a11y.css">
+<script src="../i18n/i18n.js" data-version="20261201e"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Réseau · BeeMyBlood">
+<meta property="og:description" content="Les organisations de la chaîne du sang en Suisse romande.">
+<meta property="og:url" content="https://www.beemyblood.ch/reseau/">
+<meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
+<meta property="og:locale" content="fr_CH">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+</nav>
+
+<header class="tete">
+  <h1>Réseau</h1>
+  <p>Les organisations de la chaîne du sang, en Suisse romande et autour d’elle.</p>
+</header>
+
+<main>
+  <div class="outils">
+    <label for="recherche">Chercher</label>
+    <input type="search" id="recherche" autocomplete="off">
+    <label for="canton">Territoire</label>
+    <select id="canton">
+      <option value="">Tous</option>
+      <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option>
+      <option value="CH">Suisse entière</option><option value="INT">International</option>
+    </select>
+  </div>
+  <div class="filtres" id="filtres" role="group" aria-label="Type d’organisation"></div>
+  <p id="compte" role="status"></p>
+  <div id="liste" class="grille"></div>
+
+  <details class="methode" open>
+    <summary>Méthode</summary>
+    <p>Répertoire établi à partir des sites officiels des organisations, consultés le <span id="dateVerif"></span>.</p>
+    <p>Un « relais possible » pourrait accueillir ou relayer une campagne. Sa présence ici n’engage pas l’organisation.</p>
+    <p>Une fiche à corriger, une organisation à ajouter, une action commune à proposer ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+  </details>
+</main>
+
+<footer>
+  © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+  var CATEGORIES = ['Services de transfusion','Autorités et régulateurs','Hôpitaux','Sociétés professionnelles','Organisations de patients','Bénévolat et société civile','Formation','Collectivités et services publics','Sport et événements','Fournisseurs et industrie','Partenaires privés','Organismes internationaux'];
+  var acteurs = [], categorie = '', verifie = '';
+
+  function dessiner(){
+    var q = plat($('recherche').value.trim()), c = $('canton').value;
+    var rows = acteurs.filter(function(a){
+      if(categorie && a.categorie !== categorie) return false;
+      if(c && a.portee.indexOf(c) < 0) return false;
+      return !q || plat(a.nom + ' ' + a.role + ' ' + a.categorie).indexOf(q) >= 0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.m || '') === categorie ? 'true' : 'false'); });
+    $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' organisations' : ' organisation') : 'Aucune organisation pour cette recherche.';
+    $('liste').innerHTML = rows.map(function(a){
+      return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(a.categorie) + '</span>'
+        + a.portee.map(function(p){ return '<span class="portee" data-no-i18n>' + esc(p) + '</span>'; }).join('')
+        + (/possible/i.test(a.role) ? '<span class="relais">Relais possible</span>' : '') + '</div>'
+        + '<h2 data-no-i18n><a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.nom) + '</a></h2>'
+        + '<p class="role" data-no-i18n>' + esc(a.role) + '</p></article>';
+    }).join('');
+  }
+  function filtres(){
+    var html = '<button class="filtre" type="button" data-m="">Toutes <small>' + acteurs.length + '</small></button>';
+    CATEGORIES.forEach(function(m){ var n = acteurs.filter(function(a){ return a.categorie === m; }).length; if(n) html += '<button class="filtre" type="button" data-m="' + esc(m) + '">' + esc(m) + ' <small>' + n + '</small></button>'; });
+    $('filtres').innerHTML = html;
+  }
+  function dater(){
+    var j = verifie ? new Date(verifie + 'T12:00:00') : null;
+    $('dateVerif').textContent = (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
+  }
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; categorie = b.dataset.m || ''; dessiner(); });
+  $('recherche').addEventListener('input', dessiner);
+  $('canton').addEventListener('change', dessiner);
+  window.addEventListener('bmb-lang', dater);
+  fetch('acteurs.json?v=20261201').then(function(r){ return r.json(); }).then(function(d){
+    var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'];
+    function rang(a){ return a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; }) ? 0 : a.portee.indexOf('CH') >= 0 ? 1 : a.portee.indexOf('INT') >= 0 ? 3 : 2; }
+    acteurs = (d.acteurs || []).slice().sort(function(x, y){ return CATEGORIES.indexOf(x.categorie) - CATEGORIES.indexOf(y.categorie) || rang(x) - rang(y) || x.nom.localeCompare(y.nom, 'fr'); });
+    verifie = d.verifie_le || ''; filtres(); dater(); dessiner();
+  }).catch(function(){ $('compte').textContent = 'Le répertoire n’a pas pu se charger. Rechargez la page.'; });
+})();
+</script>
+<script src="../a11y.js" defer></script>
+</body>
+</html>

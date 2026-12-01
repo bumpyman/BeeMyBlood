@@ -39,6 +39,7 @@ select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;backgr
 .crit li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
 .crit li.ok{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.25)}
 .crit li.skip{opacity:.55}
+.crit li.zero{background:none;border-style:dashed}.crit li.zero .n{color:var(--slate-400)}.crit li.zero.ici{background:rgba(200,169,96,.08);border-color:rgba(200,169,96,.45);border-style:solid}.crit li.zero.ici .n{color:var(--amber-400)}.crit li.zero .txt{font-size:15px}.crit li.zero .txt small{display:block;color:var(--slate-400);font-size:13px;margin-top:2px}
 .crit input{width:22px;height:22px;accent-color:var(--amber-500);margin-top:2px;cursor:pointer}
 .crit .n{font-family:'Playfair Display',serif;font-size:18px;color:var(--amber-400);font-weight:800;display:flex;align-items:center;gap:6px}
 .crit label{cursor:pointer;font-size:15px}
@@ -164,14 +165,14 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
 
   <div class="card">
     <h2>Méthode</h2>
-    <p style="font-size:15px;margin-bottom:12px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort. Le label BeeMyBlood Ready reprend ces stades : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</p>
+    <p style="font-size:15px;margin-bottom:12px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension part d’un stade 0, la situation où aucun critère n’est rempli, puis comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort. Le label BeeMyBlood Ready reprend ces stades : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</p>
     <div class="stages">
       <div class="stage"><b>0 à 1</b>Papier et tableurs. Les données existent, mais restent inaccessibles hors du système de production.</div>
       <div class="stage"><b>2 à 3</b>Exports réguliers, premiers outils en ligne pour les donneurs, journal des opérations tenu à jour.</div>
       <div class="stage"><b>4 à 5</b>Raccordement en lecture par formats ouverts, prévision avec marge d’incertitude, consentement électronique, indicateurs suivis.</div>
       <div class="stage"><b>6 à 7</b>Échange validé dans les deux sens, appariement phénotypique, traçabilité complète conforme SoHO, indicateurs d’équité publiés.</div>
     </div>
-    <p class="note">Grille version 1.0 du 10 septembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme. L’évaluation validée, avec preuves et tests de conformité, délivre le certificat et le badge, valables deux ans. Les critères sont révisés chaque année par le comité d’interopérabilité du projet.</p>
+    <p class="note">Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme. L’évaluation validée, avec preuves et tests de conformité, délivre le certificat et le badge, valables deux ans. Les critères sont révisés chaque année par le comité d’interopérabilité du projet.</p>
   </div>
 </main>
 
@@ -184,7 +185,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
 <script>
 // ---------- Grille de maturité, version 1.0 ----------
 var DIMS = [
-  {id:'donnees', ico:'🔗', nom:'Données et raccordement', desc:'Comment vos données sortent du système de production et y reviennent.', crit:[
+  {id:'donnees', ico:'🔗', nom:'Données et raccordement', desc:'Comment vos données sortent du système de production et y reviennent.', zero:['Les données restent enfermées dans le logiciel de production', 'Toute extraction se demande à l’éditeur du logiciel, souvent contre paiement.'], crit:[
     ['Les données de stock, de dons et de commandes peuvent être extraites du système de production', 'Au moins sous forme de fichier, par une personne du service.'],
     ['Des exports structurés sont produits à intervalle régulier', 'Fichiers avec un format stable, au moins chaque semaine.'],
     ['Un dictionnaire des données est tenu à jour', 'Chaque champ exporté est défini, avec son unité et sa source.'],
@@ -193,7 +194,7 @@ var DIMS = [
     ['Des écritures encadrées reviennent dans le système de production', 'Recommandations ou réservations soumises à validation humaine, connecteur validé.'],
     ['L’échange fonctionne dans les deux sens, validé et audité', 'Connecteur validé GAMP 5, suite de tests de conformité exécutée à chaque version.'],
   ]},
-  {id:'donneur', ico:'🩸', nom:'Parcours donneur', desc:'Réservation, rappels, retour d’impact, fidélisation.', crit:[
+  {id:'donneur', ico:'🩸', nom:'Parcours donneur', desc:'Réservation, rappels, retour d’impact, fidélisation.', zero:['Le donneur s’informe par téléphone ou sur place', 'Horaires et lieux de collecte absents du web, ou périmés.'], crit:[
     ['Les horaires et lieux de collecte sont publiés en ligne', 'Page à jour, consultable sur téléphone.'],
     ['La réservation en ligne est possible', 'Par un outil propre ou par le canal national.'],
     ['Un rappel est envoyé avant chaque rendez-vous', 'Courriel ou message, au moins la veille.'],
@@ -202,7 +203,7 @@ var DIMS = [
     ['Le retour au deuxième don et les absences sont mesurés et suivis', 'Indicateurs mensuels avec objectif.'],
     ['Le parcours est personnalisé selon le profil du donneur', 'Phénotype, historique, préférences de notification, et résultats mesurés sur une cohorte.'],
   ]},
-  {id:'quotidien', ico:'🗂️', nom:'Quotidien du centre', desc:'Agenda, accueil, consentement, journal, rapports.', crit:[
+  {id:'quotidien', ico:'🗂️', nom:'Quotidien du centre', desc:'Agenda, accueil, consentement, journal, rapports.', zero:['L’activité du centre se gère sur papier', 'Agenda, questionnaire et registre tenus à la main.'], crit:[
     ['Un agenda partagé gère les créneaux et les lits', 'Outil unique pour toute l’équipe.'],
     ['Le questionnaire médical peut être préparé à l’avance par le donneur', 'En ligne ou sur tablette à l’accueil.'],
     ['Un journal des opérations est tenu et consultable', 'Qui a fait quoi et quand, pour chaque don.'],
@@ -211,7 +212,7 @@ var DIMS = [
     ['Le journal est infalsifiable', 'Chaque écriture porte l’empreinte de la précédente ; un contrôle détecte toute modification.'],
     ['L’attente en salle est rendue lisible aux donneurs et pilotée', 'Écran de salle par codes, temps d’attente mesuré et réduit.'],
   ]},
-  {id:'anticipation', ico:'📈', nom:'Anticipation', desc:'Prévision des stocks, scénarios, décisions comparées.', crit:[
+  {id:'anticipation', ico:'📈', nom:'Anticipation', desc:'Prévision des stocks, scénarios, décisions comparées.', zero:['Le stock se compte à la main, à la demande', 'Le niveau par groupe se connaît après un inventaire.'], crit:[
     ['Le stock par groupe est connu chaque jour', 'Chiffre disponible le matin, sans recalcul manuel.'],
     ['Des seuils d’alerte par groupe déclenchent une action', 'Seuils écrits, appliqués de la même façon par tous.'],
     ['Les jours de couverture sont calculés automatiquement', 'Stock rapporté à la demande habituelle, par groupe.'],
@@ -220,7 +221,7 @@ var DIMS = [
     ['Des scénarios sont comparés avant de décider', 'Collecte supplémentaire, appel ciblé, événement : effets comparés à conditions égales.'],
     ['Le jumeau numérique est calibré sur les données réelles et alerte à quatorze jours', 'Signaux hospitaliers intégrés, recalibration périodique documentée.'],
   ]},
-  {id:'phenotype', ico:'🧬', nom:'Phénotypes et équité', desc:'Donneurs rares, appariement, indicateurs d’équité.', crit:[
+  {id:'phenotype', ico:'🧬', nom:'Phénotypes et équité', desc:'Donneurs rares, appariement, indicateurs d’équité.', zero:['Seuls le groupe ABO et le Rhésus sont enregistrés', 'Le phénotype étendu se détermine au cas par cas, pour un patient.'], crit:[
     ['Les phénotypes étendus des donneurs réguliers sont enregistrés', 'Au-delà du groupe et du Rhésus, pour une part définie des donneurs.'],
     ['Les donneurs rares sont identifiés et inscrits au registre national', 'Procédure écrite, inscription vérifiée.'],
     ['La recherche de poches compatibles par profil est possible sans appel téléphonique', 'Recherche par marqueurs dans un outil.'],
@@ -229,7 +230,7 @@ var DIMS = [
     ['L’appariement des poches aux patients transfusés régulièrement est assisté', 'Proposition multicritère, décision humaine.'],
     ['Les indicateurs d’équité sont publiés', 'Couverture du registre, délai de réunion des poches, substitutions, en ligne.'],
   ]},
-  {id:'vigilance', ico:'🛡️', nom:'Vigilance et conformité', desc:'Traçabilité, déclarations, préparation aux exigences SoHO.', crit:[
+  {id:'vigilance', ico:'🛡️', nom:'Vigilance et conformité', desc:'Traçabilité, déclarations, préparation aux exigences SoHO.', zero:['L’étiquetage et le suivi des poches sont manuels', 'Reconstituer un parcours demande de croiser plusieurs registres papier.'], crit:[
     ['Chaque poche est identifiée au standard ISBT 128', 'Étiquetage et lecture par code-barres.'],
     ['Le chemin donneur, poche, patient peut être reconstitué', 'En moins d’une journée, sur demande.'],
     ['Les réactions et incidents sont déclarés selon une procédure écrite', 'Formulaire Swissmedic rempli à partir des données du dossier.'],
@@ -238,7 +239,7 @@ var DIMS = [
     ['Les exports réglementaires sont produits au format exigé', 'Registres et alertes prêts pour une inspection.'],
     ['La conformité aux exigences SoHO est démontrée', 'Inspection blanche réussie, plan d’urgence et alerte rapide en place.'],
   ]},
-  {id:'securite', ico:'🔐', nom:'Gouvernance et sécurité', desc:'Protection des données, identité, hébergement, audit.', crit:[
+  {id:'securite', ico:'🔐', nom:'Gouvernance et sécurité', desc:'Protection des données, identité, hébergement, audit.', zero:['Les comptes sont partagés entre collègues', 'Les accès tiennent à un mot de passe commun.'], crit:[
     ['Chaque utilisateur a son propre compte', 'Fin des comptes partagés.'],
     ['Les droits d’accès sont définis par rôle et revus chaque année', 'Liste des rôles, revue datée.'],
     ['Une convention de données existe pour chaque échange avec l’extérieur', 'Finalités, minimisation, durée de conservation.'],
@@ -247,7 +248,7 @@ var DIMS = [
     ['Les accès et les actions sont journalisés et audités', 'Revue périodique des journaux, écarts traités.'],
     ['Le service est certifié ou audité par un tiers', 'ISO 27001 ou audit indépendant équivalent, renouvelé.'],
   ]},
-  {id:'patients', ico:'💛', nom:'Patients et communautés', desc:'Information, co-conception, transparence.', crit:[
+  {id:'patients', ico:'💛', nom:'Patients et communautés', desc:'Information, co-conception, transparence.', zero:['L’information des patients est orale', 'Elle dépend de la personne présente ce jour-là.'], crit:[
     ['Les patients transfusés disposent d’une information écrite sur leur parcours', 'Document ou page à jour.'],
     ['Un canal permet aux patients et aux associations de poser des questions', 'Adresse, permanence ou assistant en ligne.'],
     ['Les associations de patients et de donneurs sont consultées', 'Au moins une rencontre par an, compte rendu.'],
@@ -265,6 +266,7 @@ function rendre() {
   var h = '';
   DIMS.forEach(function (d) {
     h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
+    h += '<li class="zero" id="li-' + d.id + '-0"><span class="n">0</span><div class="txt">' + d.zero[0] + '<small>' + d.zero[1] + '</small></div></li>';
     d.crit.forEach(function (c, i) {
       var id = d.id + '-' + (i + 1); var chk = (etat[d.id] || [])[i] ? ' checked' : '';
       h += '<li id="li-' + id + '"><span class="n">' + (i + 1) + ' <input type="checkbox" id="' + id + '"' + chk + ' onchange="coche(\'' + d.id + '\',' + i + ',this.checked)"></span><label for="' + id + '">' + c[0] + '<small>' + c[1] + '</small></label></li>';
@@ -282,6 +284,7 @@ function coche(id, i, v) { etat[id] = etat[id] || [false, false, false, false, f
 function stade(id) { var a = etat[id] || []; var s = 0; for (var i = 0; i < 7; i++) { if (a[i]) s = i + 1; else break; } return s; }
 function majDim(id) {
   var s = stade(id); document.getElementById('st-' + id).textContent = s;
+  document.getElementById('li-' + id + '-0').classList.toggle('ici', s === 0);
   var a = etat[id] || [];
   for (var i = 0; i < 7; i++) { var li = document.getElementById('li-' + id + '-' + (i + 1)); li.classList.toggle('ok', i < s); li.classList.toggle('skip', !!a[i] && i >= s); }
 }
@@ -302,7 +305,7 @@ function calculer(defiler) {
   document.getElementById('res-bars').innerHTML = bars;
   // écarts, triés par stade croissant
   var tri = DIMS.slice().sort(function (a, b2) { return stade(a.id) - stade(b2.id); }); var gaps = '';
-  tri.forEach(function (d) { var s = stade(d.id); if (s >= 7) return; var c = d.crit[s]; gaps += '<li><b>' + d.nom + ' · vers le stade ' + (s + 1) + '</b> ' + c[0] + '<small>' + c[1] + '</small></li>'; });
+  tri.forEach(function (d) { var s = stade(d.id); if (s >= 7) return; var c = d.crit[s]; gaps += '<li><b>' + d.nom + ' · vers le stade ' + (s + 1) + '</b> ' + c[0] + '<small>' + c[1] + (s === 0 ? ' Point de départ : ' + d.zero[0].charAt(0).toLowerCase() + d.zero[0].slice(1) + '.' : '') + '</small></li>'; });
   document.getElementById('res-gaps').innerHTML = gaps || '<li>Toutes les dimensions sont au stade 7.</li>';
   // radar
   radar(DIMS.map(function (d) { return stade(d.id); }));
