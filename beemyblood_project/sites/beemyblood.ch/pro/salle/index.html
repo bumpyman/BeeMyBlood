@@ -7,11 +7,12 @@
 <title>BeeMyBlood™ — Flux donneurs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--slate-900:#0a0a12;--slate-800:#12121e;--slate-700:#26263a;--slate-500:#8686A1;--slate-400:#8b8b9e;--amber-400:#E8D5A3;--amber-500:#C8A960;--green-400:#60a5fa;--blue-400:#60a5fa;--red-400:#ff6b6b;--purple-400:#c084fc;--emerald-400:#60a5fa}
+:root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:#26263a;--slate-500:var(--muted);--slate-400:var(--text-dim);--amber-400:var(--gold-light);--amber-500:var(--gold);--green-400:var(--ok);--blue-400:var(--ok);--red-400:var(--crit);--purple-400:#c084fc;--emerald-400:var(--ok)}
 html,body{height:100%}
-body{background:var(--slate-900);color:#f0ece2;font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+body{background:var(--slate-900);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-bottom:1px solid rgba(200,169,96,.15)}
 .brand{font-family:'Playfair Display',serif;font-size:26px;font-weight:800}.brand span{color:var(--amber-500)}
 .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--slate-400)}
@@ -25,11 +26,11 @@ main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:22px 3
 .row .n{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--amber-400);text-align:center}
 .row .who{font-weight:700}.row .who small{display:block;font-size:14px;color:var(--slate-400);font-weight:500;margin-top:2px}
 .row .st{font-size:15px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap}
-.st.att{background:rgba(232,213,163,.15);color:var(--amber-400)}.st.q{background:rgba(192,132,252,.18);color:var(--purple-400)}.st.p{background:rgba(255,107,107,.18);color:var(--red-400)}.st.next{background:rgba(74,222,128,.2);color:var(--green-400)}
-.row.next{border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.06)}
+.st.att{background:rgba(232,213,163,.15);color:var(--amber-400)}.st.q{background:rgba(192,132,252,.18);color:var(--purple-400)}.st.p{background:rgba(255,107,107,.18);color:var(--red-400)}.st.next{background:rgba(96,165,250,.2);color:var(--green-400)}
+.row.next{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.06)}
 .lits{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .lit{border-radius:14px;padding:14px 16px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.2);min-height:96px;transition:background .4s,border-color .4s}
-.lit.libre{background:rgba(74,222,128,.06);border-color:rgba(74,222,128,.25)}
+.lit.libre{background:rgba(96,165,250,.06);border-color:rgba(96,165,250,.25)}
 .lit span{display:block;font-size:13px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.08em}
 .lit b{display:block;font-size:24px;margin-top:6px}.lit small{font-size:14px;color:var(--slate-400)}
 .msg{margin-top:auto;padding-top:18px;font-size:18px;color:var(--slate-400);line-height:1.5}.msg b{color:#f0ece2}
@@ -40,7 +41,7 @@ footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;just
 .code{display:inline-block;padding:6px 16px;border:2px solid var(--amber-500);border-radius:12px;background:rgba(200,169,96,.08);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:.18em;color:var(--amber-400);line-height:1.2}
 .lit .code{font-size:22px;padding:4px 12px;margin-top:6px}
 @keyframes bmbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes bmbPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}50%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+@keyframes bmbPulse{0%,100%{box-shadow:0 0 0 0 rgba(96,165,250,.45)}50%{box-shadow:0 0 0 10px rgba(96,165,250,0)}}
 .row,.lit{animation:bmbIn .45s ease both}.row.next{animation:bmbIn .45s ease both,bmbPulse 2.2s ease-out .5s infinite}
 .row:nth-child(2){animation-delay:.05s}.row:nth-child(3){animation-delay:.1s}.row:nth-child(4){animation-delay:.15s}.row:nth-child(5){animation-delay:.2s}.row:nth-child(n+6){animation-delay:.25s}
 .clock{transition:opacity .3s}

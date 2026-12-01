@@ -6,16 +6,16 @@
 <meta name="robots" content="noindex,nofollow">
 <title>BeeMyBlood™ — Administration des accès</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--dark:#0a0a12;--card:#12121e;--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#8b8b9e;--muted:#8686A1;--line:rgba(200,169,96,.15);--red:#ff6b6b;--green:#60a5fa;--blue:#60a5fa}
 body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.5;font-size:14px}
 a{color:var(--gold);text-decoration:none}
 nav{padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
 .brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--text)}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
 h1{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:4px}
-.lead{color:var(--dim);margin-bottom:18px}
+.lead{color:var(--text-dim);margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .card h2{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(200,169,96,.12);color:var(--gold-light)}
@@ -24,17 +24,17 @@ th{text-align:left;font-weight:500;color:var(--muted);font-size:11px;text-transf
 td{padding:8px;border-bottom:1px solid rgba(200,169,96,.07);vertical-align:top}
 tr:last-child td{border-bottom:none}
 .st{font-size:11px;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.st.en_attente{background:rgba(245,158,11,.15);color:#f59e0b}.st.approuvee{background:rgba(96,165,250,.15);color:var(--blue)}.st.activee{background:rgba(96,165,250,.15);color:var(--green)}.st.refusee{background:rgba(255,107,107,.15);color:var(--red)}
+.st.en_attente{background:rgba(242,193,78,.15);color:var(--warn)}.st.approuvee{background:rgba(96,165,250,.15);color:var(--ok)}.st.activee{background:rgba(96,165,250,.15);color:var(--ok)}.st.refusee{background:rgba(255,107,107,.15);color:var(--crit)}
 .b{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--gold);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-.b.p{background:linear-gradient(135deg,var(--gold),#B89730);color:#0a0a12;border:none;font-weight:700}
-.b.d{color:var(--red)}
+.b.p{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--on-gold);border:none;font-weight:700}
+.b.d{color:var(--crit)}
 .b:disabled{opacity:.5;cursor:wait}
-.code{font-family:ui-monospace,monospace;font-size:16px;letter-spacing:2px;color:var(--gold-light);background:#0a0a12;padding:6px 10px;border-radius:8px;display:inline-block}
+.code{font-family:ui-monospace,monospace;font-size:16px;letter-spacing:2px;color:var(--gold-light);background:var(--dark);padding:6px 10px;border-radius:8px;display:inline-block}
 .muted{color:var(--muted);font-size:12px}
 .wrap{overflow-x:auto}
 .mail{margin-top:8px;padding:10px;border-radius:10px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2);font-size:13px;line-height:1.5}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;color:var(--dim);background:none}
+.tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;color:var(--text-dim);background:none}
 .tab.on{background:rgba(200,169,96,.12);color:var(--gold-light);border-color:rgba(200,169,96,.4)}
 .hidden{display:none}
 td input[type=checkbox]{width:20px;height:20px;margin:2px}
@@ -55,7 +55,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
   <div class="card hidden" id="pan-recits"><h2>Récits proposés <span class="badge" id="nbRecits">…</span></h2><div class="wrap" id="recits">Chargement…</div>
     <h2 style="margin-top:18px">Personnes chargées de la relecture</h2>
     <p class="muted" style="margin-bottom:8px">Elles se connectent sur <a href="../recits/relecture/">/recits/relecture/</a> avec leur courriel et décident de la publication.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" for="relEmail" style="align-self:center">Courriel</label><input id="relEmail" type="email" style="font:inherit;color:#f0ece2;background:#191926;border:1.5px solid #6B6B89;border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><label class="muted" for="relNom" style="align-self:center">Nom et association</label><input id="relNom" type="text" style="font:inherit;color:#f0ece2;background:#191926;border:1.5px solid #6B6B89;border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button class="b p" id="relAjouter">Ajouter</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" for="relEmail" style="align-self:center">Courriel</label><input id="relEmail" type="email" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><label class="muted" for="relNom" style="align-self:center">Nom et association</label><input id="relNom" type="text" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button class="b p" id="relAjouter">Ajouter</button></div>
     <div class="wrap" id="relecteurs"></div></div>
   <p class="muted">Cochez les espaces à ouvrir puis approuvez : l’accès est lié à l’adresse du demandeur, s’active à sa première connexion et peut être modifié ensuite (« Mettre à jour »). Le courriel de confirmation (bouton ✉️) liste les espaces ouverts et, le cas échéant, ceux qui ne le sont pas. La case « Développeur (tout) » donne les trois espaces et cette page d’administration. Les données ne sont accessibles qu’aux adresses listées dans la table <code>admins</code>.</p>
 </main>
@@ -97,7 +97,7 @@ function chargerDemandes(){
                 : d.statut==='activee' ? '<span class="muted">compte actif · '+libRoles(d.roles_approuves)+'</span><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Modifie les espaces du compte">Mettre à jour</button>' : '<span class="muted">'+esc(d.note_admin||'')+'</span>';
         return '<tr><td class="muted">'+dt(d.cree_le)+'</td><td>'+esc(d.nom)+'</td><td>'+esc(d.email)+'</td><td>'+libRoles(d.roles&&d.roles.length?d.roles:[d.role])+(d.roles_approuves&&d.statut!=='en_attente'?'<br><span class="muted">approuvé : '+libRoles(d.roles_approuves)+'</span>':'')+'</td><td><b>'+esc(d.organisation||'')+'</b><br><span class="muted">'+esc(d.motif||'')+'</span></td><td><span class="st '+d.statut+'">'+d.statut.replace('_',' ')+'</span></td><td>'+act+'</td></tr>';
       }).join('')+'</table>' : '<p class="muted">Aucune demande pour le moment.</p>';
-  }).catch(function(e){ document.getElementById('demandes').innerHTML='<p style="color:var(--red)">'+esc(e.message)+'</p>'; });
+  }).catch(function(e){ document.getElementById('demandes').innerHTML='<p style="color:var(--crit)">'+esc(e.message)+'</p>'; });
 }
 function chargerTableau(){
   sb.rpc('admin_tableau').then(function(r){
@@ -106,7 +106,7 @@ function chargerTableau(){
     document.getElementById('acces').innerHTML = t.acces.length ? '<table><tr><th>Activé le</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th><span class="sr-only">Actions</span></th></tr>'+t.acces.map(function(a){return '<tr><td class="muted">'+dt(a.active_le)+'</td><td>'+esc(a.nom)+'</td><td>'+esc(a.email)+'</td><td>'+libRoles(a.roles&&a.roles.length?a.roles:[a.role])+'</td><td><button class="b d" data-a="retirer" data-email="'+esc(a.email)+'">Retirer l’accès</button></td></tr>';}).join('')+'</table>' : '<p class="muted">Aucun compte activé.</p>';
     document.getElementById('signatures').innerHTML = t.signatures.length ? '<table><tr><th>Signé le</th><th>Nom signé</th><th>Courriel</th><th>Version</th></tr>'+t.signatures.map(function(s){return '<tr><td class="muted">'+dt(s.signe_le)+'</td><td>'+esc(s.nom_signe)+'</td><td>'+esc(s.email)+'</td><td>'+esc(s.version)+'</td></tr>';}).join('')+'</table>' : '<p class="muted">Aucune signature.</p>';
     document.getElementById('journal').innerHTML = t.journal.length ? '<table><tr><th>Quand</th><th>Courriel</th><th>Espace</th></tr>'+t.journal.map(function(j){return '<tr><td class="muted">'+dt(j.at)+'</td><td>'+esc(j.email)+'</td><td>'+esc(j.espace)+'</td></tr>';}).join('')+'</table>' : '<p class="muted">Journal vide.</p>';
-  }).catch(function(e){ document.getElementById('acces').innerHTML='<p style="color:var(--red)">'+esc(e.message)+'</p>'; });
+  }).catch(function(e){ document.getElementById('acces').innerHTML='<p style="color:var(--crit)">'+esc(e.message)+'</p>'; });
 }
 document.getElementById('demandes').addEventListener('click', function(e){
   var b=e.target.closest('button[data-a]'); if(!b) return;

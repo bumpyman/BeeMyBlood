@@ -7,9 +7,9 @@
 <meta name="description" content="Questions fréquentes sur le projet BeeMyBlood, les données affichées, l’accès testeur, BeeBot et la protection des données.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--dark:#0a0a12;--dark-card:#12121e;--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--text-dim:#8b8b9e;--text-muted:#8686A1}
 body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7}
 a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold-light)}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,18,.85);border-bottom:1px solid rgba(200,169,96,.08)}
@@ -32,7 +32,11 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);
 <body>
 <nav>
   <a href="../../" class="nav-brand"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></a>
-  <div class="nav-links"><a href="../">Le projet</a><a href="../../">Accueil</a></div>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="../../recits/">Récits</a><a href="../../collectes/">Collectes</a><a href="../../reseau/">Réseau</a><a href="../../referentiel/">Référentiel</a><a href="../../projet/" aria-current="true">Le projet</a></div>
+  </details>
+  <div class="nav-links"><a href="../../">Accueil</a></div>
 </nav>
 <main>
   <h1>Questions <span>fréquentes</span></h1>

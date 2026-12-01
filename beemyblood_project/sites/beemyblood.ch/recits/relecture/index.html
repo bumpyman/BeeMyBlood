@@ -4,7 +4,7 @@
     Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
 -->
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="bmb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,41 +12,24 @@
 <title>Relecture des récits · BeeMyBlood™</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--dark:#0a0a12;--card:#12121e;--line:rgba(200,169,96,.16);--gold:#C8A960;--gold-light:#E8D5A3;--text:#f0ece2;--dim:#b4b4c4;--muted:#8686A1}
-body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
-a{color:var(--gold)}
-nav{padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-.brand{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--text);text-decoration:none}
-main{max-width:980px;margin:0 auto;padding:28px 20px 56px}
-h1{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:6px}
+:root{--col:980px}
+main.page{padding:28px 20px 56px}
+h1{font-size:30px;margin-bottom:6px}
 .lead{color:var(--dim);margin-bottom:22px}
-.boite{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
 .connexion{max-width:440px}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
-input[type=email],input[type=text]{font:inherit;font-size:16px;color:var(--text);background:#191926;border:1.5px solid #3a3a4d;border-radius:10px;padding:10px 12px;width:100%;margin-bottom:12px}
-.btn{display:inline-block;padding:9px 18px;border-radius:10px;border:1.5px solid rgba(200,169,96,.45);background:rgba(200,169,96,.1);color:var(--gold-light);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.btn:hover,.btn:focus-visible{background:var(--gold);color:#0a0a12}
-.btn.plein{background:var(--gold);color:#0a0a12}
-.btn.refus{border-color:#ff6b6b;color:#ffc2c2;background:none}
-.btn.refus:hover{background:#ff6b6b;color:#0a0a12}
-.btn[disabled]{opacity:.5;cursor:default}
-input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
-.info{font-size:15px;color:var(--dim);margin-top:10px;min-height:1.4em}
-.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filtre{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
-.filtre[aria-pressed="true"]{background:rgba(200,169,96,.14);color:var(--gold-light);border-color:var(--gold)}
-.fiche{display:grid;grid-template-columns:200px 1fr;gap:18px}
-.fiche img{width:100%;border-radius:10px;display:block}
+label{display:block;margin-bottom:5px}
+.connexion input{width:100%;margin-bottom:12px}
+.relu{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.relu img{width:100%;border-radius:10px;display:block}
 .sans-photo{aspect-ratio:4/3;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
 .etat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.fiche h2{font-family:'Playfair Display',serif;font-size:22px;margin:2px 0 6px}
+.relu h2{font-size:22px;margin:2px 0 6px}
 .qui{font-size:14px;color:var(--dim);margin-bottom:10px}
 .texte{white-space:pre-line;margin-bottom:14px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-[hidden]{display:none!important}
-@media(max-width:640px){.fiche{grid-template-columns:1fr}}
+@media(max-width:640px){.relu{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../../a11y.css">
 </head>
@@ -55,7 +38,7 @@ input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outli
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™ · Récits</a>
   <button class="btn" type="button" id="quitter" hidden>Se déconnecter</button>
 </nav>
-<main>
+<main class="page">
   <h1>Relecture des récits</h1>
   <p class="lead" id="lead">Espace réservé aux personnes chargées de la relecture.</p>
 
@@ -111,7 +94,7 @@ input:focus-visible,.btn:focus-visible{outline:3px solid var(--gold-light);outli
       var actions = (r.statut !== 'publie' ? '<button class="btn plein" type="button" data-a="publie" data-id="' + r.id + '">Publier</button>' : '')
         + (r.statut === 'en_attente' ? '<button class="btn refus" type="button" data-a="refuse" data-id="' + r.id + '">Refuser</button>' : '')
         + (r.statut === 'publie' ? '<button class="btn refus" type="button" data-a="retire" data-id="' + r.id + '">Retirer du site</button>' : '');
-      return '<article class="boite fiche"><div>' + photo + (r.photo_chemin ? '<p class="qui" style="margin-top:6px">' + esc(r.photo_alt || 'Description absente') + '</p>' : '') + '</div><div>'
+      return '<article class="boite relu"><div>' + photo + (r.photo_chemin ? '<p class="qui" style="margin-top:6px">' + esc(r.photo_alt || 'Description absente') + '</p>' : '') + '</div><div>'
         + '<div class="etat">' + esc(ETATS[r.statut]) + ' · reçu le ' + dt(r.cree_le) + '</div>'
         + '<h2>' + esc(r.titre) + '</h2>'
         + '<p class="qui">' + esc(r.prenom) + ' · ' + esc(ROLES[r.role] || r.role) + ' · ' + esc(r.commune) + ' · <a href="mailto:' + esc(r.courriel) + '">' + esc(r.courriel) + '</a></p>'
