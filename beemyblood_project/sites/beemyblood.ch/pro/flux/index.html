@@ -60,12 +60,13 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
 <body data-bmba-ecran="1">
 <header>
   <div class="brand">Bee<span>My</span>Blood™<small id="lieu"></small></div>
-  <div style="display:flex;align-items:center"><div class="vues"><button id="b-tab" class="on">Tableau de bord</button><button id="b-carte">Carte des flux</button></div></div>
+  <h1 class="sr-only">Flux CTS</h1>
+  <div style="display:flex;align-items:center"><div class="vues" role="group" aria-label="Vue affichée"><button type="button" id="b-tab" class="on" aria-pressed="true">Tableau de bord</button><button type="button" id="b-carte" aria-pressed="false">Carte des flux</button></div></div>
   <div class="clock" id="clock">--:--</div>
 </header>
-<section id="vue-carte">
+<section id="vue-carte" aria-label="Carte des flux">
   <div class="carte-wrap">
-    <svg id="flux-map" viewBox="20 0 860 480" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+    <svg id="flux-map" role="img" aria-label="Carte animée des flux de sang autour du centre de transfusion" viewBox="20 0 860 480" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
       <defs>
         <!-- Glow filter for CTS -->
         <filter id="cts-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -312,10 +313,12 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
   var donnees = null, sigFlux = '';
   function h(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var VUE = (new URLSearchParams(location.search).get('vue')) || 'tab', EMBED = !!(new URLSearchParams(location.search).get('embed')), tension = null;
-  function montrer(v){ VUE = v; document.getElementById('vue-carte').classList.toggle('on', v==='carte'); document.querySelector('main').classList.toggle('off', v==='carte'); document.getElementById('b-tab').classList.toggle('on', v!=='carte'); document.getElementById('b-carte').classList.toggle('on', v==='carte'); }
+  function montrer(v){ VUE = v; document.getElementById('vue-carte').classList.toggle('on', v==='carte'); document.querySelector('main').classList.toggle('off', v==='carte'); document.getElementById('b-tab').classList.toggle('on', v!=='carte'); document.getElementById('b-carte').classList.toggle('on', v==='carte'); document.getElementById('b-tab').setAttribute('aria-pressed', v!=='carte' ? 'true' : 'false'); document.getElementById('b-carte').setAttribute('aria-pressed', v==='carte' ? 'true' : 'false'); }
   document.getElementById('b-tab').onclick=function(){ montrer('tab'); clearInterval(alt); };
   document.getElementById('b-carte').onclick=function(){ montrer('carte'); clearInterval(alt); };
-  var alt = EMBED ? null : setInterval(function(){ montrer(VUE==='carte'?'tab':'carte'); }, 45000);
+  var CALME = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(CALME){ var carteFlux = document.getElementById('flux-map'); if(carteFlux && carteFlux.pauseAnimations) carteFlux.pauseAnimations(); }
+  var alt = (EMBED || CALME) ? null : setInterval(function(){ montrer(VUE==='carte'?'tab':'carte'); }, 45000);
   montrer(VUE);
   function tick(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'}); }
   function rendreDonnees(j){

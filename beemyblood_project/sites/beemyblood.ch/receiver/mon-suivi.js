@@ -52,7 +52,7 @@
   }
   function rendreAccueil(c){
     var p = P(), v = V(), hb = dernier('hb'), fe = dernier('fer'), pr = prochaine(p), nt = liste('transfusions').length, complet = window.BeeProfil.complet();
-    var h = '<div class="hero"><h1>'+(p.prenom ? 'Bonjour '+esc(p.prenom)+' 👋' : 'Bienvenue 👋')+'</h1><p>'
+    var h = '<div class="hero"><h2>'+(p.prenom ? 'Bonjour '+esc(p.prenom)+' 👋' : 'Bienvenue 👋')+'</h2><p>'
       + (complet ? (p.pathologie ? esc(p.pathologie)+'. ' : '') + 'Cet espace rassemble vos mesures, vos transfusions et votre carte d’urgence.' : 'Cet espace est le vôtre. Commencez par votre profil : groupe sanguin, anticorps, centre de suivi. Votre carte d’urgence se construit à partir de ces informations.')
       + '</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">'
       + '<button type="button" class="btn bp bs2" data-profil-ouvrir>'+(complet ? '✏️ Modifier mon profil' : '✏️ Compléter mon profil')+'</button>'
@@ -125,7 +125,7 @@
     var l = liste('symptomes');
     c.innerHTML = carte('📒 Mon journal', l.length ? l.slice(0, 12).map(function(s, i){ return '<div style="padding:.5rem 0;border-bottom:1px solid var(--db);font-size:.88rem;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><strong>'+esc(dateFr(s.d))+'</strong><button type="button" class="btn bo bs2" data-rs="retirer" data-k="symptomes" data-i="'+i+'" aria-label="Retirer l’entrée du '+esc(dateFr(s.d))+'">✕</button></div><div style="color:var(--td)">Fatigue '+esc(s.f)+'/10 · Essoufflement '+esc(s.e)+'/10 · Douleurs '+esc(s.p)+'/10'+(s.spo2 ? ' · SpO2 '+esc(s.spo2)+'%' : '')+(s.signes ? '<br>'+esc(s.signes) : '')+(s.n ? '<br>« '+esc(s.n)+' »' : '')+'</div></div>'; }).join('') : vide('Votre journal est vide. Enregistrez vos symptômes avec le formulaire : ils s’ajoutent ici, du plus récent au plus ancien.'))
       + carte('📊 Fatigue', (function(){ var s = l.map(function(x){ return { d:x.d, v:x.f }; }); return s.length ? courbe(s.slice(0, 14), '/10', '#f59e0b') : vide('La courbe apparaît à partir de deux entrées.'); })())
-      + carte('🚨 Quand consulter', '<div style="font-size:.88rem;color:var(--td);line-height:1.6">Une fatigue ou un essoufflement qui s’aggravent, de la fièvre, des urines foncées ou des douleurs inhabituelles justifient un appel à votre service d’hématologie. En cas de malaise ou de détresse respiratoire, appelez le <strong style="color:var(--red)">144</strong>.<br><span style="color:var(--tm);font-size:.84rem">BeeMyBlood ne transmet pas encore vos symptômes à votre équipe soignante.</span></div>', 'border-color:rgba(220,38,38,.2)');
+      + carte('🚨 Quand consulter', '<div style="font-size:.88rem;color:var(--td);line-height:1.6">Une fatigue ou un essoufflement qui s’aggravent, de la fièvre, des urines foncées ou des douleurs inhabituelles justifient un appel à votre service d’hématologie. En cas de malaise ou de détresse respiratoire, appelez le <strong style="color:var(--rs)">144</strong>.<br><span style="color:var(--tm);font-size:.84rem">BeeMyBlood ne transmet pas encore vos symptômes à votre équipe soignante.</span></div>', 'border-color:rgba(220,38,38,.2)');
   }
   function enregistrerSymptomes(){
     var vue = document.getElementById('v-symptomes'), g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
@@ -160,7 +160,7 @@
       + '<div>📅 <strong style="color:var(--txt)">Prochaine transfusion :</strong> '+(pr ? esc(pr.date)+(p.centre ? ', '+esc(p.centre) : '') : 'date à indiquer dans le profil')+'</div>'
       + '<div>👩‍⚕️ <strong style="color:var(--txt)">Médecin référent :</strong> '+(p.medecin ? esc(p.medecin) : 'à compléter')+'</div>'
       + '<div>📞 <strong style="color:var(--txt)">Personne à prévenir :</strong> '+(p.urgence ? esc(p.urgence) : 'à compléter')+'</div></div>'
-      + '<div style="padding:.65rem;background:var(--dk3);border-radius:8px;font-size:.88rem;color:var(--td);line-height:1.6"><strong style="color:var(--gold)">En cas d’urgence</strong><br>Malaise ou perte de connaissance : <strong style="color:var(--red)">144</strong><br>Fièvre au-dessus de 38 °C après une transfusion : le service d’hématologie qui vous suit<br>Urines très foncées : les urgences</div></div>'
+      + '<div style="padding:.65rem;background:var(--dk3);border-radius:8px;font-size:.88rem;color:var(--td);line-height:1.6"><strong style="color:var(--gold)">En cas d’urgence</strong><br>Malaise ou perte de connaissance : <strong style="color:var(--rs)">144</strong><br>Fièvre au-dessus de 38 °C après une transfusion : le service d’hématologie qui vous suit<br>Urines très foncées : les urgences</div></div>'
       + '<div style="margin-top:.6rem;font-size:.84rem;color:var(--tm)">Le partage de ce résumé avec un proche, par invitation, est en préparation.</div>');
   }
   function rendreParams(c){
