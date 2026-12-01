@@ -1368,6 +1368,9 @@ document.addEventListener('bmb-profil', bmbNotifs);
     var plus=document.getElementById('nav-overflow-btn'); if(plus){ plus.setAttribute('aria-haspopup','true'); plus.setAttribute('aria-controls','nav-overflow-menu'); }
     var fab=document.getElementById('beebot-fab'); if(fab){ fab.setAttribute('aria-label',fab.getAttribute('title')||'BeeBot™'); fab.setAttribute('aria-controls','beebot-panel'); }
     var fil=document.getElementById('breadcrumb-bar'); if(fil){ fil.setAttribute('role','navigation'); fil.setAttribute('aria-label','Fil d’Ariane'); var ici=document.getElementById('bc-current'); if(ici) ici.setAttribute('aria-current','page'); }
+    // menus et panneau posés hors de l'en-tête : ce sont des repères, avec le nom de leur bouton
+    [['nav-overflow-menu','Plus'],['nav-group-menu-espace','Mon espace'],['nav-group-menu-decouvrir','Découvrir'],['mob-menu','Menu']].forEach(function(m){ var el=document.getElementById(m[0]); if(el&&!el.getAttribute('role')){ el.setAttribute('role','navigation'); el.setAttribute('aria-label',m[1]); } });
+    var bot=document.getElementById('beebot-panel'); if(bot&&!bot.getAttribute('role')){ bot.setAttribute('role','complementary'); bot.setAttribute('aria-label','BeeBot™'); }
     var note=document.getElementById('ext-link-notice'); if(note) note.hidden=true; // il sert de description aux liens : un élément masqué est lu quand même
     marquer();
     if(window.MutationObserver){
