@@ -31,9 +31,9 @@
     + '.bmba-box.large{max-width:680px}'
     + '.bmba-logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:800;text-align:center;margin-bottom:2px}.bmba-logo span{color:#C8A960}'
     + '.bmba-sub{text-align:center;color:#8b8b9e;font-size:13px;margin-bottom:18px}'
-    + '.bmba-h{font-size:18px;font-weight:700;margin:6px 0 6px}.bmba-p{color:#b9b4a8;font-size:14px;margin:0 0 14px}'
+    + '.bmba-h{font:inherit;font-size:18px;font-weight:700;line-height:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:6px 0 6px;outline-offset:4px}.bmba-p{color:#b9b4a8;font-size:14px;margin:0 0 14px}'
     + '.bmba-step{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.bmba-step i{width:8px;height:8px;border-radius:50%;background:rgba(200,169,96,.25)}.bmba-step i.on{background:#C8A960}'
-    + '.bmba-in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(200,169,96,.25);background:#0a0a12;color:#fff;font:inherit;font-size:16px;outline:none;margin-bottom:10px}.bmba-in:focus{border-color:#C8A960}'
+    + '.bmba-in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(200,169,96,.25);background:#0a0a12;color:#fff;font:inherit;font-size:16px;margin-bottom:10px}.bmba-in:focus{border-color:#C8A960}.bmba-wrap :focus-visible,.bmba-user:focus-visible,.bmba-menu :focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}'
     + '.bmba-in.code{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700}'
     + '.bmba-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#C8A960,#B89730);color:#0a0a12;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.bmba-btn:disabled{opacity:.55;cursor:wait}'
     + '.bmba-btn.sec{background:transparent;color:#C8A960;border:1px solid rgba(200,169,96,.35);margin-top:8px}'
@@ -41,7 +41,7 @@
     + '.bmba-q{font-size:13px;font-weight:700;color:#E8D5A3;margin:14px 0 8px}.bmba-q:first-of-type{margin-top:4px}'
     + '.bmba-note{font-size:12.5px;color:#8b8b9e;margin:8px 0 0;line-height:1.5}'
     + '.bmba-err{color:#ff6b6b;font-size:13px;min-height:18px;margin:6px 0 4px}.bmba-ok{color:#60a5fa;font-size:13px;margin:6px 0}'
-    + '.bmba-foot{margin-top:16px;font-size:12px;color:#5a5a72;text-align:center;line-height:1.6}.bmba-foot a{color:#C8A960;text-decoration:none}'
+    + '.bmba-foot{margin-top:16px;font-size:12px;color:#8686A1;text-align:center;line-height:1.6}.bmba-foot a,.bmba-p a{color:#C8A960;text-decoration:underline;text-underline-offset:2px}'
     + '.bmba-nda{max-height:44vh;overflow:auto;padding:14px 16px;background:#0a0a12;border:1px solid rgba(200,169,96,.18);border-radius:12px;font-size:13.5px;line-height:1.6;color:#d8d3c7;white-space:pre-wrap;margin-bottom:10px}'
     + '.bmba-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:8px 0 12px;cursor:pointer}.bmba-check input{width:18px;height:18px;accent-color:#C8A960;margin-top:2px;flex:none}'
     + '.bmba-user{position:fixed;left:12px;bottom:52px;z-index:100040;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-family:"DM Sans",system-ui,sans-serif;color:#8b8b9e;background:rgba(18,18,30,.9);border:1px solid rgba(200,169,96,.2);display:flex;align-items:center;backdrop-filter:blur(8px);cursor:pointer;overflow:visible}.bmba-user span,.bmba-user a,.bmba-user button{display:none}.bmba-user::before{content:"👤"}body[data-bmba-ecran] .bmba-user{display:none}'
@@ -55,15 +55,37 @@
     ['gate-overlay','gate','loginPage'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.style.display='none'; el.setAttribute('data-bmba-masque','1'); } });
   }
 
-  var wrap = null;
-  function ecran(html, large){
-    if(!wrap){ wrap = document.createElement('div'); wrap.className='bmba-wrap'; document.body.appendChild(wrap); }
-    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html+'</div>';
-    wrap.style.display='flex';
-    var f = wrap.querySelector('input'); if(f) setTimeout(function(){ f.focus(); }, 50);
+  var wrap = null, veille = null, avantEcran = null;
+  // Tant que l'écran d'accès est affiché, le reste de la page est inerte : ni le clavier ni un lecteur d'écran ne passent derrière
+  function isoler(oui){
+    Array.prototype.forEach.call(document.body.children, function(el){
+      if(el === wrap || /^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return;
+      if(oui){ if(!el.hasAttribute('inert')){ el.setAttribute('inert',''); el.setAttribute('data-bmba-inerte','1'); } }
+      else if(el.getAttribute('data-bmba-inerte')){ el.removeAttribute('inert'); el.removeAttribute('data-bmba-inerte'); }
+    });
+    if(oui && !veille && window.MutationObserver){ veille = new MutationObserver(function(){ if(wrap && wrap.style.display !== 'none') isoler(true); }); veille.observe(document.body, { childList:true }); }
+    if(!oui && veille){ veille.disconnect(); veille = null; }
   }
-  function fermer(){ if(wrap) wrap.style.display='none'; }
-  function etapes(n){ return '<div class="bmba-step">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>';}).join('')+'</div>'; }
+  function ecran(html, large){
+    if(!wrap){
+      wrap = document.createElement('div'); wrap.className='bmba-wrap'; document.body.appendChild(wrap);
+      if(ESPACE==='connexion' && !document.querySelector('main,[role="main"]')){ wrap.setAttribute('role','main'); wrap.id = 'contenu'; }
+      else { wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); wrap.setAttribute('aria-labelledby','bmbaTitre'); }
+    }
+    if(wrap.style.display !== 'flex') avantEcran = document.activeElement;
+    // le titre de l'écran devient le titre de niveau 1 : c'est le seul contenu lisible tant que l'accès n'est pas ouvert
+    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html.replace(/<div class="bmba-h">([^]*?)<[/]div>/, '<h1 class="bmba-h" id="bmbaTitre" tabindex="-1">$1</h1>')+'</div>';
+    wrap.style.display='flex';
+    isoler(true);
+    var f = (!wrap.querySelector('#bmbaNdaTxt') && wrap.querySelector('input:not([disabled])')) || wrap.querySelector('#bmbaTitre'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 50);
+  }
+  function fermer(){
+    if(!wrap || wrap.style.display==='none') return;
+    wrap.style.display='none'; isoler(false);
+    if(avantEcran && avantEcran.focus && document.contains(avantEcran)){ try{ avantEcran.focus(); }catch(e){} }
+    avantEcran = null;
+  }
+  function etapes(n){ return '<div class="bmba-step" role="img" aria-label="Étape '+n+' sur 3">'+[1,2,3].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>';}).join('')+'</div>'; }
   function msgErreur(e){
     var m = (e && (e.message||e)) + '';
     var t = { courriel_invalide:'Adresse courriel invalide.', code_invalide:'Code d’invitation inconnu. Vérifiez les majuscules et les tirets.', courriel_different:'Ce code a été délivré pour une autre adresse courriel. Connectez-vous avec l’adresse indiquée dans votre demande.', code_expire:'Ce code a expiré. Demandez un nouveau code à contact@beemyblood.ch.', acces_manquant:'Activez d’abord votre code d’invitation.', nom_manquant:'Indiquez votre nom complet.', version_obsolete:'Le texte a été mis à jour, rechargez la page.', non_admin:'Réservé aux administrateurs.' };
@@ -88,10 +110,10 @@
     var titre = !choix ? 'Se connecter' : (PUBLIC ? 'Fonction réservée aux testeurs invités' : 'Espace réservé aux testeurs invités');
     ecran(etapes(1)+'<div class="bmba-h">'+titre+'</div><p class="bmba-p">'+(INTRO[ESPACE]||INTRO.connexion)+'</p>'
       +(choix?'<div class="bmba-q">Déjà invité·e ?</div>':'')
-      +'<input class="bmba-in" id="bmbaEmail" type="email" autocomplete="email" inputmode="email" placeholder="prenom.nom@exemple.ch" value="'+(pre||'')+'">'
+      +'<input class="bmba-in" id="bmbaEmail" type="email" autocomplete="email" inputmode="email" aria-label="Adresse courriel" aria-describedby="bmbaErr" placeholder="prenom.nom@exemple.ch" value="'+(pre||'')+'">'
       +'<button class="bmba-btn" id="bmbaSend">Recevoir mon code</button>'
       +'<p class="bmba-note">'+(choix?'Même adresse que votre demande. ':'')+'Un code reçu par courriel remplace le mot de passe. Vous restez connecté·e sur cet appareil.</p>'
-      +'<div class="bmba-err" id="bmbaErr"></div>'
+      +'<div class="bmba-err" id="bmbaErr" role="alert"></div>'
       +(choix?'<div class="bmba-q">Pas encore invité·e ?</div>':'')
       +'<a class="bmba-btn sec bmba-choix" href="'+RACINE+'acces/'+(choix?'?espace='+ESPACE:'')+'">Demander un accès</a>'
       +(PUBLIC?'<button class="bmba-btn sec" id="bmbaLibre">Poursuivre la visite</button>':'')+pied);
@@ -111,8 +133,8 @@
   // ---------- Étape 2 : code reçu par courriel ----------
   function ecranCode(email){
     ecran(etapes(2)+'<div class="bmba-h">Saisissez le code reçu</div><p class="bmba-p">Un code vient d’être envoyé à <b>'+email+'</b>. Rien reçu ? Vérifiez les courriels indésirables.</p>'
-      +'<input class="bmba-in code" id="bmbaOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="········">'
-      +'<button class="bmba-btn" id="bmbaVerif">Valider</button><button class="bmba-btn sec" id="bmbaBack">Changer d’adresse</button><div class="bmba-err" id="bmbaErr"></div>'+pied);
+      +'<input class="bmba-in code" id="bmbaOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="Code reçu par courriel" aria-describedby="bmbaErr" placeholder="········">'
+      +'<button class="bmba-btn" id="bmbaVerif">Valider</button><button class="bmba-btn sec" id="bmbaBack">Changer d’adresse</button><div class="bmba-err" id="bmbaErr" role="alert"></div>'+pied);
     var go = function(){
       var token=(document.getElementById('bmbaOtp').value||'').replace(/\D/g,'');
       if(token.length<6){ document.getElementById('bmbaErr').textContent='Recopiez le code complet reçu par courriel.'; return; }
@@ -137,7 +159,7 @@
     else txt='L’adresse <b>'+etat.email+'</b> attend encore une invitation. Vous avez fait votre demande avec une autre adresse ? Reconnectez-vous avec celle-ci. Sinon, demandez un accès.';
     ecran(etapes(2)+'<div class="bmba-h">Accès pas encore ouvert</div><p class="bmba-p">'+txt+'</p>'
       +(d?'' : '<a class="bmba-btn" style="display:block;text-align:center;text-decoration:none" href="'+RACINE+'acces/'+(ESPACE!=='connexion'?'?espace='+ESPACE:'')+'">Demander un accès</a>')
-      +'<button class="bmba-btn sec" id="bmbaRetry">Vérifier à nouveau</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr"></div>'+pied);
+      +'<button class="bmba-btn sec" id="bmbaRetry">Vérifier à nouveau</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr" role="alert"></div>'+pied);
     document.getElementById('bmbaRetry').onclick=function(){ suite(); };
     document.getElementById('bmbaOut').onclick=deconnecter;
   }
@@ -148,10 +170,10 @@
       if(r.error || !r.data) throw (r.error || new Error('NDA indisponible'));
       var nda = r.data;
       ecran(etapes(3)+'<div class="bmba-h">'+nda.titre+'</div><p class="bmba-p">Version '+nda.version+'. Lisez le texte jusqu’en bas, puis signez en indiquant votre nom.</p>'
-        +'<div class="bmba-nda" id="bmbaNdaTxt">'+nda.texte.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'
+        +'<div class="bmba-nda" id="bmbaNdaTxt" tabindex="0" role="group" aria-label="Texte de l’accord">'+nda.texte.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'
         +'<label class="bmba-check"><input type="checkbox" id="bmbaLu" disabled> <span>J’ai lu l’accord de confidentialité et je l’accepte (la case se débloque une fois le texte lu jusqu’au bout).</span></label>'
-        +'<input class="bmba-in" id="bmbaNom" placeholder="Votre prénom et nom, en guise de signature" autocomplete="name">'
-        +'<button class="bmba-btn" id="bmbaSign" disabled>Signer et entrer</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr"></div>', true);
+        +'<input class="bmba-in" id="bmbaNom" aria-label="Votre prénom et nom, en guise de signature" placeholder="Votre prénom et nom, en guise de signature" autocomplete="name">'
+        +'<button class="bmba-btn" id="bmbaSign" disabled>Signer et entrer</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr" role="alert"></div>', true);
       var box=document.getElementById('bmbaNdaTxt'), lu=document.getElementById('bmbaLu'), nom=document.getElementById('bmbaNom'), btn=document.getElementById('bmbaSign');
       function check(){ btn.disabled = !(lu.checked && nom.value.trim().length>=3); }
       function lecture(){ if(box.scrollTop + box.clientHeight >= box.scrollHeight - 12){ lu.disabled=false; } }
@@ -249,11 +271,13 @@
     if((el=document.getElementById('loginPage'))){ el.style.display='none'; var m=document.getElementById('mainApp'); if(m) m.style.display='block'; if(typeof window.renderAll==='function'){ try{ window.renderAll(); }catch(e){} } } // portail pro
     document.body.style.overflow='';
     if(!document.querySelector('.bmba-user')){
-      var u=document.createElement('div'); u.className='bmba-user';
+      var u=document.createElement('div'); u.className='bmba-user'; u.setAttribute('role','button'); u.setAttribute('tabindex','0'); u.setAttribute('aria-label','Mon compte'); u.setAttribute('aria-haspopup','true'); u.setAttribute('aria-expanded','false');
       u.innerHTML='<span>👤 <b>'+(etat.nom||etat.email)+'</b>'+(etat.developpeur?' · dev':'')+'</span><a href="'+RACINE+'connexion/" title="Changer d’espace" style="color:#C8A960;text-decoration:none">Espaces</a><button type="button" title="Se déconnecter">Quitter</button>';
       u.querySelector('button').onclick=deconnecter; document.body.appendChild(u);
       // sur mobile la pastille ouvre un petit menu (nom, espaces, quitter)
-      u.addEventListener('click', function(ev){ if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A') return; var old=document.querySelector('.bmba-menu'); if(old){ old.remove(); return; } var m=document.createElement('div'); m.className='bmba-menu'; m.innerHTML='<b>'+(etat.nom||etat.email)+'</b><a href="'+RACINE+'connexion/">Changer d’espace</a><button type="button">Se déconnecter</button>'; m.querySelector('button').onclick=deconnecter; m.style.bottom=(parseInt(getComputedStyle(u).bottom,10)+46)+'px'; document.body.appendChild(m); setTimeout(function(){ document.addEventListener('click', function h(e2){ if(!m.contains(e2.target)&&e2.target!==u){ m.remove(); document.removeEventListener('click',h); } }); },0); });
+      var fermerMenu=function(retour){ var old=document.querySelector('.bmba-menu'); if(old) old.remove(); u.setAttribute('aria-expanded','false'); if(retour) u.focus(); };
+      u.addEventListener('click', function(ev){ if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A') return; if(document.querySelector('.bmba-menu')){ fermerMenu(false); return; } var m=document.createElement('div'); m.className='bmba-menu'; m.innerHTML='<b>'+(etat.nom||etat.email)+'</b><a href="'+RACINE+'connexion/">Changer d’espace</a><button type="button">Se déconnecter</button>'; m.querySelector('button').onclick=deconnecter; m.style.bottom=(parseInt(getComputedStyle(u).bottom,10)+46)+'px'; u.parentNode.insertBefore(m, u.nextSibling); u.setAttribute('aria-expanded','true'); m.addEventListener('keydown', function(e3){ if(e3.key==='Escape'){ e3.stopPropagation(); fermerMenu(true); } }); setTimeout(function(){ document.addEventListener('click', function h(e2){ if(!m.contains(e2.target)&&e2.target!==u){ if(document.body.contains(m)) fermerMenu(false); document.removeEventListener('click',h); } }); },0); });
+      u.addEventListener('keydown', function(ev){ if(ev.target!==u) return; if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); u.click(); var l=document.querySelector('.bmba-menu a'); if(l) l.focus(); } else if(ev.key==='Escape'){ fermerMenu(true); } });
       // se place juste au-dessus du bouton Lexique (bas gauche), jamais sur les menus de la page
       var placer=function(){ var pill=document.querySelector('.bmb-pill'); u.style.bottom = pill ? (parseInt(getComputedStyle(pill).bottom,10)+(window.innerWidth<=640?0:38))+'px' : '14px'; };
       placer(); setTimeout(placer,900); setTimeout(placer,2500); window.addEventListener('resize',placer);
