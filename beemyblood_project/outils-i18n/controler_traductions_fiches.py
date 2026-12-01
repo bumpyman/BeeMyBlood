@@ -5,7 +5,9 @@ import json, os, re, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ICI, '..', 'sites', 'beemyblood.ch')
 def nombres(s):
-    return re.findall(r'\d+', re.sub(r'(?<=\d)[\s  ’\'.,](?=\d)', '', s or ''))
+    s = re.sub(r'(?<=\d)[.,](?=\d)', '', s or '')                     # séparateur décimal
+    s = re.sub(r'(?<=\d)[  ’\' ](?=\d{3}(?!\d))', '', s)     # séparateur de milliers
+    return re.findall(r'\d+', s)
 fr = json.load(open(os.path.join(SITE, 'referentiel', 'pratiques.json'), encoding='utf-8'))['pratiques']
 ac = json.load(open(os.path.join(SITE, 'reseau', 'acteurs.json'), encoding='utf-8'))['acteurs']
 for l in sys.argv[1:]:
