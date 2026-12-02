@@ -55,6 +55,10 @@ section{padding:56px 24px}
 
 /* FEATURES — 6 main + expandable others */
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.why-item.wide{grid-column:1/-1}
+.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(200,169,96,.1);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+.wi-icon{font-size:22px;line-height:1;margin-top:2px}.wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}.wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
 .feat{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(200,169,96,.1);overflow:hidden;transition:border-color .3s,transform .25s}
 .feat:hover{border-color:rgba(200,169,96,.18);transform:translateY(-2px)}
 .feat-num{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:2px;margin-bottom:8px}
@@ -127,7 +131,7 @@ footer a{color:var(--gold)}
   .stitle{font-size:28px;margin-bottom:14px}
   .sdesc{font-size:16px;margin-bottom:28px}
 
-  .feat-grid,.more-grid{grid-template-columns:1fr}
+  .feat-grid,.more-grid,.why-grid{grid-template-columns:1fr}
 
   .eco-grid{flex-direction:column;align-items:stretch}
   .eco{text-align:center;font-size:15px;padding:16px 20px}
@@ -167,13 +171,29 @@ footer a{color:var(--gold)}
 
   <p class="hero-p">Chaque jour en Suisse, <strong style="color:var(--text)">des centaines de patient·e·s</strong> ont besoin de produits sanguins.</p>
 
-  <p class="hero-p" style="margin-top:24px;animation-delay:.18s">Pourtant, seuls <strong style="color:var(--gold)">2.4%</strong> de la population donne son sang. Les réserves passent régulièrement sous le <strong style="color:var(--red-soft)">seuil d'alerte</strong>.</p>
+  <p class="hero-p" style="margin-top:24px;animation-delay:.18s">Pourtant, seuls <strong style="color:var(--gold)">2,5&nbsp;%</strong> de la population donne son sang. Les réserves passent régulièrement sous le <strong style="color:var(--red-soft)">seuil d'alerte</strong>.</p>
 
   <p class="hero-p" style="margin-top:24px;animation-delay:.26s">Certaines personnes nécessitant des produits spécifiques attendent des <strong style="color:var(--text)">semaines</strong>, des <strong style="color:var(--text)">mois</strong> — et leur état <strong style="color:var(--red-soft)">se dégrade</strong>, se complique.</p>
 
   <p class="hero-p" style="margin-top:24px;animation-delay:.34s">Entre les donneur·se·s prêt·e·s à aider et les patient·e·s qui attendent, il y a des <strong style="color:var(--text)">vides que personne ne comble</strong>.</p>
 
   <p class="hero-p" style="margin-top:24px;animation-delay:.42s">BeeMyBlood veut les combler : <strong style="color:var(--text)">faciliter le don</strong>, <strong style="color:var(--text)">outiller les professionnel·le·s</strong>, et faire en sorte que chaque patient·e reçoive ce dont il ou elle a besoin, <strong style="color:var(--gold)">à temps</strong>.</p>
+</section>
+
+<!-- NOTRE RÔLE : bloc repris mot pour mot de la page d’accueil -->
+<section id="role" style="padding-top:24px">
+  <div class="container">
+    <p class="block-kicker">Notre rôle</p>
+    <h2 class="stitle">L’orchestrateur numérique<br><span class="gold">de la chaîne du sang.</span></h2>
+    <p class="sdesc" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang. BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
+  <div class="why-grid">
+    <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble. <a href="../reseau/">Voir le réseau →</a></div></div></div>
+    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des récits et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="../recits/">Lire les récits →</a> · <a href="../collectes/">Voir la carte des collectes →</a></div></div></div>
+    <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, pour les campagnes médiatiques, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine. <a href="../referentiel/">Voir les fiches →</a></div></div></div>
+    <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi, à cause d’une péremption, d’un écart de température ou d’une commande en excès.</div></div></div>
+    <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-desc">Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s.</div></div></div>
+  </div>
+  </div>
 </section>
 
 <!-- POURQUOI CE NOM -->
@@ -214,7 +234,7 @@ footer a{color:var(--gold)}
         <span class="chev" aria-hidden="true">▼</span>
       </button>
       <div class="more-grid" id="moreFeats">
-        <div class="feat"><div class="feat-num">07</div><div class="feat-icon">📍</div><h3>Carte des centres</h3><p>Localiser les centres de collecte en réalité augmentée, avec horaires, disponibilité et itinéraire. 18 sites CTS en Suisse romande.</p></div>
+        <div class="feat"><div class="feat-num">07</div><div class="feat-icon">📍</div><h3>Carte des centres</h3><p>Les centres de don, avec leurs horaires et le lien de prise de rendez-vous.</p></div>
         <div class="feat"><div class="feat-num">08</div><div class="feat-icon">🎬</div><h3>Vidéos & témoignages</h3><p>Carousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.</p></div>
         <div class="feat"><div class="feat-num">09</div><div class="feat-icon">🏆</div><h3>Parcours gamifié</h3><p>Streaks, badges, carte de donneur partageable, système de fratrie et de parrainage pour motiver et fidéliser les donneur·se·s.</p></div>
         <div class="feat"><div class="feat-num">10</div><div class="feat-icon">📺</div><h3>Flux CTS en direct</h3><p>Visualiser le flux d'activité du Centre de Transfusion en temps réel : dons en cours, stocks dynamiques, événements de la journée.</p></div>
