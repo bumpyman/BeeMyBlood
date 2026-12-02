@@ -49,7 +49,7 @@ footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;just
 .clock{transition:opacity .3s}
 .bmb-langue{font:inherit;font-size:14px;font-weight:600;border:1.5px solid;border-radius:10px;padding:7px 8px;cursor:pointer}.bmb-langue:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.hdr-ctrl .bmb-theme{margin:0}
 @media(max-width:900px){header{flex-wrap:wrap;gap:10px}}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:14px}header{padding:14px}.clock{font-size:32px}.row{font-size:18px;grid-template-columns:44px 1fr auto;padding:12px}.row .n{font-size:22px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:14px}.col{min-width:0;padding:16px}.col h2{flex-wrap:wrap;gap:6px}.row .who,.msg,.tip{min-width:0;overflow-wrap:anywhere;hyphens:auto}header{padding:14px}.clock{font-size:32px}.row{font-size:18px;grid-template-columns:44px minmax(0,1fr) auto;padding:12px}.row .n{font-size:22px}}
 </style>
 <link rel="stylesheet" href="../../a11y.css?v=20261206">
 </head>

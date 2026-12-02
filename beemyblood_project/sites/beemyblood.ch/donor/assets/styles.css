@@ -1386,3 +1386,5 @@ body.light-mode .acc-toggle.open{background:#FFF8EC;border-color:var(--gold)}
 /* HémoRush : l'écran de départ reste entièrement visible quand la fenêtre est basse, et le cadre garde une hauteur utile sur ordinateur */
 .game-start-overlay{justify-content:safe center}
 @media(min-width:1025px){.game-wrap:not(.fullscreen){min-height:620px}}
+/* Tutoriel d’accueil et formulaire du profil : la barre du haut (logo, sélecteur de langue, menu) reste au premier plan, au-dessus du voile */
+body:has(#onboard-modal.show) nav,body:has(.bmbp-ov) nav{z-index:3300}
