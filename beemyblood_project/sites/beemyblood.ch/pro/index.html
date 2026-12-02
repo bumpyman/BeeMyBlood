@@ -18,6 +18,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>BeeMyBlood Pro — Portail Professionnel</title>
+<script src="../i18n/i18n.js?v=20261207" data-version="20261207a" data-espace="pro"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- heatmap via CSS circles -->
@@ -475,6 +476,10 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 .sim-panel select,.sim-panel input{width:100%;background:var(--slate-700)!important;border:1px solid var(--slate-600);border-radius:.5rem;padding:.5rem .75rem;color:#fff!important;font-size:.85rem;color-scheme:dark;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C8A960' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right .75rem center!important;padding-right:2rem}
 .sim-panel select option{background:#1e1e2e!important;color:#fff!important}
 .sim-panel select:focus,.sim-panel input:focus{border-color:var(--amber-500)}
+/* les noms de sites longs (et l'allemand) élargissaient la colonne au-delà de l'écran du téléphone */
+#panel-carto .grid-2-1>div{min-width:0}#panel-carto select{max-width:100%}
+#panel-carto .quartier-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#panel-carto .quartier-stat .lbl{overflow-wrap:break-word;hyphens:auto}
+#simResult td{white-space:normal!important}
 .btn-sim{width:100%;margin-top:1rem;padding:.75rem;border-radius:.5rem;background:linear-gradient(135deg,var(--amber-500),var(--amber-600));color:#0a0a12;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all .2s}
 .btn-sim:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,169,96,.3)}
 .sim-result{margin-top:1rem;padding:1rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);border-radius:.5rem;display:none}
@@ -539,6 +544,9 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 .twin-tip .r{display:flex;justify-content:space-between;gap:10px}
 .twin-tip .r .k{color:var(--slate-400)}.twin-tip .r .v{font-weight:700}
 @media(max-width:900px){.twin-kpis{grid-template-columns:repeat(2,1fr)}}
+/* sélecteur de langue placé dans l'en-tête (le moteur i18n ne crée pas le sien quand #bmbLangue existe) */
+.bmb-langue{font:inherit;font-size:14px;font-weight:600;color:#E8D5A3;background:#12121e;border:1.5px solid rgba(200,169,96,.45);border-radius:10px;padding:7px 8px;cursor:pointer;min-height:40px}
+.bmb-langue:focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}
 /* ancien écran d'accès neutralisé : l'entrée se fait par acces.js */
 #loginPage{display:none!important}
 </style>
@@ -553,12 +561,12 @@ body.map-fullscreen .toast-container{z-index:100003!important}
   #proBotSugg{overflow-x:auto;white-space:nowrap;scrollbar-width:none}#proBotSugg::-webkit-scrollbar{display:none}
 }
 </style>
-<link rel="stylesheet" href="../a11y.css">
+<link rel="stylesheet" href="../a11y.css?v=20261206">
 </head>
 <body>
 
 <!-- ==================== LOGIN PAGE ==================== -->
-<div id="loginPage">
+<div id="loginPage" translate="no" data-no-i18n>
   <div class="login-box">
     <div style="text-align:center;margin-bottom:28px">
       <div class="login-logo">🏥</div>
@@ -602,8 +610,8 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         <div style="display:flex;align-items:center;gap:.5rem">
           <div class="header-logo">🏥</div>
           <div>
-            <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;line-height:1.2">Bee<span style="color:#C8A960">My</span>Blood™ <span style="font-size:.65rem;background:linear-gradient(135deg,var(--amber-400),var(--amber-600));color:var(--slate-900);padding:.15rem .5rem;border-radius:.25rem;font-weight:700;vertical-align:middle;margin-left:.25rem;font-family:'DM Sans',sans-serif">PRO</span><span class="sr-only"> · Portail professionnel</span></h1>
-            <div id="headerSiteName" style="font-size:.7rem;color:var(--slate-400)">CTS — Hôpitaux Universitaires de Genève (HUG)</div>
+            <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;line-height:1.2"><span translate="no">Bee<span style="color:#C8A960">My</span>Blood™</span> <span translate="no" style="font-size:.65rem;background:linear-gradient(135deg,var(--amber-400),var(--amber-600));color:var(--slate-900);padding:.15rem .5rem;border-radius:.25rem;font-weight:700;vertical-align:middle;margin-left:.25rem;font-family:'DM Sans',sans-serif">PRO</span><span class="sr-only"> · Portail professionnel</span></h1>
+            <div id="headerSiteName" translate="no" style="font-size:.7rem;color:var(--slate-400)">CTS — Hôpitaux Universitaires de Genève (HUG)</div>
             <div id="headerDoctors" style="font-size:.65rem;color:var(--slate-500)">Dre Sophie Waldvogel (responsable), Dre Ivana Perelli (cheffe de clinique)</div>
           </div>
         </div>
@@ -613,7 +621,8 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           <div class="live-dot"></div>
           <span style="color:var(--slate-300)">Temps réel</span>
         </div>
-        <div class="user-badge">
+        <select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="if(this.value!=='fr'){proLexique(this.value);proSansAbbr();}bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select>
+        <div class="user-badge" translate="no">
           <svg style="width:16px;height:16px;stroke:var(--slate-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           <span>admin@beemyblood.ch</span>
         </div>
@@ -697,15 +706,15 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div style="display:flex;align-items:center;gap:.5rem">
         <svg style="width:16px;height:16px;stroke:var(--slate-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
         <select id="regionSelect" aria-label="Centre ou région" onchange="changeRegion()">
-          <option value="geneve">CTS HUG — Genève</option>
-          <option value="vaud">TIR CRS Épalinges — Vaud</option>
-          <option value="valais">CRS Valais — Sion</option>
-          <option value="fribourg">STS CRS — Fribourg</option>
-          <option value="neuchatel">STS CRS — Neuchâtel</option>
-          <option value="jura">STS CRS — Jura</option>
-          <option value="berne">BSD SRK — Berne</option>
-          <option value="zurich">BSD SRK — Zürich</option>
-          <option value="tessin">ST CRS — Tessin</option>
+          <option value="geneve" translate="no">CTS HUG — Genève</option>
+          <option value="vaud" translate="no">TIR CRS Épalinges — Vaud</option>
+          <option value="valais" translate="no">CRS Valais — Sion</option>
+          <option value="fribourg" translate="no">STS CRS — Fribourg</option>
+          <option value="neuchatel" translate="no">STS CRS — Neuchâtel</option>
+          <option value="jura" translate="no">STS CRS — Jura</option>
+          <option value="berne" translate="no">BSD SRK — Berne</option>
+          <option value="zurich" translate="no">BSD SRK — Zürich</option>
+          <option value="tessin" translate="no">ST CRS — Tessin</option>
         </select>
       </div>
       <div class="datetime" id="datetimeDisplay"></div>
@@ -772,7 +781,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           <div class="card">
             <div class="card-title" role="heading" aria-level="2">
               <svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Carte interactive — <span id="mapRegionName">Genève</span>
+              Carte interactive — <span id="mapRegionName" translate="no">Genève</span>
             </div>
             <div class="map-wrap" id="mapWrap">
               <div class="map-controls">
@@ -943,7 +952,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1rem">Interrogation en temps réel des banques de sang suisses (Transfusion CRS, CTS cantonaux) et du réseau EBA (European Blood Alliance)</p>
           <div style="padding:10px 14px;background:rgba(200,169,96,.06);border:1px solid rgba(200,169,96,.15);border-radius:8px;margin-bottom:1rem;font-size:.85rem;display:flex;align-items:center;gap:8px">
             <span style="font-size:1.2rem">📍</span>
-            <span>Recherche depuis : <b id="pslSiteName" style="color:var(--amber-400)">CTS HUG — Genève</b></span>
+            <span>Recherche depuis : <b id="pslSiteName" translate="no" style="color:var(--amber-400)">CTS HUG — Genève</b></span>
           </div>
           <div class="psl-form">
             <div class="grid-2">
@@ -953,7 +962,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <div>
               <label>Niveau d'urgence</label>
               <div class="urgency-grid" id="urgencyGrid">
-                <button class="urgency-btn" data-u="standard" onclick="setUrgency('standard')"><div class="u-label">Standard</div><div class="u-time">48-72h</div></button>
+                <button class="urgency-btn" data-u="standard" onclick="setUrgency('standard')"><div class="u-label" translate="no">Standard</div><div class="u-time">48-72h</div></button>
                 <button class="urgency-btn selected" data-u="urgent" onclick="setUrgency('urgent')"><div class="u-label">Urgent</div><div class="u-time">12-24h</div></button>
                 <button class="urgency-btn" data-u="vital" onclick="setUrgency('vital')"><div class="u-label">Vital</div><div class="u-time"><6h</div></button>
               </div>
@@ -1055,18 +1064,18 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           <div style="padding:.75rem 1rem;background:var(--slate-800);border-bottom:1px solid var(--slate-700);display:flex;align-items:center;gap:.75rem">
             <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue-400),var(--blue-600));display:flex;align-items:center;justify-content:center;font-size:16px">🐝</div>
             <div>
-              <div style="font-weight:600;font-size:.9rem">BeeBot Pro <span style="font-size:.65rem;background:rgba(59,130,246,.2);color:var(--blue-400);padding:.1rem .4rem;border-radius:.2rem">IA</span></div>
+              <div style="font-weight:600;font-size:.9rem"><span translate="no">BeeBot Pro</span> <span style="font-size:.65rem;background:rgba(59,130,246,.2);color:var(--blue-400);padding:.1rem .4rem;border-radius:.2rem">IA</span></div>
               <div id="proBotSite" style="font-size:.7rem;color:var(--green-400)">● Connecté — Genève</div>
             </div>
           </div>
           <div id="proBotMsgs" style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem">
-            <div class="bot-msg-pro">Bonjour ! 👋 Je suis <b>BeeBot Pro</b>, votre assistant transfusionnel IA. Je peux vous aider sur les protocoles de compatibilité, les phénotypes rares, l'interprétation des RAI, les seuils de stock critique ou les guidelines CRS.<br><br>Que puis-je faire pour vous ?</div>
+            <div class="bot-msg-pro">Bonjour ! 👋 Je suis <b translate="no">BeeBot Pro</b>, votre assistant transfusionnel IA. Je peux vous aider sur les protocoles de compatibilité, les phénotypes rares, l'interprétation des RAI, les seuils de stock critique ou les guidelines CRS.<br><br>Que puis-je faire pour vous ?</div>
           </div>
           <div id="proBotSugg">
-            <button class="prosg" onclick="proSg(this)">RAI positive</button>
-            <button class="prosg" onclick="proSg(this)">Drépanocytose</button>
-            <button class="prosg" onclick="proSg(this)">Stocks critiques</button>
-            <button class="prosg" onclick="proSg(this)">Duffy négatif</button>
+            <button class="prosg" data-q="RAI positive" onclick="proSg(this)">RAI positive</button>
+            <button class="prosg" data-q="Drépanocytose" onclick="proSg(this)">Drépanocytose</button>
+            <button class="prosg" data-q="Stocks critiques" onclick="proSg(this)">Stocks critiques</button>
+            <button class="prosg" data-q="Duffy négatif" onclick="proSg(this)">Duffy négatif</button>
           </div>
           <div style="display:flex;gap:.5rem;padding:.75rem 1rem;border-top:1px solid var(--slate-700)">
             <input id="proBotInput" type="text" aria-label="Votre question" placeholder="Question clinique ou transfusionnelle…" enterkeyhint="send" autocomplete="off" style="flex:1;background:var(--slate-800);border:1px solid #6B6B89;border-radius:1.5rem;padding:.6rem 1rem;color:#fff;font-size:.9rem" onkeydown="if(event.key==='Enter')proSend()" onfocus="this.style.borderColor='var(--blue-500)'" onblur="this.style.borderColor='#6B6B89'">
@@ -1085,7 +1094,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="card">
         <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
-          Gestion des stocks sanguins — <span id="stockRegionName">Genève</span>
+          Gestion des stocks sanguins — <span id="stockRegionName" translate="no">Genève</span>
         </div>
         <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1rem">Suivi en temps réel par groupe sanguin avec seuils, alertes et expiration.</p>
         <div style="display:flex;justify-content:flex-end;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem"><span style="font-size:.8rem;color:var(--slate-400)">Appel au don à partir du baromètre officiel de la région</span><button type="button" onclick="proPartagerStocks()" style="min-height:44px;padding:.55rem 1rem;border-radius:.6rem;border:1px solid var(--amber-500);background:rgba(200,169,96,.12);color:var(--amber-400);font-weight:700;font-size:.9rem;cursor:pointer">📣 Partager l’état des stocks</button></div>
@@ -1100,7 +1109,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="card">
         <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
-          Communication & Campagnes — <span id="campRegionName" style="color:var(--amber-400);font-weight:400"></span>
+          Communication & Campagnes — <span id="campRegionName" translate="no" style="color:var(--amber-400);font-weight:400"></span>
         </div>
         <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1rem">Gérer les campagnes SMS, e-mail et push pour mobiliser les donneur·se·s.</p>
         <div class="grid-4" id="campKpis"></div>
@@ -1132,7 +1141,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <div style="font-size:1.5rem;margin-bottom:.5rem">📋</div>
             <div style="font-weight:700;margin-bottom:.25rem">Directives CRS — Téléchargements</div>
             <div style="font-size:.8rem;color:var(--slate-400)">Tous les documents officiels</div>
-            <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem">vorschriften.blutspende.ch →</div>
+            <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem" translate="no">vorschriften.blutspende.ch →</div>
           </a>
           <a href="https://vorschriften.blutspende.ch/fr/downloads/document_versions/nhnhux3jtwfl2l84ukj-9a/document_file" target="_blank" class="proto-card">
             <div style="font-size:1.5rem;margin-bottom:.5rem">🩸</div>
@@ -1144,7 +1153,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <div style="font-size:1.5rem;margin-bottom:.5rem">⚖️</div>
             <div style="font-weight:700;margin-bottom:.25rem">Hémovigilance — Swissmedic</div>
             <div style="font-size:.8rem;color:var(--slate-400)">Déclarations, effets indésirables, grades</div>
-            <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem">swissmedic.ch →</div>
+            <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem" translate="no">swissmedic.ch →</div>
           </a>
         </div>
 
@@ -1156,7 +1165,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           </div>
           <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
             <b style="color:var(--red-400)">Phénotypage étendu obligatoire</b> pour : patients polytransfusés, drépanocytaires, thalassémiques, femmes en âge de procréer, RAI positive.<br>
-            <b style="color:var(--amber-400)">Antigènes critiques</b> : Rh (C, c, E, e), Kell (K), Duffy (Fy<sup>a</sup>, Fy<sup>b</sup>), Kidd (Jk<sup>a</sup>, Jk<sup>b</sup>), MNS (S, s).<br>
+            <b style="color:var(--amber-400)">Antigènes critiques</b> : <span translate="no">Rh (C, c, E, e), Kell (K), Duffy (Fy<sup>a</sup>, Fy<sup>b</sup>), Kidd (Jk<sup>a</sup>, Jk<sup>b</sup>), MNS (S, s)</span>.<br>
             <b style="color:var(--blue-400)">Validité RAI</b> : 72h (patient transfusé récemment ou femme enceinte), 21 jours sinon.<br>
             <b style="color:var(--green-400)">Épreuve de compatibilité</b> : obligatoire pour chaque CE. Temps minimum : 45 min (tube LISS/Coombs).<br>
             <b style="color:var(--purple-400)">Intervalles de don</b> : CE 3 mois (H) / 4 mois (F), CP 2 semaines, Plasma 2 semaines.
@@ -1183,10 +1192,10 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           </div>
           <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
             <b>Duffy négatif Fy(a−b−)</b> : ~30 donneurs en Suisse romande. Fréquent Afrique subsaharienne (~70%), quasi-absent Europe (~0.01%). Critique drépanocytaires allo-immunisés anti-Fy<sup>a</sup>.<br>
-            <b>Bombay (Oh)</b> : <0.0004%, CE Bombay exclusivement. Registre ISBT.<br>
-            <b>RhNull</b> : <50 individus au monde. Coordination internationale obligatoire.<br>
+            <b translate="no">Bombay (Oh)</b> : <0.0004%, CE Bombay exclusivement. Registre ISBT.<br>
+            <b translate="no">RhNull</b> : <50 individus au monde. Coordination internationale obligatoire.<br>
             <b>Kidd négatif Jk(a−b−)</b> : ~0.01% Europe. Anti-Jk dangereux (complément in vivo).<br>
-            <b>Kell (K+)</b> : 9% pop., problème pour K− immunisés. Systématiquement phénotypé.<br><br>
+            <b translate="no">Kell (K+)</b> : 9% pop., problème pour K− immunisés. Systématiquement phénotypé.<br><br>
             Registre cantonal des donneurs rares · Labo immunohémato : <b style="color:var(--amber-400)">022 372 39 52</b>
           </div></div>
         </div>
@@ -1216,7 +1225,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <b>Échange transfusionnel</b> : indiqué si HbS >50% ou en préopératoire. Programme chronique si AVC, STA récurrents.<br>
             RAI : contrôle à <b>72h et 1 mois</b> post-transfusion. <b>Taux d'allo-immunisation élevé</b> (~20-50% des patients SCD).<br><br>
             <b>Réseau romand :</b> CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire), CHUV → Épalinges (échange transfusionnel limité).<br>
-            <b>Spécialistes :</b> <b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli (HUG), Dre Mappoura (HUG), Dr Samii (HUG), Dr Cimasoni (péd. HUG), Prof. Renella (péd. CHUV).
+            <b>Spécialistes :</b> <span translate="no"><b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli (HUG), Dre Mappoura (HUG), Dr Samii (HUG), Dr Cimasoni</span> (péd. HUG), <span translate="no">Prof. Renella</span> (péd. CHUV).
           </div></div>
         </div>
 
@@ -1226,7 +1235,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
           <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            ABO <b>préférable mais non obligatoire</b>. Rh : femmes Rh− en âge de procréer → éviter CP Rh+ (ou anti-D 250 UI).<br>
+            <span translate="no">ABO</span> <b>préférable mais non obligatoire</b>. Rh : femmes Rh− en âge de procréer → éviter CP Rh+ (ou anti-D 250 UI).<br>
             Réfractarité → cross-match HLA. DLC : <b>5 jours</b> à 22°C sous agitation.<br>
             Seuils : <b><10 G/L</b> (prophylactique), <b><50 G/L</b> (invasif), <b><80-100 G/L</b> (neurochirurgie).
           </div></div>
@@ -1248,8 +1257,8 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 
     <!-- Footer -->
     <div class="pro-footer">
-      <p>🐝 <strong>Bee<span style="color:#C8A960">My</span>Blood™</strong> · Convivens Lab · HEG Genève · HUG · UNIGE</p>
-      <p style="margin-top:.5rem">© 2026 · <a href="mailto:contact@beemyblood.ch" style="color:var(--amber-400)">contact@beemyblood.ch</a> · AGPL-3.0</p>
+      <p translate="no">🐝 <strong>Bee<span style="color:#C8A960">My</span>Blood™</strong> · Convivens Lab · HEG Genève · HUG · UNIGE</p>
+      <p style="margin-top:.5rem" translate="no">© 2026 · <a href="mailto:contact@beemyblood.ch" style="color:var(--amber-400)">contact@beemyblood.ch</a> · AGPL-3.0</p>
     </div>
   </div>
 </div>
@@ -1447,7 +1456,6 @@ const allCollectes = [
   {id:45,region:'vaud',lieu:'Nestlé — Siège Vevey',ville:'Vevey',quartier:null,date:'2026-02-21',heure:'09:00-16:00',status:'future',prev:70,capacity:85,type:'mobile'},
   {id:46,region:'vaud',lieu:'Philip Morris International — Lausanne',ville:'Lausanne',quartier:null,date:'2026-03-04',heure:'09:30-16:00',status:'future',prev:48,capacity:60,type:'mobile'},
   {id:47,region:'vaud',lieu:'Logitech — EPFL',ville:'Lausanne',quartier:null,date:'2026-03-11',heure:'10:00-15:30',status:'future',prev:35,capacity:45,type:'mobile'},
-,
   {id:48,region:'berne',lieu:'Inselspital — Centre fixe',ville:'Berne',quartier:'bern_zentrum',date:'2026-02-20',heure:'08:00-16:00',status:'active',actual:18,capacity:45,type:'fixe',prev:40,lat:46.9472,lng:7.4255},
   {id:49,region:'berne',lieu:'Uni Bern — Von Roll',ville:'Berne',quartier:'bern_zentrum',date:'2026-02-26',heure:'11:00-17:00',status:'future',prev:28,capacity:35,type:'mobile',lat:46.9525,lng:7.4382},
   {id:50,region:'zurich',lieu:'Blutspende SRK Zürich — Hirschengraben',ville:'Zürich',quartier:'zrh_zentrum',date:'2026-02-20',heure:'07:30-19:00',status:'active',actual:32,capacity:60,type:'fixe',prev:55,lat:47.3725,lng:8.5470},
@@ -1511,7 +1519,7 @@ document.getElementById('loginEmail').addEventListener('keypress',e=>{if(e.key==
 function switchTab(tab){
   currentTab=tab;
   var tb=document.getElementById('tabBar'); if(tb) tb.classList.remove('open');
-  var cur=document.querySelector('.tab[data-tab="'+tab+'"]'), lbl=document.getElementById('tabMenuCurrent'); if(cur&&lbl) lbl.textContent=cur.textContent.trim();
+  var cur=document.querySelector('.tab[data-tab="'+tab+'"]'), lbl=document.getElementById('tabMenuCurrent'); if(cur&&lbl) lbl.textContent=cur.getAttribute('data-nom')||cur.textContent.trim(); // nom français mémorisé, traduit ensuite par le moteur
   document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t.dataset.tab===tab);if(t.dataset.tab===tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');});
   ['dashboard','carto','twin','match','route','collectes','equity','botpro','protocoles','stocks','campagnes'].forEach(p=>{
     var el=document.getElementById('panel-'+p);
@@ -1566,7 +1574,9 @@ function renderAll(){
 
 function updateDatetime(){
   const now = new Date();
-  document.getElementById('datetimeDisplay').textContent = now.toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+now.toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});
+  const el = document.getElementById('datetimeDisplay');
+  el.setAttribute('translate','no'); // date déjà écrite dans la langue choisie
+  el.textContent = proDate(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' • '+now.toLocaleTimeString(/^rm/.test(proLoc())?'fr-CH':proLoc(),{hour:'2-digit',minute:'2-digit'});
 }
 
 // ========================= ALERTS =========================
@@ -1585,7 +1595,7 @@ function renderAlerts(){
           <span class="alert-time">${a.time}</span>
         </div>
         <div class="alert-desc">${a.desc}</div>
-        ${a.action?`<span class="alert-action" style="cursor:pointer" onclick="doAlertAction(this.innerText,'${a.type}')">${a.action}</span>`:''}
+        ${a.action?`<span class="alert-action" style="cursor:pointer" data-action="${a.action}" onclick="doAlertAction(this.getAttribute('data-action'),'${a.type}')">${a.action}</span>`:''}
       </div>
     </div>
   `).join('');
@@ -1605,7 +1615,7 @@ function renderKPIs(){
     : `<span class="trend-down">▼ ${r.trend}%</span>`;
   const stockBadge = r.stock.oNeg>=50?'<span class="badge-ok">OK</span>':'<span class="badge-crit">Critique</span>';
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>${trendHtml}</div><div class="kpi-value">${r.donors.toLocaleString('fr-CH')}</div><div class="kpi-label">Donneurs inscrits</div><div class="kpi-sub">${r.activeDonors.toLocaleString('fr-CH')} actifs • ${r.newDonors} nouveaux/mois</div></div>
+    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>${trendHtml}</div><div class="kpi-value">${proNb(r.donors)}</div><div class="kpi-label">Donneurs inscrits</div><div class="kpi-sub">${proNb(r.activeDonors)} actifs • ${r.newDonors} nouveaux/mois</div></div>
     <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg><span style="font-size:.75rem;color:var(--slate-400)">Aujourd'hui</span></div><div class="kpi-value">${r.fulfilled}<span style="font-size:1.1rem;color:var(--slate-400)">/${r.need}</span></div><div class="kpi-label">Dons réalisés / Objectif</div><div class="progress"><div class="progress-fill" style="width:${(r.fulfilled/r.need*100).toFixed(0)}%;background:linear-gradient(90deg,var(--red-500),var(--amber-500))"></div></div></div>
     <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--amber-400)" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>${stockBadge}</div><div class="kpi-value">${r.stock.oNeg}%</div><div class="kpi-label">Stock O négatif</div><div class="kpi-sub">Seuil sécurité : 50%</div></div>
     <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="kpi-value">${(r.equity*100).toFixed(0)}%</div><div class="kpi-label">Indice d'équité</div><div class="kpi-sub">${r.criticalPatients} patients critiques suivis</div></div>
@@ -1635,12 +1645,48 @@ function renderActiveCollectes(){
     const pct = c.actual?((c.actual/c.capacity)*100).toFixed(0):0;
     return `<div class="collecte-row">
       <div class="dot-live ${c.type}"></div>
-      <div class="collecte-info"><div class="collecte-name">${c.lieu}</div><div class="collecte-meta">${c.ville} • ${c.heure}</div></div>
+      <div class="collecte-info" translate="no"><div class="collecte-name">${c.lieu}</div><div class="collecte-meta">${c.ville} • ${c.heure}</div></div>
       <div class="collecte-stats"><div><span class="big">${c.actual||'—'}</span><span class="dim">/${c.capacity}</span></div><div class="collecte-progress"><div class="collecte-progress-fill" style="width:${pct}%"></div></div></div>
     </div>`;
   }).join('');
   document.getElementById('activeCollectesCard').innerHTML = `${rows}`;
 }
+
+// ========================= LANGUE (carte, itinéraires, planification, PSL, campagnes) =========================
+// Dates et nombres dans la langue choisie (bmbLocale) ; le navigateur n'a pas de dates romanches : noms écrits ici.
+var PRO_RM_J=['dumengia','glindesdi','mardi','mesemna','gievgia','venderdi','sonda'], PRO_RM_M=['schaner','favrer','mars','avrigl','matg','zercladur','fanadur','avust','settember','october','november','december'];
+function proLoc(){ return window.bmbLocale||'fr-CH'; }
+function proDate(d,o){
+  d=new Date(d);
+  if(!/^rm/.test(proLoc())) return d.toLocaleDateString(proLoc(),o);
+  var j=PRO_RM_J[d.getDay()], m=PRO_RM_M[d.getMonth()];
+  if(o&&o.weekday==='short') return j.slice(0,3)+'., '+d.getDate()+' '+m.slice(0,3)+'.';
+  if(o&&o.year) return j+', '+d.getDate()+' da '+m+' '+d.getFullYear();
+  if(o&&o.month==='long') return j+', '+d.getDate()+' da '+m;
+  return d.toLocaleDateString('fr-CH',o);
+}
+function proNb(n){ return Number(n).toLocaleString(/^rm/.test(proLoc())?'fr-CH':proLoc()); }
+// Le soulignement du lexique (français) découpe les phrases : il est coupé dans ces onglets dans les autres langues.
+var PRO_PANNEAUX=['panel-carto','panel-route','panel-collectes','panel-match','panel-campagnes','mainApp']; // mainApp : tout le portail (en-tête, tableau de bord, stocks, équité, BeeBot, protocoles)
+function proSansLex(){ return (window.bmbLangue||'fr')==='fr'?'':' data-sans-lexique'; } // fenêtres ouvertes depuis ces onglets
+// Avant de quitter le français : les termes soulignés par le lexique redeviennent du texte simple, pour que chaque phrase soit traduite entière
+function proSansAbbr(){ document.querySelectorAll('#mainApp abbr.bmb-term').forEach(function(a){ var p=a.parentNode; p.replaceChild(document.createTextNode(a.textContent), a); p.normalize(); }); }
+function proLexique(l){ PRO_PANNEAUX.forEach(function(id){ var el=document.getElementById(id); if(!el) return; if(l==='fr') el.removeAttribute('data-sans-lexique'); else el.setAttribute('data-sans-lexique',''); }); }
+// lexique.js (différé) souligne la page avant que le moteur ait choisi la langue : on la devine ici comme lui (adresse, choix mémorisé, navigateur)
+(function(){ var L=['fr','en','de','it','rm'], l=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(L.indexOf(l)<0){ l=null; try{ l=localStorage.getItem('bmb_lang'); }catch(e){} }
+  if(L.indexOf(l)<0){ l='fr'; var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']; for(var i=0;i<n.length;i++){ var c=String(n[i]).slice(0,2).toLowerCase(); if(L.indexOf(c)>-1){ l=c; break; } } }
+  proLexique(l); })();
+var proModale=null; // fiche ou rapport de collecte ouvert, redessiné au changement de langue
+window.addEventListener('bmb-lang',function(ev){
+  var l=ev.detail||'fr'; proLexique(l);
+  try{ updateDatetime(); renderKPIs(); renderEquity(); renderCampagnes(); }catch(e){} // nombres au format de la langue choisie
+  if(typeof map!=='undefined'&&map){ map.closePopup(); updateMapLayer(); }
+  filterCollectes();
+  document.querySelectorAll('#planBody td[data-date]').forEach(function(td){ td.textContent=proDate(td.getAttribute('data-date'),{weekday:'short',day:'numeric',month:'short'}); });
+  var sel=document.getElementById('simSite'); if(sel){ var v=sel.value; populateSimSites(); sel.value=v; }
+  if(proModale&&document.querySelector('#modalContainer .modal-overlay[data-pro-modale]')){ if(proModale.f==='fiche') openCollecteDetail(proModale.id); else if(proModale.f==='rapport') generateCollecteReport(proModale.id); }
+});
 
 // ========================= MAP (Leaflet) =========================
 function toggleMapFS(){
@@ -1709,6 +1755,7 @@ function initMap(){
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19
   }).addTo(map);
   map.getContainer().classList.add('map-dark');
+  if(map.attributionControl) map.attributionControl.getContainer().setAttribute('translate','no');
 
   setTimeout(()=>map.invalidateSize(),150);
 
@@ -1798,7 +1845,7 @@ function updateMapLayer(){
       iconSize:[28,28],iconAnchor:[14,14]
     });
     const marker = L.marker([q.lat,q.lng],{icon,title:q.name}).addTo(map);
-    marker.bindPopup(`<strong>${q.name}</strong><br>Pop: ${q.pop.toLocaleString('fr-CH')}<br>Donneurs: ${q.donors}<br>Score besoin: ${Math.round(q.needScore*100)}%<br>Dernière collecte: ${q.lastCollecte}${hasCollecte?'<br><span style="color:#22c55e">● Collecte active</span>':''}`);
+    marker.bindPopup(`<strong translate="no">${q.name}</strong><br>Pop: ${proNb(q.pop)}<br>Donneurs: ${q.donors}<br>Score besoin: ${Math.round(q.needScore*100)}%<br>Dernière collecte: ${q.lastCollecte}${hasCollecte?'<br><span style="color:#22c55e">● Collecte active</span>':''}`);
     marker.on('click',()=>showQuartierDetail(q));
     mapMarkers.push(marker);
   });
@@ -1835,7 +1882,7 @@ function updateMapLayer(){
     const icon=L.divIcon({className:'',html:`<div style="background:${bg};border:2px solid ${border};border-radius:8px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.3);${anim}cursor:pointer">${emoji}</div>`,iconSize:[28,28],iconAnchor:[14,14]});
     const m=L.marker([lat,lng],{icon,title:c.lieu+', '+c.ville}).addTo(map);
     const pct=c.actual?((c.actual/c.capacity)*100).toFixed(0)+'%':'—';
-    m.bindPopup(`<div style="min-width:200px"><strong>${c.lieu}</strong><br><span style="color:#888">${c.ville} · ${new Date(c.date).toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'})}</span><br>⏰ ${c.heure}<br>${isActive?'<span style="color:#22c55e">● EN COURS</span> · '+pct+' rempli':'<span style="color:#f59e0b">◆ Planifiée</span> · ~'+c.prev+' prévus'}<br>Capacité: ${c.capacity} dons<br><button onclick="openCollecteDetail(${c.id})" style="margin-top:6px;padding:4px 12px;border-radius:4px;background:#C8A960;color:#0a0a12;border:none;font-weight:600;cursor:pointer;font-size:12px">Voir détails</button></div>`);
+    m.bindPopup(`<div style="min-width:200px"><strong translate="no">${c.lieu}</strong><br><span style="color:#888" translate="no">${c.ville} · ${proDate(c.date,{weekday:'short',day:'numeric',month:'short'})}</span><br>⏰ ${c.heure}<br>${isActive?'<span style="color:#22c55e">● EN COURS</span> · '+pct+' rempli':'<span style="color:#f59e0b">◆ Planifiée</span> · ~'+c.prev+' prévus'}<br>Capacité: ${c.capacity} dons<br><button onclick="openCollecteDetail(${c.id})" style="margin-top:6px;padding:4px 12px;border-radius:4px;background:#C8A960;color:#0a0a12;border:none;font-weight:600;cursor:pointer;font-size:12px">Voir détails</button></div>`);
     mapMarkers.push(m);
   });
 }
@@ -1845,15 +1892,15 @@ function showQuartierDetail(q){
   el.classList.remove('hidden');
   const qCollectes = allCollectes.filter(c=>c.quartier===q.id && c.status!=='past').slice(0,3);
   el.innerHTML = `
-    <h4 aria-level="3">${q.name} <button class="close-btn" onclick="document.getElementById('quartierDetail').classList.add('hidden')">✕</button></h4>
+    <h4 aria-level="3"><span translate="no">${q.name}</span> <button class="close-btn" onclick="document.getElementById('quartierDetail').classList.add('hidden')">✕</button></h4>
     <div class="quartier-grid">
-      <div class="quartier-stat"><div class="val">${q.pop.toLocaleString('fr-CH')}</div><div class="lbl">Population</div></div>
+      <div class="quartier-stat"><div class="val">${proNb(q.pop)}</div><div class="lbl">Population</div></div>
       <div class="quartier-stat"><div class="val">${q.donors}</div><div class="lbl">Donneurs</div></div>
       <div class="quartier-stat"><div class="val">${q.collectes}</div><div class="lbl">Collectes/an</div></div>
       <div class="quartier-stat"><div class="val" style="color:${getNeedColor(q.needScore)}">${Math.round(q.needScore*100)}%</div><div class="lbl">Score besoin</div></div>
     </div>
     <p style="font-size:.85rem;color:var(--slate-400)">Dernière collecte : ${q.lastCollecte}</p>
-    ${qCollectes.length?`<p style="font-size:.85rem;font-weight:600;margin-top:.75rem">Collectes planifiées :</p>${qCollectes.map(c=>`<div style="font-size:.8rem;background:rgba(51,65,85,.5);border-radius:.35rem;padding:.4rem .6rem;margin-top:.35rem;display:flex;justify-content:space-between"><span>${c.lieu}</span><span style="color:var(--slate-400)">${new Date(c.date).toLocaleDateString('fr-CH')}</span></div>`).join('')}`:''}
+    ${qCollectes.length?`<p style="font-size:.85rem;font-weight:600;margin-top:.75rem">Collectes planifiées :</p>${qCollectes.map(c=>`<div style="font-size:.8rem;background:rgba(51,65,85,.5);border-radius:.35rem;padding:.4rem .6rem;margin-top:.35rem;display:flex;justify-content:space-between"><span translate="no">${c.lieu}</span><span style="color:var(--slate-400)" translate="no">${proDate(c.date)}</span></div>`).join('')}`:''}
   `;
 }
 
@@ -1913,11 +1960,11 @@ function filterCollectes(){
     const pct = c.actual?((c.actual/c.capacity)*100).toFixed(0):0;
     return `<div class="collecte-card ${cls}" style="cursor:pointer" onclick="openCollecteDetail(${c.id})">
       <div class="collecte-card-header">
-        <div><div class="collecte-card-name">${c.lieu}</div><div class="collecte-card-meta">${c.ville} • ${c.heure}</div></div>
+        <div><div class="collecte-card-name" translate="no">${c.lieu}</div><div class="collecte-card-meta" translate="no">${c.ville} • ${c.heure}</div></div>
         <span class="type-badge ${c.type==='fixe'?'type-fixe':'type-mobile'}">${c.type==='fixe'?'Fixe':'Mobile'}</span>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.5rem">
-        <span style="font-size:.75rem;color:var(--slate-400)">${new Date(c.date).toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'})}</span>
+        <span style="font-size:.75rem;color:var(--slate-400)" translate="no">${proDate(c.date,{weekday:'short',day:'numeric',month:'short'})}</span>
         <span style="font-size:.75rem">${c.status==='past'?c.dons+' dons':'~'+c.prev+' prévus'}</span>
       </div>
       <div style="margin-top:.4rem;text-align:right"><button onclick="event.stopPropagation();voirSurCarte(${c.id})" style="padding:2px 8px;font-size:.65rem;border-radius:4px;background:var(--slate-600);color:var(--amber-400);border:1px solid rgba(200,169,96,.2);cursor:pointer;font-weight:600">Carte</button></div>
@@ -2058,7 +2105,7 @@ function doOptimizeRoute(){
       <div class="card" style="border-color:rgba(34,197,94,.35)">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
           <div class="card-title" role="heading" aria-level="2" style="margin-bottom:0"><svg style="stroke:var(--green-400)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Itinéraire optimisé</div>
-          <div class="route-savings">
+          <div class="route-savings" translate="no">
             <span class="saving-badge km">-${result.savings.km} km</span>
             <span class="saving-badge time">-${result.savings.time}</span>
             <span class="saving-badge co2">-${result.savings.co2} kg CO₂</span>
@@ -2078,8 +2125,8 @@ function doOptimizeRoute(){
               </div>
               <div class="timeline-content">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between">
-                  <div><div class="t-name">${s.name}</div><div class="t-meta">${s.time}${s.duration?' • '+s.duration:''}</div></div>
-                  ${s.donors?`<span class="donors-badge">${s.donors} donneurs</span>`:''}
+                  <div><div class="t-name"${s.type==='collecte'?' translate="no"':''}>${s.name}</div><div class="t-meta" translate="no">${s.time}${s.duration?' • '+s.duration:''}</div></div>
+                  ${s.donors?`<span class="donors-badge">${s.donors} <span>donneurs</span></span>`:''}
                 </div>
               </div>
             </div>
@@ -2117,10 +2164,10 @@ function renderPlanTable(){
   }).sort((a,b)=>new Date(a.date)-new Date(b.date));
   body.innerHTML = rows.map(c=>{
     const d = new Date(c.date);
-    const dateStr = d.toLocaleDateString('fr-CH',{weekday:'short',day:'numeric',month:'short'});
+    const dateStr = proDate(d,{weekday:'short',day:'numeric',month:'short'});
     return `<tr style="cursor:pointer;transition:background .15s" onclick="openCollecteDetail(${c.id})" onmouseover="this.style.background='rgba(200,169,96,.05)'" onmouseout="this.style.background=''">
-      <td>${dateStr}</td>
-      <td><strong>${c.lieu}</strong><br><span class="plan-sub">${c.ville}</span></td>
+      <td data-date="${c.date}" translate="no">${dateStr}</td>
+      <td translate="no"><strong>${c.lieu}</strong><br><span class="plan-sub">${c.ville}</span></td>
       <td><span class="type-badge ${c.type==='fixe'?'type-fixe':'type-mobile'}">${c.type}</span></td>
       <td style="color:var(--slate-400)">${c.heure}</td>
       <td>~${c.prev} dons</td>
@@ -2130,7 +2177,7 @@ function renderPlanTable(){
   if(rows.length===0) body.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--slate-500);padding:2rem">Aucune collecte planifiée pour cette période</td></tr>';
   // Update count
   var countEl=document.getElementById('planCount');
-  if(countEl) countEl.textContent=rows.length+' collecte'+(rows.length>1?'s':'');
+  if(countEl) countEl.innerHTML=rows.length+' <span>collecte'+(rows.length>1?'s':'')+'</span>';
   // Campaign section
   var cp=document.getElementById('campaignPanel');
   if(cp){
@@ -2138,7 +2185,7 @@ function renderPlanTable(){
     var underserved=r.quartiers.filter(q=>q.needScore>=0.75).map(q=>q.name);
     cp.innerHTML='<div class="card-title" role="heading" aria-level="2" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Outils de campagne — '+r.name+'</div>'+
     '<div class="grid-2" style="margin-bottom:1rem">'+
-    '<div style="padding:1rem;background:rgba(200,169,96,.05);border:1px solid rgba(200,169,96,.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📢 Zones prioritaires</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+(underserved.length?'Quartiers sous-desservis (needScore ≥0.75) :<br><b style="color:var(--amber-400)">'+underserved.join(', ')+'</b><br>→ Planifier des collectes mobiles en priorité':'<span style="color:var(--green-400)">✓ Bonne couverture géographique</span>')+'</div></div>'+
+    '<div style="padding:1rem;background:rgba(200,169,96,.05);border:1px solid rgba(200,169,96,.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📢 Zones prioritaires</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+(underserved.length?'Quartiers sous-desservis (needScore ≥0.75) :<br><b style="color:var(--amber-400)" translate="no">'+underserved.join(', ')+'</b><br>→ Planifier des collectes mobiles en priorité':'<span style="color:var(--green-400)">✓ Bonne couverture géographique</span>')+'</div></div>'+
     '<div style="padding:1rem;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📊 Recommandations IA</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+
     'Nouveaux donneurs/mois : <b>'+r.newDonors+'</b> (cible : '+(Math.round(r.pop/1500))+')<br>'+
     'Groupes critiques : <b style="color:var(--red-400)">'+(r.stock.oNeg<50?'O− ('+r.stock.oNeg+'%) ':'')+(r.stock.bNeg<50?'B− ('+r.stock.bNeg+'%) ':'')+'</b><br>'+
@@ -2156,7 +2203,8 @@ var planPeriod='week';
 function setPeriod(btn){
   document.querySelectorAll('.period-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  planPeriod=btn.textContent.trim().toLowerCase()==='semaine'?'week':btn.textContent.trim().toLowerCase()==='mois'?'month':'year';
+  // d'après la position du bouton (Semaine, Mois, Année), et non son texte, qui change avec la langue
+  planPeriod=['week','month','year'][[].indexOf.call(document.querySelectorAll('.period-btn'),btn)]||'year';
   renderPlanTable();
 }
 
@@ -2167,7 +2215,7 @@ function renderRoute(){
   var bs=document.getElementById('routeBus');
   if(bs){
     var abbr=selectedRegion.substring(0,2).toUpperCase();
-    bs.innerHTML='<option value="'+abbr+'-1">Bus '+abbr+'-1 ('+r.name+')</option><option value="'+abbr+'-2">Bus '+abbr+'-2 ('+r.name+')</option>';
+    bs.innerHTML='<option value="'+abbr+'-1" translate="no">Bus '+abbr+'-1 ('+r.name+')</option><option value="'+abbr+'-2" translate="no">Bus '+abbr+'-2 ('+r.name+')</option>';
   }
   // Dynamic sites from collectes
   var sl=document.getElementById('routeSitesList');
@@ -2177,7 +2225,7 @@ function renderRoute(){
     var prios=['prio-high','prio-medium','prio-low'];var prioLabels=['Prioritaire','Moyen','Normal'];
     sl.innerHTML=sites.slice(0,6).map(function(c,i){
       var pi=Math.min(i,2);
-      return '<div class="site-row"><div><input type="checkbox" checked aria-label="'+String(c.lieu).replace(/"/g,'&quot;')+'"> '+c.lieu+'</div><div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:.75rem;color:#9797A8">~'+c.prev+' dons</span><span class="prio-badge '+prios[pi]+'">'+prioLabels[pi]+'</span></div></div>';
+      return '<div class="site-row"><div><input type="checkbox" checked aria-label="'+String(c.lieu).replace(/"/g,'&quot;')+'"> <span translate="no">'+c.lieu+'</span></div><div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:.75rem;color:#9797A8">~'+c.prev+' dons</span><span class="prio-badge '+prios[pi]+'">'+prioLabels[pi]+'</span></div></div>';
     }).join('');
     if(sites.length===0) sl.innerHTML='<div style="padding:1rem;text-align:center;color:var(--slate-500);font-size:.85rem">Aucun site mobile planifié</div>';
   }
@@ -2217,12 +2265,12 @@ function displayPslResults(){
       return '<div class="result-card '+(i===0?'recommended':'')+'" style="position:relative;'+(isLocal?'border-color:rgba(200,169,96,.3);background:rgba(200,169,96,.03)':'')+'">'+
       (i===0?'<span class="reco-badge">RECOMMANDÉ</span>':'')+
       (isLocal?'<span style="position:absolute;top:8px;right:12px;font-size:.65rem;padding:2px 8px;border-radius:4px;background:rgba(200,169,96,.15);color:var(--amber-400);font-weight:700">📍 VOTRE SITE</span>':'')+
-      '<div class="result-header"><div><div class="result-name">'+b.flag+' '+b.name+'</div><div class="result-city">'+b.city+', '+b.country+'</div></div><div class="result-units"><div class="big">'+b.units+'</div><div class="lbl">unités</div></div></div>'+
+      '<div class="result-header"><div><div class="result-name" translate="no">'+b.flag+' '+b.name+'</div><div class="result-city"><span translate="no">'+b.city+'</span>, <span>'+b.country+'</span></div></div><div class="result-units"><div class="big">'+b.units+'</div><div class="lbl">unités</div></div></div>'+
       '<div class="result-metrics">'+
       '<div class="result-metric"><div class="m-label">Distance</div><div class="m-value">'+(isLocal?'—':b.dist+' km')+'</div></div>'+
-      '<div class="result-metric"><div class="m-label">ETA</div><div class="m-value" style="color:'+(isLocal?'var(--amber-400)':parseFloat(b.eta)>6?'var(--red-400)':'var(--green-400)')+'">'+b.eta+'</div></div>'+
+      '<div class="result-metric"><div class="m-label">ETA</div><div class="m-value" style="color:'+(isLocal?'var(--amber-400)':parseFloat(b.eta)>6?'var(--red-400)':'var(--green-400)')+'"'+(isLocal?'':' translate="no"')+'>'+b.eta+'</div></div>'+
       '<div class="result-metric"><div class="m-label">Compat.</div><div class="m-value">'+b.compat+'%</div></div>'+
-      '<div class="result-metric"><div class="m-label">Coût/u</div><div class="m-value">'+(isLocal?'—':b.cost+' CHF')+'</div></div>'+
+      '<div class="result-metric"><div class="m-label">Coût/u</div><div class="m-value" translate="no">'+(isLocal?'—':b.cost+' CHF')+'</div></div>'+
       '</div>'+
       '<div class="result-actions"><button class="btn-order" onclick="showToast(\'success\',\'📦 Commande de '+qty+' unités '+groupe+' transmise à '+b.name+'. Confirmation sous 15 min.\')">'+(isLocal?'Réserver':'Commander')+' '+qty+' unités</button><button class="btn-detail" onclick="showToast(\'info\',\'📋 '+b.name+', '+b.city+'. Stock: '+b.units+' unités, compat. '+b.compat+'%, ETA '+b.eta+'\')">Détails</button></div></div>';
     }).join('')+
@@ -2259,7 +2307,7 @@ function renderEquity(){
   }).join('') +
   '<div style="margin-top:1.5rem;padding:1rem;background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.2);border-radius:.5rem;font-size:.8rem;color:var(--slate-300);line-height:1.7">'+
   '<b style="color:var(--purple-400)">Analyse '+r.name+'</b><br>'+
-  'Population : '+r.pop.toLocaleString('fr-CH')+' · Donneurs actifs : '+r.activeDonors.toLocaleString('fr-CH')+' · Nouveaux donneurs/mois : '+r.newDonors+'<br>'+
+  'Population : '+proNb(r.pop)+' · Donneurs actifs : '+proNb(r.activeDonors)+' · Nouveaux donneurs/mois : '+r.newDonors+'<br>'+
   'Patients hémoglobinopathies : '+r.hemoglobinopathies+' (dont ~'+(Math.round(r.hemoglobinopathies*.7))+' drépanocytaires nécessitant CE phénotypés réguliers)<br>'+
   'Score d\'équité : <b style="color:'+(r.equity>=0.8?'var(--green-400)':r.equity>=0.7?'var(--amber-400)':'var(--red-400)')+'">'+(r.equity*100).toFixed(0)+'%</b>'+
   (r.equity<0.75?' — <span style="color:var(--red-400)">Action requise : augmenter les collectes mobiles dans les zones sous-desservies</span>':'')+'</div>';
@@ -2331,6 +2379,7 @@ function proAddMsg(html,isUser){
   var el=document.getElementById('proBotMsgs');
   var d=document.createElement('div');
   d.className=isUser?'user-msg-pro':'bot-msg-pro';
+  d.setAttribute('data-no-i18n',''); // question saisie et réponse déjà dans la langue choisie : le moteur n'y touche pas
   if(isUser)d.textContent=html; else d.innerHTML=formatBotReply(html);
   el.appendChild(d);
   el.scrollTop=el.scrollHeight;
@@ -2346,11 +2395,11 @@ function proShowTyping(){
 function proRemoveTyping(){var t=document.getElementById('pro-typing');if(t)t.remove();}
 
 function proSg(btn){
-  var q=btn.textContent;
+  var q=btn.textContent.trim(), qFr=btn.getAttribute('data-q')||q; // libellé affiché (traduit) ; data-q garde le français pour la base locale
   proAddMsg(q,true);
   btn.remove();
   proShowTyping();
-  setTimeout(function(){ proCallAPI(q); },300);
+  setTimeout(function(){ proCallAPI(q,qFr); },300);
 }
 
 function proSend(){
@@ -2362,9 +2411,10 @@ function proSend(){
   setTimeout(function(){ proCallAPI(q); },300);
 }
 
-function proCallAPI(q){
+function proCallAPI(q,qFr){
   // Try API first, fallback to local KB
-  fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:'pro'})})
+  var T=window.bmbT||String, lang=window.bmbLangue||'fr';
+  fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lang==='fr'?{question:q,context:'pro'}:{question:q,context:'pro',lang:lang})})
   .then(function(r){if(!r.ok)throw new Error('API unavailable');return r.text();}).then(function(t){return JSON.parse(t.replace(/^[sS]*?(?={)/,''));})
   .then(function(data){
     proRemoveTyping();
@@ -2374,9 +2424,9 @@ function proCallAPI(q){
   .catch(function(){
     proRemoveTyping();
     // Fallback to local KB
-    var match=proKBMatch(q);
-    if(match) proAddMsg(match.r,false);
-    else proAddMsg('Question intéressante. Je n\'ai pas de réponse spécifique dans ma base de connaissances locale, et l\'API n\'est pas disponible actuellement.<br><br>Je vous recommande :<br>• <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">Directives Transfusion CRS Suisse</a><br>• Médecin du CTS HUG : <b>022 372 39 51</b><br>• Labo immunohématologie : <b>022 372 39 52</b>',false);
+    var match=proKBMatch(qFr||q);
+    if(match) proAddMsg(T(match.r),false);
+    else proAddMsg(T('Question intéressante. Je n\'ai pas de réponse spécifique dans ma base de connaissances locale, et l\'API n\'est pas disponible actuellement.<br><br>Je vous recommande :<br>• <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">Directives Transfusion CRS Suisse</a><br>• Médecin du CTS HUG : <b>022 372 39 51</b><br>• Labo immunohématologie : <b>022 372 39 52</b>'),false);
   });
 }
 
@@ -2391,7 +2441,8 @@ function showToast(type,msg){
   var c=document.getElementById('toastContainer');
   var t=document.createElement('div');
   t.className='toast '+type;
-  t.innerHTML=(type==='success'?'✅':type==='warning'?'⚠️':'ℹ️')+' '+msg;
+  t.setAttribute('data-no-i18n',''); // message traduit ici, séparément de l'icône
+  t.innerHTML=(type==='success'?'✅':type==='warning'?'⚠️':'ℹ️')+' '+(window.bmbT?window.bmbT(String(msg)):msg);
   t.onclick=function(){t.style.animation='toastOut .3s forwards';setTimeout(function(){t.remove();},300);};
   c.appendChild(t);
   setTimeout(function(){if(t.parentNode){t.style.animation='toastOut .3s forwards';setTimeout(function(){t.remove();},300);}},4000);
@@ -2422,17 +2473,19 @@ function doAlertAction(action,type){
 function openNotifyDonors(id){
   var c=allCollectes.find(function(x){return x.id===id;});
   if(!c)return;
-  var dateStr=new Date(c.date).toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
-  var defaultMsg='Bonjour {prénom}, une collecte de sang est organisée le '+dateStr+' à '+c.lieu+' ('+c.heure+'). Votre don est précieux — inscrivez-vous sur BeeMyBlood.';
-  var html='<div class="modal-overlay" onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:520px">';
+  var dateStr=proDate(c.date,{weekday:'long',day:'numeric',month:'long'});
+  // le moteur de traduction ne touche pas aux zones de texte : le message proposé est traduit ici
+  var defaultMsg=(window.bmbT||String)('Bonjour {prénom}, une collecte de sang est organisée le '+dateStr+' à '+c.lieu+' ('+c.heure+'). Votre don est précieux — inscrivez-vous sur BeeMyBlood.');
+  proModale=null;
+  var html='<div class="modal-overlay"'+proSansLex()+' onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:520px">';
   html+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:1.4rem">📢</span><h3 style="margin:0">Notifier les donneurs</h3></div>';
-  html+='<p style="color:var(--slate-400);font-size:.82rem;margin-bottom:1rem">'+c.lieu+' · '+dateStr+' · '+c.heure+'</p>';
+  html+='<p style="color:var(--slate-400);font-size:.82rem;margin-bottom:1rem" translate="no">'+c.lieu+' · '+dateStr+' · '+c.heure+'</p>';
   // Canaux
   html+='<div style="margin-bottom:1rem"><div style="font-size:.8rem;font-weight:700;color:var(--slate-300);margin-bottom:.5rem">Canaux de diffusion</div>';
   html+='<div style="display:flex;gap:.5rem;flex-wrap:wrap">';
   ['SMS','Email','Push app'].forEach(function(ch,i){
-    html+='<label style="display:flex;align-items:center;gap:5px;padding:6px 12px;background:var(--slate-700);border-radius:6px;cursor:pointer;font-size:.8rem"><input type="checkbox" id="notif-ch-'+i+'" checked style="accent-color:var(--amber-500)"> '+ch+'</label>';
+    html+='<label style="display:flex;align-items:center;gap:5px;padding:6px 12px;background:var(--slate-700);border-radius:6px;cursor:pointer;font-size:.8rem"><input type="checkbox" id="notif-ch-'+i+'" checked style="accent-color:var(--amber-500)"> <span'+(ch==='SMS'?' translate="no"':'')+'>'+ch+'</span></label>';
   });
   html+='</div></div>';
   // Rayon
@@ -2476,18 +2529,19 @@ function editCampagneById(btn){
   openEditCampagne(decodeURIComponent(btn.dataset.name),btn.dataset.type,btn.dataset.status,btn.dataset.date);
 }
 function openEditCampagne(name,type,status,date){
-  var html='<div class="modal-overlay" onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:500px">';
+  var T=window.bmbT||String; proModale=null; // champs et zone de texte : le moteur ne les traduit pas, on le fait ici
+  var html='<div class="modal-overlay"'+proSansLex()+' onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:500px">';
   html+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:1.4rem">✏️</span><h3 style="margin:0">Modifier la campagne</h3></div>';
   html+='<p style="color:var(--slate-400);font-size:.82rem;margin-bottom:1.25rem">Les modifications seront enregistrées en brouillon jusqu\'à validation.</p>';
   html+='<div style="display:grid;gap:.75rem">';
-  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Nom de la campagne</label><input id="ec-name" value="'+name+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"></div>';
+  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Nom de la campagne</label><input id="ec-name" value="'+T(name)+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"></div>';
   html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">';
-  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Canal</label><select id="ec-type" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"><option '+(type==='SMS'?'selected':'')+'>SMS</option><option '+(type==='Email'?'selected':'')+'>Email</option><option '+(type==='Push'?'selected':'')+'>Push</option></select></div>';
+  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Canal</label><select id="ec-type" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"><option value="SMS" translate="no" '+(type==='SMS'?'selected':'')+'>SMS</option><option value="Email" '+(type==='Email'?'selected':'')+'>Email</option><option value="Push" translate="no" '+(type==='Push'?'selected':'')+'>Push</option></select></div>';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Statut</label><select id="ec-status" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"><option value="draft" '+(status==='draft'?'selected':'')+'>Brouillon</option><option value="scheduled" '+(status==='scheduled'?'selected':'')+'>Programmée</option><option value="active" '+(status==='active'?'selected':'')+'>Active</option></select></div>';
   html+='</div>';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Date d\'envoi</label><input id="ec-date" type="date" value="'+(date&&date!=='—'?date.split('.').reverse().join('-'):'')+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem;color-scheme:dark"></div>';
-  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Corps du message</label><textarea id="ec-body" rows="4" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.82rem;resize:vertical;line-height:1.5">Bonjour {prénom},\n\nNous avons besoin de votre aide. Chaque don compte.\n\nDonnez maintenant via BeeMyBlood.\n\nMerci, l\'équipe CTS.</textarea>';
+  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Corps du message</label><textarea id="ec-body" rows="4" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.82rem;resize:vertical;line-height:1.5">'+T('Bonjour {prénom},\n\nNous avons besoin de votre aide. Chaque don compte.\n\nDonnez maintenant via BeeMyBlood.\n\nMerci, l\'équipe CTS.')+'</textarea>';
   html+='<div style="font-size:.72rem;color:var(--slate-500);margin-top:4px">Variables : {prénom} {groupe_sanguin} {région} {lien}</div></div>';
   html+='</div>';
   html+='<div style="display:flex;gap:8px;margin-top:1.25rem">';
@@ -2506,11 +2560,12 @@ function saveCampagne(btn){
 }
 
 function openEditTemplate(name){
-  var html='<div class="modal-overlay" onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:480px">';
+  proModale=null;
+  var html='<div class="modal-overlay"'+proSansLex()+' onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:480px">';
   html+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem"><span style="font-size:1.4rem">📝</span><h3 style="margin:0">Modifier le modèle</h3></div>';
   html+='<div style="display:grid;gap:.75rem">';
-  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Nom du modèle</label><input id="et-name" value="'+name+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"></div>';
+  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Nom du modèle</label><input id="et-name" value="'+(window.bmbT||String)(name)+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.85rem"></div>';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Contenu</label><textarea id="et-body" rows="5" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:#fff;font-size:.82rem;resize:vertical;line-height:1.5"></textarea>';
   html+='<div style="font-size:.72rem;color:var(--slate-500);margin-top:4px">Variables : {prénom} {date} {lieu} {heure} {groupe_sanguin}</div></div>';
   html+='</div>';
@@ -2533,14 +2588,15 @@ function openCollecteDetail(id){
   var r=regions[c.region]||regions.geneve;
   var isActive=c.status==='active';
   var pct=c.actual?((c.actual/c.capacity)*100).toFixed(0):0;
-  var dateStr=new Date(c.date).toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var dateStr=proDate(c.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  proModale={f:'fiche',id:id};
 
-  var html='<div class="modal-overlay" onclick="if(event.target===this)this.remove()"><div class="modal-box">';
+  var html='<div class="modal-overlay" data-pro-modale'+proSansLex()+' onclick="if(event.target===this)this.remove()"><div class="modal-box">';
   html+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:1.5rem">'+(c.type==='fixe'?'🏥':'🚌')+'</span>';
   html+='<span style="padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700;background:'+(isActive?'rgba(34,197,94,.15);color:#22c55e':c.status==='future'?'rgba(245,158,11,.15);color:#f59e0b':'rgba(100,116,139,.15);color:#94a3b8')+'">'+(isActive?'EN COURS':c.status==='future'?'PLANIFIÉE':'TERMINÉE')+'</span></div>';
-  html+='<h3>'+c.lieu+'</h3>';
-  html+='<p style="color:var(--slate-400);font-size:.85rem;margin-bottom:1rem">'+c.ville+' · '+dateStr+' · '+c.heure+'</p>';
+  html+='<h3 translate="no">'+c.lieu+'</h3>';
+  html+='<p style="color:var(--slate-400);font-size:.85rem;margin-bottom:1rem" translate="no">'+c.ville+' · '+dateStr+' · '+c.heure+'</p>';
 
   if(isActive&&c.actual){
     html+='<div style="margin-bottom:1rem"><div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px"><span>Progression</span><span style="font-weight:700">'+c.actual+'/'+c.capacity+' ('+pct+'%)</span></div>';
@@ -2551,7 +2607,7 @@ function openCollecteDetail(id){
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--amber-400)">'+(c.actual||c.prev||'—')+'</div><div style="font-size:.7rem;color:var(--slate-400)">'+(isActive?'Dons réalisés':'Dons prévus')+'</div></div>';
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--blue-400)">'+c.capacity+'</div><div style="font-size:.7rem;color:var(--slate-400)">Capacité max</div></div>';
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700">'+(c.type==='fixe'?'🏥 Centre fixe':'🚌 Collecte mobile')+'</div><div style="font-size:.7rem;color:var(--slate-400)">Type de collecte</div></div>';
-  html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700">'+c.region.charAt(0).toUpperCase()+c.region.slice(1)+'</div><div style="font-size:.7rem;color:var(--slate-400)">Région</div></div>';
+  html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700" translate="no">'+c.region.charAt(0).toUpperCase()+c.region.slice(1)+'</div><div style="font-size:.7rem;color:var(--slate-400)">Région</div></div>';
   html+='</div>';
 
   html+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
@@ -2569,11 +2625,11 @@ function populateSimSites(){
   if(!sel)return;
   var r=regions[selectedRegion];
   sel.innerHTML='<option value="">— Choisir un site —</option>';
-  r.quartiers.forEach(function(q){sel.innerHTML+='<option value="'+q.id+'">'+q.name+' (pop. '+q.pop.toLocaleString('fr-CH')+')</option>';});
+  r.quartiers.forEach(function(q){sel.innerHTML+='<option value="'+q.id+'">'+q.name+' (pop. '+proNb(q.pop)+')</option>';});
   // Add corporate sites
   allCollectes.filter(function(c){return c.region===selectedRegion&&c.lat;}).forEach(function(c){
     if(!sel.querySelector('option[value="c'+c.id+'"]'))
-      sel.innerHTML+='<option value="c'+c.id+'">'+c.lieu+'</option>';
+      sel.innerHTML+='<option value="c'+c.id+'" translate="no">'+c.lieu+'</option>';
   });
 }
 function runSimulation(){
@@ -2659,14 +2715,14 @@ function runSimulation(){
       '<div style="padding:12px;background:var(--slate-700);border-radius:8px;margin-bottom:8px">'+
       '<div style="font-weight:700;font-size:.85rem;margin-bottom:8px;color:var(--green-400)">🍪 Collations post-don</div>'+
       '<table style="width:100%;font-size:.8rem;border-collapse:collapse">'+
-      '<tr><td style="padding:3px 0">💰 Budget</td><td style="padding:3px 8px;text-align:right;font-weight:700">~'+collBudget+' CHF</td><td style="color:var(--slate-500);font-size:.7rem">~3 CHF/donneur</td></tr>'+
+      '<tr><td style="padding:3px 0" translate="no">💰 Budget</td><td style="padding:3px 8px;text-align:right;font-weight:700" translate="no">~'+collBudget+' CHF</td><td style="color:var(--slate-500);font-size:.7rem">~3 CHF/donneur</td></tr>'+
       '<tr><td colspan="3" style="padding:3px 0;color:var(--slate-400)">'+collDetail+'</td></tr>'+
       '<tr><td colspan="3" style="padding:3px 0;color:var(--slate-500);font-size:.7rem">+ table, gobelets, serviettes, poubelles tri</td></tr>'+
       '</table></div>'+
       // Footer
       '<div style="font-size:.7rem;color:var(--slate-400);margin-top:6px;line-height:1.5">'+
       'Score accessibilité : '+(Aacc*100).toFixed(0)+'% · '+dayName.charAt(0).toUpperCase()+dayName.slice(1)+'<br>'+
-      'Formule : Dons = Rh × F<sub>slot</sub> × F<sub>saison</sub> × F<sub>jour</sub> × A<sub>acc</sub> × durée (Bouzo, 2025 — TB HEG)</div>';
+      'Formule : Dons = Rh × F<sub translate="no">slot</sub> × F<sub translate="no">saison</sub> × F<sub translate="no">jour</sub> × A<sub translate="no">acc</sub> × durée (Bouzo, 2025 — TB HEG)</div>';
     el.classList.add('show');
     btn.textContent='🔮 Estimer les dons';btn.disabled=false;
     showToast('success','Simulation terminée : ~'+dons+' dons estimés pour '+dayName+'.');
@@ -2742,7 +2798,7 @@ function renderCampagnes(){
   var clicks=Math.round(sent*openRate/100*0.21);
   var conversion=(10+Math.round(Math.random()*6)).toFixed(1);
   document.getElementById('campKpis').innerHTML=
-    '<div class="kpi"><div class="kpi-value">'+sent.toLocaleString('fr-CH')+'</div><div class="kpi-label">Messages envoyés</div></div>'+
+    '<div class="kpi"><div class="kpi-value">'+proNb(sent)+'</div><div class="kpi-label">Messages envoyés</div></div>'+
     '<div class="kpi"><div class="kpi-value" style="color:var(--green-400)">'+openRate+'%</div><div class="kpi-label">Taux d\'ouverture</div></div>'+
     '<div class="kpi"><div class="kpi-value" style="color:var(--blue-400)">'+clicks+'</div><div class="kpi-label">Clics</div></div>'+
     '<div class="kpi"><div class="kpi-value" style="color:var(--amber-400)">'+conversion+'%</div><div class="kpi-label">Conversion</div></div>';
@@ -2761,7 +2817,7 @@ function renderCampagnes(){
     var statusColor=c.status==='active'?'var(--green-400)':c.status==='scheduled'?'var(--amber-400)':c.status==='draft'?'var(--slate-400)':'var(--blue-400)';
     var statusLabel=c.status==='active'?'Active':c.status==='scheduled'?'Programmée':c.status==='draft'?'Brouillon':'Terminée';
     return '<div style="padding:12px;background:var(--slate-800);border:1px solid var(--slate-600);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap">'+
-      '<div style="flex:1;min-width:150px"><div style="font-weight:600">'+c.name+'</div><div style="font-size:.75rem;color:var(--slate-400)">'+c.type+' · '+c.date+'</div></div>'+
+      '<div style="flex:1;min-width:150px"><div style="font-weight:600">'+c.name+'</div><div style="font-size:.75rem;color:var(--slate-400)"><span'+(c.type==='Email'?'':' translate="no"')+'>'+c.type+'</span> · '+c.date+'</div></div>'+
       '<span style="padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:700;background:rgba(200,169,96,.08);color:'+statusColor+'">'+statusLabel+'</span>'+
       '<div style="font-size:.8rem;color:var(--slate-300)">'+c.sent+' envoyés · '+c.open+' ouvert</div>'+
       '<button style="padding:5px 12px;border-radius:6px;background:var(--slate-600);color:#fff;font-size:.75rem;font-weight:600;border:none;cursor:pointer" onclick="editCampagneById(this);" data-name="'+encodeURIComponent(c.name)+'" data-type="'+c.type+'" data-status="'+c.status+'" data-date="'+c.date+'">Modifier</button>'+
@@ -2792,7 +2848,8 @@ function generateCollecteReport(id){
   if(!col)return;
   var r=regions[col.region]||regions.geneve;
   var isActive=col.status==='active';
-  var dateStr=new Date(col.date).toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var dateStr=proDate(col.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  proModale={f:'rapport',id:id};
   var dons=col.actual||col.dons||col.prev||0;
   var pct=dons>0?((dons/col.capacity)*100).toFixed(0):0;
   var seed=col.id*7+3;
@@ -2816,14 +2873,14 @@ function generateCollecteReport(id){
   var notes=['Affluence supérieure aux prévisions entre 12h et 14h.','Retard livraison matériel de 20 min — aucun impact.','Un donneur avec antécédent de malaise — surveillé, RAS.','2 donneurs refusés pour taux Hb insuffisant.','Forte participation des primo-donneurs (communication campus).','Donneur Duffy négatif identifié — phénotypage envoyé au labo.'];
   var selNotes=[];for(var ni=0;ni<rInt(2,4);ni++)selNotes.push(notes[rInt(0,notes.length-1)]);
   var prevDons=Math.round(dons*(0.8+rng()*0.4));var delta=dons-prevDons;
-  var rpt='<div class="modal-overlay" onclick="if(event.target===this)this.remove()" style="z-index:10000"><div class="modal-box" style="max-width:720px;max-height:90vh;overflow-y:auto">';
+  var rpt='<div class="modal-overlay" data-pro-modale'+proSansLex()+' onclick="if(event.target===this)this.remove()" style="z-index:10000"><div class="modal-box" style="max-width:720px;max-height:90vh;overflow-y:auto">';
   rpt+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   rpt+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px"><span style="font-size:2rem">'+(col.type==='fixe'?'🏥':'🚌')+'</span><div>';
   rpt+='<div style="font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--amber-400);font-weight:700">Rapport de collecte</div>';
-  rpt+='<h3 style="font-size:1.3rem;margin:2px 0">'+col.lieu+'</h3>';
-  rpt+='<div style="color:var(--slate-400);font-size:.85rem">'+col.ville+' · '+dateStr+' · '+col.heure+'</div></div></div>';
+  rpt+='<h3 style="font-size:1.3rem;margin:2px 0" translate="no">'+col.lieu+'</h3>';
+  rpt+='<div style="color:var(--slate-400);font-size:.85rem" translate="no">'+col.ville+' · '+dateStr+' · '+col.heure+'</div></div></div>';
   rpt+='<div style="height:1px;background:var(--slate-600);margin:1rem 0"></div>';
-  rpt+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem"><span style="padding:4px 12px;border-radius:6px;font-size:.75rem;font-weight:700;background:'+(isActive?'rgba(34,197,94,.15);color:#22c55e':'rgba(100,116,139,.15);color:#94a3b8')+'">'+(isActive?'EN COURS — données temps réel':'TERMINÉE — rapport final')+'</span><span style="font-size:.75rem;color:var(--slate-500)">Généré le '+new Date().toLocaleString('fr-CH')+'</span></div>';
+  rpt+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem"><span style="padding:4px 12px;border-radius:6px;font-size:.75rem;font-weight:700;background:'+(isActive?'rgba(34,197,94,.15);color:#22c55e':'rgba(100,116,139,.15);color:#94a3b8')+'">'+(isActive?'EN COURS — données temps réel':'TERMINÉE — rapport final')+'</span><span style="font-size:.75rem;color:var(--slate-500)">Généré le '+new Date().toLocaleString(/^rm/.test(proLoc())?'fr-CH':proLoc())+'</span></div>';
   // KPIs
   rpt+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem">';
   rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--amber-400)">'+dons+'</div><div style="font-size:.7rem;color:var(--slate-400)">Dons '+(isActive?'réalisés':'total')+'</div></div>';
@@ -2856,7 +2913,7 @@ function generateCollecteReport(id){
   rpt+='</div></div>';
   // Extra metrics
   rpt+='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.25rem">';
-  rpt+='<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:.7rem;color:var(--slate-400)">Attente moy.</div><div style="font-weight:700">'+attente+' min</div></div>';
+  rpt+='<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:.7rem;color:var(--slate-400)">Attente moy.</div><div style="font-weight:700" translate="no">'+attente+' min</div></div>';
   rpt+='<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:.7rem;color:var(--slate-400)">Refus/ajournements</div><div style="font-weight:700;color:var(--red-400)">'+refus+'</div></div>';
   rpt+='<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:.7rem;color:var(--slate-400)">Primo-donneurs</div><div style="font-weight:700;color:var(--purple-400)">'+((primo/Math.max(1,dons))*100).toFixed(0)+'%</div></div></div>';
   // Comparison
@@ -2879,7 +2936,7 @@ function generateCollecteReport(id){
 function printCollecteReport(){
   var el=document.querySelector('.modal-box');if(!el)return;
   var w=window.open('','_blank','width=800,height=900');
-  w.document.write('<html><head><title>Rapport BeeMyBlood</title><style>body{font-family:system-ui,sans-serif;padding:2rem;max-width:700px;margin:auto;color:#1a1a2e;font-size:14px}h3{font-size:1.3rem}div{box-sizing:border-box}@media print{body{padding:1cm}}</style></head><body>');
+  w.document.write('<html lang="'+(window.bmbLangue||'fr')+'"><head><title>'+(window.bmbT||String)('Rapport BeeMyBlood')+'</title><style>body{font-family:system-ui,sans-serif;padding:2rem;max-width:700px;margin:auto;color:#1a1a2e;font-size:14px}h3{font-size:1.3rem}div{box-sizing:border-box}@media print{body{padding:1cm}}</style></head><body>');
   w.document.write(el.innerHTML.replace(/var\(--amber-400\)/g,'#C8A960').replace(/var\(--amber-500\)/g,'#C8A960').replace(/var\(--green-400\)/g,'#22c55e').replace(/var\(--green-500\)/g,'#16a34a').replace(/var\(--blue-400\)/g,'#60a5fa').replace(/var\(--purple-400\)/g,'#a855f7').replace(/var\(--red-400\)/g,'#f87171').replace(/var\(--slate-300\)/g,'#4a5568').replace(/var\(--slate-400\)/g,'#6b7280').replace(/var\(--slate-500\)/g,'#9ca3af').replace(/var\(--slate-600\)/g,'#d1d5db').replace(/var\(--slate-700\)/g,'#f3f4f6'));
   w.document.write('<\/body><\/html>');w.document.close();
   setTimeout(function(){w.print();},500);
@@ -3137,16 +3194,22 @@ function twinSimuler(){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="cycle.js"></script>
-<script src="jumeau.js"></script>
-<script src="../acces.js" data-espace="pro" data-racine="../" defer></script>
+<script src="cycle.js?v=20261202p"></script>
+<script src="jumeau.js?v=20261202p"></script>
+<script>
+// Nom français de chaque onglet, mémorisé avant toute traduction : le bouton « Menu » du mobile l'affiche, puis le moteur le traduit
+function proNomsOnglets(){ document.querySelectorAll('.tab[data-tab]').forEach(function(b){ if(!b.hasAttribute('data-nom')) b.setAttribute('data-nom', b.textContent.trim()); }); }
+proNomsOnglets();
+document.addEventListener('DOMContentLoaded', proNomsOnglets); // onglets « Opérer » ajoutés par cycle.js à ce moment, avant l'arrivée du dictionnaire
+</script>
+<script src="../acces.js?v=20261207" data-espace="pro" data-racine="../" defer></script>
 <script src="../partage.js?v=0.7.0d" defer></script>
-<script src="../a11y.js" defer></script>
+<script src="../a11y.js?v=20261206" defer></script>
 <script>
 // Partage de l'état des stocks : toujours à partir du baromètre officiel de la région, jamais des données de démonstration
 function proPartagerStocks(){ var m={geneve:'geneve',vaud:'irb',valais:'irb',berne:'irb',zurich:'zuerich'}; var r=(typeof selectedRegion!=='undefined')?selectedRegion:'geneve'; if(window.BeePartage) window.BeePartage.stocks({code:m[r]||'gesamt',ton:'pro'}); }
 </script>
-<script src="../lexique.js" defer></script>
+<script src="../lexique.js?v=20261207" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();
 document.addEventListener('focusin',function(e){var t=e.target;if(!t||!t.matches||!t.matches('.chat-in,#beebot-in,#chatIn,#proBotInput'))return;setTimeout(function(){fit();var box=t.closest('.chat-container,.beebot-panel,.cd,#proBotBox');var m=box&&box.querySelector('.chat-msgs,.beebot-msgs,.chb,#proBotMsgs');if(m)m.scrollTop=m.scrollHeight;t.scrollIntoView({block:'nearest'});},350);});})();</script>
 </body>

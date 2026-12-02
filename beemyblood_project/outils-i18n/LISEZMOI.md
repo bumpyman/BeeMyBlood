@@ -9,6 +9,6 @@ Pour traduire une page :
    Pour un espace volumineux (donneur, receveur, professionnel), nommer le lot `traductions-NN-@espace-nom.js` (`@donor`, `@receiver`, `@pro`) et ajouter `data-espace="espace"` à la balise `<script src=".../i18n/i18n.js">` des pages de cet espace : ses textes vont dans un dictionnaire à part (`i18n/espace.<langue>.json`), que les autres pages ne chargent pas.
 4. `node assembler.js`, puis changer `data-version` sur les pages pour forcer le rechargement.
 
-Pages traduites : accueil, Récits. Le reste du site (page projet, espaces donneur, receveur et professionnel) suit par lots.
+Pages traduites : accueil, Récits, portail professionnel (`pro/`, lots 23 à 32, glossaire dans `GLOSSAIRE_PRO.md`). Le reste du site (page projet, espaces donneur, receveur et professionnel) suit par lots.
 
 Les traductions sont produites avec une IA. Une relecture par une personne de langue maternelle est à prévoir, en priorité pour le romanche (rumantsch grischun).

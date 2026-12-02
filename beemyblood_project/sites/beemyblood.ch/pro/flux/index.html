@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>BeeMyBlood™ — Flux CTS</title>
+<script src="../../i18n/i18n.js?v=20261207" data-version="20261207a" data-espace="pro"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
@@ -51,18 +52,20 @@ main{flex:1;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:16px;padding:1
 .flux-stat-val{font-family:'Playfair Display',serif;font-size:26px;font-weight:800}
 .flux-stat-lbl{font-size:11px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.5px}
 .carte-leg{font-size:13px;color:var(--slate-400);margin-top:10px;line-height:1.5}
+.bmb-langue{font:inherit;font-size:14px;font-weight:600;color:#E8D5A3;background:#12121e;border:1.5px solid rgba(200,169,96,.45);border-radius:10px;padding:7px 8px;cursor:pointer;margin-left:12px}
+@media(max-width:760px){header{flex-wrap:wrap;gap:10px}.vues{margin-left:0}.bmb-langue{margin-left:8px}}.bmb-langue:focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}
 footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;justify-content:space-between;border-top:1px solid rgba(200,169,96,.1)}
 .vide{color:var(--slate-400);font-size:14px}
 @media(max-width:1100px){main{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){main{grid-template-columns:1fr;padding:12px}header{padding:12px}.clock{font-size:30px}.stocks{grid-template-columns:repeat(4,1fr)}.big b{font-size:30px}}
 </style>
-<link rel="stylesheet" href="../../a11y.css">
+<link rel="stylesheet" href="../../a11y.css?v=20261206">
 </head>
 <body data-bmba-ecran="1">
 <header>
-  <div class="brand">Bee<span>My</span>Blood™<small id="lieu"></small></div>
+  <div class="brand" translate="no">Bee<span>My</span>Blood™<small id="lieu" translate="no"></small></div>
   <h1 class="sr-only">Flux CTS</h1>
-  <div style="display:flex;align-items:center"><div class="vues" role="group" aria-label="Vue affichée"><button type="button" id="b-tab" class="on" aria-pressed="true">Tableau de bord</button><button type="button" id="b-carte" aria-pressed="false">Carte des flux</button></div></div>
+  <div style="display:flex;align-items:center"><div class="vues" role="group" aria-label="Vue affichée"><button type="button" id="b-tab" class="on" aria-pressed="true">Tableau de bord</button><button type="button" id="b-carte" aria-pressed="false">Carte des flux</button></div><select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select></div>
   <div class="clock" id="clock">--:--</div>
 </header>
 <section id="vue-carte" aria-label="Carte des flux">
@@ -91,7 +94,7 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
         <path d="M 770,120 L 770,380" stroke-width="10"/><!-- Rue Alcide-Jentzer -->
       </g>
       <!-- Road labels -->
-      <g font-size="9" fill="rgba(255,255,255,.18)" font-family="var(--font-body)">
+      <g font-size="9" fill="rgba(255,255,255,.18)" font-family="var(--font-body)" translate="no">
         <text x="450" y="370" text-anchor="middle">Bd de la Cluse</text>
         <text x="600" y="90" text-anchor="middle" transform="rotate(-14,600,90)">Av. de la Roseraie</text>
         <text x="32" y="400" text-anchor="middle" transform="rotate(-90,32,400)">Rue Sautter</text>
@@ -107,11 +110,11 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
         <rect x="670" y="185" width="60" height="42" rx="4"/><!-- Ophtalmologie -->
       </g>
       <g font-size="9" fill="rgba(255,255,255,.35)" font-family="var(--font-body)" text-anchor="middle" font-weight="500">
-        <text x="252" y="92">Gasparin</text>
-        <text x="244" y="182">Klein</text>
-        <text x="294" y="200">Prévost</text>
-        <text x="341" y="228">Stern</text>
-        <text x="580" y="255">Julliard</text>
+        <text x="252" y="92" translate="no">Gasparin</text>
+        <text x="244" y="182" translate="no">Klein</text>
+        <text x="294" y="200" translate="no">Prévost</text>
+        <text x="341" y="228" translate="no">Stern</text>
+        <text x="580" y="255" translate="no">Julliard</text>
         <text x="700" y="210">Ophtalmo.</text>
       </g>
 
@@ -146,11 +149,11 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
 
       <!-- MEA — coin Bd de la Cluse / Rue Willy-Donzé -->
       <rect x="795" y="290" width="55" height="50" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-      <text x="822" y="320" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.4)" font-weight="700" font-family="var(--font-body)">MEA</text>
+      <text x="822" y="320" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.4)" font-weight="700" font-family="var(--font-body)" translate="no">MEA</text>
 
       <!-- ===== CTS — BÂT. MORIER (SOURCE) ===== -->
       <rect x="90" y="105" width="92" height="52" rx="7" fill="rgba(200,169,96,.1)" stroke="rgba(200,169,96,.6)" stroke-width="2.5" filter="url(#cts-glow)"/>
-      <text x="136" y="126" text-anchor="middle" font-size="12" fill="#C8A960" font-weight="700" font-family="var(--font-display)">🩸 CTS</text>
+      <text x="136" y="126" text-anchor="middle" font-size="12" fill="#C8A960" font-weight="700" font-family="var(--font-display)" translate="no">🩸 CTS</text>
       <text x="136" y="138" text-anchor="middle" font-size="9" fill="rgba(200,169,96,.8)" font-weight="600" font-family="var(--font-body)">Bât. Morier</text>
 
       <!-- ===== BÂT. LABORATOIRES (adjacent CTS, heavy traffic) ===== -->
@@ -291,7 +294,7 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
     <div class="card"><h2>Prochaines collectes mobiles <b id="collSrc"></b></h2><div class="list" id="collectes"></div></div>
   </div>
   <div class="col">
-    <div class="card"><h2>Aujourd’hui au centre <b id="jourSrc"></b></h2><div class="big"><div><b id="nDons">0</b><span>dons terminés</span></div><div><b id="nLits">0</b><span id="nLitsSub">lits occupés</span></div><div><b id="nAtt">0</b><span>personnes en attente</span></div></div><div class="pg" id="parGroupe"></div></div>
+    <div class="card"><h2>Aujourd’hui au centre <b id="jourSrc" translate="no"></b></h2><div class="big"><div><b id="nDons">0</b><span>dons terminés</span></div><div><b id="nLits">0</b><span id="nLitsSub">lits occupés</span></div><div><b id="nAtt">0</b><span>personnes en attente</span></div></div><div class="pg" id="parGroupe"></div></div>
     <div class="card"><h2>Dons par heure</h2><div class="hours" id="heures"></div></div>
   </div>
   <div class="col">
@@ -306,14 +309,18 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
   var regions = { geneve:{name:'Genève', site:'CTS des HUG', api:'geneve'}, vaud:{name:'Vaud', site:'Transfusion Interrégionale CRS', api:'irb'}, valais:{name:'Valais', site:'Transfusion Interrégionale CRS', api:'irb'}, fribourg:{name:'Fribourg', api:'irb'}, neuchatel:{name:'Neuchâtel', api:'irb'}, jura:{name:'Jura', api:'irb'}, berne:{name:'Berne', site:'Transfusion Interrégionale CRS', api:'irb'}, zurich:{name:'Zürich', site:'Blutspende Zürich', api:'zuerich'}, tessin:{name:'Tessin', api:'gesamt'} };
   function showToast(){}
 </script>
-<script src="../cycle.js"></script>
+<script src="../cycle.js?v=20261202p"></script>
 <script>
 (function(){
   var GROUPES = ['O−','O+','A−','A+','B−','B+','AB−','AB+'];
   var LIB = { green:'bon', blue:'élevé', yellow:'à surveiller', red:'critique', grey:'inconnu' };
   var donnees = null, sigFlux = '';
+  // traduction de l'affichage : T() traduit, la locale de la langue choisie formate dates et heures
+  function T(s){ return window.bmbT ? window.bmbT(s) : s; }
+  function loc(){ return window.bmbLocale || 'fr-CH'; }
   function h(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   var VUE = (new URLSearchParams(location.search).get('vue')) || 'tab', EMBED = !!(new URLSearchParams(location.search).get('embed')), tension = null;
+  if(EMBED){ var selL = document.getElementById('bmbLangue'); if(selL) selL.style.display = 'none'; } // intégré au portail : la langue suit celle du portail
   function montrer(v){ VUE = v; document.getElementById('vue-carte').classList.toggle('on', v==='carte'); document.querySelector('main').classList.toggle('off', v==='carte'); document.getElementById('b-tab').classList.toggle('on', v!=='carte'); document.getElementById('b-carte').classList.toggle('on', v==='carte'); document.getElementById('b-tab').setAttribute('aria-pressed', v!=='carte' ? 'true' : 'false'); document.getElementById('b-carte').setAttribute('aria-pressed', v==='carte' ? 'true' : 'false'); }
   document.getElementById('b-tab').onclick=function(){ montrer('tab'); clearInterval(alt); };
   document.getElementById('b-carte').onclick=function(){ montrer('carte'); clearInterval(alt); };
@@ -321,29 +328,30 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
   if(CALME){ var carteFlux = document.getElementById('flux-map'); if(carteFlux && carteFlux.pauseAnimations) carteFlux.pauseAnimations(); }
   var alt = (EMBED || CALME) ? null : setInterval(function(){ montrer(VUE==='carte'?'tab':'carte'); }, 45000);
   montrer(VUE);
-  function tick(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'}); }
+  function tick(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'}); }
   function rendreDonnees(j){
+    donnees = j;
     var r = regions[selectedRegion]||{}, code = r.api||'gesamt', e = (j.stocks||[]).filter(function(s){ return s.code===code; })[0] || (j.stocks||[])[0];
     document.getElementById('lieu').textContent = (r.site? r.site+' · ' : '')+(r.name||selectedRegion);
     if(e && e.groupes){
       document.getElementById('stockSrc').textContent = 'baromètre officiel, '+h(e.label)+(e.date?' · '+e.date:'');
-      document.getElementById('stocks').innerHTML = GROUPES.map(function(g){ var x = e.groupes.filter(function(y){ return y.groupe.replace('-','−')===g; })[0]; if(!x) return ''; var taux = x.taux!=null? x.taux : ({green:80,blue:100,yellow:55,red:30,grey:60}[x.couleur]||60); var col = {green:'#60a5fa',blue:'#60a5fa',yellow:'#eab308',red:'#ff6b6b',grey:'#8b8b9e'}[x.couleur]||'#8b8b9e'; return '<div class="g '+(x.couleur||'grey')+'"><b>'+g+'</b><div class="bar"><i data-w="'+Math.min(100,taux)+'" style="background:'+col+'"></i></div><small>'+(x.libelle||LIB[x.couleur]||'')+'</small></div>'; }).join('');
+      document.getElementById('stocks').innerHTML = GROUPES.map(function(g){ var x = e.groupes.filter(function(y){ return y.groupe.replace('-','−')===g; })[0]; if(!x) return ''; var taux = x.taux!=null? x.taux : ({green:80,blue:100,yellow:55,red:30,grey:60}[x.couleur]||60); var col = {green:'#60a5fa',blue:'#60a5fa',yellow:'#eab308',red:'#ff6b6b',grey:'#8b8b9e'}[x.couleur]||'#8b8b9e'; return '<div class="g '+(x.couleur||'grey')+'"><b>'+g+'</b><div class="bar"><i data-w="'+Math.min(100,taux)+'" style="background:'+col+'"></i></div><small translate="no">'+h(T(x.libelle||LIB[x.couleur]||''))+'</small></div>'; }).join('');
       setTimeout(function(){ document.querySelectorAll('#stocks .bar i').forEach(function(i){ i.style.width = i.dataset.w+'%'; }); }, 50);
       tension = e.groupes.filter(function(x){ return x.couleur==='red'||x.couleur==='yellow'; }).map(function(x){ return x.groupe; }); document.getElementById('fx-stock').textContent = tension.length ? tension.join(' ') : 'aucun';
     } else { document.getElementById('stocks').innerHTML = '<div class="vide">Baromètre indisponible pour le moment.</div>'; }
     var cs = ((j.collectes||{}).geneve||[]); var cantonKey = { geneve:'GE', vaud:'VD', valais:'VS', fribourg:'FR', neuchatel:'NE', jura:'JU', berne:'BE', zurich:'ZH', tessin:'TI' }[selectedRegion];
     if(selectedRegion!=='geneve' && j.collectes && j.collectes.cantons && j.collectes.cantons[cantonKey]) cs = (j.collectes.cantons[cantonKey].items||[]).map(function(x){ return { titre:(x.lieu||x.localite||'Collecte'), date:x.date, localite:x.localite, debut:(x.horaire||'').split('–')[0], fin:(x.horaire||'').split('–')[1] }; });
     document.getElementById('collSrc').textContent = selectedRegion==='geneve' ? 'calendrier des HUG' : 'Transfusion CRS Suisse';
-    document.getElementById('collectes').innerHTML = cs.length ? cs.slice(0,4).map(function(c){ return '<div class="it"><b>'+h(c.date||'')+'</b> · '+h(c.titre||'')+'<small>'+h([c.adresse,c.localite].filter(Boolean).join(', '))+(c.debut?' · '+h(String(c.debut).trim())+(c.fin?'–'+h(String(c.fin).trim()):''):'')+'</small></div>'; }).join('') : '<div class="vide">Aucune collecte annoncée.</div>';
+    document.getElementById('collectes').innerHTML = cs.length ? cs.slice(0,4).map(function(c){ return '<div class="it" translate="no"><b>'+h(c.date||'')+'</b> · '+h(c.titre||'')+'<small>'+h([c.adresse,c.localite].filter(Boolean).join(', '))+(c.debut?' · '+h(String(c.debut).trim())+(c.fin?'–'+h(String(c.fin).trim()):''):'')+'</small></div>'; }).join('') : '<div class="vide">Aucune collecte annoncée.</div>';
     var news = (j.actualites||[]).slice(0,5);
     document.getElementById('newsSrc').textContent = 'presse suisse';
-    document.getElementById('news').innerHTML = news.length ? news.map(function(n){ return '<div class="it">'+h(n.titre)+'<small>'+h(n.source||'')+(n.date?' · '+h(n.date):'')+'</small></div>'; }).join('') : '<div class="vide">Aucune actualité.</div>';
+    document.getElementById('news').innerHTML = news.length ? news.map(function(n){ return '<div class="it" translate="no">'+h(n.titre)+'<small>'+h(n.source||'')+(n.date?' · '+h(n.date):'')+'</small></div>'; }).join('') : '<div class="vide">Aucune actualité.</div>';
   }
   function rendreFlux(F, mode){
     var sig = JSON.stringify([F.lits, F.file, F.encours, F.dons_jour, F.par_heure, mode]); if(sig===sigFlux) return; sigFlux = sig;
     document.getElementById('mode').textContent = mode==='serveur' ? '' : 'Démonstration pour l’activité du jour · stocks et collectes réels';
     var dj = F.dons_jour||{}, tot = 0; GROUPES.forEach(function(g){ tot += dj[g]||0; });
-    document.getElementById('jourSrc').textContent = new Date().toLocaleDateString('fr-CH',{weekday:'long',day:'numeric',month:'long'});
+    document.getElementById('jourSrc').textContent = new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
     document.getElementById('nDons').textContent = tot;
     document.getElementById('nLits').textContent = (F.encours||[]).length; document.getElementById('nLitsSub').textContent = 'lits occupés sur '+(F.lits||0);
     document.getElementById('nAtt').textContent = (F.file||[]).length;
@@ -355,14 +363,16 @@ footer{padding:10px 30px;font-size:13px;color:var(--slate-500);display:flex;just
   }
   function rafraichir(){
     fetch('../../api/donnees.php').then(function(r){ return r.json(); }).then(rendreDonnees).catch(function(){});
-    if(window.BeeCycle && BeeCycle.flux) BeeCycle.flux(function(F, mode){ rendreFlux(F, mode); document.getElementById('maj').textContent = 'Mis à jour à '+new Date().toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · toutes les 30 secondes'; });
+    if(window.BeeCycle && BeeCycle.flux) BeeCycle.flux(function(F, mode){ rendreFlux(F, mode); document.getElementById('maj').textContent = 'Mis à jour à '+new Date().toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · toutes les 30 secondes'; });
   }
   tick(); setInterval(tick, 10000); rafraichir(); setInterval(rafraichir, 30000);
+  // changement de langue : horloge, date du jour et libellés du baromètre redessinés
+  window.addEventListener('bmb-lang', function(){ tick(); if(donnees) rendreDonnees(donnees); sigFlux = ''; if(window.BeeCycle && BeeCycle.flux) BeeCycle.flux(function(F, mode){ rendreFlux(F, mode); }); });
   if(window.BeeAcces && window.BeeAcces.onDeverrouille) window.BeeAcces.onDeverrouille(function(){ rafraichir(); });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../../acces.js" data-espace="pro" data-racine="../../" defer></script>
-<script src="../../a11y.js" defer></script>
+<script src="../../acces.js?v=20261207" data-espace="pro" data-racine="../../" defer></script>
+<script src="../../a11y.js?v=20261206" defer></script>
 </body>
 </html>

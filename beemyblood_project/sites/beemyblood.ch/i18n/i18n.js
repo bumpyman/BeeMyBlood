@@ -5,6 +5,20 @@
 (function () {
   'use strict';
   var LANGUES = ['fr', 'en', 'de', 'it', 'rm'];
+  // Adresse unique : le site répond avec et sans « www », et le navigateur tient ces deux adresses pour deux sites
+  // (mémoire de la langue, du thème et de la session séparées). Tout passe donc par beemyblood.ch, comme le fait acces.js,
+  // en emportant la langue et le thème déjà choisis.
+  if (location.hostname === 'www.beemyblood.ch') {
+    var q0 = location.search, l0 = '', t0 = '';
+    try { l0 = localStorage.getItem('bmb_lang') || ''; t0 = localStorage.getItem('bmb-theme') || ''; } catch (e) {}
+    if (/^(en|de|it|rm)$/.test(l0) && !/[?&]lang=/.test(q0)) q0 += (q0 ? '&' : '?') + 'lang=' + l0;
+    if (/^(light|dark)$/.test(t0) && !/[?&]bmbt=/.test(q0)) q0 += (q0 ? '&' : '?') + 'bmbt=' + t0;
+    location.replace('https://beemyblood.ch' + location.pathname + q0 + location.hash);
+    return;
+  }
+  // Thème transmis par la redirection ci-dessus
+  try { var t1 = (location.search.match(/[?&]bmbt=(light|dark)/) || [])[1]; if (t1) localStorage.setItem('bmb-theme', t1); } catch (e) {}
+
   var NOMS = { fr: 'Français', de: 'Deutsch', it: 'Italiano', rm: 'Rumantsch', en: 'English' };
   var CLE = 'bmb_lang';
   var SCRIPT = document.currentScript;
@@ -223,7 +237,7 @@
 
   function initiale() {
     var url = (window.location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
-    if (url && LANGUES.indexOf(url) > -1) return url;
+    if (url && LANGUES.indexOf(url) > -1) { range(CLE, url); return url; }   // langue passée dans l'adresse : mémorisée pour les pages suivantes
     var s = stock(CLE);
     if (s && LANGUES.indexOf(s) > -1) return s;
     var navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fr']);
