@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeeMyBlood™ — Maturité numérique de votre établissement</title>
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261212a" data-espace="pro"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261212b" data-espace="pro"></script>
 <meta name="description" content="Auto-évaluation gratuite de la maturité numérique d’un service de transfusion, d’une banque de sang hospitalière ou d’un centre de collecte, sur une échelle de 0 à 7 et huit dimensions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -94,11 +94,6 @@ select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;backgr
 .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
 .big{font-family:'Playfair Display',serif;font-size:64px;line-height:1;color:var(--amber-400)}.big small{font-family:'DM Sans',sans-serif;font-size:16px;color:var(--slate-400);display:block;font-weight:500;margin-top:6px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid}
-.badge.none{color:var(--slate-400);border-color:var(--slate-600)}
-.badge.bronze{color:var(--warn-text);border-color:var(--gold-deep);background:var(--warn-bg)}
-.badge.argent{color:var(--neutral-text);border-color:var(--neutral);background:rgba(var(--text-rgb),.06)}
-.badge.or{color:var(--amber-400);border-color:var(--amber-500);background:rgba(var(--gold-rgb),.14)}
 .bars{display:flex;flex-direction:column;gap:8px}
 .bar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:14px}
 .bar .tr{height:10px;border-radius:5px;background:var(--slate-700);overflow:hidden}.bar .fl{height:100%;background:linear-gradient(90deg,var(--amber-500),var(--amber-400));border-radius:5px;transition:width .5s}
@@ -189,7 +184,6 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
       <div class="res-grid">
         <div>
           <div class="big" id="res-stage">–<small id="res-stage-lbl"></small></div>
-          <p style="margin:14px 0 8px"><span class="badge none" id="res-badge">Label BeeMyBlood Ready : non atteint</span></p>
           <p id="res-phrase" style="font-size:15px;color:var(--slate-400)"></p>
         </div>
         <div><svg id="radar" viewBox="0 0 380 380" role="img" aria-label="Profil par dimension"></svg></div>
@@ -231,7 +225,6 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
       <button class="btn gold" type="button" onclick="window.print()">Imprimer le rapport</button>
       <button class="btn" type="button" onclick="exporter()">Enregistrer mes réponses</button>
       <button class="btn" type="button" onclick="document.getElementById('f-import').click()">Reprendre des réponses enregistrées</button>
-      <a class="btn" id="mail-eval" href="#">Demander une évaluation validée</a>
       <button class="btn" type="button" onclick="reinit()">Recommencer</button>
     </div>
 
@@ -253,7 +246,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
           <div class="stage"><b>6 à 7</b>Échange validé dans les deux sens, appariement phénotypique, traçabilité complète conforme SoHO, indicateurs d’équité publiés.</div>
         </div>
         <p class="note">Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme.</p>
-        <p class="note">Vos réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.</p>
+        <p class="note">Vos réponses restent sur cet appareil.</p>
       </details>
     </div>
   </div>
@@ -412,7 +405,6 @@ function dessinerDim(d) {
 }
 $('crit').addEventListener('click', function (ev) { var b = ev.target.closest('.det-b'); if (!b) return; var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); $(b.getAttribute('aria-controls')).hidden = !o; });
 
-function label(s) { return s >= 7 ? ['or', 'Or'] : s >= 5 ? ['argent', 'Argent'] : s >= 3 ? ['bronze', 'Bronze'] : ['none', null]; }
 var PHRASES = ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', 'Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', 'L’établissement publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', 'Base solide, éligible au label Bronze. Le raccordement en lecture et la prévision ouvrent le stade suivant.', 'L’établissement lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', 'Établissement avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', 'Établissement de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', 'Établissement exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.'];
 function fr(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
 // date du résultat dans la langue choisie ; le navigateur ne connaît pas les mois en romanche
@@ -427,7 +419,6 @@ function calculer() {
   $('res-stage').firstChild.textContent = g;
   $('res-stage-lbl').textContent = 'stade global sur 7';
   $('res-date').textContent = dateLongue(new Date());
-  var l = label(g); var b = $('res-badge'); b.className = 'badge ' + l[0]; b.textContent = l[1] ? '🏅 Label BeeMyBlood Ready : niveau ' + l[1] + ' atteignable' : 'Label BeeMyBlood Ready : non atteint (Bronze dès le stade 3)';
   $('res-phrase').textContent = PHRASES[g];
   var bars = ''; DIMS.forEach(function (d) { var s = stade(d.id); bars += '<div class="bar"><span>' + d.ico + ' ' + d.nom + '</span><div class="tr"><div class="fl" style="width:' + (s / 7 * 100) + '%"></div></div><b>' + s + '</b></div>'; });
   $('res-bars').innerHTML = bars;
@@ -450,9 +441,6 @@ function calculer() {
   ];
   var tot = 0, rows = ''; lev.forEach(function (x) { tot += x[2]; rows += '<tr><td>' + x[0] + '</td><td style="color:var(--slate-400)">' + x[1] + '</td><td class="num">' + fr(x[2]) + ' fr.</td></tr>'; });
   $('res-val').innerHTML = rows; $('res-val-tot').textContent = fr(tot) + ' fr. par an';
-  // le courriel est rédigé dans la langue choisie (bmbT rend le français tel quel en français)
-  var corps = T('Bonjour,') + '\n\n' + T('Notre établissement a réalisé l’auto-évaluation BeeMyBlood (stade global {0}/7 : {1}).').replace('{0}', g).replace('{1}', DIMS.map(function (d) { return T(d.nom) + ' ' + stade(d.id); }).join(', ')) + '\n' + T('Nous souhaitons une évaluation validée.') + '\n\n' + T('Établissement :') + '\n' + T('Personne de contact :') + '\n';
-  $('mail-eval').href = 'mailto:david-zacharie.issom@hesge.ch?subject=' + encodeURIComponent(T('Évaluation validée BeeMyBlood Ready')) + '&body=' + encodeURIComponent(corps);
 }
 function radar(v) {
   var n = v.length, cx = 190, cy = 190, R = 140, s = '';
