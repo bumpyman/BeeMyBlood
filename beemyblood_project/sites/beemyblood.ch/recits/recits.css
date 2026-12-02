@@ -158,3 +158,5 @@ details.regles{font-size:14px;color:var(--dim);margin-top:14px}
   .recit-nav .btn{padding:10px 12px}
 }
 @media (prefers-reduced-motion:reduce){.depot-progression .barre span,.fil-recit{transition:none}}
+/* Titre en un seul mot long (allemand « Erfahrungsberichte ») : coupure à 320 px plutôt que défilement horizontal */
+.tete h1{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
