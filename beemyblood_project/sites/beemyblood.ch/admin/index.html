@@ -47,7 +47,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
 <main>
   <h1>Accès alpha</h1>
   <p class="lead">Demandes d’invitation, comptes activés, accords signés et journal des connexions.</p>
-  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Récits</button></div>
+  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Récits</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Annonces</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button></div>
   <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><div class="wrap" id="demandes">Chargement…</div></div>
   <div class="card hidden" id="pan-acces"><h2>Comptes activés</h2><div class="wrap" id="acces"></div></div>
   <div class="card hidden" id="pan-signatures"><h2>Accords de confidentialité signés</h2><div class="wrap" id="signatures"></div></div>
@@ -57,19 +57,25 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
     <p class="muted" style="margin-bottom:8px">Elles se connectent sur <a href="../recits/relecture/">/recits/relecture/</a> avec leur courriel et décident de la publication.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" for="relEmail" style="align-self:center">Courriel</label><input id="relEmail" type="email" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><label class="muted" for="relNom" style="align-self:center">Nom et association</label><input id="relNom" type="text" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button class="b p" id="relAjouter">Ajouter</button></div>
     <div class="wrap" id="relecteurs"></div></div>
+  <div class="card hidden" id="pan-annonces"><h2>Annonces proposées <span class="badge" id="nbAnnonces">…</span></h2>
+    <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des récits relisent aussi les annonces, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
+    <div class="wrap" id="annonces">Chargement…</div></div>
+  <div class="card hidden" id="pan-audits"><h2>Audits reçus <span class="badge" id="nbAudits">…</span></h2>
+    <p class="muted" style="margin-bottom:8px">Relevés envoyés par des bénévoles depuis <a href="../audits/">/audits/</a>. Rien n’est publié. Pour lire un relevé en entier ou l’imprimer, téléchargez son fichier puis importez-le dans la grille.</p>
+    <div class="wrap" id="audits">Chargement…</div></div>
   <p class="muted">Cochez les espaces à ouvrir puis approuvez : l’accès est lié à l’adresse du demandeur, s’active à sa première connexion et peut être modifié ensuite (« Mettre à jour »). Le courriel de confirmation (bouton ✉️) liste les espaces ouverts et, le cas échéant, ceux qui ne le sont pas. La case « Développeur (tout) » donne les trois espaces et cette page d’administration. Les données ne sont accessibles qu’aux adresses listées dans la table <code>admins</code>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../acces.js" data-espace="admin" data-racine="../" defer></script>
 <script>
-function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function dt(s){ return s ? new Date(s).toLocaleString('fr-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : ''; }
 var ROLES={donneur:'Donneur·se',receveur:'Receveur·se',pro:'Professionnel·le',admin:'Admin',developpeur:'Développeur (tout)'};
 var URLS={donneur:'https://beemyblood.ch/donor/',receveur:'https://beemyblood.ch/receiver/',pro:'https://beemyblood.ch/pro/'};
 function rolesDe(d){ return (d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:(d.roles&&d.roles.length?d.roles:(d.role?[d.role]:[])); }
 function libRoles(r){ return (r||[]).map(function(x){return ROLES[x]||x;}).join(', '); }
 var sb, codes={};
-document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t); x.setAttribute('aria-pressed', x===t ? 'true' : 'false');}); ['demandes','acces','signatures','journal','recits'].forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==t.dataset.t); }); }; });
+document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t); x.setAttribute('aria-pressed', x===t ? 'true' : 'false');}); ['demandes','acces','signatures','journal','recits','annonces','audits'].forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==t.dataset.t); }); }; });
 
 function lienCourriel(d){
   var appr=(d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:rolesDe(d);
@@ -168,10 +174,67 @@ document.getElementById('relecteurs').addEventListener('click', function(e){
   if(!confirm('Retirer '+b.dataset.rel+' de la relecture ?')) return;
   sb.rpc('admin_relecteur_retirer',{p_email:b.dataset.rel}).then(function(r){ if(r.error) throw r.error; chargerRelecteurs(); }).catch(function(ex){ alert(ex.message); });
 });
+var TYPES_ANNONCE={campagne:'Campagne commune',lieu:'Lieu de collecte',benevoles:'Bénévoles',materiel:'Matériel',evenement:'Stand lors d’un événement',relais:'Relais d’un appel au don',autre:'Autre'};
+var STATUTS_ANNONCE={en_attente:'En attente',publie:'Publiée',refuse:'Refusée',retire:'Retirée'};
+function chargerAnnonces(){
+  sb.rpc('annonces_relecture_lister').then(function(r){
+    if(r.error) throw r.error;
+    var rows=r.data||[]; var attente=rows.filter(function(x){return x.statut==='en_attente';}).length;
+    document.getElementById('nbAnnonces').textContent=attente+' en attente';
+    document.getElementById('annonces').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Organisation</th><th>Annonce</th><th>Période</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
+      + rows.map(function(x){
+        var act = (x.statut!=='publie' ? '<button class="b p" data-an="publie" data-id="'+esc(x.id)+'">Publier</button> ' : '')
+                + (x.statut==='en_attente' ? '<button class="b d" data-an="refuse" data-id="'+esc(x.id)+'">Refuser</button>' : '')
+                + (x.statut==='publie' ? '<button class="b d" data-an="retire" data-id="'+esc(x.id)+'">Retirer</button>' : '');
+        return '<tr><td class="muted">'+dt(x.cree_le)+'</td><td>'+esc(x.organisation)+'<br><span class="muted">'+esc(x.canton)+(x.commune?' · '+esc(x.commune):'')+'</span><br><a href="mailto:'+esc(x.courriel)+'">'+esc(x.courriel)+'</a></td><td><span class="muted">'+esc(TYPES_ANNONCE[x.type]||x.type)+'</span><br><strong>'+esc(x.titre)+'</strong><br>'+esc(x.texte)+(x.lien?'<br><a href="'+esc(x.lien)+'" target="_blank" rel="noopener nofollow">'+esc(x.lien)+'</a>':'')+'<br><span class="muted">Contact publié : '+(x.contact?esc(x.contact):'aucun')+'</span></td><td class="muted">'+esc(x.debut)+'<br>'+esc(x.fin)+'</td><td>'+esc(STATUTS_ANNONCE[x.statut]||x.statut)+'</td><td>'+act+'</td></tr>';
+      }).join('')+'</table>' : '<p class="muted">Aucune annonce proposée pour le moment.</p>';
+  }).catch(function(){ document.getElementById('annonces').innerHTML='<p class="muted">Les annonces s’affichent ici après l’exécution du script supabase/2026-12-02-annonces-audits.sql.</p>'; document.getElementById('nbAnnonces').textContent='…'; });
+}
+document.getElementById('annonces').addEventListener('click', function(e){
+  var b=e.target.closest('button[data-an]'); if(!b) return;
+  var note = b.dataset.an==='publie' ? '' : (prompt('Motif (facultatif, non publié) :')||'');
+  b.disabled=true;
+  sb.rpc('annonce_decider',{p_id:b.dataset.id,p_statut:b.dataset.an,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerAnnonces(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
+});
+var STATUTS_AUDIT={recu:'Reçu',lu:'Lu',archive:'Archivé'};
+var LIB_AUDIT={en_place:'en place',en_partie:'en partie',absent:'absent',sans_objet:'sans objet'};
+var auditsRecus=[];
+function resumeAudit(c){
+  var n={en_place:0,en_partie:0,absent:0,sans_objet:0}, rep=(c&&c.reponses)||{};
+  Object.keys(rep).forEach(function(k){ var s=rep[k]&&rep[k].statut; if(n[s]!==undefined) n[s]++; });
+  return Object.keys(n).map(function(k){ return n[k]+' '+LIB_AUDIT[k]; }).join(' · ');
+}
+function chargerAudits(){
+  sb.rpc('admin_audits').then(function(r){
+    if(r.error) throw r.error;
+    var rows=auditsRecus=r.data||[]; var nouveaux=rows.filter(function(x){return x.statut==='recu';}).length;
+    document.getElementById('nbAudits').textContent=nouveaux+' à lire';
+    document.getElementById('audits').innerHTML = rows.length ? '<table><tr><th>Reçu le</th><th>Bénévole</th><th>Commune</th><th>Relevé</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
+      + rows.map(function(x,i){
+        var c=x.contenu||{}, re=c.rencontre||{}, sy=c.synthese||{};
+        var act = (x.statut!=='lu' ? '<button class="b" data-au="lu" data-id="'+esc(x.id)+'">Marquer lu</button> ' : '')
+                + (x.statut!=='archive' ? '<button class="b" data-au="archive" data-id="'+esc(x.id)+'">Archiver</button> ' : '')
+                + '<button class="b p" data-telecharger="'+i+'">Télécharger le fichier</button>';
+        return '<tr><td class="muted">'+dt(x.recu_le)+'</td><td><a href="mailto:'+esc(x.courriel)+'">'+esc(x.courriel)+'</a>'+(re.benevole?'<br><span class="muted">'+esc(re.benevole)+'</span>':'')+'</td><td><strong>'+esc(x.commune)+'</strong>'+(x.canton?' ('+esc(x.canton)+')':'')+'<br><span class="muted">'+esc(re.organisation||'')+(x.date_rencontre?' · rencontre du '+esc(x.date_rencontre):'')+'</span></td><td><span class="muted">Grille '+esc(x.version_grille)+' · '+esc(resumeAudit(c))+'</span>'+(sy.forces?'<br><b>Points forts</b> : '+esc(sy.forces):'')+(sy.pistes?'<br><b>Pistes</b> : '+esc(sy.pistes):'')+(x.note?'<br><span class="muted">Note : '+esc(x.note)+'</span>':'')+'</td><td>'+esc(STATUTS_AUDIT[x.statut]||x.statut)+'</td><td>'+act+'</td></tr>';
+      }).join('')+'</table>' : '<p class="muted">Aucun audit reçu pour le moment.</p>';
+  }).catch(function(){ document.getElementById('audits').innerHTML='<p class="muted">Les audits s’affichent ici après l’exécution du script supabase/2026-12-02-annonces-audits.sql.</p>'; document.getElementById('nbAudits').textContent='…'; });
+}
+document.getElementById('audits').addEventListener('click', function(e){
+  var t=e.target.closest('button[data-telecharger]');
+  if(t){
+    var x=auditsRecus[+t.dataset.telecharger]; if(!x) return;
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(x.contenu,null,1)],{type:'application/json'}));
+    a.download='audit-'+String(x.commune||'commune').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-')+'-'+String(x.recu_le||'').slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000); return;
+  }
+  var b=e.target.closest('button[data-au]'); if(!b) return;
+  b.disabled=true;
+  sb.rpc('admin_audit_classer',{p_id:b.dataset.id,p_statut:b.dataset.au,p_note:null}).then(function(r){ if(r.error) throw r.error; chargerAudits(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
+});
 window.bmbDeverrouiller=function(etat){
   sb=window.BeeAcces.client();
   document.getElementById('qui').textContent=etat.email;
-  chargerDemandes(); chargerTableau(); chargerRecits(); chargerRelecteurs();
+  chargerDemandes(); chargerTableau(); chargerRecits(); chargerRelecteurs(); chargerAnnonces(); chargerAudits();
 };
 </script>
 <script src="../a11y.js" defer></script>

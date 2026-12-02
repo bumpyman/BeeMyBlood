@@ -123,7 +123,9 @@
     var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'];
     function rang(a){ return a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; }) ? 0 : a.portee.indexOf('CH') >= 0 ? 1 : a.portee.indexOf('INT') >= 0 ? 3 : 2; }
     acteurs = (d.acteurs || []).slice().sort(function(x, y){ return CATEGORIES.indexOf(x.categorie) - CATEGORIES.indexOf(y.categorie) || rang(x) - rang(y) || x.nom.localeCompare(y.nom, 'fr'); });
-    verifie = d.verifie_le || ''; filtres(); traduire();
+    verifie = d.verifie_le || '';
+    try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}
+    filtres(); traduire();
   }).catch(function(){ $('compte').textContent = 'Le répertoire n’a pas pu se charger. Rechargez la page.'; });
 })();
 </script>
