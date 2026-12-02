@@ -38,7 +38,7 @@
     b.setAttribute('aria-label', 'Thème clair');
     b.setAttribute('title', 'Thème clair');
     b.setAttribute('aria-pressed', clair() ? 'true' : 'false');
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><span class="bmb-theme-texte">Thème clair</span>';
     b.addEventListener('click', function () {
       var t = clair() ? 'dark' : 'light';
       appliquer(t);
@@ -59,6 +59,26 @@
     else if (langue && langue.parentNode) langue.parentNode.insertBefore(b, langue.nextSibling);
     else if (nav) nav.appendChild(b);
     else { b.className += ' bmb-theme-fixe'; document.body.appendChild(b); }
+
+    // Barre trop étroite (téléphone, tablette) : le bouton passe dans le menu du site, avec son libellé visible
+    var origine = b.parentNode, suivant = b.nextSibling;
+    var menu = document.querySelector('nav .bmb-menu-liens');
+    function placer() {
+      if (!menu) return;
+      if (b.parentNode !== origine) { origine.insertBefore(b, suivant && suivant.parentNode === origine ? suivant : null); b.classList.remove('bmb-theme-menu'); }
+      var barre = b.closest('nav');
+      var r = b.getBoundingClientRect(), largeur = document.documentElement.clientWidth;
+      var l = langue ? langue.getBoundingClientRect().width : 100;
+      if (r.right > largeur - 2 || (barre && barre.scrollWidth > barre.clientWidth + 1) || l < 60) {
+        menu.appendChild(b);
+        b.classList.add('bmb-theme-menu');
+      }
+    }
+    placer();
+    var attente = null;
+    window.addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(placer, 120); });
+    // Les traductions changent la largeur des libellés
+    window.addEventListener('bmb-lang', function () { setTimeout(placer, 50); });
   }
 
   // Après i18n/i18n.js, qui place son sélecteur au même moment

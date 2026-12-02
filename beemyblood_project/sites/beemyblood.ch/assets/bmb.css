@@ -79,6 +79,10 @@ html .bmb-langue:focus-visible{outline-color:var(--focus)}
 .bmb-theme[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
 .bmb-theme:hover{border-color:var(--gold)}
 .bmb-theme:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bmb-theme-texte{display:none}
+/* Dans le menu replié (barre trop étroite) : bouton avec son libellé */
+.bmb-menu-liens>.bmb-theme.bmb-theme-menu{width:auto;height:auto;min-height:36px;gap:8px;padding:7px 12px;margin:6px 10px 8px;font-size:14px;font-weight:600}
+.bmb-theme-menu .bmb-theme-texte{display:inline}
 .bmb-theme-fixe{position:fixed;top:12px;right:12px;z-index:1200;display:inline-flex;gap:10px;align-items:center}
 .bmb-theme-fixe .bmb-theme{margin:0}
 
@@ -216,4 +220,6 @@ nav .bmb-langue{min-width:0;max-width:100%}
 }
 @media (max-width:480px){
   :where(html.bmb) .brand{font-size:17px}
+  /* Barre sans menu du site (relecture, affiche) : ses boutons passent à la ligne au lieu de sortir de l'écran */
+  :where(html.bmb>body)>nav{flex-wrap:wrap}
 }
