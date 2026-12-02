@@ -37,6 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // ==================== INPUT ====================
 $input = json_decode(file_get_contents('php://input'), true);
 $message = trim($input['message'] ?? '');
+// Langue choisie dans l'interface (fr par défaut) : la réponse suit cette langue
+$LANGUES_REPONSE = ['en' => 'anglais', 'de' => 'allemand de Suisse', 'it' => 'italien de Suisse', 'rm' => 'romanche (rumantsch grischun)'];
+$lang = is_string($input['lang'] ?? null) ? strtolower($input['lang']) : 'fr';
 
 if (empty($message)) {
     echo json_encode(['error' => 'Message vide']);
@@ -73,6 +76,9 @@ Tu ne poses JAMAIS de diagnostic. Si la question est urgente (symptômes graves)
 
 Contexte technique : Le portail est développé par le Convivens Lab (HEG Geneva) en partenariat avec le CTS des HUG et SIMED (UNIGE). Hébergé en Suisse (Infomaniak), conforme nLPD/RGPD.
 PROMPT;
+if (isset($LANGUES_REPONSE[$lang])) {
+    $system .= "\n\nLa personne a choisi l'interface en " . $LANGUES_REPONSE[$lang] . " : réponds dans cette langue, avec la même prudence et les mêmes règles.";
+}
 
 // ==================== API CALL ====================
 $payload = [

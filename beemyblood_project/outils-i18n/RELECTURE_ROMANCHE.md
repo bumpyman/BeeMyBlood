@@ -25,4 +25,14 @@ repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashbo
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».
 - « tscherner cun quità » pour « choisir avec soin ».
 
+## Espace receveur (lots 20 à 22, `sites/beemyblood.ch/i18n/receiver.rm.json`)
+Termes forgés ou calqués, sans vérification dans une source de référence, à relire en priorité parce qu’ils s’adressent à des patientes et patients :
+- Fer et traitement : chelaziun, chelatur dal fier, tractament da chelaziun, surchargia da fier, surchargia dals organs, fier hem et fier betg hem (fer héminique et non héminique), toxicitad per il fö.
+- Compatibilité : fenotip extendì, fenotipisaziun extendida, fenotipisà, alloimmunisaziun, alloimmunisaziun feto-materna, anticorps irregulars, expusiziuns antigenicas, concentrats eritrocitars (CE gardé comme sigle).
+- Maladies et symptômes : drepanocitosa, talassemia major et intermediara, hemoglobinopatias, mancanza da flad (essoufflement), pallidezza (pâleur), sturniment (vertiges), mal il chau (céphalées), sgarschurs (frissons), erupziun (éruption cutanée), dispnea, urticaria.
+- Soins : hemovigilanza, effect nungiavischà, survegliaziun (suivi), bilantsch (bilan sanguin), segns vitals, test sper il letg (test au chevet), cateter, post d’urgenza, tgirunz/a (infirmier·ère), medi da referenza.
+- Assurances : franchisa, quota-part, prestaziuns cumplementaras, subsidis, AI ; les sigles LAMal, LPD, CP et EPDG restent en français ou en allemand comme dans le texte source.
+- Interface : carta d’urgenza, regurdientscha (rappel), fidaivladad (adhésion au traitement, « compliance »), gemel digital, scrinadi (dépistage), patrunadi, padrin/madritscha (parrain, marraine).
+- Formes de politesse : « Vus » et « Voss » avec majuscule, comme dans les autres lots.
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
