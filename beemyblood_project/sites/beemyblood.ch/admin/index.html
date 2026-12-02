@@ -48,7 +48,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
 <main>
   <h1>Accès alpha</h1>
   <p class="lead">Demandes d’invitation, comptes activés, accords signés et journal des connexions.</p>
-  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Témoignages</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Annonces</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button><button type="button" class="tab" data-t="benevoles" aria-pressed="false">Bénévoles</button></div>
+  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Témoignages</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Entraide</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button><button type="button" class="tab" data-t="benevoles" aria-pressed="false">Bénévoles</button></div>
   <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><div class="wrap" id="demandes">Chargement…</div></div>
   <div class="card hidden" id="pan-acces"><h2>Comptes activés</h2><div class="wrap" id="acces"></div></div>
   <div class="card hidden" id="pan-signatures"><h2>Accords de confidentialité signés</h2><div class="wrap" id="signatures"></div></div>
@@ -62,8 +62,8 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
     <p class="muted" style="margin-bottom:8px">Elles se connectent sur <a href="../recits/relecture/">/recits/relecture/</a> avec leur courriel et décident de la publication.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" for="relEmail" style="align-self:center">Courriel</label><input id="relEmail" type="email" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><label class="muted" for="relNom" style="align-self:center">Nom et association</label><input id="relNom" type="text" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button class="b p" id="relAjouter">Ajouter</button></div>
     <div class="wrap" id="relecteurs"></div></div>
-  <div class="card hidden" id="pan-annonces"><h2>Annonces proposées <span class="badge" id="nbAnnonces">…</span></h2>
-    <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des témoignages relisent aussi les annonces, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
+  <div class="card hidden" id="pan-annonces"><h2>Annonces d’entraide proposées <span class="badge" id="nbAnnonces">…</span></h2>
+    <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des témoignages relisent aussi les annonces d’entraide, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
     <div class="wrap" id="annonces">Chargement…</div></div>
   <div class="card hidden" id="pan-audits"><h2>Audits reçus <span class="badge" id="nbAudits">…</span></h2>
     <p class="muted" style="margin-bottom:8px">Relevés envoyés par des bénévoles depuis <a href="../audits/">/audits/</a>. Rien n’est publié. Pour lire un relevé en entier ou l’imprimer, téléchargez son fichier puis importez-le dans la grille.</p>
@@ -254,7 +254,7 @@ function chargerJournalRecits(){
 var ROLES_BENEVOLE=[
   ['temoignages_relire','Relire les témoignages'],['temoignages_accompagner','Aider des personnes à raconter leur histoire'],
   ['terrain_stand','Tenir un stand lors d’une collecte'],['terrain_affiche','Poser une affiche'],['communes_rencontre','Rencontrer une commune'],
-  ['organisations_liste','Tenir à jour la liste des organisations'],['annonces_relire','Relire les annonces'],['mise_en_relation','Mettre des personnes en relation'],
+  ['organisations_liste','Tenir à jour la liste des organisations'],['annonces_relire','Relire les annonces d’entraide'],['mise_en_relation','Mettre des personnes en relation'],
   ['pratiques_relire','Relire nos fiches de bonnes pratiques'],['etude_signaler','Nous envoyer une étude'],
   ['langue_de','Traduire ou relire en allemand'],['langue_it','Traduire ou relire en italien'],['langue_rm','Traduire ou relire en romanche'],['langue_en','Traduire ou relire en anglais'],
   ['essais_site','Essayer le site'],['tech_dev','Développer le site'],['tech_donnees','Données et cartes'],['image','Graphisme, illustration, photo, vidéo'],

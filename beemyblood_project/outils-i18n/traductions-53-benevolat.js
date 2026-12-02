@@ -70,12 +70,6 @@ module.exports = {
     "Adressen und Kontakte der Spitäler, Vereine und Blutspendedienste Ihrer Region überprüfen.",
     "Verificare gli indirizzi e i contatti degli ospedali, delle associazioni e dei servizi di donazione di sangue della Sua regione.",
     "Controllar las adressas ed ils contacts dals ospitals, da las associaziuns e dals servetschs da donaziun da sang da Vossa regiun."],
-  "Relire les annonces": ["Review the announcements", "Die Anzeigen durchsehen", "Rileggere gli annunci", "Leger las annunzias"],
-  "Lire les appels que des organisations publient sur le site (collecte, recherche de bénévoles, événement) avant leur mise en ligne.": [
-    "Read the calls that organisations publish on the site (blood drive, volunteers wanted, event) before they go online.",
-    "Die Aufrufe lesen, die Organisationen auf der Website veröffentlichen (Blutspendeaktion, Suche nach Freiwilligen, Anlass), bevor sie online gehen.",
-    "Leggere gli appelli che delle organizzazioni pubblicano sul sito (raccolta, ricerca di volontari, evento) prima della pubblicazione.",
-    "Leger ils appels che organisaziuns publitgeschan sin la website (collecta, tschertga da voluntaris, occurrenza) avant ch’els vegnan online."],
   "Mettre des personnes en relation": ["Connect people", "Menschen miteinander in Kontakt bringen", "Mettere in contatto delle persone", "Metter persunas en contact"],
   "Faire se rencontrer une association, une commune ou un centre de transfusion qui gagneraient à travailler ensemble.": [
     "Bring together an association, a municipality or a transfusion centre that would benefit from working together.",
@@ -190,4 +184,10 @@ module.exports = {
   "Ouvrir le courriel prérempli": ["Open the pre-filled e-mail", "Vorausgefüllte E-Mail öffnen", "Aprire l’e-mail precompilata", "Avrir l’e-mail preemplenì"],
   "Bonjour,": ["Hello,", "Guten Tag", "Buongiorno,", "Allegra,"],
   "Je souhaite devenir bénévole pour BeeMyBlood.": ["I would like to volunteer for BeeMyBlood.", "Ich möchte bei BeeMyBlood freiwillig mithelfen.", "Desidero diventare volontario/a per BeeMyBlood.", "Jau less daventar voluntari/a per BeeMyBlood."],
+  // ---------------------------------------------------------------- rôles revus (Entraide) et compléments
+  "Relire les annonces d’entraide": ["Review the mutual-aid notices", "Die Inserate der Hilfsbörse prüfen", "Rileggere gli annunci di aiuto reciproco", "Leger las annunzias d’agid vicendaivel"],
+  "Lire les messages d’entraide (une salle à prêter, des bénévoles recherchés, un stand à tenir) avant leur publication.": ["Read the mutual-aid messages (a hall to lend, volunteers wanted, a stand to run) before they are published.", "Die Nachrichten der Hilfsbörse (ein Saal zum Ausleihen, gesuchte Freiwillige, ein Stand zum Betreuen) vor der Veröffentlichung lesen.", "Leggere i messaggi di aiuto reciproco (una sala da prestare, volontari cercati, uno stand da tenere) prima della pubblicazione.", "Leger ils messadis d’agid vicendaivel (ina sala da prestar, voluntaris tschertgads, in stand da manar) avant lur publicaziun."],
+  "Soins": ["Care", "Pflege", "Cure", "Tgira"],
+  "Protection des données": ["Data protection", "Datenschutz", "Protezione dei dati", "Protecziun da datas"],
+  "Message": ["Message", "Nachricht", "Messaggio", "Messadi"],
 };

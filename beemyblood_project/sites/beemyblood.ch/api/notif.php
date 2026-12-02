@@ -47,7 +47,7 @@ if (($d['type'] ?? '') === 'benevole') {
         'temoignages_relire' => 'Relire les témoignages', 'temoignages_accompagner' => 'Aider des personnes à raconter leur histoire',
         'terrain_stand' => 'Tenir un stand lors d’une collecte', 'terrain_affiche' => 'Poser une affiche',
         'communes_rencontre' => 'Rencontrer une commune', 'organisations_liste' => 'Tenir à jour la liste des organisations',
-        'annonces_relire' => 'Relire les annonces', 'mise_en_relation' => 'Mettre des personnes en relation',
+        'annonces_relire' => 'Relire les annonces d’entraide', 'mise_en_relation' => 'Mettre des personnes en relation',
         'pratiques_relire' => 'Relire nos fiches de bonnes pratiques', 'etude_signaler' => 'Nous envoyer une étude',
         'langue_de' => 'Traduire ou relire en allemand', 'langue_it' => 'Traduire ou relire en italien',
         'langue_rm' => 'Traduire ou relire en romanche', 'langue_en' => 'Traduire ou relire en anglais',
