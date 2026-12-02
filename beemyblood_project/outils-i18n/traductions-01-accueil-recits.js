@@ -37,11 +37,11 @@ module.exports = {
   "luxe communal": ["communal luxury", "Gemeinschaftsluxus", "lusso comune", "luxus cuminaivel"],
   "Le don de sang est un luxe.": ["Giving blood is a luxury.", "Blutspenden ist ein Luxus.", "Donare il sangue è un lusso.", "Dar sang è in luxus."],
   "Le seul qui se partage.": ["The only one that is shared.", "Der einzige, den man teilt.", "L'unico che si condivide.", "Il sulet ch'ins parta."],
-  "est un bien rare et précieux qui s’offre et se reçoit, hors de tout commerce.": [
-    "is a rare and precious good that is given and received, outside all trade.",
-    "ist ein seltenes und kostbares Gut, das geschenkt und empfangen wird, ausserhalb jedes Handels.",
-    "è un bene raro e prezioso che si offre e si riceve, fuori da ogni commercio.",
-    "è in bain rar e prezius ch'ins regala e retschaiva, ordaifer mintga commerzi."],
+  "est un bien rare et précieux qui s’offre et se reçoit, hors de tout échange marchand.": [
+    "is a rare and precious good that is given and received, outside any market exchange.",
+    "ist ein seltenes und kostbares Gut, das geschenkt und empfangen wird, ausserhalb jedes Markttauschs.",
+    "è un bene raro e prezioso che si offre e si riceve, fuori da ogni scambio di mercato.",
+    "è in bain rar e prezius ch'ins regala e retschaiva, ordaifer mintga barat da martgà."],
   "Trop rare!": ["Too rare!", "Zu selten!", "Troppo raro!", "Memia rar!"],
   "Seule une personne sur quarante donne son sang en Suisse. Un geste hors du commun.": [
     "Only one person in forty gives blood in Switzerland. An uncommon act.",
@@ -56,11 +56,11 @@ module.exports = {
     "Una sola donazione può aiutare fino a tre persone. Il sangue umano resta impossibile da fabbricare.",
     "Ina suletta donaziun po gidar fin a trais persunas. Sang uman na pon ins anc adina betg fabritgar."],
   "Juste héroïque!": ["Simply heroic!", "Einfach heldenhaft!", "Semplicemente eroico!", "Simplamain eroic!"],
-  "Un acte que personne ne peut accomplir à votre place, et que BeeMyBlood traite comme tel: accueil, reconnaissance, retour d'impact.": [
-    "An act nobody can carry out in your place, and one BeeMyBlood treats as such: welcome, recognition, feedback on your impact.",
-    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann und die BeeMyBlood entsprechend würdigt: Empfang, Anerkennung, Rückmeldung zur Wirkung.",
-    "Un atto che nessuno può compiere al posto Suo e che BeeMyBlood tratta come tale: accoglienza, riconoscimento, riscontro sull'impatto.",
-    "In act che nagin na po far en Voss lieu e che BeeMyBlood tracta sco tal: accogliment, renconuschientscha, resun davart l'effect."],
+  "Un acte que personne ne peut accomplir à votre place, et qui sauve des vies.": [
+    "An act nobody can carry out in your place, and one that saves lives.",
+    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann und die Leben rettet.",
+    "Un atto che nessuno può compiere al posto Suo e che salva vite.",
+    "In act che nagin na po far en Voss lieu e che salva vitas."],
   "Donner du sang, en recevoir, en attendre. La Suisse romande raconte.": [
     "Giving blood, receiving it, waiting for it. French-speaking Switzerland tells its stories.",
     "Blut spenden, Blut erhalten, auf Blut warten. Die Westschweiz erzählt.",
