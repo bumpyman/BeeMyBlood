@@ -407,7 +407,7 @@
     var sc = JSON.parse(JSON.stringify(UI.sc)), t1=Date.now();
     executer(sc, UI.reel, function(f){ if(prog) prog.style.width=Math.round(f*100)+'%'; if(msg) msg.textContent='Passage '+Math.round(f*sc.reps)+' sur '+sc.reps+'…'; }, function(run){
       UI.runs.push(run); UI.courant=run; if(!UI.ref) UI.ref=run; else if(!UI.variante || UI.variante.id===UI.ref.id) UI.variante=run; UI.chargement=false; UI.vue='resultats'; rendre();
-      if(window.showToast) showToast('success', 'Simulation '+run.id+' terminée en '+((Date.now()-t1)/1000).toFixed(1)+' s. Groupe le plus tendu : '+run.pire+'.');
+      if(window.showToast) showToast('success', 'Simulation '+run.id+' terminée en '+f1((Date.now()-t1)/1000)+' s. Groupe le plus tendu : '+run.pire+'.');
     });
   }
 

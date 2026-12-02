@@ -121,7 +121,7 @@ module.exports = {
     "Drei Richtwerte, direkt aus den eingegebenen Werten berechnet, ohne Simulation. Sie geben eine erste Einschätzung der Situation.",
     "Tre indicatori calcolati direttamente dai valori inseriti, senza simulazione. Danno un primo parere sulla situazione.",
     "Trais indicaturs calculads directamain a basa da las valurs endatadas, senza simulaziun. Els dattan in emprim avis davart la situaziun."],
-  "Dons (vert) et commandes (orange), par jour de semaine": ["Donations (green) and orders (orange), by weekday", "Spenden (grün) und Bestellungen (orange), nach Wochentag", "Donazioni (verde) e ordini (arancione), per giorno della settimana", "Donaziuns (verd) ed empustaziuns (oransch), tenor di da l’emna"],
+  "Dons (bleu) et commandes (orange), par jour de semaine": ["Donations (blue) and orders (orange), by weekday", "Spenden (blau) und Bestellungen (orange), nach Wochentag", "Donazioni (blu) e ordini (arancione), per giorno della settimana", "Donaziuns (blau) ed empustaziuns (oransch), tenor di da l’emna"],
   "dons": ["donations", "Spenden", "donazioni", "donaziuns"],
   "demande": ["demand", "Nachfrage", "domanda", "dumonda"],
   "lundi": ["Monday", "Montag", "lunedì", "glindesdi"],
@@ -256,11 +256,11 @@ module.exports = {
   "Seuils : {0} j tendu, {1} j critique.": ["Thresholds: {0} d strained, {1} d critical.", "Schwellen: {0} T. angespannt, {1} T. kritisch.", "Soglie: {0} g in tensione, {1} g critico.", "Limitas: {0} d tendì, {1} d critic."],
   "poches": ["units", "Beutel", "sacche", "satgs"],
   "Couverture par semaine et par groupe": ["Cover by week and by group", "Reichweite pro Woche und Blutgruppe", "Copertura per settimana e per gruppo", "Cuvrida per emna e per gruppa"],
-  "Vert : plus de {0} jours de couverture. Orange : tension. Rouge : moins de {1} jours, risque de pénurie. Une colonne par semaine simulée, en partant d’aujourd’hui.": [
-    "Green: more than {0} days of cover. Orange: strain. Red: fewer than {1} days, risk of shortage. One column per simulated week, starting today.",
-    "Grün: mehr als {0} Tage Reichweite. Orange: Anspannung. Rot: weniger als {1} Tage, Engpassrisiko. Eine Spalte pro simulierte Woche, ab heute.",
-    "Verde: più di {0} giorni di copertura. Arancione: tensione. Rosso: meno di {1} giorni, rischio di carenza. Una colonna per settimana simulata, a partire da oggi.",
-    "Verd: dapli che {0} dis da cuvrida. Oransch: tensiun. Cotschen: main che {1} dis, ristg da mancanza. Ina colonna per emna simulada, a partir dad oz."],
+  "Bleu : plus de {0} jours de couverture. Orange : tension. Rouge : moins de {1} jours, risque de pénurie. Une colonne par semaine simulée, en partant d’aujourd’hui.": [
+    "Blue: more than {0} days of cover. Orange: strain. Red: fewer than {1} days, risk of shortage. One column per simulated week, starting today.",
+    "Blau: mehr als {0} Tage Reichweite. Orange: Anspannung. Rot: weniger als {1} Tage, Engpassrisiko. Eine Spalte pro simulierte Woche, ab heute.",
+    "Blu: più di {0} giorni di copertura. Arancione: tensione. Rosso: meno di {1} giorni, rischio di carenza. Una colonna per settimana simulata, a partire da oggi.",
+    "Blau: dapli che {0} dis da cuvrida. Oransch: tensiun. Cotschen: main che {1} dis, ristg da mancanza. Ina colonna per emna simulada, a partir dad oz."],
   "Détail par groupe sanguin": ["Detail by blood group", "Detail pro Blutgruppe", "Dettaglio per gruppo sanguigno", "Detagl per gruppa da sang"],
   "Une pénurie commence quand la couverture passe sous {0} jours et dure jusqu’au retour au-dessus de ce seuil.": ["A shortage starts when cover falls below {0} days and lasts until it rises above this threshold again.", "Ein Engpass beginnt, wenn die Reichweite unter {0} Tage fällt, und dauert, bis sie wieder über dieser Schwelle liegt.", "Una carenza inizia quando la copertura scende sotto {0} giorni e dura fino al ritorno sopra questa soglia.", "Ina mancanza cumenza, cura che la cuvrida croda sut {0} dis, e dura fin ch’ella è puspè sur questa limita."],
   "Utiliser comme référence": ["Use as reference", "Als Referenz verwenden", "Usa come riferimento", "Utilisar sco referenza"],
@@ -277,11 +277,11 @@ module.exports = {
   "Comparer deux situations": ["Compare two situations", "Zwei Situationen vergleichen", "Confrontare due situazioni", "Cumparegliar duas situaziuns"],
   "Référence": ["Reference", "Referenz", "Riferimento", "Referenza"],
   "Variante": ["Variant", "Variante", "Variante", "Varianta"],
-  "Choisissez une simulation de référence et une variante. Une différence est colorée en vert ou en rouge seulement quand les deux marges d’incertitude ne se recouvrent pas ; sinon elle est « dans la marge », trop faible pour conclure.": [
-    "Choose a reference simulation and a variant. A difference is coloured green or red only when the two margins of uncertainty do not overlap; otherwise it is “within the margin”, too small to draw a conclusion.",
-    "Wählen Sie eine Referenzsimulation und eine Variante. Ein Unterschied wird nur grün oder rot eingefärbt, wenn sich die beiden Unsicherheitsmargen nicht überschneiden; sonst liegt er «innerhalb der Marge», zu klein für eine Schlussfolgerung.",
-    "Scegliete una simulazione di riferimento e una variante. Una differenza è colorata di verde o di rosso solo quando i due margini d’incertezza non si sovrappongono; altrimenti è «nel margine», troppo debole per concludere.",
-    "Tschernai ina simulaziun da referenza ed ina varianta. Ina differenza vegn colurada verd u cotschen mo, sche las duas marschas d’incertezza na sa surponan betg; uschiglio è ella «en la marscha», memia flaivla per concluder."],
+  "Choisissez une simulation de référence et une variante. Une différence est colorée en bleu ou en rouge seulement quand les deux marges d’incertitude ne se recouvrent pas ; sinon elle est « dans la marge », trop faible pour conclure.": [
+    "Choose a reference simulation and a variant. A difference is coloured blue or red only when the two margins of uncertainty do not overlap; otherwise it is “within the margin”, too small to draw a conclusion.",
+    "Wählen Sie eine Referenzsimulation und eine Variante. Ein Unterschied wird nur blau oder rot eingefärbt, wenn sich die beiden Unsicherheitsmargen nicht überschneiden; sonst liegt er «innerhalb der Marge», zu klein für eine Schlussfolgerung.",
+    "Scegliete una simulazione di riferimento e una variante. Una differenza è colorata di blu o di rosso solo quando i due margini d’incertezza non si sovrappongono; altrimenti è «nel margine», troppo debole per concludere.",
+    "Tschernai ina simulaziun da referenza ed ina varianta. Ina differenza vegn colurada blau u cotschen mo, sche las duas marschas d’incertezza na sa surponan betg; uschiglio è ella «en la marscha», memia flaivla per concluder."],
   "Les deux simulations ont été lancées dans des conditions différentes (durée, numéro de tirage ou nombre de simulations). Une partie des différences ci-dessous peut venir du hasard.": [
     "The two simulations were run under different conditions (duration, seed or number of simulations). Part of the differences below may be due to chance.",
     "Die beiden Simulationen wurden unter unterschiedlichen Bedingungen gestartet (Dauer, Ziehungsnummer oder Anzahl Simulationen). Ein Teil der folgenden Unterschiede kann vom Zufall herrühren.",
@@ -329,7 +329,7 @@ module.exports = {
   "Variante ({0})": ["Variant ({0})", "Variante ({0})", "Variante ({0})", "Varianta ({0})"],
   "Stock total, jour après jour": ["Total stock, day by day", "Gesamtbestand, Tag für Tag", "Scorte totali, giorno dopo giorno", "Stock total, di per di"],
   "L’axe du temps part d’aujourd’hui et avance jour par jour sur la durée simulée.": ["The time axis starts today and advances day by day over the simulated period.", "Die Zeitachse beginnt heute und schreitet über die simulierte Dauer Tag für Tag voran.", "L’asse del tempo parte da oggi e avanza giorno per giorno sulla durata simulata.", "L’axa dal temp cumenza oz ed avanza di per di durant la perioda simulada."],
-  "La zone entre les deux courbes est verte quand la variante a plus de stock, rouge quand elle en a moins.": ["The area between the two curves is green when the variant has more stock, red when it has less.", "Die Fläche zwischen den beiden Kurven ist grün, wenn die Variante mehr Bestand hat, und rot, wenn sie weniger hat.", "La zona tra le due curve è verde quando la variante ha più scorte, rossa quando ne ha meno.", "La zona tranter las duas curvas è verda, cura che la varianta ha dapli stock, cotschna, cura ch’ella ha main."],
+  "La zone entre les deux courbes est bleue quand la variante a plus de stock, rouge quand elle en a moins.": ["The area between the two curves is blue when the variant has more stock, red when it has less.", "Die Fläche zwischen den beiden Kurven ist blau, wenn die Variante mehr Bestand hat, und rot, wenn sie weniger hat.", "La zona tra le due curve è blu quando la variante ha più scorte, rossa quando ne ha meno.", "La zona tranter las duas curvas è blaua, cura che la varianta ha dapli stock, cotschna, cura ch’ella ha main."],
 
   // ---------- écran Poste de régulation ----------
   "Aucune simulation à revivre. Lancez-en une depuis l’écran Scénario, puis revenez ici.": ["No simulation to replay. Run one from the Scenario screen, then come back here.", "Keine Simulation zum Nachspielen. Starten Sie eine im Bildschirm Szenario und kehren Sie dann hierher zurück.", "Nessuna simulazione da rivivere. Avviatene una dalla schermata Scenario, poi tornate qui.", "Nagina simulaziun da reviver. Lantschai ina en la fanestra Scenari e turnai lura qua."],

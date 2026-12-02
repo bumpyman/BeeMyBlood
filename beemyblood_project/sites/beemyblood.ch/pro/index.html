@@ -18,7 +18,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>BeeMyBlood Pro — Portail Professionnel</title>
-<script src="../i18n/i18n.js?v=20261204" data-version="20261202p" data-espace="pro"></script>
+<script src="../i18n/i18n.js?v=20261204" data-version="20261206a" data-espace="pro"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- heatmap via CSS circles -->
@@ -766,7 +766,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         <div class="pro-acc-head" onclick="toggleProAcc(this)">
           <div style="display:flex;align-items:center;gap:.75rem">
             <svg style="width:20px;height:20px;stroke:var(--ok-text);fill:none;stroke-width:2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <span style="font-weight:700">Collectes en cours aujourd'hui</span>
+            <span style="font-weight:700">Collectes en cours aujourd’hui</span>
           </div>
           <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -868,7 +868,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
               <span class="twin-step" id="twinStep2"><b>2</b> Simuler</span>
               <span class="twin-step" id="twinStep3"><b>3</b> Lire les résultats</span>
             </div>
-            <div class="twin-empty" id="twinEmpty"><b style="color:var(--amber-400)">Comment ça marche.</b> Le jumeau numérique est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d'été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la valeur la plus probable et la fourchette dans laquelle le résultat tombe 8 fois sur 10. Choisissez à droite, puis lancez.</div>
+            <div class="twin-empty" id="twinEmpty"><b style="color:var(--amber-400)">Comment ça marche.</b> Le jumeau numérique est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d’été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la valeur la plus probable et la fourchette dans laquelle le résultat tombe 8 fois sur 10. Choisissez à droite, puis lancez.</div>
             <div class="twin-kpis hidden" id="twinKpis"></div>
             <div id="twinMap"></div>
             <div class="twin-head">
@@ -880,8 +880,8 @@ body.map-fullscreen .toast-container{z-index:100003!important}
               <summary>Précautions de lecture</summary>
               <ul>
                 <li>Les fréquences des groupes sanguins sont des moyennes européennes ; elles ne décrivent pas la population réelle de chaque quartier.</li>
-                <li>Le stock de départ est estimé à partir du nombre de donneurs par quartier (données de démonstration), pas d'un inventaire réel.</li>
-                <li>Un scénario mesure l'effet d'un choix, ce n'est pas une prévision météo : la prochaine version branchera les vrais stocks, les programmes opératoires et la saisonnalité.</li>
+                <li>Le stock de départ est estimé à partir du nombre de donneurs par quartier (données de démonstration), pas d’un inventaire réel.</li>
+                <li>Un scénario mesure l’effet d’un choix, ce n’est pas une prévision météo : la prochaine version branchera les vrais stocks, les programmes opératoires et la saisonnalité.</li>
                 <li>Quand deux fourchettes se chevauchent, nous disons que la différence est trop faible pour être sûre, même si les valeurs centrales diffèrent.</li>
               </ul>
             </details>
@@ -960,7 +960,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
               <div><label>Quantité (unités)</label><input type="number" id="pslQty" value="2" min="1" max="50"></div>
             </div>
             <div>
-              <label>Niveau d'urgence</label>
+              <label>Niveau d’urgence</label>
               <div class="urgency-grid" id="urgencyGrid">
                 <button class="urgency-btn" data-u="standard" onclick="setUrgency('standard')"><div class="u-label" translate="no">Standard</div><div class="u-time">48-72h</div></button>
                 <button class="urgency-btn selected" data-u="urgent" onclick="setUrgency('urgent')"><div class="u-label">Urgent</div><div class="u-time">12-24h</div></button>
@@ -988,7 +988,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
         <div class="card">
           <div class="card-title" role="heading" aria-level="2">
             <svg style="stroke:var(--ok-text)" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            Planification d'itinéraire — Bus de collecte mobile
+            Planification d’itinéraire — Bus de collecte mobile
           </div>
           <div class="route-form">
             <div class="grid-2">
@@ -1005,7 +1005,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             </div>
             <button class="btn-optimize" id="btnOptimize" onclick="doOptimizeRoute()">
               <svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              Optimiser l'itinéraire
+              Optimiser l’itinéraire
             </button>
           </div>
         </div>
@@ -1042,9 +1042,9 @@ body.map-fullscreen .toast-container{z-index:100003!important}
       <div class="card">
         <div class="card-title" role="heading" aria-level="2">
           <svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          Observatoire de l'équité d'accès aux produits sanguins
+          Observatoire de l’équité d’accès aux produits sanguins
         </div>
-        <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1.5rem">Suivi de l'accessibilité pour les patients atteints d'hémoglobinopathies (drépanocytose, thalassémie) et autres besoins transfusionnels critiques</p>
+        <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1.5rem">Suivi de l’accessibilité pour les patients atteints d’hémoglobinopathies (drépanocytose, thalassémie) et autres besoins transfusionnels critiques</p>
         <div class="equity-kpis" id="equityKpis"></div>
         <div id="equityBars">
           <h4 aria-level="3" style="font-weight:600;margin-bottom:1rem">Indicateurs clés de performance (KPIs)</h4>
@@ -1069,7 +1069,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             </div>
           </div>
           <div id="proBotMsgs" style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem">
-            <div class="bot-msg-pro">Bonjour ! 👋 Je suis <b translate="no">BeeBot Pro</b>, votre assistant transfusionnel IA. Je peux vous aider sur les protocoles de compatibilité, les phénotypes rares, l'interprétation des RAI, les seuils de stock critique ou les guidelines CRS.<br><br>Que puis-je faire pour vous ?</div>
+            <div class="bot-msg-pro">Bonjour ! 👋 Je suis <b translate="no">BeeBot Pro</b>, votre assistant transfusionnel IA. Je peux vous aider sur les protocoles de compatibilité, les phénotypes rares, l’interprétation des RAI, les seuils de stock critique ou les guidelines CRS.<br><br>Que puis-je faire pour vous ?</div>
           </div>
           <div id="proBotSugg">
             <button class="prosg" data-q="RAI positive" onclick="proSg(this)">RAI positive</button>
@@ -1083,7 +1083,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           </div>
         </div>
         <div style="margin-top:1rem;padding:.75rem 1rem;background:var(--slate-800);border:1px solid var(--slate-700);border-radius:.5rem;font-size:.75rem;color:var(--slate-400)">
-          ⚠️ BeeBot Pro est un outil d'aide à la décision. Il ne remplace pas le jugement clinique. En cas de doute, contactez le médecin du CTS au <b style="color:var(--amber-400)">022 372 39 51</b> ou le labo d'immunohématologie au <b style="color:var(--amber-400)">022 372 39 52</b>.
+          ⚠️ BeeBot Pro est un outil d’aide à la décision. Il ne remplace pas le jugement clinique. En cas de doute, contactez le médecin du CTS au <b style="color:var(--amber-400)">022 372 39 51</b> ou le labo d’immunohématologie au <b style="color:var(--amber-400)">022 372 39 52</b>.
         </div>
       </div>
     </div>
@@ -1145,11 +1145,11 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           </a>
           <a href="https://vorschriften.blutspende.ch/fr/downloads/document_versions/nhnhux3jtwfl2l84ukj-9a/document_file" target="_blank" class="proto-card">
             <div style="font-size:1.5rem;margin-bottom:.5rem">🩸</div>
-            <div style="font-weight:700;margin-bottom:.25rem">Critères d'éligibilité au don</div>
+            <div style="font-weight:700;margin-bottom:.25rem">Critères d’éligibilité au don</div>
             <div style="font-size:.8rem;color:var(--slate-400)">Mise à jour fév. 2026 (assouplissements)</div>
             <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem">Consulter →</div>
           </a>
-          <a href="https://www.swissmedic.ch/swissmedic/fr/home/medicaments-a-usage-humain/surveillance-du-marche/haemovigilance.html" target="_blank" class="proto-card">
+          <a href="https://www.swissmedic.ch/fr/product-safety/haemovigilance.html" target="_blank" class="proto-card">
             <div style="font-size:1.5rem;margin-bottom:.5rem">⚖️</div>
             <div style="font-weight:700;margin-bottom:.25rem">Hémovigilance — Swissmedic</div>
             <div style="font-size:.8rem;color:var(--slate-400)">Déclarations, effets indésirables, grades</div>
@@ -1211,9 +1211,9 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <div style="font-weight:700;margin-bottom:.5rem;color:var(--amber-400)">🩸 Compatibilité ABO — CE pour patients drépanocytaires</div>
             <table style="width:100%;font-size:.8rem;border-collapse:collapse">
             <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;font-weight:700">Patient</td><td style="padding:4px 8px;font-weight:700">CE compatibles</td><td style="padding:4px 8px;font-weight:700">Notes</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">O+</td><td style="padding:4px 8px">O+ phénotypé, O− si disponible</td><td style="padding:4px 8px;font-size:.75rem">Privilégier donneurs d'origine africaine (Duffy−)</td></tr>
+            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">O+</td><td style="padding:4px 8px">O+ phénotypé, O− si disponible</td><td style="padding:4px 8px;font-size:.75rem">Privilégier donneurs d’origine africaine (Duffy−)</td></tr>
             <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">O−</td><td style="padding:4px 8px">O− phénotypé uniquement</td><td style="padding:4px 8px;font-size:.75rem">Stock critique — réserver aux urgences</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">A+</td><td style="padding:4px 8px">A+ phénotypé, <b>A− caucasien acceptable</b></td><td style="padding:4px 8px;font-size:.75rem">A− caucasien Duffy+ toléré si pas d'anti-Fy<sup>a</sup></td></tr>
+            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">A+</td><td style="padding:4px 8px">A+ phénotypé, <b>A− caucasien acceptable</b></td><td style="padding:4px 8px;font-size:.75rem">A− caucasien Duffy+ toléré si pas d’anti-Fy<sup>a</sup></td></tr>
             <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">A−</td><td style="padding:4px 8px">A− phénotypé</td><td style="padding:4px 8px;font-size:.75rem">Rare — anticiper les besoins</td></tr>
             <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">B+</td><td style="padding:4px 8px">B+ phénotypé, B− si disponible</td><td style="padding:4px 8px;font-size:.75rem">Phénotype Duffy négatif très recherché</td></tr>
             <tr><td style="padding:4px 8px;color:var(--ok-text)">B−</td><td style="padding:4px 8px">B− phénotypé uniquement</td><td style="padding:4px 8px;font-size:.75rem">Extrêmement rare — alerte réseau</td></tr>
@@ -1223,7 +1223,7 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <b>Érythrocytaphérèse</b> : 6-10 CE par séance, objectif HbS <30% post-échange.<br>
             <b>Transfusion simple</b> : cible Hb 9-10 g/dL, ne pas dépasser 11 g/dL (risque hyperviscosité).<br>
             <b>Échange transfusionnel</b> : indiqué si HbS >50% ou en préopératoire. Programme chronique si AVC, STA récurrents.<br>
-            RAI : contrôle à <b>72h et 1 mois</b> post-transfusion. <b>Taux d'allo-immunisation élevé</b> (~20-50% des patients SCD).<br><br>
+            RAI : contrôle à <b>72h et 1 mois</b> post-transfusion. <b>Taux d’allo-immunisation élevé</b> (~20-50% des patients SCD).<br><br>
             <b>Réseau romand :</b> CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire), CHUV → Épalinges (échange transfusionnel limité).<br>
             <b>Spécialistes :</b> <span translate="no"><b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli (HUG), Dre Mappoura (HUG), Dr Samii (HUG), Dr Cimasoni</span> (péd. HUG), <span translate="no">Prof. Renella</span> (péd. CHUV).
           </div></div>
@@ -1476,10 +1476,10 @@ function getRegionAlerts(){
   var under=r.quartiers.filter(function(q){return q.needScore>=0.8;});
   if(under.length>0) alerts.push({type:'warning',title:'Zone(s) sous-desservie(s) — '+r.name,desc:under.map(function(q){return q.name;}).join(', ')+' : collectes insuffisantes.',time:'Il y a 5h',action:'Planifier collecte mobile'});
   // Equity
-  if(r.equity<0.72) alerts.push({type:'warning',title:'Équité d\'accès insuffisante — '+r.name,desc:'Score '+Math.round(r.equity*100)+'%. Patients hémoglobinopathies en difficulté d\'accès.',time:'Il y a 1j',action:'Voir observatoire'});
+  if(r.equity<0.72) alerts.push({type:'warning',title:'Équité d’accès insuffisante — '+r.name,desc:'Score '+Math.round(r.equity*100)+'%. Patients hémoglobinopathies en difficulté d’accès.',time:'Il y a 1j',action:'Voir observatoire'});
   // Success
-  if(r.trend>0) alerts.push({type:'success',title:'Tendance positive — '+r.name,desc:'Progression de +'+r.trend+'% des dons ce trimestre.',time:"Aujourd'hui",action:null});
-  else alerts.push({type:'info',title:'Tendance en baisse — '+r.name,desc:'Recul de '+r.trend+'% des dons. Campagne de sensibilisation recommandée.',time:'Il y a 1j',action:'Lancer campagne'});
+  if(r.trend>0) alerts.push({type:'success',title:'Tendance positive — '+r.name,desc:'Progression de +'+proDec(r.trend,1)+'% des dons ce trimestre.',time:"Aujourd’hui",action:null});
+  else alerts.push({type:'info',title:'Tendance en baisse — '+r.name,desc:'Recul de '+proDec(r.trend,1)+'% des dons. Campagne de sensibilisation recommandée.',time:'Il y a 1j',action:'Lancer campagne'});
   return alerts;
 }
 
@@ -1616,9 +1616,9 @@ function renderKPIs(){
   const stockBadge = r.stock.oNeg>=50?'<span class="badge-ok">OK</span>':'<span class="badge-crit">Critique</span>';
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>${trendHtml}</div><div class="kpi-value">${proNb(r.donors)}</div><div class="kpi-label">Donneurs inscrits</div><div class="kpi-sub">${proNb(r.activeDonors)} actifs • ${r.newDonors} nouveaux/mois</div></div>
-    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg><span style="font-size:.75rem;color:var(--slate-400)">Aujourd'hui</span></div><div class="kpi-value">${r.fulfilled}<span style="font-size:1.1rem;color:var(--slate-400)">/${r.need}</span></div><div class="kpi-label">Dons réalisés / Objectif</div><div class="progress"><div class="progress-fill" style="width:${(r.fulfilled/r.need*100).toFixed(0)}%;background:linear-gradient(90deg,var(--red-500),var(--amber-500))"></div></div></div>
+    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--red-400)" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg><span style="font-size:.75rem;color:var(--slate-400)">Aujourd’hui</span></div><div class="kpi-value">${r.fulfilled}<span style="font-size:1.1rem;color:var(--slate-400)">/${r.need}</span></div><div class="kpi-label">Dons réalisés / Objectif</div><div class="progress"><div class="progress-fill" style="width:${(r.fulfilled/r.need*100).toFixed(0)}%;background:linear-gradient(90deg,var(--red-500),var(--amber-500))"></div></div></div>
     <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--amber-400)" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>${stockBadge}</div><div class="kpi-value">${r.stock.oNeg}%</div><div class="kpi-label">Stock O négatif</div><div class="kpi-sub">Seuil sécurité : 50%</div></div>
-    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="kpi-value">${(r.equity*100).toFixed(0)}%</div><div class="kpi-label">Indice d'équité</div><div class="kpi-sub">${r.criticalPatients} patients critiques suivis</div></div>
+    <div class="kpi"><div class="kpi-header"><svg style="stroke:var(--purple-400)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div class="kpi-value">${(r.equity*100).toFixed(0)}%</div><div class="kpi-label">Indice d’équité</div><div class="kpi-sub">${r.criticalPatients} patients critiques suivis</div></div>
   `;
 }
 
@@ -1666,6 +1666,10 @@ function proDate(d,o){
   return d.toLocaleDateString('fr-CH',o);
 }
 function proNb(n){ return Number(n).toLocaleString(/^rm/.test(proLoc())?'fr-CH':proLoc()); }
+// nombre décimal au format de la langue (virgule en français) ; max et min : décimales affichées
+function proDec(n,max,min){ n=Number(n); if(!isFinite(n)) return String(n); return n.toLocaleString(/^rm/.test(proLoc())?'fr-CH':proLoc(),{minimumFractionDigits:min||0,maximumFractionDigits:max}); }
+// singulier pour une unité exactement, pluriel sinon (règle commune aux cinq langues du site)
+function proPl(n,sing,plur){ return Math.abs(Number(n))===1?sing:plur; }
 // Le soulignement du lexique (français) découpe les phrases : il est coupé dans ces onglets dans les autres langues.
 var PRO_PANNEAUX=['panel-carto','panel-route','panel-collectes','panel-match','panel-campagnes','mainApp']; // mainApp : tout le portail (en-tête, tableau de bord, stocks, équité, BeeBot, protocoles)
 function proSansLex(){ return (window.bmbLangue||'fr')==='fr'?'':' data-sans-lexique'; } // fenêtres ouvertes depuis ces onglets
@@ -1784,7 +1788,7 @@ function updateMapLayer(){
   if(lgT||lgT2){
     var descs={
       collectes:['Collectes','Marqueurs = sites (bleu = en cours, orange = planifié)',false],
-      besoins:['Besoins transfusionnels','Heatmap : score de besoin par quartier (population, pathologies, fréquence des collectes). Plus c\'est rouge, plus le besoin est élevé.',true],
+      besoins:['Besoins transfusionnels','Heatmap : score de besoin par quartier (population, pathologies, fréquence des collectes). Plus c’est rouge, plus le besoin est élevé.',true],
       donneurs:['Densité de donneurs','Heatmap : ratio donneurs actifs / population. Rouge = faible densité de donneurs.',true],
       stocks:['Niveau des stocks','Heatmap : niveau moyen des stocks PSL. Rouge = stocks critiques.',true]};
     var d=descs[layer]||descs.collectes;
@@ -1907,7 +1911,7 @@ function showQuartierDetail(q){
 function setTimeRange(btn,range){
   document.querySelectorAll('.map-time-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  showToast('info','Vue: '+range+' sélectionnée. La carte affiche la période '+({day:'du jour',week:'de la semaine',month:'du mois'}[range]||range)+'.');
+  showToast('info','Vue: '+({day:'Jour',week:'Semaine',month:'Mois'}[range]||range)+' sélectionnée. La carte affiche la période '+({day:'du jour',week:'de la semaine',month:'du mois'}[range]||range)+'.');
   updateMapLayer();
 }
 function shiftDate(d){
@@ -1915,7 +1919,7 @@ function shiftDate(d){
   updateMapLayer();
 }
 function setToday(){
-  showToast('info','Retour à aujourd\'hui.');
+  showToast('info','Retour à aujourd’hui.');
   updateMapLayer();
 }
 
@@ -2083,7 +2087,7 @@ function doOptimizeRoute(){
   // Alerts per region
   var alertPool={
     geneve:[{type:'traffic',msg:'Trafic dense Pont du Mont-Blanc 11h-12h → Itinéraire via Jonction'},{type:'priority',msg:'Donneurs O- confirmés à '+((mobileSites[0]||{}).lieu||r.name)+' (priorité stock critique)'}],
-    vaud:[{type:'traffic',msg:'Travaux A9 sortie Morges → Déviation par route cantonale (+8 min)'},{type:'priority',msg:'2 donneurs Duffy négatif convoqués à Lausanne'}],
+    vaud:[{type:'traffic',msg:'Travaux A1 sortie Morges → Déviation par route cantonale (+8 min)'},{type:'priority',msg:'2 donneurs Duffy négatif convoqués à Lausanne'}],
     berne:[{type:'traffic',msg:'Fermeture Monbijoustrasse 10h-14h → Passage par Kirchenfeld'},{type:'priority',msg:'Stock B- critique à Berne, 4 donneurs B- notifiés'}],
     zurich:[{type:'traffic',msg:'Manifestation Bahnhofstrasse 12h → Passage par Limmatquai'},{type:'priority',msg:'3 donneurs O- confirmés à Oerlikon'}],
     valais:[{type:'traffic',msg:'Col du Simplon fermé, itinéraire Haut-Valais via autoroute'},{type:'priority',msg:'Stock plaquettes bas à Sion, collecte CP prioritaire'}],
@@ -2106,13 +2110,13 @@ function doOptimizeRoute(){
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem">
           <div class="card-title" role="heading" aria-level="2" style="margin-bottom:0"><svg style="stroke:var(--ok-text)" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Itinéraire optimisé</div>
           <div class="route-savings" translate="no">
-            <span class="saving-badge km">-${result.savings.km} km</span>
+            <span class="saving-badge km">-${proDec(result.savings.km,1)} km</span>
             <span class="saving-badge time">-${result.savings.time}</span>
-            <span class="saving-badge co2">-${result.savings.co2} kg CO₂</span>
+            <span class="saving-badge co2">-${proDec(result.savings.co2,1)} kg CO₂</span>
           </div>
         </div>
         <div class="route-kpis">
-          <div class="route-kpi"><div class="val">${result.totalDist} km</div><div class="lbl">Distance totale</div></div>
+          <div class="route-kpi"><div class="val">${proDec(result.totalDist,1)} km</div><div class="lbl">Distance totale</div></div>
           <div class="route-kpi"><div class="val">${result.totalTime}</div><div class="lbl">Durée totale</div></div>
           <div class="route-kpi"><div class="val" style="color:var(--amber-400)">${result.totalDonors}</div><div class="lbl">Donneurs prévus</div></div>
         </div>
@@ -2144,7 +2148,7 @@ function doOptimizeRoute(){
     </div>
   `;
   btn.disabled=false;
-  btn.innerHTML='<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Optimiser l\'itinéraire';
+  btn.innerHTML='<svg style="width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Optimiser l’itinéraire';
   },2500);
 }
 
@@ -2193,7 +2197,7 @@ function renderPlanTable(){
     '</div></div></div>'+
     '<div style="display:flex;gap:.5rem;flex-wrap:wrap">'+
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📧 Générer email de campagne</button>'+
-    '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📱 SMS d\'appel aux donneurs</button>'+
+    '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📱 SMS d’appel aux donneurs</button>'+
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">🎯 Campagne groupes rares</button>'+
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📋 Export planning PDF</button>'+
     '</div>';
@@ -2265,14 +2269,14 @@ function displayPslResults(){
       return '<div class="result-card '+(i===0?'recommended':'')+'" style="position:relative;'+(isLocal?'border-color:rgba(var(--gold-rgb),.3);background:rgba(var(--gold-rgb),.03)':'')+'">'+
       (i===0?'<span class="reco-badge">RECOMMANDÉ</span>':'')+
       (isLocal?'<span style="position:absolute;top:8px;right:12px;font-size:.65rem;padding:2px 8px;border-radius:4px;background:rgba(var(--gold-rgb),.15);color:var(--amber-400);font-weight:700">📍 VOTRE SITE</span>':'')+
-      '<div class="result-header"><div><div class="result-name" translate="no">'+b.flag+' '+b.name+'</div><div class="result-city"><span translate="no">'+b.city+'</span>, <span>'+b.country+'</span></div></div><div class="result-units"><div class="big">'+b.units+'</div><div class="lbl">unités</div></div></div>'+
+      '<div class="result-header"><div><div class="result-name" translate="no">'+b.flag+' '+b.name+'</div><div class="result-city"><span translate="no">'+b.city+'</span>, <span>'+b.country+'</span></div></div><div class="result-units"><div class="big">'+b.units+'</div><div class="lbl">'+proPl(b.units,'unité','unités')+'</div></div></div>'+
       '<div class="result-metrics">'+
       '<div class="result-metric"><div class="m-label">Distance</div><div class="m-value">'+(isLocal?'—':b.dist+' km')+'</div></div>'+
       '<div class="result-metric"><div class="m-label">ETA</div><div class="m-value" style="color:'+(isLocal?'var(--amber-400)':parseFloat(b.eta)>6?'var(--red-400)':'var(--ok-text)')+'"'+(isLocal?'':' translate="no"')+'>'+b.eta+'</div></div>'+
       '<div class="result-metric"><div class="m-label">Compat.</div><div class="m-value">'+b.compat+'%</div></div>'+
       '<div class="result-metric"><div class="m-label">Coût/u</div><div class="m-value" translate="no">'+(isLocal?'—':b.cost+' CHF')+'</div></div>'+
       '</div>'+
-      '<div class="result-actions"><button class="btn-order" onclick="showToast(\'success\',\'📦 Commande de '+qty+' unités '+groupe+' transmise à '+b.name+'. Confirmation sous 15 min.\')">'+(isLocal?'Réserver':'Commander')+' '+qty+' unités</button><button class="btn-detail" onclick="showToast(\'info\',\'📋 '+b.name+', '+b.city+'. Stock: '+b.units+' unités, compat. '+b.compat+'%, ETA '+b.eta+'\')">Détails</button></div></div>';
+      '<div class="result-actions"><button class="btn-order" onclick="showToast(\'success\',\'📦 Commande de '+qty+proPl(qty,' unité ',' unités ')+groupe+' transmise à '+b.name+'. Confirmation sous 15 min.\')">'+(isLocal?'Réserver':'Commander')+' '+qty+proPl(qty,' unité',' unités')+'</button><button class="btn-detail" onclick="showToast(\'info\',\'📋 '+b.name+', '+b.city+'. Stock: '+b.units+proPl(b.units,' unité',' unités')+', compat. '+b.compat+'%, ETA '+b.eta+'\')">Détails</button></div></div>';
     }).join('')+
     (!pslShowAll&&results.length>5?'<button style="width:100%;padding:.75rem;border-radius:.5rem;background:var(--slate-700);color:var(--slate-300);font-size:.85rem;margin-top:.5rem;cursor:pointer;border:1px solid var(--slate-600)" onclick="showAllPsl()">Afficher '+(results.length-5)+' résultats supplémentaires ▼</button>':'')+
     '<div class="note-box"><strong>Banques suisses</strong> : commande directe via Transfusion CRS. <strong>Banques EBA</strong> : accords transfrontaliers + Swissmedic (+2-4h admin).</div></div>';
@@ -2293,36 +2297,36 @@ function renderEquity(){
     <div class="equity-kpi" style="background:rgba(var(--ok-rgb),.08);border-color:rgba(var(--ok-rgb),.3)"><div class="val">${fulfillRate}<span style="font-size:1rem">%</span></div><div class="lbl">Couverture besoins (${r.fulfilled}/${r.need})</div></div>
   `;
   const kpis = [
-    {l:'Taux de don dans la population',v:parseFloat(donorRate)*20,t:48,trend:r.trend,actual:donorRate+'%'},
+    {l:'Taux de don dans la population',v:parseFloat(donorRate)*20,t:48,trend:r.trend,actual:proDec(donorRate,2)+'%'},
     {l:'Disponibilité phénotypes rares (Duffy, Kidd)',v:phenoAvail,t:90,trend:r.trend>0?2:-3,actual:phenoAvail+'%'},
     {l:'Couverture géographique équitable',v:Math.round(r.equity*100),t:85,trend:r.trend>0?1:-2,actual:Math.round(r.equity*100)+'%'},
     {l:'Temps réponse urgences vitales (<2h)',v:selectedRegion==='geneve'?92:selectedRegion==='vaud'?88:75,t:95,trend:r.trend>0?3:-1,actual:(selectedRegion==='geneve'?92:selectedRegion==='vaud'?88:75)+'%'},
     {l:'Déficit approvisionnement (gap)',v:100-parseFloat(gapPct),t:95,trend:-r.trend,actual:r.gap+' unités/j'},
   ];
   const barsEl = document.getElementById('equityBars');
-  barsEl.innerHTML = '<h4 aria-level="3" style="font-weight:600;margin-bottom:1rem">Indicateurs d\'équité — '+r.name+'</h4>' + kpis.map(k=>{
+  barsEl.innerHTML = '<h4 aria-level="3" style="font-weight:600;margin-bottom:1rem">Indicateurs d’équité — '+r.name+'</h4>' + kpis.map(k=>{
     const color = k.v>=k.t?'var(--ok)':'var(--amber-500)';
     const trendColor = k.trend>=0?'var(--ok-text)':'var(--red-400)';
-    return '<div class="kpi-bar-row"><div class="kpi-bar-header"><span>'+k.l+'</span><span style="display:flex;align-items:center;gap:.75rem"><span style="color:'+trendColor+'">'+(k.trend>=0?'+':'')+k.trend+'%</span><span style="font-weight:700">'+k.actual+'</span></span></div><div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:'+Math.min(k.v,100)+'%;background:'+color+'"></div><div class="kpi-bar-target" style="left:'+k.t+'%"><div class="target-line"></div><div class="target-label">Cible '+k.t+'%</div></div></div></div>';
+    return '<div class="kpi-bar-row"><div class="kpi-bar-header"><span>'+k.l+'</span><span style="display:flex;align-items:center;gap:.75rem"><span style="color:'+trendColor+'">'+(k.trend>=0?'+':'')+proDec(k.trend,1)+'%</span><span style="font-weight:700">'+k.actual+'</span></span></div><div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:'+Math.min(k.v,100)+'%;background:'+color+'"></div><div class="kpi-bar-target" style="left:'+k.t+'%"><div class="target-line"></div><div class="target-label">Cible '+k.t+'%</div></div></div></div>';
   }).join('') +
   '<div style="margin-top:1.5rem;padding:1rem;background:rgba(var(--gold-rgb),.05);border:1px solid rgba(var(--gold-rgb),.2);border-radius:.5rem;font-size:.8rem;color:var(--slate-300);line-height:1.7">'+
   '<b style="color:var(--purple-400)">Analyse '+r.name+'</b><br>'+
   'Population : '+proNb(r.pop)+' · Donneurs actifs : '+proNb(r.activeDonors)+' · Nouveaux donneurs/mois : '+r.newDonors+'<br>'+
   'Patients hémoglobinopathies : '+r.hemoglobinopathies+' (dont ~'+(Math.round(r.hemoglobinopathies*.7))+' drépanocytaires nécessitant CE phénotypés réguliers)<br>'+
-  'Score d\'équité : <b style="color:'+(r.equity>=0.8?'var(--ok-text)':r.equity>=0.7?'var(--amber-400)':'var(--red-400)')+'">'+(r.equity*100).toFixed(0)+'%</b>'+
+  'Score d’équité : <b style="color:'+(r.equity>=0.8?'var(--ok-text)':r.equity>=0.7?'var(--amber-400)':'var(--red-400)')+'">'+(r.equity*100).toFixed(0)+'%</b>'+
   (r.equity<0.75?' — <span style="color:var(--red-400)">Action requise : augmenter les collectes mobiles dans les zones sous-desservies</span>':'')+'</div>';
 }
 
 // ========================= BEEBOT PRO =========================
 const proKB=[
   {keys:['rai positive','rai+','anti-c','anti-e','anti-k','allo-immunis','anticorps irrégulier'],
-   r:'En cas de <b>RAI positive</b>, il faut identifier précisément le(s) anticorps (anti-C, anti-E, anti-K, anti-Fy<sup>a</sup>, anti-Jk<sup>a</sup>…). Le labo réalise un <b>panel d\'identification</b> sur 10-15 hématies-tests. Une fois l\'anticorps identifié :<br><br>• Sélectionner des CE <b>négatifs pour l\'antigène correspondant</b><br>• Réaliser une <b>épreuve de compatibilité au labo</b> (LISS/Coombs, ~45 min)<br>• Multi-immunisation (ex: anti-C + anti-E) → CE C−, E−<br>• <b>Validité RAI</b> : 72h si patient transfusé récemment ou femme enceinte, 21 jours sinon<br><br>⚠️ Anticorps antérieurement détecté mais devenu indétectable → considérer comme <b>toujours présent</b> (mémoire immunologique).'},
+   r:'En cas de <b>RAI positive</b>, il faut identifier précisément le(s) anticorps (anti-C, anti-E, anti-K, anti-Fy<sup>a</sup>, anti-Jk<sup>a</sup>…). Le labo réalise un <b>panel d’identification</b> sur 10-15 hématies-tests. Une fois l’anticorps identifié :<br><br>• Sélectionner des CE <b>négatifs pour l’antigène correspondant</b><br>• Réaliser une <b>épreuve de compatibilité au labo</b> (LISS/Coombs, ~45 min)<br>• Multi-immunisation (ex: anti-C + anti-E) → CE C−, E−<br>• <b>Validité RAI</b> : 72h si patient transfusé récemment ou femme enceinte, 21 jours sinon<br><br>⚠️ Anticorps antérieurement détecté mais devenu indétectable → considérer comme <b>toujours présent</b> (mémoire immunologique).'},
   {keys:['drépanocytaire','drépanocytose','scd','hbs','falciform','échange transfusion','érythrocytaphérèse'],
-   r:'Pour un <b>patient drépanocytaire</b> :<br><br>• CE obligatoirement <b>phénotypés</b> : compatibles Rh (C, c, E, e) ET Kell (K−)<br>• Idéalement <b>Duffy et Kidd compatibles</b> (risque allo-immunisation élevé : 20-50%)<br>• Tout CE doit être <b>négatif HbS</b> (exclure donneurs porteurs du trait)<br><br><b>Compatibilité ABO simplifiée :</b><br>• A+ : CE A+ phénotypé, <b>A− caucasien acceptable</b> (si pas d\'anti-Fy<sup>a</sup>)<br>• O+ : CE O+ phénotypé, O− si dispo<br>• B+ : CE B+ phénotypé, B− si dispo (Duffy− très recherché)<br>• Groupes négatifs : iso-groupe strict, stock critique<br><br>• <b>Érythrocytaphérèse</b> : 6 à 10 CE phénotypés par séance, objectif HbS <30%<br>• <b>Transfusion simple</b> : cible Hb 9-10 g/dL, ne pas dépasser 11 (hyperviscosité)<br>• RAI à contrôler à 72h et 1 mois post-transfusion<br><br>📍 <b>Réseau romand</b> : CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire). CHUV → Épalinges.<br>Spécialistes : <b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli, Dre Mappoura, Dr Samii (HUG), Dr Cimasoni (péd. HUG), Prof. Renella (péd. CHUV).'},
+   r:'Pour un <b>patient drépanocytaire</b> :<br><br>• CE obligatoirement <b>phénotypés</b> : compatibles Rh (C, c, E, e) ET Kell (K−)<br>• Idéalement <b>Duffy et Kidd compatibles</b> (risque allo-immunisation élevé : 20-50%)<br>• Tout CE doit être <b>négatif HbS</b> (exclure donneurs porteurs du trait)<br><br><b>Compatibilité ABO simplifiée :</b><br>• A+ : CE A+ phénotypé, <b>A− caucasien acceptable</b> (si pas d’anti-Fy<sup>a</sup>)<br>• O+ : CE O+ phénotypé, O− si dispo<br>• B+ : CE B+ phénotypé, B− si dispo (Duffy− très recherché)<br>• Groupes négatifs : iso-groupe strict, stock critique<br><br>• <b>Érythrocytaphérèse</b> : 6 à 10 CE phénotypés par séance, objectif HbS <30%<br>• <b>Transfusion simple</b> : cible Hb 9-10 g/dL, ne pas dépasser 11 (hyperviscosité)<br>• RAI à contrôler à 72h et 1 mois post-transfusion<br><br>📍 <b>Réseau romand</b> : CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire). CHUV → Épalinges.<br>Spécialistes : <b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli, Dre Mappoura, Dr Samii (HUG), Dr Cimasoni (péd. HUG), Prof. Renella (péd. CHUV).'},
   {keys:['seuil','stock critique','alerte','minimum','commande'],
-   r:'<b>Seuils de stock critique</b> au CTS HUG Genève (CE) :<br><br>• <b>O−</b> : 12 poches (donneur universel, urgences vitales)<br>• <b>O+</b> : 30 poches (groupe le plus transfusé)<br>• <b>A+</b> : 25 poches<br>• <b>B+</b> : 15 poches<br>• Groupes rares (B−, AB−) : 5-8 poches<br><br>Sous le seuil → <b>alerte automatique</b> + commande inter-centres (Berne, Zurich, Lausanne via Transfusion Interrégionale CRS).<br>CP : DLC <b>5 jours max</b> → rotation permanente. PFC congelé : jusqu\'à 3 ans.<br><br>Objectif journalier CTS Genève : <b>50-70 dons/jour</b> pour maintenir les stocks.'},
+   r:'<b>Seuils de stock critique</b> au CTS HUG Genève (CE) :<br><br>• <b>O−</b> : 12 poches (donneur universel, urgences vitales)<br>• <b>O+</b> : 30 poches (groupe le plus transfusé)<br>• <b>A+</b> : 25 poches<br>• <b>B+</b> : 15 poches<br>• Groupes rares (B−, AB−) : 5-8 poches<br><br>Sous le seuil → <b>alerte automatique</b> + commande inter-centres (Berne, Zurich, Lausanne via Transfusion Interrégionale CRS).<br>CP : DLC <b>5 jours max</b> → rotation permanente. PFC congelé : jusqu’à 3 ans.<br><br>Objectif journalier CTS Genève : <b>50-70 dons/jour</b> pour maintenir les stocks.'},
   {keys:['validité rai','durée rai','72h','21 jours','péremption rai'],
-   r:'<b>Durée de validité de la RAI</b> :<br><br>• <b>72 heures</b> : patients transfusés dans les 3 derniers mois, femmes enceintes, antécédent d\'allo-immunisation<br>• <b>21 jours</b> : autres patients<br><br>⚠️ RAI positive antérieure devenue indétectable → considérer l\'anticorps comme <b>toujours présent</b>. Sélectionner des CE négatifs pour l\'antigène même si la RAI actuelle est négative (mémoire immunologique B).'},
+   r:'<b>Durée de validité de la RAI</b> :<br><br>• <b>72 heures</b> : patients transfusés dans les 3 derniers mois, femmes enceintes, antécédent d’allo-immunisation<br>• <b>21 jours</b> : autres patients<br><br>⚠️ RAI positive antérieure devenue indétectable → considérer l’anticorps comme <b>toujours présent</b>. Sélectionner des CE négatifs pour l’antigène même si la RAI actuelle est négative (mémoire immunologique B).'},
   {keys:['plaquette','cp','compatibilité plaquette','thrombopénie','réfractaire'],
    r:'<b>Compatibilité plaquettaire (CP)</b> :<br><br>• ABO <b>préférable mais non obligatoire</b> (faible expression sur plaquettes)<br>• <b>Rh</b> : femmes en âge de procréer Rh− → éviter CP Rh+ (ou administrer anti-D 250 UI)<br>• <b>Réfractarité plaquettaire</b> (inefficacité transfusionnelle) → cross-match HLA, recherche anticorps anti-HLA classe I<br>• DLC : <b>5 jours</b> à 22°C sous agitation permanente. Jamais au réfrigérateur !<br><br>Seuils : <b><10 G/L</b> (prophylactique), <b><50 G/L</b> (geste invasif), <b><80-100 G/L</b> (neurochirurgie/ophtalmo).'},
   {keys:['duffy','fy','fy(a-b-)','duffy négatif','phénotype rare','rare'],
@@ -2335,12 +2339,27 @@ const proKB=[
    r:'<b>Groupes rares et registres</b> en Suisse :<br><br>• <b>Registre national</b> : géré par Transfusion CRS Suisse, inclut ~500 donneurs à phénotype rare<br>• <b>Registre ISBT international</b> : coordination pour les phénotypes extrêmement rares (Bombay, RhNull, p/P1PK)<br>• <b>European Rare Donor Panel</b> : réseau EBA reliant 47 banques de sang européennes<br>• <b>En Suisse romande</b> : le CTS HUG tient un registre cantonal (~30 Duffy négatifs, ~15 Kidd rares)<br><br>Pour demande urgente de sang phénotypé rare :<br>1. Contacter le labo immunohémato CTS : <b>022 372 39 52</b><br>2. Demande inter-centres via Transfusion Interrégionale CRS<br>3. Si introuvable nationalement → activation du réseau ISBT/EBA'}
 ];
 
+// Mots-clés de la base locale dans la langue choisie, comme dans l'espace donneur (KB_MOTS) : une question posée
+// en anglais, en allemand, en italien ou en romanche trouve la même fiche. Clé : premier mot-clé français de la fiche.
+var PRO_KB_MOTS={
+  'rai positive':{en:['antibody screen','positive screen','irregular antibod','alloantibod','alloimmunis','alloimmuniz','anti-c','anti-e','anti-k'],de:['antikorpersuchtest','antikorper','irregulare antikorper','alloimmunisierung','anti-c','anti-e','anti-k'],it:['ricerca anticorpi','anticorpi irregolari','alloimmunizzazione','anti-c','anti-e','anti-k'],rm:['anticorps irregular','alloimmunisaziun','anti-c','anti-e','anti-k']},
+  'drépanocytaire':{en:['sickle','hbs','exchange transfusion','red cell exchange','erythrocytapheresis'],de:['sichelzell','hbs','austauschtransfusion','erythrozytapherese'],it:['drepanocit','falciform','hbs','eritrocitoaferesi','eritroexchange'],rm:['drepanocit','falciform','hbs','eritrocitaferesa','transfusiun da barat']},
+  'seuil':{en:['threshold','critical stock','alert','minimum stock','order'],de:['schwelle','kritischer bestand','alarm','mindestbestand','bestellung'],it:['soglia','scorta critica','allerta','scorta minima','ordine'],rm:['limita','stock critic','alarm','stock minimal','empustaziun']},
+  'validité rai':{en:['screen validity','sample validity','valid for','72 h','72h','21 days'],de:['gultigkeit','gultig','72 h','72h','21 tage'],it:['validita','valido','72 ore','72h','21 giorni'],rm:['validitad','valid','72 uras','72h','21 dis']},
+  'plaquette':{en:['platelet','thrombocytopenia','refractor'],de:['thrombozyt','thrombozytopenie','refraktar'],it:['piastrin','trombocitopenia','refrattar'],rm:['trombocit','trombocitopenia','refractar']},
+  'duffy':{en:['duffy','rare phenotype','rare'],de:['duffy','seltener phanotyp','selten'],it:['duffy','fenotipo raro','raro'],rm:['duffy','fenotip rar','rar']},
+  'guideline':{en:['guideline','regulation','law','directive','swissmedic'],de:['richtlinie','vorschrift','gesetz','swissmedic'],it:['linee guida','prescrizion','legge','direttiva','swissmedic'],rm:['directiva','prescripziun','lescha','swissmedic']},
+  'urgence':{en:['emergency','massive transfusion','haemorrhage','hemorrhage','bleeding','o negative'],de:['notfall','massivtransfusion','blutung','o negativ'],it:['urgenza','emergenza','trasfusione massiva','emorragia','o negativo'],rm:['urgenza','transfusiun massiva','emorragia','sanguinaziun','o negativ']},
+  'groupe rare':{en:['rare group','rare blood','registry','register','isbt','extended phenotype'],de:['seltene blutgruppe','register','isbt','erweiterter phanotyp'],it:['gruppo raro','registro','isbt','fenotipo esteso'],rm:['gruppa rara','register','isbt','fenotip extendi']}
+};
 function proKBMatch(q){
   q=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  var lg=window.bmbLangue||'fr';
   var best=null,bestScore=0;
   proKB.forEach(function(entry){
     var score=0;
-    entry.keys.forEach(function(k){
+    // mots-clés français, toujours cherchés, puis ceux de la langue choisie
+    entry.keys.concat((lg!=='fr'&&PRO_KB_MOTS[entry.keys[0]]&&PRO_KB_MOTS[entry.keys[0]][lg])||[]).forEach(function(k){
       var kn=k.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       if(q.indexOf(kn)>-1) score+=3;
       else{kn.split(/\s+/).forEach(function(w){if(w.length>2&&q.indexOf(w)>-1)score+=1;});}
@@ -2426,7 +2445,7 @@ function proCallAPI(q,qFr){
     // Fallback to local KB
     var match=proKBMatch(qFr||q);
     if(match) proAddMsg(T(match.r),false);
-    else proAddMsg(T('Question intéressante. Je n\'ai pas de réponse spécifique dans ma base de connaissances locale, et l\'API n\'est pas disponible actuellement.<br><br>Je vous recommande :<br>• <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">Directives Transfusion CRS Suisse</a><br>• Médecin du CTS HUG : <b>022 372 39 51</b><br>• Labo immunohématologie : <b>022 372 39 52</b>'),false);
+    else proAddMsg(T('Question intéressante. Je n’ai pas de réponse spécifique dans ma base de connaissances locale, et l’API n’est pas disponible actuellement.<br><br>Je vous recommande :<br>• <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">Directives Transfusion CRS Suisse</a><br>• Médecin du CTS HUG : <b>022 372 39 51</b><br>• Labo immunohématologie : <b>022 372 39 52</b>'),false);
   });
 }
 
@@ -2451,7 +2470,7 @@ function showToast(type,msg){
 // ========================= ALERT ACTIONS =========================
 function doAlertAction(action,type){
   if(action.indexOf('appel')>=0||action.indexOf('Alerter')>=0||action.indexOf('Déclencher')>=0){
-    showToast('success','📢 Campagne d\'appel lancée — 342 donneurs notifiés par SMS.');
+    showToast('success','📢 Campagne d’appel lancée — 342 donneurs notifiés par SMS.');
   } else if(action.indexOf('Planifier')>=0){
     switchTab('carto');
     setTimeout(function(){showToast('info','📍 Ouvrez le simulateur pour planifier une collecte mobile.');},500);
@@ -2533,14 +2552,14 @@ function openEditCampagne(name,type,status,date){
   var html='<div class="modal-overlay"'+proSansLex()+' onclick="if(event.target===this)this.remove()"><div class="modal-box" style="max-width:500px">';
   html+='<button class="modal-close" onclick="this.closest(\'.modal-overlay\').remove()">✕</button>';
   html+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="font-size:1.4rem">✏️</span><h3 style="margin:0">Modifier la campagne</h3></div>';
-  html+='<p style="color:var(--slate-400);font-size:.82rem;margin-bottom:1.25rem">Les modifications seront enregistrées en brouillon jusqu\'à validation.</p>';
+  html+='<p style="color:var(--slate-400);font-size:.82rem;margin-bottom:1.25rem">Les modifications seront enregistrées en brouillon jusqu’à validation.</p>';
   html+='<div style="display:grid;gap:.75rem">';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Nom de la campagne</label><input id="ec-name" value="'+T(name)+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem"></div>';
   html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Canal</label><select id="ec-type" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem"><option value="SMS" translate="no" '+(type==='SMS'?'selected':'')+'>SMS</option><option value="Email" '+(type==='Email'?'selected':'')+'>Email</option><option value="Push" translate="no" '+(type==='Push'?'selected':'')+'>Push</option></select></div>';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Statut</label><select id="ec-status" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem"><option value="draft" '+(status==='draft'?'selected':'')+'>Brouillon</option><option value="scheduled" '+(status==='scheduled'?'selected':'')+'>Programmée</option><option value="active" '+(status==='active'?'selected':'')+'>Active</option></select></div>';
   html+='</div>';
-  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Date d\'envoi</label><input id="ec-date" type="date" value="'+(date&&date!=='—'?date.split('.').reverse().join('-'):'')+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem;color-scheme:dark"></div>';
+  html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Date d’envoi</label><input id="ec-date" type="date" value="'+(date&&date!=='—'?date.split('.').reverse().join('-'):'')+'" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.85rem;color-scheme:dark"></div>';
   html+='<div><label style="font-size:.8rem;font-weight:600;color:var(--slate-300);display:block;margin-bottom:4px">Corps du message</label><textarea id="ec-body" rows="4" style="width:100%;background:var(--slate-700);border:1.5px solid var(--slate-600);border-radius:8px;padding:9px 12px;color:var(--text);font-size:.82rem;resize:vertical;line-height:1.5">'+T('Bonjour {prénom},\n\nNous avons besoin de votre aide. Chaque don compte.\n\nDonnez maintenant via BeeMyBlood.\n\nMerci, l\'équipe CTS.')+'</textarea>';
   html+='<div style="font-size:.72rem;color:var(--slate-500);margin-top:4px">Variables : {prénom} {groupe_sanguin} {région} {lien}</div></div>';
   html+='</div>';
@@ -2607,7 +2626,7 @@ function openCollecteDetail(id){
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--amber-400)">'+(c.actual||c.prev||'—')+'</div><div style="font-size:.7rem;color:var(--slate-400)">'+(isActive?'Dons réalisés':'Dons prévus')+'</div></div>';
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700;color:var(--blue-400)">'+c.capacity+'</div><div style="font-size:.7rem;color:var(--slate-400)">Capacité max</div></div>';
   html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700">'+(c.type==='fixe'?'🏥 Centre fixe':'🚌 Collecte mobile')+'</div><div style="font-size:.7rem;color:var(--slate-400)">Type de collecte</div></div>';
-  html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700" translate="no">'+c.region.charAt(0).toUpperCase()+c.region.slice(1)+'</div><div style="font-size:.7rem;color:var(--slate-400)">Région</div></div>';
+  html+='<div style="padding:12px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.2rem;font-weight:700" translate="no">'+((regions[c.region]||{}).name||c.region)+'</div><div style="font-size:.7rem;color:var(--slate-400)">Région</div></div>';
   html+='</div>';
 
   html+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
@@ -2676,7 +2695,7 @@ function runSimulation(){
     el.innerHTML='<div style="font-weight:700;font-size:1.05rem;margin-bottom:10px;color:var(--amber-400)">📊 Estimation : '+donsMin+'–'+donsMax+' dons ('+dayName+')</div>'+
       // KPIs row
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.8rem;margin-bottom:12px">'+
-      '<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--amber-400)">'+yield_h+'</div><div style="font-size:.7rem;color:var(--slate-400)">dons/heure</div></div>'+
+      '<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--amber-400)">'+proDec(yield_h,1)+'</div><div style="font-size:.7rem;color:var(--slate-400)">dons/heure</div></div>'+
       '<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--ok-text)">~'+dons+'</div><div style="font-size:.7rem;color:var(--slate-400)">CE produits</div></div>'+
       '<div style="padding:10px;background:var(--slate-700);border-radius:8px;text-align:center"><div style="font-size:1.3rem;font-weight:800;color:var(--blue-400)">~'+litres+'L</div><div style="font-size:.7rem;color:var(--slate-400)">volume collecté</div></div>'+
       '</div>'+
@@ -2772,7 +2791,7 @@ function renderStocks(){
         '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-weight:700;font-size:1.1rem">'+g.name+'</span><span style="font-size:.65rem;padding:2px 8px;border-radius:4px;background:'+(g.stock<g.min?'rgba(var(--crit-rgb),.15)':g.stock>=60?'rgba(var(--ok-rgb),.15)':'rgba(var(--warn-rgb),.15)')+';color:'+color+';font-weight:700">'+status+'</span></div>'+
         '<div class="progress" style="height:8px;margin-bottom:6px"><div class="progress-fill" style="width:'+g.stock+'%;background:'+color+'"></div></div>'+
         '<div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--slate-400)"><span>'+g.stock+'% · seuil min '+g.min+'%</span><span>−'+g.usage+'u/j</span></div>'+
-        (g.expiring3d>0?'<div style="font-size:.7rem;color:var(--red-400);margin-top:4px">⏰ '+g.expiring3d+' unités expirent sous 3 jours</div>':'')+
+        (g.expiring3d>0?'<div style="font-size:.7rem;color:var(--red-400);margin-top:4px">⏰ '+g.expiring3d+proPl(g.expiring3d,' unité expire',' unités expirent')+' sous 3 jours</div>':'')+
         '</div>';
     }).join('')+'</div>';
 
@@ -2799,9 +2818,9 @@ function renderCampagnes(){
   var conversion=(10+Math.round(Math.random()*6)).toFixed(1);
   document.getElementById('campKpis').innerHTML=
     '<div class="kpi"><div class="kpi-value">'+proNb(sent)+'</div><div class="kpi-label">Messages envoyés</div></div>'+
-    '<div class="kpi"><div class="kpi-value" style="color:var(--ok-text)">'+openRate+'%</div><div class="kpi-label">Taux d\'ouverture</div></div>'+
+    '<div class="kpi"><div class="kpi-value" style="color:var(--ok-text)">'+openRate+'%</div><div class="kpi-label">Taux d’ouverture</div></div>'+
     '<div class="kpi"><div class="kpi-value" style="color:var(--blue-400)">'+clicks+'</div><div class="kpi-label">Clics</div></div>'+
-    '<div class="kpi"><div class="kpi-value" style="color:var(--amber-400)">'+conversion+'%</div><div class="kpi-label">Conversion</div></div>';
+    '<div class="kpi"><div class="kpi-value" style="color:var(--amber-400)">'+proDec(conversion,1)+'%</div><div class="kpi-label">Conversion</div></div>';
 
   // Region-specific campaigns
   var critStock=Object.entries(r.stock).filter(function(e){return e[1]<50;});
@@ -2884,7 +2903,7 @@ function generateCollecteReport(id){
   // KPIs
   rpt+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem">';
   rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--amber-400)">'+dons+'</div><div style="font-size:.7rem;color:var(--slate-400)">Dons '+(isActive?'réalisés':'total')+'</div></div>';
-  rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--blue-400)">'+yieldH+'</div><div style="font-size:.7rem;color:var(--slate-400)">Rendement/h</div></div>';
+  rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--blue-400)">'+proDec(yieldH,1)+'</div><div style="font-size:.7rem;color:var(--slate-400)">Rendement/h</div></div>';
   rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:'+(parseInt(pct)>=80?'var(--ok-text)':'var(--amber-400)')+'">'+pct+'%</div><div style="font-size:.7rem;color:var(--slate-400)">Taux remplissage</div></div>';
   rpt+='<div style="padding:14px 10px;background:var(--slate-700);border-radius:10px;text-align:center"><div style="font-size:1.5rem;font-weight:800;color:var(--purple-400)">'+primo+'</div><div style="font-size:.7rem;color:var(--slate-400)">Primo-donneurs</div></div></div>';
   // Progress
@@ -2902,7 +2921,7 @@ function generateCollecteReport(id){
   rpt+='<div style="display:flex;height:12px;border-radius:8px;overflow:hidden;margin-bottom:6px"><div style="width:'+fP+'%;background:var(--purple-400)"></div><div style="width:'+hP+'%;background:var(--blue-400)"></div></div>';
   rpt+='<div style="display:flex;justify-content:space-between;font-size:.75rem"><span style="color:var(--purple-400)">♀ '+femmes+' ('+fP+'%)</span><span style="color:var(--blue-400)">♂ '+hommes+' ('+hP+'%)</span></div></div>';
   var ages=[{l:'18-25',n:age1825},{l:'26-40',n:age2640},{l:'41-55',n:age4155},{l:'56+',n:age56p}];
-  rpt+='<div style="padding:14px;background:var(--slate-700);border-radius:10px"><div style="font-weight:700;font-size:.85rem;margin-bottom:.75rem">📊 Tranches d\'âge</div>';
+  rpt+='<div style="padding:14px;background:var(--slate-700);border-radius:10px"><div style="font-weight:700;font-size:.85rem;margin-bottom:.75rem">📊 Tranches d’âge</div>';
   ages.forEach(function(a){var w=dons>0?((a.n/dons)*100).toFixed(0):0;rpt+='<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:.75rem"><span style="width:35px;text-align:right;color:var(--slate-400)">'+a.l+'</span><div style="flex:1;height:8px;background:var(--slate-600);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+w+'%;background:var(--amber-400);border-radius:4px"></div></div><span style="width:25px;font-weight:600">'+a.n+'</span></div>';});
   rpt+='</div></div>';
   // Hourly
@@ -2976,11 +2995,11 @@ const twinScenarios = {
   'Pandémie':                     { rare:-40, generale: 20 },
   'Catastrophe phase aiguë':      { rare: 40, generale: 20 },
   'Catastrophe « worst case »':   { rare:-40, generale:-60 },
-  'Vacances d\'été':              { rare:-30, generale:-30 },
-  'Fêtes de fin d\'année':        { rare:-40, generale:-30 },
+  'Vacances d’été':              { rare:-30, generale:-30 },
+  'Fêtes de fin d’année':        { rare:-40, generale:-30 },
   'Campagne de sensibilisation':  { rare: 50, generale: 30 },
   'Marketing':                    { rare: 40, generale: 60 },
-  'Appel d\'urgence':             { rare:100, generale: 70 },
+  'Appel d’urgence':             { rare:100, generale: 70 },
   'Sensibilisation TV-radio':     { rare: 30, generale: 20 },
   'Autre':                        { rare:  0, generale:  0 }
 };
@@ -3117,7 +3136,7 @@ function twinDessiner(res, ref, ctx){
   var tension = res.sites.filter(function(x){ return x.val.med < 0.5*maxVal; }).length;
   var kpis = [
     { cls:'neutral', v:res.val.med, l:ctx.labelValeur+' sur la région (valeur la plus probable)', t:'8 fois sur 10 entre '+res.val.p10+' et '+res.val.p90+' · '+ctx.runs+' simulations' },
-    { cls:joursCls, v:jours.toFixed(1)+' j', l:'Jours de besoin couverts par le stock ('+r.need+' poches/jour)', t:'objectif ≥ '+twinSeuilJours+' jours · critique sous 3 jours' },
+    { cls:joursCls, v:proDec(jours,1,1)+' j', l:'Jours de besoin couverts par le stock ('+r.need+' poches/jour)', t:'objectif ≥ '+twinSeuilJours+' jours · critique sous 3 jours' },
     { cls:tension?'warn':'ok', v:tension+'/'+res.sites.length, l:'Sites en tension', t:'sites avec moins de la moitié du meilleur site' }
   ];
   if(ref){
@@ -3125,7 +3144,7 @@ function twinDessiner(res, ref, ctx){
     var delta = ref.val.med ? Math.round((res.val.med-ref.val.med)/ref.val.med*100) : 0;
     kpis.push({ cls:same?'neutral':(delta>=0?'ok':'bad'), v:same?'≈':(delta>0?'+':'')+delta+' %', l:'Écart avec la situation normale', t:same?'différence trop faible pour être sûre':'normalement '+ref.val.med+' (entre '+ref.val.p10+' et '+ref.val.p90+')' });
   } else {
-    kpis.push({ cls:'neutral', v:(ctx.proba*100<0.01?'< 0.01':(ctx.proba*100).toFixed(2))+' %', l:'Chance qu\'une poche prise au hasard soit compatible', t:'profil : '+ctx.pheno });
+    kpis.push({ cls:'neutral', v:(ctx.proba*100<0.01?'< '+proDec(0.01,2,2):proDec(ctx.proba*100,2,2))+' %', l:'Chance qu’une poche prise au hasard soit compatible', t:'profil : '+ctx.pheno });
   }
   document.getElementById('twinKpis').innerHTML = kpis.map(function(k){ return '<div class="twin-kpi '+k.cls+'"><div class="v">'+k.v+'</div><div class="l">'+k.l+'</div><div class="t">'+k.t+'</div></div>'; }).join('');
   document.getElementById('twinKpis').classList.remove('hidden');
@@ -3145,10 +3164,10 @@ function twinDessiner(res, ref, ctx){
     html += '<div class="twin-cmp"><b>Comparé à la situation normale</b> (mêmes tirages, numéro '+ctx.seed+') : '
       +(same2 ? 'les deux fourchettes se chevauchent, la différence est trop faible pour être attribuée au scénario plutôt qu\'au hasard des dons.'
               : 'poches rares '+ref.val.med+' → '+res.val.med+', stock total '+ref.total.med+' → '+res.total.med+' (valeurs les plus probables).')+'</div>';
-    html += '<div class="twin-reco"><b>Piste d\'action</b> : '+ctx.reco+' Nous n\'annonçons aucun chiffre avant de l\'avoir simulé : changez le scénario et relancez avec le même numéro de tirage pour comparer à conditions égales.</div>';
+    html += '<div class="twin-reco"><b>Piste d’action</b> : '+ctx.reco+' Nous n’annonçons aucun chiffre avant de l’avoir simulé : changez le scénario et relancez avec le même numéro de tirage pour comparer à conditions égales.</div>';
   } else {
     html += '<div class="twin-reco"><b>Lecture</b> : '+res.val.med+' poche(s) compatible(s) attendue(s) sur la région (8 fois sur 10 entre '+res.val.p10+' et '+res.val.p90+'). '
-      +(res.val.med<3 ? 'Sang rare : passer par la recherche de produits sanguins en Suisse et en Europe (onglet Recherche PSL) et le registre des donneurs rares plutôt que par le stock local.' : 'Le stock local suffit pour une demande courante ; réservez via l\'onglet Recherche PSL.')+'</div>';
+      +(res.val.med<3 ? 'Sang rare : passer par la recherche de produits sanguins en Suisse et en Europe (onglet Recherche PSL) et le registre des donneurs rares plutôt que par le stock local.' : 'Le stock local suffit pour une demande courante ; réservez via l’onglet Recherche PSL.')+'</div>';
   }
   document.getElementById('twinResult').innerHTML = html;
   document.getElementById('twinResult').classList.add('show');

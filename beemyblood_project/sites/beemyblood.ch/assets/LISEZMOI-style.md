@@ -6,8 +6,8 @@
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
-<script src="../assets/theme.js?v=20261205"></script>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261206">
+<script src="../assets/theme.js?v=20261206"></script>
 <style>/* mise en page propre à la page */</style>
 <link rel="stylesheet" href="../a11y.css">
 ```
