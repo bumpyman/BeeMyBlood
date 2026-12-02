@@ -25,30 +25,35 @@
   var PUBLIC = !!(script && script.getAttribute('data-public'));
   var sb = null, etat = null, callbacks = [], attente = null, deverrouille = false;
 
-  var css = '.bmba-wrap{position:fixed;inset:0;z-index:100050;background:#0a0a12;color:#f0ece2;display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.55 "DM Sans",system-ui,sans-serif;overflow:auto}'
+  var css = '.bmba-wrap,.bmba-user,.bmba-menu{--a-fond:var(--dark,#1A1A1A);--a-carte:var(--dark-card,#212121);--a-texte:var(--text,#F2F0EC);--a-dim:var(--text-dim,#AEACA7);--a-discret:var(--text-muted,#95918C);--a-or:var(--gold,#F2A93B);--a-or-rgb:var(--gold-rgb,242,169,59);--a-sur-or:var(--on-gold,var(--dark,#1A1A1A));--a-trait:var(--field-line,var(--dark-border,#716D68));--a-focus:var(--focus,var(--gold,#F2A93B));--a-crit:var(--crit,var(--red-soft,#E66E67));--a-ok:var(--ok,var(--green,#0F95F1))}'
+    + '.bmba-wrap{position:fixed;inset:0;z-index:100050;background:var(--a-fond);color:var(--a-texte);display:flex;align-items:center;justify-content:center;padding:18px;font:15px/1.55 "DM Sans",system-ui,sans-serif;overflow:auto}'
     + '.bmba-wrap *{box-sizing:border-box}'
-    + '.bmba-box{width:100%;max-width:440px;background:#12121e;border:1px solid rgba(200,169,96,.22);border-radius:18px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);margin:auto}'
+    + '.bmba-box{width:100%;max-width:440px;background:var(--a-carte);border:1px solid rgba(var(--a-or-rgb),.22);border-radius:18px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5);margin:auto}'
     + '.bmba-box.large{max-width:680px}'
-    + '.bmba-logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:800;text-align:center;margin-bottom:2px}.bmba-logo span{color:#C8A960}'
-    + '.bmba-sub{text-align:center;color:#8b8b9e;font-size:13px;margin-bottom:18px}'
-    + '.bmba-h{font:inherit;font-size:18px;font-weight:700;line-height:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:6px 0 6px;outline-offset:4px}.bmba-p{color:#b9b4a8;font-size:14px;margin:0 0 14px}'
-    + '.bmba-step{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.bmba-step i{width:8px;height:8px;border-radius:50%;background:rgba(200,169,96,.25)}.bmba-step i.on{background:#C8A960}'
-    + '.bmba-in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid rgba(200,169,96,.25);background:#0a0a12;color:#fff;font:inherit;font-size:16px;margin-bottom:10px}.bmba-in:focus{border-color:#C8A960}.bmba-wrap :focus-visible,.bmba-user:focus-visible,.bmba-menu :focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}'
+    + '.bmba-logo{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:800;text-align:center;margin-bottom:2px}.bmba-logo span{color:var(--logo-my,var(--a-or))}'
+    + '.bmba-sub{text-align:center;color:var(--a-dim);font-size:13px;margin-bottom:18px}'
+    + '.bmba-h{font:inherit;font-size:18px;font-weight:700;line-height:inherit;letter-spacing:normal;text-transform:none;color:inherit;margin:6px 0 6px;outline-offset:4px}.bmba-p{color:var(--a-dim);font-size:14px;margin:0 0 14px}'
+    + '.bmba-step{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.bmba-step i{width:8px;height:8px;border-radius:50%;background:rgba(var(--a-or-rgb),.3)}.bmba-step i.on{background:var(--a-or)}'
+    + '.bmba-in{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--a-trait);background:var(--a-fond);color:var(--a-texte);font:inherit;font-size:16px;margin-bottom:10px}.bmba-in:focus{border-color:var(--a-or)}.bmba-wrap :focus-visible,.bmba-user:focus-visible,.bmba-menu :focus-visible{outline:3px solid var(--a-focus);outline-offset:2px}'
     + '.bmba-in.code{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700}'
-    + '.bmba-btn{width:100%;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,#C8A960,#B89730);color:#0a0a12;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.bmba-btn:disabled{opacity:.55;cursor:wait}'
-    + '.bmba-btn.sec{background:transparent;color:#C8A960;border:1px solid rgba(200,169,96,.35);margin-top:8px}'
+    + '.bmba-btn{width:100%;padding:13px;border-radius:12px;border:none;background:var(--a-or);color:var(--a-sur-or);font:inherit;font-weight:700;font-size:15px;cursor:pointer}.bmba-btn:disabled{opacity:.55;cursor:wait}'
+    + '.bmba-btn.sec{background:transparent;color:var(--a-or);border:1px solid rgba(var(--a-or-rgb),.45);margin-top:8px}'
     + '.bmba-choix{display:block;text-align:center;text-decoration:none;margin-bottom:8px}'
-    + '.bmba-q{font-size:13px;font-weight:700;color:#E8D5A3;margin:14px 0 8px}.bmba-q:first-of-type{margin-top:4px}'
-    + '.bmba-note{font-size:12.5px;color:#8b8b9e;margin:8px 0 0;line-height:1.5}'
-    + '.bmba-err{color:#ff6b6b;font-size:13px;min-height:18px;margin:6px 0 4px}.bmba-ok{color:#60a5fa;font-size:13px;margin:6px 0}'
-    + '.bmba-foot{margin-top:16px;font-size:12px;color:#8686A1;text-align:center;line-height:1.6}.bmba-foot a,.bmba-p a{color:#C8A960;text-decoration:underline;text-underline-offset:2px}'
-    + '.bmba-nda{max-height:44vh;overflow:auto;padding:14px 16px;background:#0a0a12;border:1px solid rgba(200,169,96,.18);border-radius:12px;font-size:13.5px;line-height:1.6;color:#d8d3c7;white-space:pre-wrap;margin-bottom:10px}'
-    + '.bmba-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:8px 0 12px;cursor:pointer}.bmba-check input{width:18px;height:18px;accent-color:#C8A960;margin-top:2px;flex:none}'
-    + '.bmba-user{position:fixed;left:12px;bottom:52px;z-index:100040;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-family:"DM Sans",system-ui,sans-serif;color:#8b8b9e;background:rgba(18,18,30,.9);border:1px solid rgba(200,169,96,.2);display:flex;align-items:center;backdrop-filter:blur(8px);cursor:pointer;overflow:visible}.bmba-user span,.bmba-user a,.bmba-user button{display:none}.bmba-user::before{content:"👤"}body[data-bmba-ecran] .bmba-user{display:none}'
-    + '.bmba-user b{color:#E8D5A3;font-weight:600}.bmba-user button{background:none;border:none;color:#C8A960;cursor:pointer;font:inherit;padding:0}'
-    + '.bmba-menu{position:fixed;z-index:100045;left:10px;background:#12121e;color:#f0ece2;border:1px solid rgba(200,169,96,.3);border-radius:12px;padding:10px 12px;font:13px/1.6 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}.bmba-menu b{color:#E8D5A3;display:block;margin-bottom:4px}.bmba-menu a,.bmba-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#C8A960;font:inherit;padding:6px 0;cursor:pointer;text-decoration:none}'
-    + '.bmba-langue-boite{margin-top:14px;text-align:center}.bmba-langue-boite select{font:inherit;font-size:13px;color:#E8D5A3;background:#0a0a12;border:1px solid rgba(200,169,96,.35);border-radius:10px;padding:6px 8px;cursor:pointer}'
-    + '@media(max-width:640px){.bmba-box{padding:22px 16px 18px;border-radius:14px}.bmba-user{left:54px}}';
+    + '.bmba-q{font-size:13px;font-weight:700;color:var(--a-or);margin:14px 0 8px}.bmba-q:first-of-type{margin-top:4px}'
+    + '.bmba-note{font-size:12.5px;color:var(--a-dim);margin:8px 0 0;line-height:1.5}'
+    + '.bmba-err{color:var(--a-crit);font-size:13px;min-height:18px;margin:6px 0 4px}.bmba-ok{color:var(--a-ok);font-size:13px;margin:6px 0}'
+    + '.bmba-foot{margin-top:16px;font-size:12px;color:var(--a-discret);text-align:center;line-height:1.6}.bmba-foot a,.bmba-p a{color:var(--a-or);text-decoration:underline;text-underline-offset:2px}'
+    + '.bmba-nda{max-height:44vh;overflow:auto;padding:14px 16px;background:var(--a-fond);border:1px solid var(--a-trait);border-radius:12px;font-size:13.5px;line-height:1.6;color:var(--a-texte);white-space:pre-wrap;margin-bottom:10px}'
+    + '.bmba-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:8px 0 12px;cursor:pointer}.bmba-check input{width:18px;height:18px;accent-color:var(--a-or);margin-top:2px;flex:none}'
+    + '.bmba-user{position:fixed;left:12px;bottom:52px;z-index:100040;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-family:"DM Sans",system-ui,sans-serif;color:var(--a-dim);background:var(--a-carte);border:1px solid var(--a-trait);display:flex;align-items:center;backdrop-filter:blur(8px);cursor:pointer;overflow:visible}.bmba-user span,.bmba-user a,.bmba-user button{display:none}.bmba-user::before{content:"👤"}body[data-bmba-ecran] .bmba-user{display:none}'
+    + '.bmba-user b{color:var(--a-or);font-weight:600}.bmba-user button{background:none;border:none;color:var(--a-or);cursor:pointer;font:inherit;padding:0}'
+    + '.bmba-menu{position:fixed;z-index:100045;left:10px;background:var(--a-carte);color:var(--a-texte);border:1px solid var(--a-trait);border-radius:12px;padding:10px 12px;font:13px/1.6 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}.bmba-menu b{color:var(--a-or);display:block;margin-bottom:4px}.bmba-menu a,.bmba-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--a-or);font:inherit;padding:6px 0;cursor:pointer;text-decoration:none}'
+    + '.bmba-langue-boite{margin-top:14px;text-align:center}.bmba-langue-boite select{font:inherit;font-size:13px;color:var(--a-or);background:var(--a-fond);border:1px solid var(--a-trait);border-radius:10px;padding:6px 8px;cursor:pointer}'
+    + '@media(max-width:640px){.bmba-box{padding:22px 16px 18px;border-radius:14px}.bmba-user{left:54px}}'
+    // Logo bicolore partout, espace donneur compris : « Bee » et « Blood™ » dans la couleur du texte, « My » dans l'accent
+    // du thème courant (la couleur fixe #C8A960 tombait à 2,05:1 sur le fond clair de l'espace donneur)
+    + '[style="color:#C8A960" i],[style="color:#C8A960;" i]{color:var(--logo-my,var(--gold,#F2A93B))!important}'
+    + '.nav-brand span:has(>[style="color:#C8A960" i]),.app-footer-brand:has(>[style="color:#C8A960" i]){color:var(--text,#F2F0EC)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // Neutralise les anciens écrans d'accès de la page (codés en dur), sans les supprimer
@@ -172,8 +177,8 @@
   function ecranInvitation(){
     var d=etat.demande, txt;
     if(d==='en_attente') txt='Votre demande pour <b>'+etat.email+'</b> est <b>en attente d’approbation</b>. Vous recevrez un courriel dès qu’elle sera validée.';
-    else if(d==='refusee') txt='La demande pour <b>'+etat.email+'</b> n’a pas été retenue. Une erreur ? Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:#C8A960">contact@beemyblood.ch</a>.';
-    else if(d==='activee') txt='Cet accès est déjà activé sur un autre compte. Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:#C8A960">contact@beemyblood.ch</a>.';
+    else if(d==='refusee') txt='La demande pour <b>'+etat.email+'</b> n’a pas été retenue. Une erreur ? Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.';
+    else if(d==='activee') txt='Cet accès est déjà activé sur un autre compte. Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.';
     else txt='L’adresse <b>'+etat.email+'</b> attend encore une invitation. Vous avez fait votre demande avec une autre adresse ? Reconnectez-vous avec celle-ci. Sinon, demandez un accès.';
     ecran(etapes(2)+'<div class="bmba-h">Accès pas encore ouvert</div><p class="bmba-p">'+txt+'</p>'
       +(d?'' : '<a class="bmba-btn" style="display:block;text-align:center;text-decoration:none" href="'+RACINE+'acces/'+(ESPACE!=='connexion'?'?espace='+ESPACE:'')+'">Demander un accès</a>')
@@ -220,7 +225,7 @@
 
   function ecranRefus(){
     var r = rolesDe(etat).filter(function(x){ return x!=='admin'; });
-    ecran('<div class="bmba-h">Espace non autorisé</div><p class="bmba-p">'+(r.length? 'Votre accès couvre '+r.map(function(x){return '<span>'+LIBELLES[x]+'</span>';}).join(', ')+'.' : 'Votre compte attend encore un espace approuvé.')+' Pour l’étendre, écrivez à <a href="mailto:contact@beemyblood.ch" style="color:#C8A960">contact@beemyblood.ch</a>.</p>'
+    ecran('<div class="bmba-h">Espace non autorisé</div><p class="bmba-p">'+(r.length? 'Votre accès couvre '+r.map(function(x){return '<span>'+LIBELLES[x]+'</span>';}).join(', ')+'.' : 'Votre compte attend encore un espace approuvé.')+' Pour l’étendre, écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.</p>'
       + r.map(function(x){ return '<a class="bmba-btn bmba-choix" href="'+RACINE+CHEMINS[x]+'">'+ICONES[x]+' '+LIBELLES[x]+'</a>'; }).join('')
       +'<a class="bmba-btn sec" style="display:block;text-align:center;text-decoration:none" href="'+RACINE+'">Retour à l’accueil</a><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button>');
     document.getElementById('bmbaOut').onclick = deconnecter;
@@ -291,7 +296,7 @@
     document.body.style.overflow='';
     if(!document.querySelector('.bmba-user')){
       var u=document.createElement('div'); u.className='bmba-user'; u.setAttribute('role','button'); u.setAttribute('tabindex','0'); u.setAttribute('aria-label','Mon compte'); u.setAttribute('aria-haspopup','true'); u.setAttribute('aria-expanded','false');
-      u.innerHTML='<span>👤 <b>'+(etat.nom||etat.email)+'</b>'+(etat.developpeur?' · dev':'')+'</span><a href="'+RACINE+'connexion/" title="Changer d’espace" style="color:#C8A960;text-decoration:none">Espaces</a><button type="button" title="Se déconnecter">Quitter</button>';
+      u.innerHTML='<span>👤 <b>'+(etat.nom||etat.email)+'</b>'+(etat.developpeur?' · dev':'')+'</span><a href="'+RACINE+'connexion/" title="Changer d’espace" style="color:var(--a-or);text-decoration:none">Espaces</a><button type="button" title="Se déconnecter">Quitter</button>';
       u.querySelector('button').onclick=deconnecter; document.body.appendChild(u);
       // sur mobile la pastille ouvre un petit menu (nom, espaces, quitter)
       var fermerMenu=function(retour){ var old=document.querySelector('.bmba-menu'); if(old) old.remove(); u.setAttribute('aria-expanded','false'); if(retour) u.focus(); };

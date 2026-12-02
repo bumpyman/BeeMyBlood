@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261204">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
+<script src="../assets/theme.js?v=20261205"></script>
 <style>
 .cadre{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:20px;font-size:16px;color:var(--dim);max-width:820px}
 .cadre p+p{margin-top:6px}
@@ -76,7 +77,7 @@ details.methode strong{color:var(--text)}
 @media(max-width:640px){#carte{height:340px}.grille{grid-template-columns:1fr}.outils select{width:100%}.compacte .apercu{margin-left:24px;width:100%}}
 </style>
 <link rel="stylesheet" href="../a11y.css">
-<script src="../i18n/i18n.js?v=20261204" data-version="20261204a"></script>
+<script src="../i18n/i18n.js?v=20261204" data-version="20261205c"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Collectes · BeeMyBlood">
 <meta property="og:description" content="Les collectes de sang annoncées en Suisse romande, par localité et par commune.">
@@ -139,7 +140,7 @@ details.methode strong{color:var(--text)}
   <div id="carte" role="region" aria-labelledby="titreCarte"></div>
   <ul class="legende" id="legende">
     <li><span class="pt" aria-hidden="true"></span><span>Collecte mobile. Le chiffre donne le nombre de dates annoncées.</span></li>
-    <li><span class="pt fixe" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="#0a0a12"/></svg></span><span>Centre de don fixe</span></li>
+    <li><span class="pt fixe" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="currentColor"/></svg></span><span>Centre de don fixe</span></li>
   </ul>
 
   <h2 class="titre" id="communes" tabindex="-1">Prochaines collectes</h2>
@@ -402,7 +403,7 @@ details.methode strong{color:var(--text)}
       if(!n && !fixe) return; // aucun lieu à montrer pour la période choisie
       var cote = fixe && !n ? 26 : 24 + 4 * Math.min(Math.max(n, 1) - 1, 4);
       var nom = l.loc.nom, titre = fixe ? (n ? nom + ', centre de don fixe, ' + nCollectes(n) : nom + ', centre de don fixe') : nom + ', ' + nCollectes(n);
-      var interieur = n ? n : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="#0a0a12"/></svg>';
+      var interieur = n ? n : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="currentColor"/></svg>';
       var m = L.marker([l.loc.lat, l.loc.lon], { icon:L.divIcon({ className:'', html:'<div class="pt' + (fixe ? ' fixe' : '') + '" style="width:' + cote + 'px;height:' + cote + 'px">' + interieur + '</div>', iconSize:[cote, cote], iconAnchor:[cote/2, cote/2], popupAnchor:[0, -cote/2] }), title:titre, keyboard:true, riseOnHover:true });
       m.bindPopup('<strong data-no-i18n>' + esc(l.loc.npa + ' ' + nom) + '</strong><br>Commune <span data-no-i18n>' + esc(l.commune.nom + ' (' + l.commune.canton + ')') + '</span><ul>'
         + l.centres.map(ligneCentre).join('') + lignesCollectes(l.vis, auj) + '</ul>', { maxWidth:270 });

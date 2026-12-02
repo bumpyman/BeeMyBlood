@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>BeeMyBlood™ — Administration des accès</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261204">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
+<script src="../assets/theme.js?v=20261205"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.5;font-size:14px}
@@ -18,24 +19,24 @@ h1{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:4px}
 .lead{color:var(--text-dim);margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .card h2{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(200,169,96,.12);color:var(--gold-light)}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(var(--gold-rgb),.12);color:var(--gold-light)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-weight:500;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:8px;border-bottom:1px solid rgba(200,169,96,.07);vertical-align:top}
+td{padding:8px;border-bottom:1px solid rgba(var(--gold-rgb),.07);vertical-align:top}
 tr:last-child td{border-bottom:none}
 .st{font-size:11px;padding:2px 8px;border-radius:99px;white-space:nowrap}
-.st.en_attente{background:rgba(242,193,78,.15);color:var(--warn)}.st.approuvee{background:rgba(96,165,250,.15);color:var(--ok)}.st.activee{background:rgba(96,165,250,.15);color:var(--ok)}.st.refusee{background:rgba(255,107,107,.15);color:var(--crit)}
+.st.en_attente{background:var(--warn-bg);color:var(--warn-text)}.st.approuvee{background:var(--ok-bg);color:var(--ok-text)}.st.activee{background:var(--ok-bg);color:var(--ok-text)}.st.refusee{background:var(--crit-bg);color:var(--crit-text)}
 .b{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--gold);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 .b.p{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--on-gold);border:none;font-weight:700}
 .b.d{color:var(--crit)}
 .b:disabled{opacity:.5;cursor:wait}
 .code{font-family:ui-monospace,monospace;font-size:16px;letter-spacing:2px;color:var(--gold-light);background:var(--dark);padding:6px 10px;border-radius:8px;display:inline-block}
 .muted{color:var(--muted);font-size:12px}
-.wrap{overflow-x:auto}
-.mail{margin-top:8px;padding:10px;border-radius:10px;background:rgba(96,165,250,.06);border:1px solid rgba(96,165,250,.2);font-size:13px;line-height:1.5}
+.wrap{overflow-x:auto;position:relative}
+.mail{margin-top:8px;padding:10px;border-radius:10px;background:rgba(var(--ok-rgb),.06);border:1px solid rgba(var(--ok-rgb),.2);font-size:13px;line-height:1.5}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;color:var(--text-dim);background:none}
-.tab.on{background:rgba(200,169,96,.12);color:var(--gold-light);border-color:rgba(200,169,96,.4)}
+.tab.on{background:rgba(var(--gold-rgb),.12);color:var(--gold-light);border-color:rgba(var(--gold-rgb),.4)}
 .hidden{display:none}
 td input[type=checkbox]{width:20px;height:20px;margin:2px}
 @media(max-width:640px){td,th{padding:6px 5px}}

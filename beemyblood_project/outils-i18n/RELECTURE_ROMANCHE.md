@@ -57,4 +57,7 @@ Fichiers concernés : `outils-i18n/traductions-34-@donor-…js` à `traductions-
 - Emprunts gardés : badge, lounge, highlights, tote bag, Buddy System, Streak, combo, Game Over, tutorial, Wallet, quiz.
 - Formats : dates JJ.MM.AAAA rendues « DD.MM.OOOO » dans les textes d'aide ; heures 7.30–15.00.
 
+## Bascule de thème (lot 47)
+- « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
