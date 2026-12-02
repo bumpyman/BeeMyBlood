@@ -5,7 +5,7 @@
 module.exports = {
   // ---------------------------------------------------------------- barre et titres
   "BeeMyBlood™ — Le projet": ["BeeMyBlood™ — The project", "BeeMyBlood™ — Das Projekt", "BeeMyBlood™ — Il progetto", "BeeMyBlood™ — Il project"],
-  "Accueil": ["Home", "Startseite", "Pagina iniziale", "Pagina iniziala"],
+  "Accueil": ["Home", "Start", "Home", "Home"],
   "Demander un accès": ["Request access", "Zugang beantragen", "Richiedere l’accesso", "Dumandar access"],
   "CRS": ["SRC", "SRK", "CRS", "CRS"],
 
@@ -13,6 +13,7 @@ module.exports = {
   "Chaque jour en Suisse,": ["Every day in Switzerland,", "Jeden Tag benötigen in der Schweiz", "Ogni giorno in Svizzera", "Mintga di dovran en Svizra"],
   "des centaines de patient·e·s": ["hundreds of patients", "Hunderte von Patient:innen", "centinaia di pazienti", "tschientaneras da pazientas e pazients"],
   "ont besoin de produits sanguins.": ["need blood products.", "Blutprodukte.", "hanno bisogno di prodotti sanguigni.", "products da sang."],
+  "2,5 %": ["2.5%", "2,5 %", "2,5 %", "2,5 %"],
   "Pourtant, seuls": ["Yet only", "Doch nur", "Eppure solo il", "Tuttina dattan mo"],
   "de la population donne son sang. Les réserves passent régulièrement sous le": [
     "of the population give blood. Reserves regularly fall below the",
@@ -146,12 +147,11 @@ module.exports = {
   "Voir toutes les fonctionnalités": ["See all features", "Alle Funktionen anzeigen", "Vedere tutte le funzionalità", "Mussar tut las funcziuns"],
   "Moins de fonctionnalités": ["Fewer features", "Weniger Funktionen", "Meno funzionalità", "Main funcziuns"],
   "Carte des centres": ["Map of centres", "Karte der Zentren", "Mappa dei centri", "Charta dals centers"],
-  "Localiser les centres de collecte en réalité augmentée, avec horaires, disponibilité et itinéraire. 18 sites": [
-    "Locate donation centres in augmented reality, with opening hours, availability and route. 18 sites of the",
-    "Blutspendezentren in erweiterter Realität finden, mit Öffnungszeiten, Verfügbarkeit und Route. 18 Standorte der",
-    "Localizzare i centri di raccolta in realtà aumentata, con orari, disponibilità e itinerario. 18 sedi",
-    "Localisar ils centers da collecta en realitad augmentada, cun uras d’avertura, disponibladad ed itinerari. 18 lieus"],
-  "en Suisse romande.": ["in French-speaking Switzerland.", "in der Westschweiz.", "nella Svizzera romanda.", "en la Svizra franzosa."],
+  "Les centres de don, avec leurs horaires et le lien de prise de rendez-vous.": [
+    "Donation centres, with their opening hours and the link for booking an appointment.",
+    "Die Blutspendezentren, mit ihren Öffnungszeiten und dem Link zur Terminvereinbarung.",
+    "I centri di donazione, con i loro orari e il link per prenotare un appuntamento.",
+    "Ils centers da donaziun, cun lur uras d’avertura e la colliaziun per fixar in termin."],
   "Vidéos & témoignages": ["Videos & testimonials", "Videos & Erfahrungsberichte", "Video & testimonianze", "Videos & perditgas"],
   "Carousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.": [
     "Carousel of educational videos, testimonials from donors and patients, to give donation a human face and ease apprehensions.",
@@ -275,10 +275,10 @@ module.exports = {
   "remplacement du système en place": ["replacement of the existing system", "Ersatz des bestehenden Systems", "sostituzione del sistema esistente", "remplazzament dal sistem existent"],
   "système compagnon": ["companion system", "Begleitsystem", "sistema di accompagnamento", "sistem d’accumpagnament"],
   ": lit d'abord, écrit ensuite, remplace seulement si l'établissement le décide": [
-    ": reads first, writes later, replaces only if the institution decides so",
-    ": liest zuerst, schreibt danach, ersetzt nur, wenn die Einrichtung es beschliesst",
-    ": prima legge, poi scrive, sostituisce solo se l’istituto lo decide",
-    ": legia l’emprim, scriva silsuenter, remplazza mo sche l’instituziun decida uschia"],
+    "that reads first, writes later and replaces only if the institution decides so",
+    "das zuerst liest, danach schreibt und nur ersetzt, wenn die Einrichtung es beschliesst",
+    "che prima legge, poi scrive e sostituisce solo se l’istituto lo decide",
+    "che legia l’emprim, scriva silsuenter e remplazza mo sche l’instituziun decida uschia"],
   "Porté par un laboratoire de recherche (Convivens Lab,": [
     "Led by a research laboratory (Convivens Lab,",
     "Getragen von einem Forschungslabor (Convivens Lab,",

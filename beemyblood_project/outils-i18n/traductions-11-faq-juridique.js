@@ -154,7 +154,6 @@ module.exports = {
     ". Die Bearbeitung richtet sich nach dem Bundesgesetz über den Datenschutz (",
     ". Il trattamento segue la legge federale sulla protezione dei dati (",
     ". L’elavuraziun suonda la Lescha federala davart la protecziun da datas ("],
-  "nLPD": ["nFADP", "nDSG", "nLPD", "nLPD"],
   "Consultation libre": ["Open access", "Freier Zugang", "Consultazione libera", "Consultaziun libra"],
   "Le site se lit librement et anonymement. Il se dispense de cookies de suivi comme d’outils de mesure d’audience. L’hébergeur (Infomaniak, Genève) tient des journaux techniques (adresse IP, page demandée, date) pour la sécurité du serveur, selon sa propre politique de conservation. Votre navigateur mémorise localement le thème d’affichage et, après une connexion, la dernière adresse courriel saisie. Ces réglages restent sur votre appareil.": [
     "The site can be read freely and anonymously. It does without tracking cookies and audience measurement tools. The host (Infomaniak, Geneva) keeps technical logs (IP address, page requested, date) for server security, according to its own retention policy. Your browser stores locally the display theme and, after logging in, the last e-mail address entered. These settings stay on your device.",
@@ -211,7 +210,7 @@ module.exports = {
     "You can request access to your data, their correction or their deletion, and withdraw your tester access at any time, by writing to",
     "Sie können Auskunft über Ihre Daten, deren Berichtigung oder Löschung verlangen und Ihren Testzugang jederzeit zurückziehen, indem Sie schreiben an",
     "Può chiedere l’accesso ai Suoi dati, la loro rettifica o la loro cancellazione, e ritirare il Suo accesso tester in qualsiasi momento, scrivendo a",
-    "Vus pudais dumandar l’access a Vossas datas, lur curreczIun u lur stizzada, e retrair Voss access da test da tut temp, cun scriver a"],
+    "Vus pudais dumandar l’access a Vossas datas, lur correcziun u lur stizzada, e retrair Voss access da test da tut temp, cun scriver a"],
   ". Nous répondons dans les trente jours. Vous pouvez aussi vous adresser au Préposé fédéral à la protection des données et à la transparence (PFPDT).": [
     ". We reply within thirty days. You can also contact the Federal Data Protection and Information Commissioner (FDPIC).",
     ". Wir antworten innert dreissig Tagen. Sie können sich auch an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden.",
