@@ -48,7 +48,7 @@
     + '.bmba-user{position:fixed;left:12px;bottom:52px;z-index:100040;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-family:"DM Sans",system-ui,sans-serif;color:var(--a-dim);background:var(--a-carte);border:1px solid var(--a-trait);display:flex;align-items:center;backdrop-filter:blur(8px);cursor:pointer;overflow:visible}.bmba-user span,.bmba-user a,.bmba-user button{display:none}.bmba-user::before{content:"👤"}body[data-bmba-ecran] .bmba-user{display:none}'
     + '.bmba-user b{color:var(--a-or);font-weight:600}.bmba-user button{background:none;border:none;color:var(--a-or);cursor:pointer;font:inherit;padding:0}'
     + '.bmba-menu{position:fixed;z-index:100045;left:10px;background:var(--a-carte);color:var(--a-texte);border:1px solid var(--a-trait);border-radius:12px;padding:10px 12px;font:13px/1.6 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}.bmba-menu b{color:var(--a-or);display:block;margin-bottom:4px}.bmba-menu a,.bmba-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--a-or);font:inherit;padding:6px 0;cursor:pointer;text-decoration:none}'
-    + '.bmba-langue-boite{margin-top:14px;text-align:center}.bmba-langue-boite select{font:inherit;font-size:13px;color:var(--a-or);background:var(--a-fond);border:1px solid var(--a-trait);border-radius:10px;padding:6px 8px;cursor:pointer}'
+    + '.bmba-langue-boite{margin:0 0 12px;text-align:right}.bmba-langue-boite select{font:inherit;font-size:13px;color:var(--a-or);background:var(--a-fond);border:1px solid var(--a-trait);border-radius:10px;padding:6px 8px;cursor:pointer}'
     + '@media(max-width:640px){.bmba-box{padding:22px 16px 18px;border-radius:14px}.bmba-user{left:54px}}'
     // Logo bicolore partout, espace donneur compris : « Bee » et « Blood™ » dans la couleur du texte, « My » dans l'accent
     // du thème courant (la couleur fixe #C8A960 tombait à 2,05:1 sur le fond clair de l'espace donneur)
@@ -95,7 +95,7 @@
     i18n.langues.forEach(function(l){ var o=document.createElement('option'); o.value=l; o.textContent=l.toUpperCase()+' · '+i18n.noms[l]; sel.appendChild(o); });
     sel.value = i18n.get();
     sel.addEventListener('change', function(){ i18n.set(sel.value); });
-    var p = document.createElement('div'); p.className = 'bmba-langue-boite'; p.appendChild(sel); box.appendChild(p);
+    var p = document.createElement('div'); p.className = 'bmba-langue-boite'; p.appendChild(sel); box.insertBefore(p, box.firstChild);   // en tête de l'écran, pour être vu tout de suite
   }
   window.addEventListener('bmb-lang', function(e){
     var l = e && e.detail;
