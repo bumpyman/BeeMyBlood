@@ -5,7 +5,8 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_WARNING & ~E_NOTICE);
 /**
  * BeeMyBlood — courriel à l'équipe quand une demande d'accès est déposée.
  * Appelé par un déclencheur Supabase (pg_net) sur chaque insertion dans demandes_acces,
- * voir supabase/2026-09-09-notification-demandes.sql. Le déclencheur envoie l'en-tête
+ * voir supabase/2026-09-09-notification-demandes.sql, et sur chaque candidature de bénévole
+ * (type « benevole », supabase/2026-12-02-benevoles-notification.sql). Le déclencheur envoie l'en-tête
  * X-BMB-Secret, qui doit correspondre à 'notif_secret' dans config.php ; le destinataire
  * est 'admin_email' dans config.php.
  * Envoi : par SMTP si 'smtp_user' et 'smtp_pass' sont renseignés dans config.php
@@ -40,6 +41,38 @@ $roles = implode(', ', array_map(function ($r) use ($libelles, $ligne) { $r = $l
 $quand = $ligne($d['cree_le'] ?? date('c'));
 try { $quand = (new DateTime($quand))->setTimezone(new DateTimeZone('Europe/Zurich'))->format('d.m.Y à H\hi'); } catch (Exception $e) {}
 
+if (($d['type'] ?? '') === 'benevole') {
+    // Candidature de bénévole (supabase/2026-12-02-benevoles-notification.sql) : codes de rôles stables, libellés en français pour l'équipe
+    $rolesBenevole = [
+        'temoignages_relire' => 'Relire les témoignages', 'temoignages_accompagner' => 'Aider des personnes à raconter leur histoire',
+        'terrain_stand' => 'Tenir un stand lors d’une collecte', 'terrain_affiche' => 'Poser une affiche',
+        'communes_rencontre' => 'Rencontrer une commune', 'organisations_liste' => 'Tenir à jour la liste des organisations',
+        'annonces_relire' => 'Relire les annonces', 'mise_en_relation' => 'Mettre des personnes en relation',
+        'pratiques_relire' => 'Relire nos fiches de bonnes pratiques', 'etude_signaler' => 'Nous envoyer une étude',
+        'langue_de' => 'Traduire ou relire en allemand', 'langue_it' => 'Traduire ou relire en italien',
+        'langue_rm' => 'Traduire ou relire en romanche', 'langue_en' => 'Traduire ou relire en anglais',
+        'essais_site' => 'Essayer le site', 'tech_dev' => 'Développer le site', 'tech_donnees' => 'Données et cartes',
+        'image' => 'Graphisme, illustration, photo, vidéo', 'com_reseaux' => 'Réseaux sociaux', 'com_presse' => 'Presse et lettre d’information',
+        'soutien_fonds' => 'Recherche de fonds et de partenaires', 'expertise_transfusion' => 'Expertise : médecine transfusionnelle',
+        'expertise_soins' => 'Expertise : soins', 'expertise_droit' => 'Expertise : droit', 'expertise_donnees' => 'Expertise : protection des données',
+        'autre' => 'Autre',
+    ];
+    $temps = ['parfois' => 'de temps en temps', 'mensuel' => 'quelques heures par mois', 'regulier' => 'régulièrement'];
+    $liste = implode("\n", array_map(function ($r) use ($rolesBenevole, $ligne) { $r = $ligne($r); return '• ' . ($rolesBenevole[$r] ?? $r) . " ($r)"; }, array_filter($rolesBruts)));
+    $sujet = '[BeeMyBlood] Bénévolat : ' . ($nom !== '' ? $nom : $email);
+    $corps = "Une personne propose son aide comme bénévole ($quand).\n\n"
+           . "Nom : $nom\n"
+           . "Courriel : $email\n"
+           . "Région : " . $ligne($d['region'] ?? '—') . "\n"
+           . "Langue du site : " . $ligne($d['langue'] ?? 'fr') . "\n"
+           . "Temps disponible : " . ($temps[$d['temps'] ?? ''] ?? '—') . "\n"
+           . "Disponibilités : " . ($ligne($d['disponibilite'] ?? '') ?: '—') . "\n\n"
+           . "Ce qu’elle aimerait faire :\n" . ($liste !== '' ? $liste : '—') . "\n"
+           . (($autre = $ligne($d['autre'] ?? '')) !== '' ? "Autre : $autre\n" : '')
+           . "\nMessage : " . (trim((string)($d['message'] ?? '')) ?: '—') . "\n\n"
+           . "Liste des candidatures : {$racine}admin/ (onglet Bénévoles)\n\n"
+           . "Ce message est envoyé automatiquement par beemyblood.ch.\n";
+} else {
 $sujet = '[BeeMyBlood] Demande d’accès de ' . ($nom !== '' ? $nom : $email) . ($roles !== '' ? ' (' . $roles . ')' : '');
 $corps = "Une nouvelle demande d’accès alpha a été déposée le $quand.\n\n"
        . "Nom : $nom\n"
@@ -49,6 +82,7 @@ $corps = "Une nouvelle demande d’accès alpha a été déposée le $quand.\n\n
        . "Motif : " . ($motif !== '' ? $motif : '—') . "\n\n"
        . "Approuver ou refuser la demande : {$racine}admin/\n\n"
        . "Ce message est envoyé automatiquement par beemyblood.ch.\n";
+}
 
 $smtpUser = (string)($cfg['smtp_user'] ?? '');
 $smtpPass = (string)($cfg['smtp_pass'] ?? '');

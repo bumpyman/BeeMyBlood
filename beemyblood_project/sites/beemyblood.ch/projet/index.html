@@ -100,6 +100,44 @@ section{padding:56px 24px}
 .don-grid code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:var(--gold-light);letter-spacing:.5px;display:block}
 .don-copy{margin-top:14px;padding:10px 18px;border-radius:10px;border:1px solid rgba(var(--gold-rgb),.35);background:transparent;color:var(--gold);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.don-copy:hover{background:rgba(var(--gold-rgb),.1)}
 @media(max-width:480px){.don{padding:18px 16px}.don-grid{grid-template-columns:1fr}}
+/* Devenir bénévole */
+#benevole,#bvTitre{scroll-margin-top:84px}
+.bv{max-width:720px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.18);text-align:left}
+.bv>p{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:6px}
+.bv .bv-aide,.bv-famille-aide{font-size:14px;color:var(--text-dim);line-height:1.55;margin:2px 0 8px}
+.bv-champ{margin-top:16px}
+.bv-champ>label,.bv-legende{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.bv small{font-weight:400;color:var(--text-dim);font-size:13px}
+.bv input[type=text],.bv input[type=email],.bv select,.bv textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:10px;padding:10px 12px}
+.bv textarea{min-height:110px;resize:vertical}
+.bv [aria-invalid=true]{border-color:var(--crit)}
+.bv-err{color:var(--crit-text);font-size:14px;font-weight:600;margin-top:4px}
+.bv fieldset{border:0;padding:0;margin:0;min-width:0}
+.bv-roles{margin-top:18px}
+.bv-roles>legend{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;padding:0}
+.bv-famille{border:1px solid rgba(var(--gold-rgb),.16);border-radius:12px;margin-top:8px;background:var(--dark)}
+.bv-famille>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;color:var(--text);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bv-famille>summary::marker{color:var(--gold)}
+.bv-compte{font-size:12px;font-weight:600;color:var(--gold-light);background:rgba(var(--gold-rgb),.12);border-radius:99px;padding:1px 8px}
+.bv-compte:empty{display:none}
+.bv-famille>fieldset{padding:0 14px 12px}
+.bv-role{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.bv-role input,.bv-temps input,.bv-coche input{width:20px;height:20px;margin-top:3px;flex:0 0 auto;accent-color:var(--gold)}
+.bv-role b{display:block;font-size:15px;color:var(--text)}
+.bv-role span>span{display:block;font-size:14px;color:var(--text-dim);line-height:1.5}
+.bv-lien{font-size:14px;margin:0 0 4px 30px}
+.bv-lien a{text-decoration:underline}
+.bv-langues{display:flex;flex-wrap:wrap;gap:4px 18px}
+.bv-temps label,.bv-coche{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;color:var(--text);cursor:pointer}
+.bv-coche{margin-top:16px}
+.bv-envoyer{margin-top:16px;padding:12px 22px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--on-gold);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.bv-envoyer:disabled{opacity:.6;cursor:wait}
+.bv-erreurs{margin-top:14px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--crit);background:var(--crit-bg);color:var(--text);font-size:14px}
+.bv-erreurs ul{margin:6px 0 0 18px}
+.bv-erreurs a{color:var(--crit-text);text-decoration:underline}
+.bv-statut:not(:empty){margin-top:14px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--ok);background:var(--ok-bg);color:var(--text);font-size:15px}
+.bv-statut a{text-decoration:underline;font-weight:700}
+@media(max-width:480px){.bv{padding:18px 14px}.bv-famille>fieldset{padding:0 10px 10px}}
 .infos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}.infos a{padding:10px 18px;border-radius:99px;border:1px solid rgba(var(--gold-rgb),.25);font-size:14px;font-weight:600;color:var(--gold)}.infos a:hover{background:rgba(var(--gold-rgb),.1)}
 
 /* COMPARISON */
@@ -295,10 +333,188 @@ footer a{color:var(--gold)}
     <h2 class="stitle reveal">Contribuer</h2>
     <div class="sdesc reveal reveal-d1" style="margin-left:auto;margin-right:auto">Le projet avance avec celles et ceux qui le testent, le critiquent et le complètent.</div>
     <div class="eco-grid reveal reveal-d2">
+      <a href="#benevole" class="eco"><span>🙋</span>Devenir bénévole</a>
       <a href="../acces/" class="eco"><span>🧪</span>Tester le site (demande d’accès)</a>
       <a href="https://github.com/bumpyman/BeeMyBlood" target="_blank" rel="noopener" class="eco"><span>💻</span>Code source et tickets (GitHub)</a>
       <a href="mailto:contact@beemyblood.ch" class="eco"><span>🤝</span>Proposer un partenariat</a>
       <a href="https://doi.org/10.5281/zenodo.22667009" target="_blank" rel="noopener" class="eco"><span>📚</span>Citer le projet (DOI)</a>
+    </div>
+    <div class="bv" id="benevole" aria-labelledby="bvTitre" role="region">
+      <h3 class="don-t" id="bvTitre" tabindex="-1">🙋 Devenir bénévole</h3>
+      <p>BeeMyBlood avance grâce à des bénévoles. Nous avons besoin d’aide.</p>
+      <p class="bv-aide">Cochez ce qui vous tente, même une seule chose. L’équipe vous répond par courriel.</p>
+      <form id="bvForm" novalidate>
+        <div class="bv-erreurs" id="bvErreurs" tabindex="-1" hidden>
+          <p><strong>Le formulaire n’est pas complet.</strong></p>
+          <ul id="bvErreursListe"></ul>
+        </div>
+        <div class="bv-champ">
+          <label for="bvNom">Prénom et nom</label>
+          <input type="text" id="bvNom" maxlength="120" autocomplete="name" aria-describedby="bvNomErr">
+          <p class="bv-err" id="bvNomErr" hidden></p>
+        </div>
+        <div class="bv-champ">
+          <label for="bvCourriel">Courriel</label>
+          <p class="bv-aide" id="bvCourrielAide">Pour vous répondre. Il n’est jamais publié.</p>
+          <input type="email" id="bvCourriel" maxlength="160" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="bvCourrielAide bvCourrielErr">
+          <p class="bv-err" id="bvCourrielErr" hidden></p>
+        </div>
+        <div class="bv-champ">
+          <label for="bvRegion">Canton ou région</label>
+          <select id="bvRegion" aria-describedby="bvRegionErr">
+            <option value="">Choisir</option>
+            <option value="GE">Genève</option>
+            <option value="VD">Vaud</option>
+            <option value="VS">Valais</option>
+            <option value="FR">Fribourg</option>
+            <option value="NE">Neuchâtel</option>
+            <option value="JU">Jura</option>
+            <option value="BE">Berne</option>
+            <option value="AILLEURS">Ailleurs</option>
+          </select>
+          <p class="bv-err" id="bvRegionErr" hidden></p>
+        </div>
+
+        <fieldset class="bv-roles" id="bvRoles" aria-describedby="bvRolesAide bvRolesErr">
+          <legend>Ce que j’aimerais faire</legend>
+          <p class="bv-aide" id="bvRolesAide">Plusieurs choix possibles.</p>
+          <p class="bv-err" id="bvRolesErr" hidden></p>
+
+          <details class="bv-famille" open>
+            <summary><span>Témoignages</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Témoignages</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="temoignages_relire"><span><b>Relire les témoignages</b><span>Lire les témoignages envoyés au site et décider avec l’équipe s’ils peuvent être publiés.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="temoignages_accompagner"><span><b>Aider des personnes à raconter leur histoire</b><span>Dans une association ou lors d’un atelier, aider des personnes à écrire et envoyer leur témoignage.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Sur le terrain</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Sur le terrain</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="terrain_stand"><span><b>Tenir un stand lors d’une collecte</b><span>Présenter BeeMyBlood aux personnes qui viennent donner leur sang, avec l’accord des organisateurs de la collecte.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="terrain_affiche"><span><b>Poser une affiche</b><span>Afficher BeeMyBlood dans un lieu que vous connaissez, avec l’accord de son ou sa responsable.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Communes</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Communes</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="communes_rencontre"><span><b>Rencontrer une commune</b><span>Aller voir une commune qui organise des collectes de sang, noter avec elle ce qui marche bien pour attirer des donneurs, et le faire connaître aux autres communes.</span></span></label>
+              <p class="bv-lien"><a href="../audits/">Voir les questions à poser</a></p>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Organisations du don du sang</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Organisations du don du sang</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="organisations_liste"><span><b>Tenir à jour la liste des organisations</b><span>Vérifier les adresses et les contacts des hôpitaux, des associations et des services du don du sang de votre région.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="annonces_relire"><span><b>Relire les annonces</b><span>Lire les appels que des organisations publient sur le site (collecte, recherche de bénévoles, événement) avant leur mise en ligne.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="mise_en_relation"><span><b>Mettre des personnes en relation</b><span>Faire se rencontrer une association, une commune ou un centre de transfusion qui gagneraient à travailler ensemble.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Bonnes pratiques</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Bonnes pratiques</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="pratiques_relire"><span><b>Relire nos fiches de bonnes pratiques</b><span>Vous travaillez dans les soins, la transfusion ou la recherche : relire une de nos fiches de bonnes pratiques et nous dire si elle est juste.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="etude_signaler"><span><b>Nous envoyer une étude</b><span>Nous envoyer une étude scientifique utile que nous n’avons pas encore.</span></span></label>
+              <p class="bv-lien"><a href="../referentiel/">Voir les fiches de bonnes pratiques</a></p>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Traduire ou relire le site</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Traduire ou relire le site</legend>
+              <p class="bv-famille-aide">Traduire nos textes ou relire nos traductions, dans une langue que vous connaissez bien.</p>
+              <div class="bv-langues">
+                <label class="bv-role"><input type="checkbox" name="role" value="langue_de"><span><b>En allemand</b></span></label>
+                <label class="bv-role"><input type="checkbox" name="role" value="langue_it"><span><b>En italien</b></span></label>
+                <label class="bv-role"><input type="checkbox" name="role" value="langue_rm"><span><b>En romanche</b></span></label>
+                <label class="bv-role"><input type="checkbox" name="role" value="langue_en"><span><b>En anglais</b></span></label>
+              </div>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Essais et accessibilité</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Essais et accessibilité</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="essais_site"><span><b>Essayer le site</b><span>Utiliser le site sur votre téléphone ou avec un lecteur d’écran, et nous dire ce qui ne marche pas.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Technique</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Technique</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="tech_dev"><span><b>Développer le site</b><span>Écrire ou relire du code. Le code du site est public sur GitHub.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="tech_donnees"><span><b>Données et cartes</b><span>Rassembler des données publiques sur le don du sang et les montrer sur des cartes.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Image</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Image</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="image"><span><b>Graphisme, illustration, photo, vidéo</b><span>Créer des images, des affiches ou de courtes vidéos pour expliquer le don du sang.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Faire connaître</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Faire connaître</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="com_reseaux"><span><b>Réseaux sociaux</b><span>Partager les témoignages et les appels au don sur vos réseaux.</span></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="com_presse"><span><b>Presse et lettre d’information</b><span>Contacter des journalistes, écrire un article ou une lettre d’information.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Soutenir le projet</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Soutenir le projet</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="soutien_fonds"><span><b>Recherche de fonds et de partenaires</b><span>Trouver des fondations, des entreprises ou des institutions prêtes à soutenir BeeMyBlood.</span></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Expertise</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Expertise</legend>
+              <p class="bv-famille-aide">Donner votre avis de spécialiste quand une question se pose.</p>
+              <label class="bv-role"><input type="checkbox" name="role" value="expertise_transfusion"><span><b>Médecine transfusionnelle</b></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="expertise_soins"><span><b>Soins</b></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="expertise_droit"><span><b>Droit</b></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="expertise_donnees"><span><b>Protection des données</b></span></label>
+            </fieldset>
+          </details>
+
+          <details class="bv-famille" open>
+            <summary><span>Autre</span> <span class="bv-compte"></span></summary>
+            <fieldset><legend class="sr-only">Autre</legend>
+              <label class="bv-role"><input type="checkbox" name="role" value="autre" id="bvAutreCase"><span><b>Autre chose</b></span></label>
+              <div class="bv-champ" style="margin-top:4px">
+                <label for="bvAutre">Précisez <small>facultatif</small></label>
+                <input type="text" id="bvAutre" maxlength="200">
+              </div>
+            </fieldset>
+          </details>
+        </fieldset>
+
+        <fieldset class="bv-champ bv-temps">
+          <legend class="bv-legende">Temps que vous pourriez donner <small>facultatif</small></legend>
+          <label><input type="radio" name="temps" value="parfois"><span>De temps en temps</span></label>
+          <label><input type="radio" name="temps" value="mensuel"><span>Quelques heures par mois</span></label>
+          <label><input type="radio" name="temps" value="regulier"><span>Régulièrement</span></label>
+        </fieldset>
+        <div class="bv-champ">
+          <label for="bvDispo">Vos disponibilités <small>facultatif</small></label>
+          <p class="bv-aide" id="bvDispoAide">Par exemple : le samedi, le soir.</p>
+          <input type="text" id="bvDispo" maxlength="200" aria-describedby="bvDispoAide">
+        </div>
+        <div class="bv-champ">
+          <label for="bvMessage">Message <small>facultatif</small></label>
+          <textarea id="bvMessage" maxlength="1500"></textarea>
+        </div>
+        <label class="bv-coche"><input type="checkbox" id="bvAccord" aria-describedby="bvAccordErr"><span>J’accepte d’être contacté·e par l’équipe BeeMyBlood au sujet du bénévolat.</span></label>
+        <p class="bv-err" id="bvAccordErr" hidden></p>
+        <button type="submit" class="bv-envoyer" id="bvEnvoyer">Proposer mon aide</button>
+        <div class="bv-statut" id="bvStatut" role="status" tabindex="-1"></div>
+      </form>
     </div>
     <div class="don reveal reveal-d3" id="don">
       <h3 class="don-t">💛 Soutenir le projet</h3>
@@ -334,6 +550,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 </script>
 <script src="../lexique.js?v=20261207" defer></script>
 <script src="../a11y.js?v=20261206" defer></script>
+<script src="benevole.js?v=20261210a" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
