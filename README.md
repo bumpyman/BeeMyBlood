@@ -48,7 +48,7 @@ The standalone digital-twin prototype has been integrated into the professional 
 
 Transfusion CRS Suisse conducts the Swiss blood supply. BeeMyBlood aims to be the digital orchestrator of that chain: it connects the organisations of the chain, makes shortages and their human impact visible, and shares good practices. Four public pages serve this role, in French, English, German, Italian and Romansh.
 
-- **Récits** (`/recits`) — participatory story map: people who received blood, relatives, donors, caregivers and volunteers tell their story. Every story is reviewed before publication by designated reviewers (`/recits/relecture`).
+- **Témoignages** (`/recits`, short address `/temoignages`) — participatory testimonial map: people who received blood, relatives, donors, caregivers and volunteers tell their story. Every testimonial is reviewed before publication by designated reviewers, who can also correct it with the person's consent (`/recits/relecture`). The page was called « Récits » until December 2026; its address is unchanged.
 - **Réseau** (`/reseau`) — directory of the organisations of the transfusion chain in French-speaking Switzerland and around it.
 - **Référentiel** (`/referentiel`) — evidence library: 317 practice sheets with a verdict, a plain-language summary, practical steps, limits and sources, with dated revisions. Sources are listed per sheet; new PubMed references are checked independently before publication. Research logs are in `beemyblood_project/recherche/`, the review procedure in `beemyblood_project/outils-veille/REVISION.md`.
 - **Collectes** (`/collectes`) — map and table of announced blood drives by locality and commune, from the official calendar.
@@ -59,7 +59,7 @@ Transfusion CRS Suisse conducts the Swiss blood supply. BeeMyBlood aims to be th
 beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to the server)
 ├── index.html                 # landing page
 ├── projet/index.html          # project description page
-├── recits/                    # participatory stories and reviewer page
+├── recits/                    # testimonials (« Témoignages »), reviewer page, poster
 ├── reseau/                    # directory of organisations (acteurs.json and translations)
 ├── referentiel/               # evidence library (pratiques.json and translations)
 ├── collectes/                 # map of announced blood drives

@@ -48,18 +48,18 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
 <main>
   <h1>Accès alpha</h1>
   <p class="lead">Demandes d’invitation, comptes activés, accords signés et journal des connexions.</p>
-  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Récits</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Annonces</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button></div>
+  <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Témoignages</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Annonces</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button></div>
   <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><div class="wrap" id="demandes">Chargement…</div></div>
   <div class="card hidden" id="pan-acces"><h2>Comptes activés</h2><div class="wrap" id="acces"></div></div>
   <div class="card hidden" id="pan-signatures"><h2>Accords de confidentialité signés</h2><div class="wrap" id="signatures"></div></div>
   <div class="card hidden" id="pan-journal"><h2>Journal des accès (200 derniers)</h2><div class="wrap" id="journal"></div></div>
-  <div class="card hidden" id="pan-recits"><h2>Récits proposés <span class="badge" id="nbRecits">…</span></h2><div class="wrap" id="recits">Chargement…</div>
+  <div class="card hidden" id="pan-recits"><h2>Témoignages proposés <span class="badge" id="nbRecits">…</span></h2><div class="wrap" id="recits">Chargement…</div>
     <h2 style="margin-top:18px">Personnes chargées de la relecture</h2>
     <p class="muted" style="margin-bottom:8px">Elles se connectent sur <a href="../recits/relecture/">/recits/relecture/</a> avec leur courriel et décident de la publication.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" for="relEmail" style="align-self:center">Courriel</label><input id="relEmail" type="email" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><label class="muted" for="relNom" style="align-self:center">Nom et association</label><input id="relNom" type="text" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button class="b p" id="relAjouter">Ajouter</button></div>
     <div class="wrap" id="relecteurs"></div></div>
   <div class="card hidden" id="pan-annonces"><h2>Annonces proposées <span class="badge" id="nbAnnonces">…</span></h2>
-    <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des récits relisent aussi les annonces, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
+    <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des témoignages relisent aussi les annonces, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
     <div class="wrap" id="annonces">Chargement…</div></div>
   <div class="card hidden" id="pan-audits"><h2>Audits reçus <span class="badge" id="nbAudits">…</span></h2>
     <p class="muted" style="margin-bottom:8px">Relevés envoyés par des bénévoles depuis <a href="../audits/">/audits/</a>. Rien n’est publié. Pour lire un relevé en entier ou l’imprimer, téléchargez son fichier puis importez-le dans la grille.</p>
@@ -143,15 +143,15 @@ function chargerRecits(){
     if(r.error) throw r.error;
     var rows=r.data||[]; var attente=rows.filter(function(x){return x.statut==='en_attente';}).length;
     document.getElementById('nbRecits').textContent=attente+' en attente';
-    document.getElementById('recits').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Auteur</th><th>Récit</th><th>Photo</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
+    document.getElementById('recits').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Auteur</th><th>Témoignage</th><th>Photo</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
       + rows.map(function(x){
         var photo = x.photo_chemin ? '<a href="'+sb.storage.from('recits').getPublicUrl(x.photo_chemin).data.publicUrl+'" target="_blank" rel="noopener">Voir la photo</a><br><span class="muted">'+esc(x.photo_alt||'sans description')+'</span>' : '<span class="muted">aucune</span>';
         var act = (x.statut!=='publie' ? '<button class="b p" data-r="publie" data-id="'+x.id+'">Publier</button> ' : '')
                 + (x.statut==='en_attente' ? '<button class="b d" data-r="refuse" data-id="'+x.id+'">Refuser</button>' : '')
                 + (x.statut==='publie' ? '<button class="b d" data-r="retire" data-id="'+x.id+'">Retirer</button>' : '');
         return '<tr><td class="muted">'+dt(x.cree_le)+'</td><td>'+esc(x.prenom)+'<br><span class="muted">'+esc(ROLES_RECIT[x.role]||x.role)+' · '+esc(x.commune)+'</span><br><a href="mailto:'+esc(x.courriel)+'">'+esc(x.courriel)+'</a></td><td><strong>'+esc(x.titre)+'</strong><br>'+esc(x.texte)+'</td><td>'+photo+'</td><td>'+esc(STATUTS_RECIT[x.statut]||x.statut)+'</td><td>'+act+'</td></tr>';
-      }).join('')+'</table>' : '<p class="muted">Aucun récit proposé pour le moment.</p>';
-  }).catch(function(e){ document.getElementById('recits').innerHTML='<p class="muted">Les récits s’affichent ici après l’exécution du script supabase/2026-11-27-recits.sql.</p>'; document.getElementById('nbRecits').textContent='…'; });
+      }).join('')+'</table>' : '<p class="muted">Aucun témoignage proposé pour le moment.</p>';
+  }).catch(function(e){ document.getElementById('recits').innerHTML='<p class="muted">Les témoignages s’affichent ici après l’exécution du script supabase/2026-11-27-recits.sql.</p>'; document.getElementById('nbRecits').textContent='…'; });
 }
 document.getElementById('recits').addEventListener('click', function(e){
   var b=e.target.closest('button[data-r]'); if(!b) return;

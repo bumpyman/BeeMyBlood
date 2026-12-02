@@ -8,8 +8,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Récits · BeeMyBlood™</title>
-<meta name="description" content="Des personnes transfusées, leurs proches, des donneurs et des soignants de Suisse romande racontent le sang donné, reçu ou attendu.">
+<title>Témoignages · BeeMyBlood™</title>
+<meta name="description" content="Des personnes transfusées, leurs proches, des donneurs et des soignants de Suisse romande témoignent du sang donné, reçu ou attendu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="../a11y.css?v=20261206">
 <script src="../i18n/i18n.js?v=20261207" data-version="20261209b"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Récits · BeeMyBlood">
-<meta property="og:description" content="Donner du sang, en recevoir, en attendre. La Suisse romande raconte.">
+<meta property="og:title" content="Témoignages · BeeMyBlood">
+<meta property="og:description" content="Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.">
 <meta property="og:url" content="https://www.beemyblood.ch/recits/">
 <meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
 <meta property="og:locale" content="fr_CH">
@@ -32,14 +32,14 @@
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/">Réseau</a><a href="../annonces/">Annonces</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a><a class="btn" href="#proposer">Proposer un récit</a></div>
+    <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/">Réseau</a><a href="../annonces/">Annonces</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a><a class="btn" href="#proposer">Proposer un témoignage</a></div>
   </details>
 </nav>
 
 <main id="contenu">
 <header class="tete">
-  <h1>Récits</h1>
-  <p>Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
+  <h1>Témoignages</h1>
+  <p>Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</p>
   <p class="tete-actions"><a class="btn plein" href="#proposer" id="allerProposer">Raconter mon histoire</a> <span class="tete-note">Environ trois minutes, sans compte.</span></p>
 </header>
 
@@ -53,7 +53,7 @@
 
 <div class="zone" id="lire">
   <div class="bandeau-ex" id="bandeauEx" hidden>
-    <span><strong>Exemples fictifs.</strong> Ces six récits illustrent la page.</span>
+    <span><strong>Exemples fictifs.</strong> Ces six témoignages illustrent la page.</span>
     <button class="btn discret" type="button" id="quitterEx">Masquer les exemples</button>
   </div>
 
@@ -61,12 +61,12 @@
     <div class="filtres" id="filtres" role="group" aria-label="Parcours par thème"></div>
     <div class="modes" role="group" aria-label="Mode de lecture">
       <button class="filtre" type="button" data-mode="carte" aria-pressed="true">Carte et galerie</button>
-      <button class="filtre" type="button" data-mode="fil" aria-pressed="false">Au fil des récits</button>
+      <button class="filtre" type="button" data-mode="fil" aria-pressed="false">Au fil des témoignages</button>
     </div>
   </div>
 
   <div class="scene" id="scene" hidden>
-    <div id="carte" role="application" aria-label="Carte des récits"></div>
+    <div id="carte" role="application" aria-label="Carte des témoignages"></div>
     <article class="recit" aria-live="polite">
       <div class="recit-photo" id="rPhoto"></div>
       <div class="recit-corps">
@@ -97,9 +97,9 @@
   </div>
 
   <div class="vide" id="vide" hidden>
-    <h2>Les premiers récits arrivent</h2>
+    <h2>Les premiers témoignages arrivent</h2>
     <p>Votre histoire peut ouvrir la galerie.</p>
-    <a class="btn plein" href="#proposer">Proposer un récit</a>
+    <a class="btn plein" href="#proposer">Proposer un témoignage</a>
     <button class="btn discret" type="button" id="voirEx">Voir des exemples fictifs</button>
     <button class="btn discret" type="button" id="partagerPage">Faire connaître la page</button>
     <p class="recit-retour" id="videRetour" role="status"></p>
@@ -107,8 +107,8 @@
 </div>
 
 <section class="proposer" id="proposer" aria-labelledby="proposerTitre">
-  <h2 id="proposerTitre" tabindex="-1">Proposer un récit</h2>
-  <p>Chaque récit est relu et modéré avant publication.</p>
+  <h2 id="proposerTitre" tabindex="-1">Proposer un témoignage</h2>
+  <p>Chaque témoignage est relu et modéré avant publication.</p>
 
   <div class="depot-progression" id="progression" hidden>
     <span id="etapeTexte">Étape 1 sur 6</span>
@@ -128,7 +128,7 @@
       <div class="public-prive">
         <div>
           <h4>Public après relecture</h4>
-          <p>Votre prénom ou pseudonyme, la commune, votre lien avec le don, le titre, le récit et la photo si vous en ajoutez une.</p>
+          <p>Votre prénom ou pseudonyme, la commune, votre lien avec le don, le titre, le témoignage et la photo si vous en ajoutez une.</p>
         </div>
         <div>
           <h4>Jamais publié</h4>
@@ -157,36 +157,36 @@
 
     <!-- 2. Lieu -->
     <div class="etape" data-etape="2" hidden>
-      <h3 tabindex="-1"><label for="fCommune">Où se passe votre récit?</label></h3>
-      <p class="aide" id="aideCommune">Lieu du récit. Choisissez la commune la plus proche. Elle seule apparaît sur la carte.</p>
+      <h3 tabindex="-1"><label for="fCommune">Où se passe votre histoire?</label></h3>
+      <p class="aide" id="aideCommune">Lieu de votre histoire. Choisissez la commune la plus proche. Elle seule apparaît sur la carte.</p>
       <select id="fCommune" aria-describedby="aideCommune"></select>
     </div>
 
     <!-- 3. Nom -->
     <div class="etape" data-etape="3" hidden>
-      <h3 tabindex="-1"><label for="fPrenom">Sous quel nom publier votre récit?</label></h3>
+      <h3 tabindex="-1"><label for="fPrenom">Sous quel nom publier votre témoignage?</label></h3>
       <p class="aide" id="aidePrenom">Prénom ou pseudonyme. Un pseudonyme protège votre vie privée et celle de vos proches.</p>
       <input type="text" id="fPrenom" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" aria-describedby="aidePrenom">
     </div>
 
-    <!-- 4. Récit -->
+    <!-- 4. Témoignage -->
     <div class="etape" data-etape="4" hidden>
-      <h3 tabindex="-1">Votre récit</h3>
+      <h3 tabindex="-1">Votre témoignage</h3>
       <div class="modes-ecriture" role="group" aria-label="Façon d’écrire">
         <button class="filtre" type="button" data-ecriture="guide" aria-pressed="true">M’aider avec des questions</button>
         <button class="filtre" type="button" data-ecriture="libre" aria-pressed="false">Écrire librement</button>
       </div>
       <div class="guide-questions" id="guide">
-        <p class="aide">Répondez à une ou plusieurs questions, en quelques mots. Votre récit est ensuite assemblé, et vous pouvez le corriger.</p>
+        <p class="aide">Répondez à une ou plusieurs questions, en quelques mots. Votre témoignage est ensuite assemblé, et vous pouvez le corriger.</p>
         <div id="questions"></div>
-        <button class="btn" type="button" id="assembler">Assembler mon récit</button>
+        <button class="btn" type="button" id="assembler">Assembler mon témoignage</button>
       </div>
       <div class="debuts" id="debuts" hidden>
         <p class="aide" id="debutsTitre">Pour commencer, touchez une première phrase.</p>
         <div class="debuts-liste" id="debutsListe" role="group" aria-labelledby="debutsTitre"></div>
       </div>
       <div class="champ">
-        <label for="fTexte">Mon récit</label>
+        <label for="fTexte">Mon témoignage</label>
         <p class="aide" id="aideTexte">Quelques phrases suffisent. Pour dicter, touchez le micro du clavier de votre téléphone.</p>
         <textarea id="fTexte" maxlength="1200" aria-describedby="aideTexte compte"></textarea>
         <div class="compte" id="compte">0 / 1200</div>
@@ -218,7 +218,7 @@
         <input type="text" id="fAlt" maxlength="160" aria-describedby="aideAlt">
       </div>
       <label class="coche" id="cocheP" hidden><input type="checkbox" id="fAccordPhoto"><span>Les personnes visibles sur la photo ont donné leur accord.</span></label>
-      <label class="coche" id="cochePartage" hidden><input type="checkbox" id="fAccordPartage"><span>J’accepte que la photo figure aussi sur les images de partage de mon récit.</span></label>
+      <label class="coche" id="cochePartage" hidden><input type="checkbox" id="fAccordPartage"><span>J’accepte que la photo figure aussi sur les images de partage de mon témoignage.</span></label>
     </div>
 
     <!-- 6. Vérifier et envoyer -->
@@ -231,27 +231,27 @@
       </div>
       <h4 class="apercu-titre">Aperçu de ce qui sera public</h4>
       <div class="apercu" id="apercu"></div>
-      <label class="coche"><input type="checkbox" id="fAccord"><span>J’accepte la publication de mon récit sur BeeMyBlood.</span></label>
+      <label class="coche"><input type="checkbox" id="fAccord"><span>J’accepte la publication de mon témoignage sur BeeMyBlood.</span></label>
       <details class="regles">
         <summary>Publication et retrait</summary>
-        <p>L’équipe de modérateur·rice·s relit chaque récit et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre récit.</p>
+        <p>L’équipe de modérateur·rice·s relit chaque témoignage et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre témoignage.</p>
       </details>
     </div>
 
     <!-- 7. Merci -->
     <div class="etape" data-etape="7" hidden>
-      <h3 tabindex="-1">Merci pour votre récit</h3>
-      <p>Merci. Votre récit est bien arrivé. L’équipe vous écrit avant de le publier.</p>
+      <h3 tabindex="-1">Merci pour votre témoignage</h3>
+      <p>Merci. Votre témoignage est bien arrivé. L’équipe vous écrit avant de le publier.</p>
       <ol class="suite">
-        <li>Une personne de l’équipe de relecture lit votre récit.</li>
+        <li>Une personne de l’équipe de relecture lit votre témoignage.</li>
         <li>Elle vous écrit avant toute publication, parfois pour une précision.</li>
-        <li>Votre récit rejoint ensuite la carte et la galerie.</li>
+        <li>Votre témoignage rejoint ensuite la carte et la galerie.</li>
       </ol>
       <p class="aide">La relecture se fait à la main, dans un délai de dix jours.</p>
       <div class="merci-actions">
         <button class="btn plein" type="button" id="merciPartager">Faire connaître la page</button>
-        <button class="btn" type="button" id="autreRecit">Proposer un autre récit</button>
-        <a class="btn discret" href="#contenu">Lire les récits</a>
+        <button class="btn" type="button" id="autreRecit">Proposer un autre témoignage</button>
+        <a class="btn discret" href="#contenu">Lire les témoignages</a>
       </div>
       <p class="recit-retour" id="merciRetour" role="status"></p>
     </div>
@@ -268,7 +268,7 @@
 
 <dialog class="dlg" id="dlgImage" aria-labelledby="dlgTitre">
   <h2 id="dlgTitre">Image à partager</h2>
-  <p class="aide">Carré pour les publications. Vertical pour les statuts et les stories. L’image reprend le titre, une phrase du récit, le prénom et l’adresse de la page. La photo n’y figure qu’avec l’accord de la personne.</p>
+  <p class="aide">Carré pour les publications. Vertical pour les statuts et les stories. L’image reprend le titre, une phrase du témoignage, le prénom et l’adresse de la page. La photo n’y figure qu’avec l’accord de la personne.</p>
   <div class="dlg-apercus">
     <figure><img id="imgCarre" alt=""><figcaption>Format carré</figcaption></figure>
     <figure><img id="imgVertical" alt=""><figcaption>Format vertical</figcaption></figure>

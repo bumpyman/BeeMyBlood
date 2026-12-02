@@ -2,8 +2,8 @@
 // Clé = texte français exact. Valeur = [anglais, allemand, italien, romanche (rumantsch grischun)].
 // Les récits eux-mêmes (titre, texte, prénom, commune) restent dans la langue de leur auteur.
 module.exports = {
-  "Relecture des récits": ["Story review", "Durchsicht der Geschichten", "Rilettura dei racconti", "Lectura da las istorgias"],
-  "Blood™ · Récits": ["Blood™ · Stories", "Blood™ · Geschichten", "Blood™ · Racconti", "Blood™ · Istorgias"],
+  "Relecture des témoignages": ["Testimonial review", "Durchsicht der Erfahrungsberichte", "Rilettura delle testimonianze", "Lectura da las perditgas"],
+  "Blood™ · Témoignages": ["Blood™ · Testimonials", "Blood™ · Erfahrungsberichte", "Blood™ · Testimonianze", "Blood™ · Perditgas"],
   "Espace réservé aux personnes chargées de la relecture.": ["Space reserved for the people in charge of reviewing.", "Bereich für die Personen, die mit der Durchsicht betraut sind.", "Spazio riservato alle persone incaricate della rilettura.", "Spazi reservà a las persunas incumbensadas cun la lectura."],
   "Votre courriel": ["Your e-mail", "Ihre E-Mail-Adresse", "La Sua e-mail", "Voss e-mail"],
   "Recevoir un code": ["Get a code", "Code erhalten", "Ricevere un codice", "Retschaiver in code"],
@@ -33,18 +33,14 @@ module.exports = {
   "Refuser": ["Refuse", "Ablehnen", "Rifiutare", "Refusar"],
   "Retirer du site": ["Remove from the site", "Von der Website entfernen", "Ritirare dal sito", "Allontanar da la website"],
   "Note: {0}": ["Note: {0}", "Notiz: {0}", "Nota: {0}", "Notizia: {0}"],
-  "Aucun récit dans cette liste.": ["No story in this list.", "Keine Geschichte in dieser Liste.", "Nessun racconto in questo elenco.", "Nagina istorgia en questa glista."],
+  "Aucun témoignage dans cette liste.": ["No testimonial in this list.", "Kein Erfahrungsbericht in dieser Liste.", "Nessuna testimonianza in questo elenco.", "Nagina perditga en questa glista."],
   "La page n’a pas pu se charger. Rechargez-la.": ["The page could not load. Reload it.", "Die Seite konnte nicht geladen werden. Laden Sie sie neu.", "Non è stato possibile caricare la pagina. La ricarichi.", "La pagina n’ha betg pudì vegnir chargiada. Chargiai la danovamain."],
   "Votre adresse {0} n’est pas encore inscrite pour la relecture. Écrivez à contact@beemyblood.ch.": [
     "Your address {0} is not yet registered for reviewing. Write to contact@beemyblood.ch.",
     "Ihre Adresse {0} ist noch nicht für die Durchsicht eingetragen. Schreiben Sie an contact@beemyblood.ch.",
     "Il Suo indirizzo {0} non è ancora registrato per la rilettura. Scriva a contact@beemyblood.ch.",
     "Vossa adressa {0} n’è anc betg registrada per la lectura. Scrivai a contact@beemyblood.ch."],
-  "Lisez chaque récit, écrivez à son auteur en cas de doute, puis décidez.": [
-    "Read each story, write to its author if in doubt, then decide.",
-    "Lesen Sie jede Geschichte, schreiben Sie im Zweifel der Autorin oder dem Autor und entscheiden Sie dann.",
-    "Legga ogni racconto, scriva all’autore in caso di dubbio, poi decida.",
-    "Legiai mintga istorgia, scrivai en cas da dubi a l’autura u a l’autur e decidai lura."],
+  "Lisez chaque témoignage, écrivez à son auteur en cas de doute, puis décidez.": ["Read each testimonial, write to its author if in doubt, then decide.", "Lesen Sie jeden Erfahrungsbericht, schreiben Sie im Zweifel der Autorin oder dem Autor und entscheiden Sie dann.", "Legga ogni testimonianza, scriva all’autore in caso di dubbio, poi decida.", "Legiai mintga perditga, scrivai en cas da dubi a l’autura u a l’autur e decidai lura."],
   "La relecture ouvre bientôt.": ["Reviewing opens soon.", "Die Durchsicht öffnet bald.", "La rilettura apre presto.", "La lectura avra prest."],
   "Motif, pour l’équipe seulement:": ["Reason, for the team only:", "Grund, nur für das Team:", "Motivo, solo per il team:", "Motiv, mo per il team:"],
   "La décision n’a pas pu être enregistrée. Réessayez.": ["The decision could not be saved. Try again.", "Der Entscheid konnte nicht gespeichert werden. Versuchen Sie es erneut.", "Non è stato possibile registrare la decisione. Riprovi.", "La decisiun n’ha betg pudì vegnir registrada. Empruvai danovamain."],

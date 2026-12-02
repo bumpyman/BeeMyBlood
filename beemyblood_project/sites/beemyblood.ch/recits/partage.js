@@ -1,14 +1,14 @@
-/* BeeMyBlood : image de partage d'un récit, dessinée dans le navigateur (aucun envoi, aucun service tiers).
+/* BeeMyBlood : image de partage d'un témoignage, dessinée dans le navigateur (aucun envoi, aucun service tiers).
    Formats : carré 1080 × 1080 (publications) et vertical 1080 × 1920 (statuts, stories).
-   Contenu : titre, première phrase du récit, prénom, commune, lien avec le don, adresse de la page.
-   La photo n'y figure que si la personne y a consenti (champ photo_partage du récit publié).
+   Contenu : titre, première phrase du témoignage, prénom, commune, lien avec le don, adresse de la page.
+   La photo n'y figure que si la personne y a consenti (champ photo_partage du témoignage publié).
    Licence AGPL-3.0, voir le fichier LICENSE du dépôt. */
 (function () {
   'use strict';
   var T = function (s) { return (window.bmbT ? window.bmbT(s) : s); };
   var OR = '#C8A960', OR_CLAIR = '#E8D5A3', FOND = '#0a0a12', TEXTE = '#f0ece2', TERNE = '#b4b4c4';
 
-  // Première phrase du récit ; avec min, ajoute les suivantes jusqu'à atteindre min signes
+  // Première phrase du témoignage ; avec min, ajoute les suivantes jusqu'à atteindre min signes
   function premierePhrase(t, min) {
     t = String(t || '').replace(/\s+/g, ' ').trim();
     var re = /.{20,}?[.!?…](?=\s|$)/g, res = '', m;
@@ -73,7 +73,7 @@
     ctx.fillStyle = OR; ctx.fillText('My', x, y); x += ctx.measureText('My').width;
     ctx.fillStyle = TEXTE; ctx.fillText('Blood™', x, y);
     ctx.font = '700 30px "DM Sans", Arial, sans-serif'; ctx.fillStyle = OR;
-    var rub = T('Récits').toUpperCase();
+    var rub = T('Témoignages').toUpperCase();
     ctx.fillText(rub, L - M - ctx.measureText(rub).width, y - 4);
     y += 50;
 
@@ -105,7 +105,7 @@
     lignes(ctx, r.titre, L - 2 * M, vertical ? 4 : 3).forEach(function (l) { ctx.fillText(l, M, y); y += tt * 1.18; });
     y += 18;
 
-    // Une phrase du récit
+    // Une phrase du témoignage
     var tp = vertical ? 40 : 34;
     ctx.font = '400 ' + tp + 'px "DM Sans", Arial, sans-serif'; ctx.fillStyle = TEXTE;
     lignes(ctx, '« ' + premierePhrase(r.texte, vertical && !photo ? 110 : 0) + ' »', L - 2 * M, vertical ? 6 : (photo ? 2 : 3)).forEach(function (l) { ctx.fillText(l, M, y); y += tp * 1.4; });
@@ -120,9 +120,9 @@
     // Pied : accroche de la page et adresse
     var yb = H - M;
     ctx.font = '700 ' + (vertical ? 44 : 38) + 'px "DM Sans", Arial, sans-serif'; ctx.fillStyle = OR;
-    ctx.fillText('beemyblood.ch/recits', M, yb);
+    ctx.fillText('beemyblood.ch/temoignages', M, yb);
     ctx.font = '400 ' + (vertical ? 30 : 26) + 'px "DM Sans", Arial, sans-serif'; ctx.fillStyle = TERNE;
-    var acc = lignes(ctx, T('Donner du sang, en recevoir, en attendre. La Suisse romande raconte.'), L - 2 * M, 2);
+    var acc = lignes(ctx, T('Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.'), L - 2 * M, 2);
     for (var i = acc.length - 1; i >= 0; i--) { yb -= (vertical ? 58 : 46) - (i === acc.length - 1 ? 0 : 12); ctx.fillText(acc[i], M, yb); }
     ctx.fillStyle = OR; ctx.fillRect(M, yb - (vertical ? 60 : 50), 90, 5);
     return c;

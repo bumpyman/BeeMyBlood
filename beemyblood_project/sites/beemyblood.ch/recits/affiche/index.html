@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Affiche et cartons à imprimer · BeeMyBlood™</title>
-<meta name="description" content="Affiche A4 et cartons à code QR pour inviter à raconter son histoire sur la page Récits de BeeMyBlood.">
+<meta name="description" content="Affiche A4 et cartons à code QR pour inviter à raconter son histoire sur la page Témoignages de BeeMyBlood.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@
 <body>
 <nav>
   <a class="brand" href="../../">Bee<span style="color:#C8A960">My</span>Blood™</a>
-  <a class="btn discret" href="../">Retour aux récits</a>
+  <a class="btn discret" href="../">Retour aux témoignages</a>
 </nav>
 
 <main id="contenu">
@@ -82,7 +82,7 @@
 </header>
 
 <div class="outils-impression">
-  <p>Le code QR mène directement au dépôt d’un récit. Choisissez la langue en haut de la page avant d’imprimer. L’affiche et le code QR suivent cette langue. Avant d’afficher dans un lieu, demandez l’accord de son ou sa responsable.</p>
+  <p>Le code QR mène directement au dépôt d’un témoignage. Choisissez la langue en haut de la page avant d’imprimer. L’affiche et le code QR suivent cette langue. Avant d’afficher dans un lieu, demandez l’accord de son ou sa responsable.</p>
   <button class="btn plein" type="button" id="impAffiche">Imprimer l’affiche</button>
   <button class="btn" type="button" id="impCartons">Imprimer les cartons</button>
 </div>
@@ -93,9 +93,9 @@
     <div class="feuille">
       <div class="affiche">
         <div class="f-marque">Bee<span>My</span>Blood™</div>
-        <div class="f-rubrique">Récits</div>
+        <div class="f-rubrique">Témoignages</div>
         <p class="f-titre">Racontez votre histoire</p>
-        <p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
+        <p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</p>
         <ul class="f-roles">
           <li>J’ai reçu du sang</li><li>Un proche a reçu du sang</li><li>Je donne mon sang</li>
           <li>Je ne peux malheureusement pas donner</li><li>Je soigne</li><li>Je suis bénévole</li>
@@ -105,7 +105,7 @@
           <div>
             <ul class="f-promesses"><li>Environ trois minutes.</li><li>Aucun compte à créer.</li><li>Un prénom ou un pseudonyme suffit.</li></ul>
             <p class="f-adresse" data-adresse>beemyblood.ch/raconter</p>
-            <p class="f-relu">Chaque récit est relu et modéré avant publication.</p>
+            <p class="f-relu">Chaque témoignage est relu et modéré avant publication.</p>
           </div>
         </div>
       </div>
@@ -129,9 +129,9 @@
 <script>
 (function(){
   'use strict';
-  var carton = '<div class="carton"><div class="f-marque">Bee<span>My</span>Blood™</div><p class="f-titre">Racontez votre histoire</p><p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>' +
+  var carton = '<div class="carton"><div class="f-marque">Bee<span>My</span>Blood™</div><p class="f-titre">Racontez votre histoire</p><p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</p>' +
     '<ul class="f-promesses"><li>Environ trois minutes.</li><li>Aucun compte à créer.</li><li>Un prénom ou un pseudonyme suffit.</li></ul>' +
-    '<p class="f-adresse" data-adresse>beemyblood.ch/raconter</p><div class="f-bas"><div class="f-qr" data-qr></div><div><p class="f-relu">Chaque récit est relu et modéré avant publication.</p></div></div></div>';
+    '<p class="f-adresse" data-adresse>beemyblood.ch/raconter</p><div class="f-bas"><div class="f-qr" data-qr></div><div><p class="f-relu">Chaque témoignage est relu et modéré avant publication.</p></div></div></div>';
   document.getElementById('cartons').innerHTML = carton + carton + carton + carton;
 
   // Adresse courte de dépôt ; la langue choisie suit dans le code QR

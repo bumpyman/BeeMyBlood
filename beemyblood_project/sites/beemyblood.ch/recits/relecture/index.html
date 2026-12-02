@@ -9,7 +9,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Relecture des récits · BeeMyBlood™</title>
+<title>Relecture des témoignages · BeeMyBlood™</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/bmb.css?v=20261206">
@@ -37,11 +37,11 @@ label{display:block;margin-bottom:5px}
 </head>
 <body>
 <nav>
-  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™ · Récits</a>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™ · Témoignages</a>
   <button class="btn" type="button" id="quitter" hidden>Se déconnecter</button>
 </nav>
 <main class="page">
-  <h1>Relecture des récits</h1>
+  <h1>Relecture des témoignages</h1>
   <p class="lead" id="lead">Espace réservé aux personnes chargées de la relecture.</p>
   <p style="font-size:14px;margin-bottom:18px">Les annonces de partenariat se relisent sur <a href="../../annonces/relecture/">la page de relecture des annonces</a>, avec le même compte.</p>
 
@@ -104,14 +104,14 @@ label{display:block;margin-bottom:5px}
         + '<p class="texte">' + esc(r.texte) + '</p>'
         + (r.note ? '<p class="qui">Note : ' + esc(r.note) + '</p>' : '')
         + '<div class="actions">' + actions + '</div></div></article>';
-    }).join('') : '<p class="info">Aucun récit dans cette liste.</p>';
+    }).join('') : '<p class="info">Aucun témoignage dans cette liste.</p>';
   }
 
   function charger(){
     return sb.rpc('recits_relecture_lister').then(function(r){
       if(r.error) throw r.error;
       if(r.data === null){ $('espace').hidden = true; $('lead').textContent = 'Votre adresse ' + courriel + ' n’est pas encore inscrite pour la relecture. Écrivez à contact@beemyblood.ch.'; return; }
-      recits = r.data || []; $('lead').textContent = 'Lisez chaque récit, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner();
+      recits = r.data || []; $('lead').textContent = 'Lisez chaque témoignage, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner();
     }).catch(function(){ $('lead').textContent = 'La relecture ouvre bientôt.'; });
   }
 
