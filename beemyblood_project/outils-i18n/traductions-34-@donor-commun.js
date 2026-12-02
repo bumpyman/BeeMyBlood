@@ -19,7 +19,7 @@ module.exports = {
   "HL7 FHIR": ["HL7 FHIR","HL7 FHIR","HL7 FHIR","HL7 FHIR"],
   "© 2026 BeeMyBlood™": ["© 2026 BeeMyBlood™","© 2026 BeeMyBlood™","© 2026 BeeMyBlood™","© 2026 BeeMyBlood™"],
   "Accueil": ["Home","Startseite","Home","Pagina iniziala"],
-  "Éligibilité": ["Eligibility","Spendetauglichkeit","Idoneità","Abilitad"],
+  "Éligibilité": ["Eligibility","Spende­tauglichkeit","Idoneità","Abilitad"],
   "HémoRush™": ["HémoRush™","HémoRush™","HémoRush™","HémoRush™"],
   "Mon espace ▾": ["My space ▾","Mein Bereich ▾","Il mio spazio ▾","Mes spazi ▾"],
   "Découvrir ▾": ["Discover ▾","Entdecken ▾","Scopri ▾","Scuvrir ▾"],
@@ -363,5 +363,6 @@ module.exports = {
   "Suis-je éligible après un voyage en Afrique?": ["Am I eligible after a trip to Africa?","Bin ich nach einer Reise nach Afrika spendetauglich?","Sono idoneo/a dopo un viaggio in Africa?","Sun jau abel(a) suenter in viadi en l'Africa?"],
   "Prochain créneau?": ["Next slot?","Nächster Termin?","Prossimo orario?","Proxim termin?"],
   "C'est quoi mon phénotype rare?": ["What is my rare phenotype?","Was ist mein seltener Phänotyp?","Qual è il mio fenotipo raro?","Tge è mes fenotip rar?"],
-  "Actualités don du sang": ["Blood donation news","Aktuelles zur Blutspende","Notizie sulla donazione di sangue","Novitads davart la donaziun da sang"]
+  "Actualités don du sang": ["Blood donation news","Aktuelles zur Blutspende","Notizie sulla donazione di sangue","Novitads davart la donaziun da sang"],
+  "Collectes": ["Blood drives","Blutspende­aktionen","Raccolte di sangue","Collectas da sang"]
 };
