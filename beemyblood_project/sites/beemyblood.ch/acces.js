@@ -47,6 +47,7 @@
     + '.bmba-user{position:fixed;left:12px;bottom:52px;z-index:100040;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-family:"DM Sans",system-ui,sans-serif;color:#8b8b9e;background:rgba(18,18,30,.9);border:1px solid rgba(200,169,96,.2);display:flex;align-items:center;backdrop-filter:blur(8px);cursor:pointer;overflow:visible}.bmba-user span,.bmba-user a,.bmba-user button{display:none}.bmba-user::before{content:"👤"}body[data-bmba-ecran] .bmba-user{display:none}'
     + '.bmba-user b{color:#E8D5A3;font-weight:600}.bmba-user button{background:none;border:none;color:#C8A960;cursor:pointer;font:inherit;padding:0}'
     + '.bmba-menu{position:fixed;z-index:100045;left:10px;background:#12121e;color:#f0ece2;border:1px solid rgba(200,169,96,.3);border-radius:12px;padding:10px 12px;font:13px/1.6 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5);min-width:200px}.bmba-menu b{color:#E8D5A3;display:block;margin-bottom:4px}.bmba-menu a,.bmba-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#C8A960;font:inherit;padding:6px 0;cursor:pointer;text-decoration:none}'
+    + '.bmba-langue-boite{margin-top:14px;text-align:center}.bmba-langue-boite select{font:inherit;font-size:13px;color:#E8D5A3;background:#0a0a12;border:1px solid rgba(200,169,96,.35);border-radius:10px;padding:6px 8px;cursor:pointer}'
     + '@media(max-width:640px){.bmba-box{padding:22px 16px 18px;border-radius:14px}.bmba-user{left:54px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -76,9 +77,26 @@
     // le titre de l'écran devient le titre de niveau 1 : c'est le seul contenu lisible tant que l'accès n'est pas ouvert
     wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html.replace(/<div class="bmba-h">([^]*?)<[/]div>/, '<h1 class="bmba-h" id="bmbaTitre" tabindex="-1">$1</h1>')+'</div>';
     wrap.style.display='flex';
+    langueEcran();
     isoler(true);
     var f = (!wrap.querySelector('#bmbaNdaTxt') && wrap.querySelector('input:not([disabled])')) || wrap.querySelector('#bmbaTitre'); if(f) setTimeout(function(){ try{ f.focus(); }catch(e){} }, 50);
   }
+  // Sur une page traduite (i18n.js chargé), l'écran d'accès porte son propre choix de langue : le reste de la page est inerte tant qu'il s'affiche
+  function langueEcran(){
+    var i18n = window.bmbI18n, box = wrap && wrap.querySelector('.bmba-box');
+    if(!i18n || !box) return;
+    var sel = document.createElement('select');
+    sel.className = 'bmb-langue bmba-langue'; sel.setAttribute('data-no-i18n', ''); sel.setAttribute('aria-label', 'Langue · Language · Sprache · Lingua · Lingua');
+    i18n.langues.forEach(function(l){ var o=document.createElement('option'); o.value=l; o.textContent=l.toUpperCase()+' · '+i18n.noms[l]; sel.appendChild(o); });
+    sel.value = i18n.get();
+    sel.addEventListener('change', function(){ i18n.set(sel.value); });
+    var p = document.createElement('div'); p.className = 'bmba-langue-boite'; p.appendChild(sel); box.appendChild(p);
+  }
+  window.addEventListener('bmb-lang', function(e){
+    var l = e && e.detail;
+    Array.prototype.forEach.call(document.querySelectorAll('.bmba-foi'), function(el){ el.hidden = (l === 'fr'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.bmba-langue'), function(el){ el.value = l; });
+  });
   function fermer(){
     if(!wrap || wrap.style.display==='none') return;
     wrap.style.display='none'; isoler(false);
@@ -171,6 +189,7 @@
       var nda = r.data;
       ecran(etapes(3)+'<div class="bmba-h">'+nda.titre+'</div><p class="bmba-p">Version '+nda.version+'. Lisez le texte jusqu’en bas, puis signez en indiquant votre nom.</p>'
         +'<div class="bmba-nda" id="bmbaNdaTxt" tabindex="0" role="group" aria-label="Texte de l’accord">'+nda.texte.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'
+        +'<p class="bmba-note bmba-foi"'+((window.bmbLangue||'fr')==='fr'?' hidden':'')+'>La version française fait foi.</p>'
         +'<label class="bmba-check"><input type="checkbox" id="bmbaLu" disabled> <span>J’ai lu l’accord de confidentialité et je l’accepte (la case se débloque une fois le texte lu jusqu’au bout).</span></label>'
         +'<input class="bmba-in" id="bmbaNom" aria-label="Votre prénom et nom, en guise de signature" placeholder="Votre prénom et nom, en guise de signature" autocomplete="name">'
         +'<button class="bmba-btn" id="bmbaSign" disabled>Signer et entrer</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr" role="alert"></div>', true);
@@ -201,7 +220,7 @@
 
   function ecranRefus(){
     var r = rolesDe(etat).filter(function(x){ return x!=='admin'; });
-    ecran('<div class="bmba-h">Espace non autorisé</div><p class="bmba-p">'+(r.length? 'Votre accès couvre '+r.map(function(x){return LIBELLES[x];}).join(', ')+'.' : 'Votre compte attend encore un espace approuvé.')+' Pour l’étendre, écrivez à <a href="mailto:contact@beemyblood.ch" style="color:#C8A960">contact@beemyblood.ch</a>.</p>'
+    ecran('<div class="bmba-h">Espace non autorisé</div><p class="bmba-p">'+(r.length? 'Votre accès couvre '+r.map(function(x){return '<span>'+LIBELLES[x]+'</span>';}).join(', ')+'.' : 'Votre compte attend encore un espace approuvé.')+' Pour l’étendre, écrivez à <a href="mailto:contact@beemyblood.ch" style="color:#C8A960">contact@beemyblood.ch</a>.</p>'
       + r.map(function(x){ return '<a class="bmba-btn bmba-choix" href="'+RACINE+CHEMINS[x]+'">'+ICONES[x]+' '+LIBELLES[x]+'</a>'; }).join('')
       +'<a class="bmba-btn sec" style="display:block;text-align:center;text-decoration:none" href="'+RACINE+'">Retour à l’accueil</a><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button>');
     document.getElementById('bmbaOut').onclick = deconnecter;

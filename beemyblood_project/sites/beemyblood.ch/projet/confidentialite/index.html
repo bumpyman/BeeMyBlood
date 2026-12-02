@@ -28,6 +28,7 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);
 @media(max-width:480px){nav{padding:12px 16px}.nav-links{gap:12px}main{padding:84px 16px 32px}}
 </style>
 <link rel="stylesheet" href="../../a11y.css">
+<script src="../../i18n/i18n.js" data-version="20261204t"></script>
 </head>
 <body>
 <nav>
@@ -41,6 +42,7 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);
 <main>
   <h1>Confidentialité</h1>
   <p class="lead">Cette page décrit les données traitées par le site et vos droits. Version du 9 septembre 2026.</p>
+  <p class="lead foi-fr" hidden>La version française fait foi.</p>
   <div class="infos"><a href="../faq/">❓ FAQ</a><a class="on" href="./" aria-current="page">🔒 Confidentialité</a><a href="../mentions-legales/">⚖️ Mentions légales</a></div>
 
   <div class="box">
@@ -80,6 +82,7 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);
   <p>Cette page évolue avec le projet. La date en haut indique la version en vigueur. Les changements importants sont annoncés aux personnes ayant un accès testeur.</p>
 </main>
 <footer>© 2026 <b>BeeMyBlood™</b> · <a href="https://www.convivens.ch" target="_blank" rel="noopener">Convivens Lab</a>, <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a></footer>
+<script>window.addEventListener('bmb-lang',function(e){document.querySelectorAll('.foi-fr').forEach(function(p){p.hidden=(e.detail==='fr');});});</script>
 <script src="../../lexique.js" defer></script>
 <script src="../../a11y.js" defer></script>
 </body>
