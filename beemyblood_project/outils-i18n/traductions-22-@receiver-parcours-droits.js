@@ -64,7 +64,7 @@ module.exports = {
 
   // ---------- Espace zen ----------
   "🧘 Espace Zen": ["🧘 Zen space", "🧘 Zen-Bereich", "🧘 Spazio Zen", "🧘 Spazi Zen"],
-  "Pose de cathéter, long échange — on vous accompagne.": ["Catheter placement, long exchange transfusion — we are with you.", "Katheterlegung, lange Austauschtransfusion — wir begleiten Sie.", "Posa del catetere, lungo scambio eritrocitario — La accompagniamo.", "Plazzament dal cateter, lung barat da sang — nus As accumpagnain."],
+  "Pose de cathéter, échange transfusionnel — on vous accompagne.": ["Catheter placement, exchange transfusion — we are with you.", "Katheterlegung, Austauschtransfusion — wir begleiten Sie.", "Posa del catetere, scambio trasfusionale — La accompagniamo.", "Plazzament dal cateter, transfusiun da barat — nus As accumpagnain."],
   "🫁 Respiration guidée": ["🫁 Guided breathing", "🫁 Geführte Atmung", "🫁 Respirazione guidata", "🫁 Respiraziun guidada"],
   "Prêt": ["Ready", "Bereit", "Pronto", "Pront"],
   "Inspirez": ["Breathe in", "Einatmen", "Inspiri", "Respirai en"],
@@ -198,8 +198,7 @@ module.exports = {
   "💊 Changer de chélateur?": ["💊 Change chelator?", "💊 Chelator wechseln?", "💊 Cambiare chelante?", "💊 Midar il chelatur?"],
   "Comparez Exjade® vs Desferal® vs Ferriprox® selon votre profil": ["Compare Exjade® vs Desferal® vs Ferriprox® for your profile", "Vergleichen Sie Exjade®, Desferal® und Ferriprox® für Ihr Profil", "Confronti Exjade® vs Desferal® vs Ferriprox® secondo il Suo profilo", "Cumparegliai Exjade®, Desferal® e Ferriprox® tenor Voss profil"],
   "🏥 Préparer un voyage?": ["🏥 Planning a trip?", "🏥 Eine Reise vorbereiten?", "🏥 Preparare un viaggio?", "🏥 Preparar in viadi?"],
-  "Check-list transfusion à l'étranger, contacts": ["Checklist for transfusion abroad, local", "Checkliste für Transfusionen im Ausland, lokale", "Lista di controllo per la trasfusione all’estero, contatti", "Glista da controlla per transfusiuns a l’exteriur, contacts"],
-  "locaux, lettre médecin": ["contacts, doctor’s letter", "Kontakte, Arztbrief", "locali, lettera del medico", "locals, brev dal medi"],
+  "Check-list transfusion à l'étranger, centres de transfusion sur place, lettre médecin": ["Checklist for transfusion abroad, transfusion centres on site, doctor’s letter", "Checkliste für Transfusionen im Ausland, Transfusionszentren vor Ort, Arztbrief", "Lista di controllo per la trasfusione all’estero, centri trasfusionali sul posto, lettera del medico", "Glista da controlla per transfusiuns a l’exteriur, centers da transfusiun al lieu, brev dal medi"],
   "🤰 Grossesse et transfusion?": ["🤰 Pregnancy and transfusion?", "🤰 Schwangerschaft und Transfusion?", "🤰 Gravidanza e trasfusione?", "🤰 Gravidanza e transfusiun?"],
   "Risques, suivi renforcé, allo-immunisation fœto-maternelle": ["Risks, closer follow-up, feto-maternal alloimmunisation", "Risiken, engmaschigere Betreuung, fetomaternale Alloimmunisierung", "Rischi, monitoraggio rafforzato, alloimmunizzazione feto-materna", "Ristgs, survegliaziun rinforzada, alloimmunisaziun feto-materna"],
   "📋 Préparer mon RDV": ["📋 Prepare my appointment", "📋 Meinen Termin vorbereiten", "📋 Preparare il mio appuntamento", "📋 Preparar mes termin"],

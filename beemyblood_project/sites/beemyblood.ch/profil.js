@@ -37,7 +37,7 @@
       { id:'prenom', l:'Prénom', t:'text', req:1, ac:'given-name' },
       { id:'nom', l:'Nom', t:'text', ac:'family-name' },
       { id:'naissance', l:'Date de naissance', t:'naissance', ac:'bday', aide:'Au format JJ.MM.AAAA, par exemple 07.03.1998.' },
-      { id:'pathologie', l:'Maladie suivie', t:'select', o:[['','Choisir'],['Drépanocytose','Drépanocytose'],['Thalassémie β majeure','Thalassémie β majeure'],['Thalassémie intermédiaire','Thalassémie intermédiaire'],['Autre maladie du sang','Autre maladie du sang'],['Autre','Autre']] },
+      { id:'pathologie', l:'Maladie suivie', t:'select', o:[['','Choisir'],['Drépanocytose','Drépanocytose'],['Bêta-thalassémie majeure','Bêta-thalassémie majeure'],['Thalassémie intermédiaire','Thalassémie intermédiaire'],['Autre maladie du sang','Autre maladie du sang'],['Autre','Autre']] },
       { id:'groupe', l:'Groupe sanguin', t:'select', o:[['','Je ne le connais pas']].concat(GROUPES.map(function(g){ return [g,g]; })) },
       { id:'pheno', l:'Phénotype étendu', t:'pheno', aide:'Facultatif. Il figure sur votre carte de groupe sanguin ou dans votre dossier transfusionnel. Laissez vide ce que vous ne connaissez pas.' },
       { id:'anticorps', l:'Anticorps connus', t:'text', aide:'Par exemple anti-E, anti-K. Votre carte de groupe ou votre hématologue les indique.' },
@@ -76,7 +76,7 @@
   function courriel(){ try{ var e = window.BeeAcces && window.BeeAcces.etat && window.BeeAcces.etat(); return (e && e.email) || ''; }catch(x){ return ''; } }
   function cle(qui){ return 'bmb-profil:' + ESPACE + ':' + (qui || 'local'); }
   function lireCle(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
-  function lire(){ var e = courriel(); return (e && lireCle(cle(e))) || lireCle(cle()) || {}; }
+  function lire(){ var e = courriel(), p = (e && lireCle(cle(e))) || lireCle(cle()) || {}; if(p.pathologie === 'Thalassémie β majeure') p.pathologie = 'Bêta-thalassémie majeure'; return p; } // ancienne graphie des profils déjà enregistrés
   function ecrire(p){
     p.maj = new Date().toISOString();
     try{ localStorage.setItem(cle(), JSON.stringify(p)); var e = courriel(); if(e) localStorage.setItem(cle(e), JSON.stringify(p)); }catch(x){}
@@ -107,7 +107,7 @@
   }
   function phenoNote(p){
     var ph = p.pheno || {}, n = [];
-    if(ph.Fya === '-' && ph.Fyb === '-') n.push('Fy(a− b−) est un profil rare en Europe et fréquent chez les personnes d’origine africaine. Il est recherché pour les personnes atteintes de drépanocytose qui reçoivent des transfusions régulières.');
+    if(ph.Fya === '-' && ph.Fyb === '-') n.push('Fy(a− b−) est un profil rare en Europe et fréquent chez les personnes d’origine africaine. Il est recherché pour les personnes vivant avec une drépanocytose qui reçoivent des transfusions régulières.');
     if(/\+$/.test(p.groupe || '') && ph.C === '-' && ph.E === '-' && ph.c === '+' && ph.e === '+') n.push('Le profil Rhésus D+ C− E− c+ e+, appelé Ro, est lui aussi très demandé pour ces patients.');
     return n.join(' ');
   }
