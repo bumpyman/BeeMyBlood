@@ -8,14 +8,15 @@
 <script src="../../i18n/i18n.js?v=20261204" data-version="20261202p" data-espace="pro"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261206">
+<script src="../../assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:#26263a;--slate-500:var(--muted);--slate-400:var(--text-dim);--amber-400:var(--gold-light);--amber-500:var(--gold);--green-400:var(--ok);--blue-400:var(--ok);--red-400:var(--crit);--purple-400:#c084fc;--emerald-400:var(--ok)}
+:root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:rgba(var(--gold-rgb),.16);--slate-500:var(--muted);--slate-400:var(--text-dim);--amber-400:var(--gold-light);--amber-500:var(--gold);--blue-400:var(--ok-text);--red-400:var(--crit-text);--purple-400:var(--gold-light)}
 html,body{height:100%}
 body{background:var(--slate-900);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-bottom:1px solid rgba(200,169,96,.15)}
-.brand{font-family:'Playfair Display',serif;font-size:26px;font-weight:800}.brand span{color:var(--amber-500)}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;border-bottom:1px solid rgba(var(--gold-rgb),.15)}
+.brand{font-family:'Playfair Display',serif;font-size:26px;font-weight:800}.brand span{color:var(--logo-my)}
 .brand small{display:block;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--slate-400)}
 .clock{font-family:'Playfair Display',serif;font-size:44px;font-weight:800;line-height:1}
 main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:22px 32px}
@@ -23,30 +24,30 @@ main{flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:22px 3
 .col h2{font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-400);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 .col h2 b{font-size:14px;color:var(--amber-400);text-transform:none;letter-spacing:0;font-weight:600}
 .list{display:flex;flex-direction:column;gap:10px;overflow:hidden}
-.row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:12px 18px;transition:background .4s,border-color .4s;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);font-size:22px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:12px 18px;transition:background .4s,border-color .4s;border-radius:14px;background:rgba(var(--text-rgb),.03);border:1px solid rgba(var(--text-rgb),.05);font-size:22px}
 .row .n{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--amber-400);text-align:center}
 .row .who{font-weight:700}.row .who small{display:block;font-size:14px;color:var(--slate-400);font-weight:500;margin-top:2px}
 .row .st{font-size:15px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap}
-.st.att{background:rgba(232,213,163,.15);color:var(--amber-400)}.st.q{background:rgba(192,132,252,.18);color:var(--purple-400)}.st.p{background:rgba(255,107,107,.18);color:var(--red-400)}.st.next{background:rgba(96,165,250,.2);color:var(--green-400)}
-.row.next{border-color:rgba(96,165,250,.5);background:rgba(96,165,250,.06)}
+.st.att{background:rgba(var(--gold-rgb),.15);color:var(--amber-400)}.st.q{background:rgba(var(--gold-rgb),.18);color:var(--purple-400)}.st.p{background:rgba(var(--crit-rgb),.18);color:var(--red-400)}.st.next{background:var(--ok-bg);color:var(--ok-text);box-shadow:inset 0 0 0 1px var(--ok)}
+.row.next{border-color:rgba(var(--ok-rgb),.5);background:rgba(var(--ok-rgb),.06)}
 .lits{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.lit{border-radius:14px;padding:14px 16px;background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.2);min-height:96px;transition:background .4s,border-color .4s}
-.lit.libre{background:rgba(96,165,250,.06);border-color:rgba(96,165,250,.25)}
+.lit{border-radius:14px;padding:14px 16px;background:rgba(var(--crit-rgb),.08);border:1px solid rgba(var(--crit-rgb),.2);min-height:96px;transition:background .4s,border-color .4s}
+.lit.libre{background:rgba(var(--ok-rgb),.06);border-color:rgba(var(--ok-rgb),.25)}
 .lit span{display:block;font-size:13px;color:var(--slate-400);text-transform:uppercase;letter-spacing:.08em}
 .lit b{display:block;font-size:24px;margin-top:6px}.lit small{font-size:14px;color:var(--slate-400)}
-.msg{margin-top:auto;padding-top:18px;font-size:18px;color:var(--slate-400);line-height:1.5}.msg b{color:#f0ece2}
-footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;justify-content:space-between;border-top:1px solid rgba(200,169,96,.1)}
+.msg{margin-top:auto;padding-top:18px;font-size:18px;color:var(--slate-400);line-height:1.5}.msg b{color:var(--text)}
+footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;justify-content:space-between;border-top:1px solid rgba(var(--gold-rgb),.1)}
 .vide{color:var(--slate-400);font-size:18px;padding:20px 0}
-.tip{margin-top:auto;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(200,169,96,.16),rgba(200,169,96,.05));border:1px solid rgba(200,169,96,.4);font-size:24px;font-weight:600;line-height:1.35;color:#f5f0e4;transition:opacity .5s,transform .5s}.tip.out{opacity:0;transform:translateY(8px)}.tip-ico{font-size:44px;line-height:1;flex:none}
+.tip{margin-top:auto;display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(var(--gold-rgb),.16),rgba(var(--gold-rgb),.05));border:1px solid rgba(var(--gold-rgb),.4);font-size:24px;font-weight:600;line-height:1.35;color:var(--text);transition:opacity .5s,transform .5s}.tip.out{opacity:0;transform:translateY(8px)}.tip-ico{font-size:44px;line-height:1;flex:none}
 @media(max-width:900px){.tip{font-size:18px;padding:14px 16px}.tip-ico{font-size:32px}}
-.code{display:inline-block;padding:6px 16px;border:2px solid var(--amber-500);border-radius:12px;background:rgba(200,169,96,.08);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:.18em;color:var(--amber-400);line-height:1.2}
+.code{display:inline-block;padding:6px 16px;border:2px solid var(--amber-500);border-radius:12px;background:rgba(var(--gold-rgb),.08);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:.18em;color:var(--amber-400);line-height:1.2}
 .lit .code{font-size:22px;padding:4px 12px;margin-top:6px}
 @keyframes bmbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes bmbPulse{0%,100%{box-shadow:0 0 0 0 rgba(96,165,250,.45)}50%{box-shadow:0 0 0 10px rgba(96,165,250,0)}}
+@keyframes bmbPulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--ok-rgb),.45)}50%{box-shadow:0 0 0 10px rgba(var(--ok-rgb),0)}}
 .row,.lit{animation:bmbIn .45s ease both}.row.next{animation:bmbIn .45s ease both,bmbPulse 2.2s ease-out .5s infinite}
 .row:nth-child(2){animation-delay:.05s}.row:nth-child(3){animation-delay:.1s}.row:nth-child(4){animation-delay:.15s}.row:nth-child(5){animation-delay:.2s}.row:nth-child(n+6){animation-delay:.25s}
 .clock{transition:opacity .3s}
-.bmb-langue{font:inherit;font-size:14px;font-weight:600;color:#E8D5A3;background:#12121e;border:1.5px solid rgba(200,169,96,.45);border-radius:10px;padding:7px 8px;cursor:pointer}.bmb-langue:focus-visible{outline:3px solid #E8D5A3;outline-offset:2px}
+.bmb-langue{font:inherit;font-size:14px;font-weight:600;border:1.5px solid;border-radius:10px;padding:7px 8px;cursor:pointer}.bmb-langue:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.hdr-ctrl .bmb-theme{margin:0}
 @media(max-width:900px){header{flex-wrap:wrap;gap:10px}}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:14px}header{padding:14px}.clock{font-size:32px}.row{font-size:18px;grid-template-columns:44px 1fr auto;padding:12px}.row .n{font-size:22px}}
 </style>
@@ -56,7 +57,7 @@ footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;just
 <header>
   <div class="brand" translate="no">Bee<span>My</span>Blood™<small id="lieu" translate="no"></small></div>
   <h1 class="sr-only">Flux donneurs</h1>
-  <div style="display:flex;align-items:center;gap:16px"><select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select><div class="clock" id="clock">--:--</div></div>
+  <div class="hdr-ctrl" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select><div class="clock" id="clock">--:--</div></div>
 </header>
 <main>
   <section class="col">
@@ -79,7 +80,7 @@ footer{padding:12px 32px;font-size:14px;color:var(--slate-500);display:flex;just
   var regions = { geneve:{name:'Genève', site:'CTS des HUG'}, vaud:{name:'Vaud', site:'Transfusion Interrégionale CRS'}, valais:{name:'Valais', site:'Transfusion Interrégionale CRS'}, fribourg:{name:'Fribourg'}, neuchatel:{name:'Neuchâtel'}, jura:{name:'Jura'}, berne:{name:'Berne', site:'Transfusion Interrégionale CRS'}, zurich:{name:'Zürich', site:'Blutspende Zürich'}, tessin:{name:'Tessin'} };
   function showToast(){}
 </script>
-<script src="../cycle.js?v=20261202p"></script>
+<script src="../cycle.js?v=20261206a"></script>
 <script>
 (function(){
   var CONSEILS = [['💧','Buvez un grand verre d’eau avant le don, et encore après : cela aide le corps à récupérer.'],['🍲','Mangez quelque chose avant le don. Après, un bouillon, une collation et une boisson vous attendent.'],['🛋️','Après le don, restez assis·e un moment et évitez les efforts intenses aujourd’hui.'],['⏱️','Le prélèvement dure une dizaine de minutes ; le parcours complet, environ quarante-cinq minutes.'],['🩹','Gardez le pansement deux heures et évitez de porter des charges lourdes avec ce bras.'],['📅','Les hommes peuvent donner tous les 84 jours, les femmes tous les 112 jours. Réservez le prochain rendez-vous avant de partir.'],['💛','Une seule poche peut aider jusqu’à trois personnes. Merci d’être là.']];

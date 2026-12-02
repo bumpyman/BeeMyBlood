@@ -34,6 +34,10 @@
   --logo-my:var(--gold);
   /* Texte : principal, secondaire, secondaire des pages d'origine, discret */
   --text:#F2F0EC;--dim:#AEACA7;--text-dim:#AEACA7;--muted:#95918C;
+  /* Texte en triplet, pour les voiles neutres translucides : rgba(var(--text-rgb),.05) */
+  --text-rgb:242,240,236;
+  /* Texte posé sur un aplat d'état (bleu --ok, rouge --crit, orange --warn = --gold) */
+  --on-ok:#1A1A1A;--on-crit:#1A1A1A;
   /* Traits : --line et --line-strong sont décoratifs (sous 3:1) ; --field-line borde les champs (3:1 au moins) */
   --line:rgba(242,169,59,.16);--line-strong:rgba(242,169,59,.45);--field-line:#716D68;--focus:#F2A93B;
   /* États : couleur du trait et du texte seul, texte sur fond teinté, fond teinté, triplet pour les teintes */
@@ -58,7 +62,8 @@
   --dark:#F5F4F2;--card:#FFFFFF;--field:#EFEDE9;--tag:#EFEDE9;--bar:rgba(245,244,242,.92);--dark-rgb:245,244,242;
   --gold:#925B0A;--gold-light:#7A4C08;--gold-deep:#7A4C08;--on-gold:#FFFFFF;--gold-rgb:146,91,10;
   --tint:rgba(146,91,10,.08);--tint-strong:rgba(146,91,10,.12);
-  --text:#1A1A1A;--dim:#56534F;--text-dim:#56534F;--muted:#6C6863;
+  --text:#1A1A1A;--dim:#56534F;--text-dim:#56534F;--muted:#6C6863;--text-rgb:26,26,26;
+  --on-ok:#FFFFFF;--on-crit:#FFFFFF;
   --line:rgba(146,91,10,.22);--line-strong:rgba(146,91,10,.5);--field-line:#5D5A56;--focus:#925B0A;
   --ok:#0A67A8;--ok-text:#0A67A8;--ok-bg:rgba(15,149,241,.1);--ok-rgb:10,103,168;
   --warn:#925B0A;--warn-text:#7A4C08;--warn-bg:rgba(242,169,59,.16);--warn-rgb:146,91,10;
