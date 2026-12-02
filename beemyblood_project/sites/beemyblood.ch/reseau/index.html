@@ -116,10 +116,10 @@
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ roles = {}; dater(); dessiner(); return; }
-    fetch('acteurs.' + l + '.json?v=20261202').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ roles = (d && d.roles) || {}; dater(); dessiner(); }).catch(function(){ roles = {}; dater(); dessiner(); });
+    fetch('acteurs.' + l + '.json?v=20261203').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ roles = (d && d.roles) || {}; dater(); dessiner(); }).catch(function(){ roles = {}; dater(); dessiner(); });
   }
   window.addEventListener('bmb-lang', traduire);
-  fetch('acteurs.json?v=20261201').then(function(r){ return r.json(); }).then(function(d){
+  fetch('acteurs.json?v=20261203').then(function(r){ return r.json(); }).then(function(d){
     var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'];
     function rang(a){ return a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; }) ? 0 : a.portee.indexOf('CH') >= 0 ? 1 : a.portee.indexOf('INT') >= 0 ? 3 : 2; }
     acteurs = (d.acteurs || []).slice().sort(function(x, y){ return CATEGORIES.indexOf(x.categorie) - CATEGORIES.indexOf(y.categorie) || rang(x) - rang(y) || x.nom.localeCompare(y.nom, 'fr'); });
