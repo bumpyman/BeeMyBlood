@@ -153,7 +153,7 @@ module.exports = {
     "I centri di donazione, con i loro orari e il link per prenotare un appuntamento.",
     "Ils centers da donaziun, cun lur uras d’avertura e la colliaziun per fixar in termin."],
   "Vidéos & témoignages": ["Videos & testimonials", "Videos & Erfahrungsberichte", "Video & testimonianze", "Videos & perditgas"],
-  "Carousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.": [
+  "Carrousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.": [
     "Carousel of educational videos, testimonials from donors and patients, to give donation a human face and ease apprehensions.",
     "Karussell mit Lehrvideos, Erfahrungsberichten von Spender:innen und Patient:innen, um der Spende ein menschliches Gesicht zu geben und Ängste abzubauen.",
     "Carosello di video educativi, testimonianze di donatori e pazienti, per umanizzare la donazione e superare i timori.",
