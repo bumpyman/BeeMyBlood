@@ -87,11 +87,11 @@
   function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   var MAILLONS = ['Recrutement','Fidélisation et sécurité des donneurs','Collecte','Stocks et logistique','Compatibilité','Usage clinique','Vigilance et qualité','Outils numériques'];
   var VERDICTS = { 'Efficace':['est-ok','✓'], 'Probablement efficace':['est-probable','↗'], 'Preuves mitigées':['est-alerte','≈'], 'Sans effet démontré':['est-critique','✕'], 'Peu étudié':['est-neutre','?'] };
-  var pratiques = [], maillon = '', verifie = '', limite = 30, trad = {}, tradLangue = 'fr';
+  var pratiques = [], maillon = '', verifie = '', limite = 30, trad = {}, tradLangue = 'fr', theme = '';
   function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
 
   function dessiner(){
-    var q = plat($('recherche').value.trim()), v = $('verdict').value;
+    var q = plat(theme || $('recherche').value.trim()), v = $('verdict').value;
     function tr(p){ var t = trad[p.titre]; return t ? { titre:t.titre || p.titre, en_clair:t.en_clair || p.en_clair, pourquoi:t.pourquoi || p.pourquoi, en_pratique:(t.en_pratique && t.en_pratique.length) ? t.en_pratique : p.en_pratique, resume:t.resume || p.resume, limites:t.limites || p.limites } : p; }
     var base = pratiques.filter(function(p){
       if(v && p.verdict !== v) return false;
@@ -106,7 +106,7 @@
       var petit = b.querySelector('small'); if(petit) petit.textContent = n;
       b.style.opacity = n ? '' : '.45';
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.theme'), function(b){ b.setAttribute('aria-pressed', plat(b.dataset.q) === q ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.theme'), function(b){ b.setAttribute('aria-pressed', theme && b.dataset.q === theme ? 'true' : 'false'); });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' fiches' : ' fiche') : 'Aucune fiche pour cette recherche.';
     $('liste').innerHTML = rows.slice(0, limite).map(function(p){
       var vd = VERDICTS[p.verdict] || ['est-neutre', '?'], t = tr(p);
@@ -136,23 +136,23 @@
   }
 
   $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; maillon = b.dataset.m || ''; limite = 30; dessiner(); });
-  $('recherche').addEventListener('input', function(){ limite = 30; dessiner(); });
+  $('recherche').addEventListener('input', function(){ theme = ''; limite = 30; dessiner(); });
   var THEMES = [['Premier don','premier don'],['Remerciement','remerci'],['Don utilisé','utilisation du don'],['Groupe sanguin','groupe sanguin'],['Rappels','rappel'],['Jeunes','jeunes'],['Réseaux sociaux','reseaux sociaux'],['Pénurie','penurie'],['Fer','ferritine'],['Malaises','malaise'],['Péremption','peremption'],['Plaquettes','plaquettes'],['Sang rare','sang rare'],['Drépanocytose','drepanocyt'],['Seuils','seuil'],['Hémovigilance','hemovigilance'],['Communes','commune'],['Études suisses','suisse']];
   $('themes').insertAdjacentHTML('beforeend', THEMES.map(function(t){ return '<button class="theme" type="button" data-q="' + t[1] + '">' + t[0] + '</button>'; }).join(''));
-  $('themes').addEventListener('click', function(e){ var b = e.target.closest('.theme'); if(!b) return; var actif = plat($('recherche').value.trim()) === plat(b.dataset.q); $('recherche').value = actif ? '' : b.dataset.q; maillon = ''; limite = 30; dessiner(); });
+  $('themes').addEventListener('click', function(e){ var b = e.target.closest('.theme'); if(!b) return; theme = (theme === b.dataset.q) ? '' : b.dataset.q; $('recherche').value = ''; maillon = ''; limite = 30; dessiner(); });
   $('verdict').addEventListener('change', function(){ limite = 30; dessiner(); });
   $('plus').addEventListener('click', function(){ limite += 30; dessiner(); });
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); return; }
-    fetch('pratiques.' + l + '.json?v=20261203b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    fetch('pratiques.' + l + '.json?v=20261203c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if(d && d.fiches){ trad = d.fiches; tradLangue = l; } else { trad = {}; tradLangue = 'fr'; }
       dater(); dessiner();
     }).catch(function(){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); });
   }
   window.addEventListener('bmb-lang', traduire);
 
-  fetch('pratiques.json?v=20261203b').then(function(r){ return r.json(); }).then(function(d){
+  fetch('pratiques.json?v=20261203c').then(function(r){ return r.json(); }).then(function(d){
     pratiques = d.pratiques || []; verifie = d.verifie_le || '';
     var m = /[?&]maillon=([^&]+)/.exec(location.search); if(m){ var v = decodeURIComponent(m[1]); if(MAILLONS.indexOf(v) >= 0) maillon = v; }
     filtres(); traduire();

@@ -10,7 +10,8 @@ Usage : python integrer_v3.py [--essai] [--sans-pubmed] [--appliquer-verdicts] [
                        Un fichier déjà intégré ne doit pas être repassé : ses notes de révision seraient doublées.
 
 Un fichier peut aussi porter une clé « reecritures » : [{titre_fiche, champs: {en_clair, en_pratique, resume, limites},
-note_revision}] pour corriger le texte d'une fiche existante, avec une note de révision datée.
+note_revision}] pour corriger le texte d'une fiche existante, avec une note de révision datée. « champs » peut aussi porter
+« verdict », pour un changement de verdict décidé par le responsable du projet.
 """
 import glob
 import json
@@ -108,7 +109,7 @@ def main():
             f = par_titre.get(plat(c.get('titre_fiche', '')))
             note = (c.get('note_revision') or '').strip()
             champs = c.get('champs') or {}
-            if not f or not note or not champs or any(k not in ('en_clair', 'en_pratique', 'resume', 'limites', 'pourquoi') for k in champs):
+            if not f or not note or not champs or any(k not in ('en_clair', 'en_pratique', 'resume', 'limites', 'pourquoi', 'verdict') for k in champs) or champs.get('verdict', f['verdict']) not in VERDICTS:
                 pb.append('%s : réécriture écartée « %s »' % (nom, c.get('titre_fiche')))
                 continue
             f.update(champs)
