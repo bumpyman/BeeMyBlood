@@ -63,6 +63,7 @@ textarea{min-height:70px;resize:vertical}
 .sommaire button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .sommaire button[aria-current=step]{background:var(--tint-strong);color:var(--gold-light);font-weight:600}
 .sommaire .cpt{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.sommaire button[aria-current=step] .cpt{color:var(--dim)}
 .etape-titre{font-family:'Playfair Display',serif;font-size:26px;line-height:1.2;margin-bottom:4px}
 .etape-titre:focus{outline:none}.etape-titre:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .chapo{color:var(--text-dim);margin-bottom:12px}
@@ -117,7 +118,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--text-dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 td.d{white-space:nowrap;font-weight:700}
-.ch h3{font-size:16px;margin:14px 0 6px}
+.ch h2.h3{font-size:16px;margin:14px 0 6px;text-transform:none;letter-spacing:0;color:var(--text)}
 .ch ul{padding-left:20px}.ch li{margin-bottom:6px;font-size:15px}
 .ch li .ref{margin-left:6px}
 .print-only{display:none}
@@ -200,7 +201,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
       </details>
       <details class="plie ch">
         <summary>La Suisse et le règlement SoHO</summary>
-        <h3>Établi</h3>
+        <h2 class="h3">Établi</h2>
         <ul>
           <li>La Suisse n’est pas membre de l’Union européenne. Le règlement vise les entités établies dans l’Union. <span class="ref" translate="no">art. 3(33)</span></li>
           <li>Pour l’Union, la Suisse est un pays tiers. Un produit qui entre dans l’Union depuis la Suisse y est importé. <span class="ref" translate="no">art. 3(28) à 3(30)</span></li>
@@ -209,13 +210,13 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
           <li>Pour le sang, l’ordonnance suisse renvoie aux bonnes pratiques du guide du Conseil de l’Europe publié par l’EDQM, que cite aussi le règlement SoHO. <span class="ref" translate="no">OAMéd annexe 1, ch. 3; art. 82(2)</span></li>
           <li>L’accord sur la santé entre la Suisse et l’Union, signé le 2 mars 2026, porte sur la sécurité sanitaire. La page de l’OFSP qui le présente ne mentionne ni le sang ni le règlement SoHO.</li>
         </ul>
-        <h3>Probable, à confirmer</h3>
+        <h2 class="h3">Probable, à confirmer</h2>
         <ul>
           <li>Dès le 7 août 2027, un établissement de l’Union qui reçoit des produits d’un service suisse devra détenir une autorisation d’importateur et un accord écrit avec ce fournisseur. Le service suisse sera probablement associé à cet accord et aux contrôles qu’il prévoit. <span class="ref" translate="no">art. 47, 48</span></li>
           <li>Les patients soignés des deux côtés de la frontière et les alertes de vigilance transfrontalières concernent aussi des services suisses. Aucune source officielle consultée ne dit comment la Suisse se raccordera à la plateforme ou aux alertes SoHO.</li>
           <li>Le droit suisse s’appuie déjà sur des références européennes. Un rapprochement avec le règlement est plausible, sans annonce officielle à ce jour.</li>
         </ul>
-        <h3>Non trouvé</h3>
+        <h2 class="h3">Non trouvé</h2>
         <ul>
           <li>Les pages de Swissmedic, de l’OFSP et de fedlex consultées le 2 décembre 2026 ne mentionnent pas le règlement (UE) 2024/1938.</li>
         </ul>
