@@ -75,6 +75,12 @@ Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots 
 - Écrans : Fluss CTS, Fluss da donaturs, Edifizi Opéra.
 - Dates : noms des jours et des mois écrits dans le code (le navigateur n’a pas de dates romanches) ; deux formes coexistent (« 17 da favrer 2026 » dans la cartographie et l’outil de maturité, « 17 favrer » dans le jumeau) : à harmoniser. Nombres au format français (espace comme séparateur de milliers).
 
+## Témoignages, Entraide et bénévolat (lots 52 et 53, 2 décembre 2026)
+- « Témoignages » (ancien nom « Récits ») est rendu par « perditgas », « un témoignage » par « ina perditga » (lots 01, 04, 13, 18 et 52) ; « La Suisse romande témoigne » par « La Svizra franzosa dat perditga ». Terme choisi sans vérification dans le Pledari Grond (le site n’a pas pu être lu) : à confirmer en priorité. Trois formes coexistent dans l’interface pour « témoignage » : « perditgas » (lot 10, page projet), « testimonis » (lots 20, 22 et 34) et « testimonianza » (lots 44 et 45) ; une seule forme est à retenir.
+- « Entraide » (ancien nom « Annonces ») est rendu par « Agid vicendaivel », l’adverbe par « vicendaivlamain » ; « Hilfsbörse » en allemand. À confirmer.
+- Correction en relecture : modifitgar (modifier), memorisar (enregistrer), notizia interna (note interne), midadas (changements).
+- Bénévolat : voluntari, voluntaria (bénévole), lavur voluntara (bénévolat), savida speziala (expertise), accessibladad (accessibilité), brev d’infurmaziun (lettre d’information), raits socialas (réseaux sociaux), fegls da bunas praticas (fiches de bonnes pratiques), schurnalists, fundaziuns, lectur da visur (lecteur d’écran), derasar (faire circuler un appel).
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
 
 ## Conformité SoHO (lots `traductions-55` et `56-@pro-soho`, décembre 2026)
@@ -82,3 +88,5 @@ Contact conseillé pour la relecture : la Lia Rumantscha.
 - Acteurs : entitad SoHO, instituziun SoHO (établissement SoHO), entitads criticas, persuna responsabla, furnitur, importatur.
 - Exigences : repersequitabladad (traçabilité, forme du glossaire pro), codaziun (codification), code europeic unic, deliberaziun (libération des produits), retratg (retrait), imputabilitad, gravitad, abilitad (aptitude), unitads da datas (jeux de données), plattafurma SoHO da l’UE, pseudonimisaziun, protocol d’audit concatenà, gemel digital.
 - Interface : conformitad, criteris respundids, da respunder (à renseigner), ordaifer il profil (hors profil), betg relevant (sans objet), accumpagnament.
+## Réseau élargi aux pays voisins (lot 54 et rôles de reseau/acteurs.rm.json, décembre 2026)
+- Applicaziuns per donaturas e donaturs ; carta da donatur digitala ; stritg da la vista (frottis de la joue, « vista » au sens de joue à confirmer) ; satgs da sang (poches transportées par drone) ; plasma liofilisà ; interpresa giuvna (jeune entreprise) ; Bassa Saxonia, Renania dal Nord-Vestfalia, Mecklenburg-Pomerania Anteriura (noms de Länder à confirmer) ; documentaziun permanenta dal plasma (Plasma Master File).

@@ -1,4 +1,4 @@
-/* BeeMyBlood : page Récits. Carte et galerie, lecture au fil des récits, fiche partageable,
+/* BeeMyBlood : page Témoignages. Carte et galerie, lecture au fil des témoignages, fiche partageable,
    image de partage, dépôt en étapes avec brouillon gardé sur l'appareil.
    Licence AGPL-3.0, voir le fichier LICENSE du dépôt. */
 (function(){
@@ -60,7 +60,7 @@
   function altPhoto(r){ return r.photo ? (r.photo_alt || 'Photo proposée par ' + r.prenom) : ''; }
   function qui(r){ return r.prenom + ', ' + (ROLES[r.role] || ''); }
 
-  // Adresse d'une fiche de récit, ou de la page
+  // Adresse d'une fiche de témoignage, ou de la page
   function adresse(r){
     var u = location.origin + location.pathname, q = [];
     if(r) q.push('recit=' + encodeURIComponent(r.id));
@@ -85,7 +85,7 @@
 
   function filtres(base){
     var n = {}; base.forEach(function(r){ n[r.role] = (n[r.role]||0) + 1; });
-    var h = '<button class="filtre" type="button" data-filtre="" aria-pressed="'+(!filtre)+'">'+esc('Tous les récits')+' <small>'+base.length+'</small></button>';
+    var h = '<button class="filtre" type="button" data-filtre="" aria-pressed="'+(!filtre)+'">'+esc('Tous les témoignages')+' <small>'+base.length+'</small></button>';
     ORDRE.forEach(function(k){ if(n[k]) h += '<button class="filtre" type="button" data-filtre="'+k+'" aria-pressed="'+(filtre===k)+'">'+esc(THEMES[k])+' <small>'+n[k]+'</small></button>'; });
     $('filtres').innerHTML = h;
   }
@@ -120,7 +120,7 @@
     $('rang').textContent = (courant+1) + ' / ' + recits.length;
     $('rRetour').textContent = '';
     var retrait = $('rRetrait'); retrait.hidden = !!r.fictif;
-    retrait.href = 'mailto:contact@beemyblood.ch?subject=' + encodeURIComponent('Récit ' + r.id + ' · ' + r.titre);
+    retrait.href = 'mailto:contact@beemyblood.ch?subject=' + encodeURIComponent('Témoignage ' + r.id + ' · ' + r.titre);
     Array.prototype.forEach.call(document.querySelectorAll('.vignette'), function(v, k){ if(k===courant) v.setAttribute('aria-current','true'); else v.removeAttribute('aria-current'); });
     marqueurs.forEach(function(m, k){ if(m && m.getElement()){ var e = m.getElement().querySelector('.epingle'); if(e) e.classList.toggle('active', k===courant); } });
     if(carte) aller(carte, r, 10);
@@ -128,7 +128,7 @@
     if(defiler && window.innerWidth < 820) $('rTitre').scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block:'center' });
   }
 
-  // Au fil des récits : la carte suit la lecture
+  // Au fil des témoignages : la carte suit la lecture
   function carteFicheHtml(r, i){
     return '<li><article class="fil-recit" data-i="'+i+'" aria-labelledby="filT'+i+'">' +
       '<div class="recit-photo"><img src="'+image(r)+'" alt="'+esc(altPhoto(r))+'" loading="lazy">' + (r.fictif ? '<span class="fictif">Exemple fictif</span>' : '') + '</div>' +
@@ -139,7 +139,7 @@
   }
   function vueFil(){
     mesurer();
-    $('filListe').innerHTML = '<li><div class="fil-recit fil-intro"><h3>Les récits, commune après commune</h3><p>Faites défiler la page. La carte suit votre lecture.</p></div></li>' + recits.map(carteFicheHtml).join('');
+    $('filListe').innerHTML = '<li><div class="fil-recit fil-intro"><h3>Les témoignages, commune après commune</h3><p>Faites défiler la page. La carte suit votre lecture.</p></div></li>' + recits.map(carteFicheHtml).join('');
     stockPartout();
     if(!carteFil){ carteFil = L.map('carteFil', { scrollWheelZoom:false, zoomControl:true }).setView([46.55, 6.85], 8); fond(carteFil); }
     marqueursFil.forEach(function(m){ if(m) carteFil.removeLayer(m); }); marqueursFil = [];
@@ -186,7 +186,7 @@
   }
   function partager(r, retour){
     var url = adresse(r);
-    var donnees = r ? { title: r.titre + ' · BeeMyBlood', text: r.titre + ' (' + r.prenom + ', ' + T(r.commune) + ')', url:url } : { title: T('Récits') + ' · BeeMyBlood', text: T('Donner du sang, en recevoir, en attendre. La Suisse romande raconte.'), url:url };
+    var donnees = r ? { title: r.titre + ' · BeeMyBlood', text: r.titre + ' (' + r.prenom + ', ' + T(r.commune) + ')', url:url } : { title: T('Témoignages') + ' · BeeMyBlood', text: T('Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.'), url:url };
     if(navigator.share){
       navigator.share(donnees).catch(function(e){ if(!e || e.name !== 'AbortError') copier(url, retour); });
       return;
@@ -250,7 +250,7 @@
     if(e.key==='ArrowRight') choisir(courant+1, false, true); if(e.key==='ArrowLeft') choisir(courant-1, false, true);
   });
 
-  // Récits publiés, puis fiche demandée dans l'adresse
+  // Témoignages publiés, puis fiche demandée dans l'adresse
   function charger(){
     var fin = function(){
       if(demande){
@@ -277,7 +277,7 @@
     $('baro').hidden = false;
     stockPartout();
   }
-  // Le niveau du jour, repris sous chaque récit
+  // Le niveau du jour, repris sous chaque témoignage
   function stockPartout(){
     var s = stock; if(!s) return;
     var h = '<span class="stock-titre">'+esc('Stock de sang aujourd’hui, ' + (s.court || s.label))+'</span>' + s.groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
@@ -293,7 +293,7 @@
   // ------------------------------------------------------------------ dépôt en étapes
   var ETAPES = 6, etape = 0, fichier = null, apercuUrl = '', ecriture = 'guide', reponses = {};
   var CLE = 'bmb-recit-brouillon';
-  var ERREURS = { courriel_invalide:'Vérifiez votre adresse de courriel.', prenom_manquant:'Indiquez un prénom ou un pseudonyme.', titre_manquant:'Donnez un titre à votre récit.', texte_trop_court:'Votre récit demande au moins quelques phrases.', accord_manquant:'Cochez l’accord de publication.', accord_photo_manquant:'Confirmez l’accord des personnes visibles sur la photo.', trop_de_propositions:'Trois de vos récits attendent déjà leur relecture.',
+  var ERREURS = { courriel_invalide:'Vérifiez votre adresse de courriel.', prenom_manquant:'Indiquez un prénom ou un pseudonyme.', titre_manquant:'Donnez un titre à votre témoignage.', texte_trop_court:'Votre témoignage demande au moins quelques phrases.', accord_manquant:'Cochez l’accord de publication.', accord_photo_manquant:'Confirmez l’accord des personnes visibles sur la photo.', trop_de_propositions:'Trois de vos témoignages attendent déjà leur relecture.',
     role_manquant:'Choisissez votre lien avec le don du sang.', commune_manquante:'Choisissez une commune.', photo_lecture:'Cette image ne peut pas être lue. Essayez une autre photo.' };
 
   $('fCommune').innerHTML = '<option value="">Choisir une commune</option>' + LIEUX.map(function(l){ return '<option value="'+esc(l[0])+'">'+esc(l[0])+'</option>'; }).join('') + '<option value="autre">Autre lieu de Suisse romande</option>';
@@ -329,7 +329,7 @@
     majBoutons();
   }
 
-  // Mode guidé : questions selon le lien choisi, assemblées en un récit que la personne relit
+  // Mode guidé : questions selon le lien choisi, assemblées en un témoignage que la personne relit
   function preparerGuide(){
     var r = role() || 'receveur', q = QUESTIONS[r];
     $('questions').innerHTML = q.map(function(t, i){
@@ -370,7 +370,7 @@
   function majBoutons(){
     var b = $('envoyer');
     if(b.disabled) return;
-    b.textContent = (etape === 0 ? 'Commencer' : etape === ETAPES ? 'Envoyer mon récit' : (etape === 5 && !fichier ? 'Continuer sans photo' : 'Continuer'));
+    b.textContent = (etape === 0 ? 'Commencer' : etape === ETAPES ? 'Envoyer mon témoignage' : (etape === 5 && !fichier ? 'Continuer sans photo' : 'Continuer'));
   }
   function allerEtape(n, focus){
     etape = n;
@@ -482,13 +482,13 @@
     }).catch(function(err){
       var code = (err && err.message) || '';
       bouton.disabled = false; majBoutons();
-      message(ERREURS[code] || (code === 'photo' ? 'La photo n’a pas pu être envoyée. Essayez une autre image ou envoyez le récit seul.' : 'Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.'), 'err');
+      message(ERREURS[code] || (code === 'photo' ? 'La photo n’a pas pu être envoyée. Essayez une autre image ou envoyez le témoignage seul.' : 'Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.'), 'err');
     });
   }
   $('merciPartager').addEventListener('click', function(){ partager(null, $('merciRetour')); });
   $('autreRecit').addEventListener('click', function(){ $('merciRetour').textContent = ''; allerEtape(1, true); });
 
-  // Arrivée par l'adresse de dépôt (recits/?proposer) ou par un lien « Proposer un récit »
+  // Arrivée par l'adresse de dépôt (recits/?proposer) ou par un lien « Proposer un témoignage »
   function versDepot(){
     if(etape > ETAPES) allerEtape(0, false);
     $('proposer').scrollIntoView({ behavior:'auto', block:'start' });

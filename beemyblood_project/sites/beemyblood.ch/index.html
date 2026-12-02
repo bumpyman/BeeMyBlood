@@ -43,6 +43,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .hero-promise{font-size:clamp(15px,1.8vw,17px);color:var(--text-muted);max-width:560px;margin:-12px auto 36px;line-height:1.7;animation:fadeUp .6s .2s ease both}
 .portal p{font-size:13px;color:var(--text-muted);margin-top:4px}
 .nav-don{font-size:13px;font-weight:600;color:var(--gold);padding:6px 12px;border:1px solid rgba(var(--gold-rgb),.35);border-radius:99px;text-decoration:none;white-space:nowrap}.nav-don:hover{background:rgba(var(--gold-rgb),.12)}
+.cta-benevole{display:table;margin:14px auto 0;font-size:15px;font-weight:600;color:var(--gold);padding:10px 20px;border:1.5px solid rgba(var(--gold-rgb),.4);border-radius:99px;text-decoration:none}.cta-benevole:hover{background:rgba(var(--gold-rgb),.12)}
 .hero-access{margin-top:18px;font-size:13.5px;color:var(--text-muted);animation:fadeUp .6s .35s ease both}
 .hero-access a{font-weight:600}
 .block{max-width:720px;margin:0 auto;padding:40px 24px 56px;text-align:center}
@@ -125,7 +126,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css?v=20261206">
-<script src="i18n/i18n.js?v=20261207" data-version="20261209h"></script>
+<script src="i18n/i18n.js?v=20261207" data-version="20261210t"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -140,7 +141,7 @@ footer a{color:var(--gold)}
   <div class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></div>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="recits/">Récits</a><a href="collectes/">Collectes</a><a href="chiffres/">Chiffres</a><a href="reseau/">Réseau</a><a href="annonces/">Annonces</a><a href="referentiel/">Référentiel</a><a href="audits/">Audits</a><a href="projet/">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="recits/">Témoignages</a><a href="collectes/">Collectes</a><a href="chiffres/">Chiffres</a><a href="reseau/">Réseau</a><a href="annonces/">Entraide</a><a href="referentiel/">Référentiel</a><a href="audits/">Audits</a><a href="projet/">Le projet</a></div>
   </details>
   <a class="nav-don" href="projet/#don">💛 Soutenir le projet</a>
 </nav>
@@ -187,7 +188,7 @@ footer a{color:var(--gold)}
   <p class="luxe-hint" style="margin-top:-14px" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang. BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
   <div class="why-grid">
     <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble. <a href="reseau/">Voir le réseau →</a></div></div></div>
-    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des récits et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="collectes/">Voir la carte des collectes →</a></div></div></div>
+    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="collectes/">Voir la carte des collectes →</a></div></div></div>
     <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine. <a href="referentiel/">Voir les fiches →</a></div></div></div>
     <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi. <a href="https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability" target="_blank" rel="noopener" hreflang="fr" data-oms>Voir le site de l’OMS →</a></div></div></div>
     <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-desc"><strong>Mettre fin aux pénuries de sang d’ici 2033.</strong> Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s. <a href="https://europeanbloodalliance.eu/" target="_blank" rel="noopener" hreflang="en">Voir le site de l’European Blood Alliance →</a></div></div></div>
@@ -198,9 +199,9 @@ footer a{color:var(--gold)}
   <a href="recits/" class="cta-projet">
     <div class="cta-content">
       <div class="cta-left">
-        <span class="cta-title">Récits</span>
-        <span class="cta-desc">Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</span>
-        <span class="cta-btn">Lire les récits →</span>
+        <span class="cta-title">Témoignages</span>
+        <span class="cta-desc">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</span>
+        <span class="cta-btn">Lire les témoignages →</span>
       </div>
     </div>
   </a>
@@ -229,6 +230,7 @@ footer a{color:var(--gold)}
       </div>
     </div>
   </a>
+  <a class="cta-benevole" href="projet/#benevole">🙋 Devenir bénévole</a>
 </section>
 </main>
 

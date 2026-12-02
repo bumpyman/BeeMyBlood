@@ -96,7 +96,7 @@ Les liens prennent l’accent. `a11y.css` souligne ceux qui sont placés dans un
 ```html
 <details class="bmb-menu">
   <summary>Menu</summary>
-  <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
+  <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Témoignages</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
 </details>
 ```
 
@@ -120,7 +120,7 @@ Le script contrôle enfin les couleurs de catégorie des portails, hors charte e
 
 | Pages | État |
 |---|---|
-| Récits (et relecture, affiche), collectes, chiffres, réseau, référentiel, annonces (et relecture), audits | Composants et jetons communs, thèmes sombre et clair ; le `<style>` de la page garde sa mise en page |
+| Témoignages (et relecture, affiche), collectes, chiffres, réseau, référentiel, annonces (et relecture), audits | Composants et jetons communs, thèmes sombre et clair ; le `<style>` de la page garde sa mise en page |
 | Accueil, projet et ses trois sous-pages, demande d’accès, connexion, administration | Jetons communs, thèmes sombre et clair ; les règles de la page restent dans son `<style>`, leurs teintes translucides passent par les triplets |
 | Écran d’accès (`acces.js`) et lexique (`lexique.js`) | Jetons de la page, avec en repli les valeurs du thème sombre ; dans l’espace donneur, ils suivent les jetons de `styles.css`, thème clair compris |
 | Portail professionnel (`pro/`, `cycle.js`, `jumeau.js`), maturité, Flux CTS, Flux donneurs | Jetons communs, thèmes sombre et clair, bascule à côté du sélecteur de langue ; anciens noms (`--slate-*`, `--amber-*`, `--blue-*`) reliés aux jetons en tête du `<style>` |
@@ -131,5 +131,5 @@ Le script contrôle enfin les couleurs de catégorie des portails, hors charte e
 ## Reste à migrer
 
 - Espace donneur : quelques couleurs écrites dans ses scripts, hors de cette passe.
-- Images de partage des récits (`recits/partage.js`, `recits/recits.js`) et affiche imprimable : couleurs propres, gardées dans les deux thèmes.
+- Images de partage des témoignages (`recits/partage.js`, `recits/recits.js`) et affiche imprimable : couleurs propres, gardées dans les deux thèmes.
 - Rapports imprimés du portail professionnel : couleurs du thème clair écrites en clair dans le script d’impression (papier blanc).

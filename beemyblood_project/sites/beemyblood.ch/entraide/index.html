@@ -1,0 +1,32 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+    Adresse lisible de la rubrique Entraide : mène à annonces/ en gardant les paramètres d'adresse (?lang=) et l'ancre (#deposer).
+    Le dossier annonces/ garde son nom : des liens circulent déjà.
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entraide · BeeMyBlood™</title>
+<meta http-equiv="refresh" content="0; url=../annonces/">
+<link rel="canonical" href="https://www.beemyblood.ch/annonces/">
+<script>
+(function(){
+  location.replace('../annonces/' + location.search + location.hash);
+})();
+</script>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261206">
+<script src="../assets/theme.js?v=20261206"></script>
+<style>body{background:var(--dark);color:var(--text);font-family:system-ui,sans-serif;padding:40px 20px}a{color:var(--gold)}</style>
+</head>
+<body>
+<main>
+  <h1>Entraide</h1>
+  <p><a href="../annonces/">Voir les annonces d’entraide</a></p>
+</main>
+</body>
+</html>
