@@ -24,11 +24,7 @@ module.exports = {
     "Raccomandazioni aggiornate e facili da applicare per il reclutamento e la fidelizzazione di donatrici e donatori, l'organizzazione delle raccolte e la gestione delle scorte e della compatibilità sanguigna.",
     "Recumandaziuns actualas e simplas d'applitgar per la recrutaziun e la fidelisaziun da donaturas e donaturs, l'organisaziun da las collectas e la gestiun da las reservas e da la cumpatibilitad dal sang."],
   "Davantage visibiliser les pénuries": ["Making shortages more visible", "Engpässe sichtbarer machen", "Rendere più visibili le carenze", "Far pli visiblas las mancanzas"],
-  "Des récits et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines.": [
-    "Stories and maps show the concrete effect that a low blood stock has on human lives.",
-    "Geschichten und Karten zeigen, was ein tiefer Blutvorrat konkret für Menschenleben bedeutet.",
-    "Racconti e mappe mostrano l'effetto concreto che scorte di sangue basse hanno sulle vite umane.",
-    "Istorgias e chartas mussan l'effect concret ch'ina reserva da sang bassa ha sin vitas umanas."],
+  "Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines.": ["Testimonials and maps show the concrete effect that a low blood stock has on human lives.", "Erfahrungsberichte und Karten zeigen, was ein tiefer Blutvorrat konkret für Menschenleben bedeutet.", "Testimonianze e mappe mostrano l'effetto concreto che scorte di sangue basse hanno sulle vite umane.", "Perditgas e chartas mussan l'effect concret ch'ina reserva da sang bassa ha sin vitas umanas."],
   "Optimiser et sécuriser la chaîne transfusionnelle": ["Optimising and securing the transfusion chain", "Die Transfusionskette optimieren und sichern", "Ottimizzare e rendere sicura la catena trasfusionale", "Optimar e segirar la chadaina da transfusiun"],
   "Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi.": [
     "Forecasting stocks, planning drives in the right place at the right time, and preventing units from being destroyed unused.",
