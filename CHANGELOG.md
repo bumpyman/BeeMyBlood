@@ -12,6 +12,10 @@
 - Project page: block « Notre rôle » taken from the landing page; site menu with eight entries on every public page.
 - Translations: project page, FAQ, legal pages, access request, sign-in screens and the recipient space in English, German, Italian and Romansh; per-space dictionaries (`data-espace`, lots named `traductions-NN-@espace-….js`) so that large spaces do not weigh on other pages.
 - Evidence library: three verdicts changed by decision of the project lead, with dated revision notes.
+- Whole site in five languages: donor space (17 pages), recipient space and professional portal (dashboard, digital twin, daily operations, maturity tool, display screens) translated into English, German, Italian and Romansh; the three assistants answer in the chosen language. The official HUG questionnaire stays in French.
+- Graphic charter of the donor space (Bachelor thesis of Oscar Sirgado Dias Novo) extended to the whole site through `assets/bmb.css`: same colour tokens, dark and light themes with a shared memory of the choice (`assets/theme.js`), blue instead of green for positive states, two-colour wordmark readable in both themes on every page, contrast checker covering both themes.
+- One address for the whole site: pages opened on `www.beemyblood.ch` move to `beemyblood.ch` and carry the chosen language and theme, so that the choice made on the landing page is kept in the spaces. Shared files are loaded with a version number so that returning visitors get the current ones.
+- Donor, recipient and professional spaces: defects reported by the translators fixed (person-first wording for sickle cell disease, consistent informal address in the donor space, plural agreements, decimals formatted per language, escaped user input, dead link, demonstration inconsistencies).
 
 ## v0.8.0 — 2026-12-02 — digital orchestrator of the blood chain: stories, network, evidence library, blood-drive map, five languages
 
