@@ -53,9 +53,9 @@
 }
 
 /* ===== Thème clair : mêmes valeurs que body.light-mode de l'espace donneur =====
-   La classe est posée sur <html> par assets/theme.js, avant l'affichage, sur les pages qui chargent ce script.
-   Une page qui ne le charge pas (portail professionnel, espace receveur, en attente de leur seconde passe)
-   reste en thème sombre. */
+   La classe est posée sur <html> par assets/theme.js, avant l'affichage, sur les pages qui chargent ce script
+   (toutes les pages hors espace donneur, portail professionnel et espace receveur compris).
+   Une page qui ne le charge pas reste en thème sombre. */
 :root.bmb-themes{color-scheme:dark}
 :root.light-mode{
   color-scheme:light;
@@ -75,10 +75,6 @@
    Les pages écrivent Bee<span style="color:#C8A960">My</span>Blood™. Cette couleur fixe tombait à 2,05:1 sur le fond
    clair : elle est remplacée ici par le jeton --logo-my, vérifié dans les deux thèmes. */
 [style="color:#C8A960" i],[style="color:#C8A960;" i]{color:var(--logo-my)!important}
-
-/* ===== Passerelle provisoire (à retirer à la seconde passe des portails) =====
-   Flux donneurs (pro/flux/) : le gris #8b8b9e de la page, posé sur le fond de bloc de la charte, tombait à 4,17:1. */
-#parGroupe>.vide{color:var(--dim)}
 
 /* ===== Bascule de thème (assets/theme.js) et sélecteur de langue (i18n/i18n.js) aux couleurs de la charte ===== */
 html .bmb-langue{color:var(--gold-light);background:var(--card);border-color:var(--field-line)}

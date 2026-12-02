@@ -114,6 +114,14 @@ const TEXTE = [
   ['crit-text sur crit-bg, dans une carte', 'crit-text', ['card', 'crit-bg']],
   ['neutral-text sur dark', 'neutral-text', ['dark']],
   ['neutral-text sur card', 'neutral-text', ['card']],
+  // portails (seconde passe) : texte posé sur un aplat d'état, texte d'état sur fond de champ
+  ['on-ok sur ok (bulle de message, repère de carte, case de couverture)', 'on-ok', ['ok']],
+  ['on-ok sur warn (case de couverture en tension)', 'on-ok', ['warn']],
+  ['on-ok sur crit (case de couverture critique)', 'on-ok', ['crit']],
+  ['on-crit sur crit', 'on-crit', ['crit']],
+  ['ok-text sur field (état positif dans un champ, une case)', 'ok-text', ['field']],
+  ['crit-text sur card (texte rouge d’une carte)', 'crit-text', ['card']],
+  ['warn-text sur card (texte ambre d’une carte)', 'warn-text', ['card']],
 ];
 const INTERFACE = [
   ['field-line sur dark (contour d’un champ, vu de la page)', 'field-line', ['dark']],
@@ -191,5 +199,26 @@ console.log('\nAccord avec a11y.css\n');
   console.log('[' + (ok ? 'OK  ' : 'FAIL') + '] ' + (lib + ' : a11y.css ' + (m ? 'var(--' + m[1] + ',' + m[2] + ')' : 'introuvable') + ', attendu var(--' + jeton + ',' + attendu + ')'));
 });
 
+// ---------- Couleurs de catégorie des portails, hors charte (une valeur par thème) ----------
+// Schéma de Flux CTS (pro/flux/index.html) : libellés en couleur pleine sur le fond du schéma (--field), seuil 4,5:1.
+// Groupes sanguins du jumeau numérique (pro/jumeau.js, COUL) : courbes et points sur le fond d'une carte (--card), seuil 3:1.
+console.log('\nCouleurs de catégorie des portails\n');
+(function () {
+  const lire = (p) => { try { return fs.readFileSync(path.join(__dirname, '..', '..', p), 'utf8'); } catch (e) { return ''; } };
+  const hexa = (h) => { const n = parseInt(h.replace('#', ''), 16); return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 }; };
+  const FLUX = lire('pro/flux/index.html'), JUMEAU = lire('pro/jumeau.js');
+  const bloc = (re) => { const m = FLUX.match(re), o = {}; if (m) m[1].replace(/--(cat-[a-z]+):(#[0-9a-f]{6})/gi, (x, k, v) => { o[k] = v; }); return o; };
+  const fluxClair = bloc(/:root\.light-mode\{([^}]*)\}/);
+  const fluxS = bloc(/(:root\{--slate-900[\s\S]*?\})/);
+  const coul = {}; (JUMEAU.match(/var COUL = \{([^}]*)\}/) || ['', ''])[1].replace(/'([^']+)':'(#[0-9a-f]{6})'/gi, (x, g, v) => { coul[g] = v; });
+  if (!Object.keys(fluxS).length || !Object.keys(fluxClair).length || !Object.keys(coul).length) { echec = true; console.log('[FAIL] couleurs de catégorie introuvables (pro/flux/index.html ou pro/jumeau.js)'); return; }
+  [['THÈME SOMBRE', SOMBRE, fluxS], ['THÈME CLAIR', CLAIR, fluxClair]].forEach(([nom, jetons, cats]) => {
+    bruts = jetons;
+    const field = couleur('field'), card = couleur('card');
+    Object.keys(cats).forEach((k) => { const r = rapport(hexa(cats[k]), field), ok = r >= 4.5; if (!ok) echec = true; ligne(ok ? 'OK  ' : 'FAIL', nom + ' · Flux CTS --' + k + ' sur field', hexa(cats[k]), field, r, 4.5); });
+    Object.keys(coul).forEach((g) => { const r = rapport(hexa(coul[g]), card), ok = r >= 3; if (!ok) echec = true; ligne(ok ? 'OK  ' : 'FAIL', nom + ' · jumeau, groupe ' + g + ' sur card', hexa(coul[g]), card, r, 3); });
+  });
+  bruts = SOMBRE;
+})();
 console.log('\n' + (echec ? 'ÉCHEC : au moins un couple est sous son seuil, ou a11y.css s’écarte des jetons.' : 'OK : tous les couples vérifiés respectent leur seuil WCAG.'));
 process.exit(echec ? 1 : 0);
