@@ -34,11 +34,11 @@ module.exports = {
     'Otg secturs e tschuncanta criteris, tratgs da l’ordinaziun (UE) 2024/1938 e da ses emprims dus acts d’execuziun. La resumaziun è nossa. Mintga sectur renviescha a la dimensiun correspundenta da l’instrument da maturitad digitala.'],
   'Calendrier du règlement': ['Timeline of the Regulation', 'Zeitplan der Verordnung', 'Calendario del regolamento', 'Chalender da l’ordinaziun'],
   'En savoir plus sur la méthode': ['More about the method', 'Mehr zur Methode', 'Saperne di più sul metodo', 'Dapli davart la metoda'],
-  'Vos réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.': [
-    'Your answers stay in your browser. Nothing is sent to BeeMyBlood.',
-    'Ihre Antworten bleiben in Ihrem Browser. Nichts wird an BeeMyBlood übermittelt.',
-    'Le Sue risposte restano nel Suo browser. Nulla viene trasmesso a BeeMyBlood.',
-    'Vossas respostas restan en Voss navigatur. Nagut na vegn transmess a BeeMyBlood.'],
+  'Vos réponses restent sur cet appareil.': [
+    'Your answers stay on this device.',
+    'Ihre Antworten bleiben auf diesem Gerät.',
+    'Le Sue risposte restano su questo dispositivo.',
+    'Vossas respostas restan sin quest apparat.'],
   'Décrivez votre établissement': ['Describe your institution', 'Beschreiben Sie Ihre Einrichtung', 'Descriva la Sua struttura', 'Descrivai Vossa instituziun'],
   'Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités critiques vous concernent.': [
     'These two answers show whether the criteria specific to SoHO establishments or critical entities apply to you.',
