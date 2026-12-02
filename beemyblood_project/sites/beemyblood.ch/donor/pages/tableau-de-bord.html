@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=0.7.0e">
+<link rel="stylesheet" href="../assets/styles.css?v=0.7.0f">
 </head>
 <body data-profil-demander>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -192,7 +192,7 @@
     <div>
       <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:700;margin-bottom:2px">Le savais-tu ?</div>
       <div style="font-size:14px;color:var(--text);line-height:1.5" id="df-text" aria-live="polite">Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C'est pourquoi les dons réguliers sont si critiques — il n'y a pas de « stock tampon ».</div>
-      <button type="button" class="df-suivant" onclick="nextDailyFact()">Touche pour un autre fait → <span id="df-counter">1/12</span></button>
+      <button type="button" class="df-suivant" onclick="nextDailyFact()">Touche pour un autre fait → <span id="df-counter"></span></button>
     </div>
   </div>
 
@@ -1298,7 +1298,7 @@ const COMPAT_INFO={
   'A-':{give:['A-','A+','AB-','AB+'],recv:['O-','A-'],pct:'6%',note:'Demandé pour les urgences'},
   'A+':{give:['A+','AB+'],recv:['O-','O+','A-','A+'],pct:'32%',note:'Deuxième groupe le plus courant'},
   'B-':{give:['B-','B+','AB-','AB+'],recv:['O-','B-'],pct:'2%',note:'Rare en Suisse — très recherché'},
-  'B+':{give:['B+','AB+'],recv:['O-','O+','B-','B+'],pct:'11%',note:'Ton groupe, Amine ! 🐝'},
+  'B+':{give:['B+','AB+'],recv:['O-','O+','B-','B+'],pct:'11%',note:'Environ une personne sur dix en Suisse',noteDemo:'Ton groupe, Amine ! 🐝'},
   'AB-':{give:['AB-','AB+'],recv:['O-','A-','B-','AB-'],pct:'1%',note:'Le plus rare — chaque don est précieux'},
   'AB+':{give:['AB+'],recv:['O-','O+','A-','A+','B-','B+','AB-','AB+'],pct:'4%',note:'Receveur universel — peut recevoir de tous'}
 };
@@ -1311,7 +1311,7 @@ function selectCompat(grp){
     `<strong style="color:var(--gold)">${grp}</strong> · <span style="color:var(--text-muted)">${c.pct} de la population</span><br>`+
     `<span class="compat-give">✅ Peut donner à :</span> <strong>${c.give.join(', ')}</strong> (${c.give.length} groupe${c.give.length>1?'s':''})<br>`+
     `<span class="compat-recv">📥 Peut recevoir de :</span> <strong>${c.recv.join(', ')}</strong> (${c.recv.length} groupe${c.recv.length>1?'s':''})<br>`+
-    `<span style="color:var(--text-muted)">${c.note}</span>`;
+    `<span style="color:var(--text-muted)">${(c.noteDemo&&document.documentElement.classList.contains('bmb-demo'))?c.noteDemo:c.note}</span>`;
 }
 
 // ===== COUNTDOWN RING ANIMATION =====
@@ -1327,7 +1327,7 @@ function animateCountdownRing(){
 // ===== DAILY BLOOD FACTS =====
 const DAILY_FACTS=[
   {icon:'💡',text:'Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C\'est pourquoi les dons réguliers sont si critiques — il n\'y a pas de « stock tampon ».'},
-  {icon:'🧬',text:'Ton phénotype Duffy négatif est présent chez <strong style="color:var(--gold)"><1%</strong> de la population suisse, mais chez <strong style="color:var(--gold)">68%</strong> des personnes d\'ascendance africaine.'},
+  {icon:'🧬',demo:true,text:'Ton phénotype Duffy négatif est présent chez <strong style="color:var(--gold)"><1%</strong> de la population suisse, mais chez <strong style="color:var(--gold)">68%</strong> des personnes d\'ascendance africaine.'},
   {icon:'🏥',text:'Le CTS de Genève vise un objectif de <strong style="color:var(--gold)">50 à 70 dons par jour</strong>. En dessous de 50, les stocks deviennent critiques. Un seul accident grave peut nécessiter 20 poches d\'un coup.'},
   {icon:'⏱️',text:'Il faut <strong style="color:var(--gold)">48 heures</strong> entre ton don et la mise à disposition de la poche — tests sérologiques, groupage, RAI, et qualification.'},
   {icon:'🌍',text:'<strong style="color:var(--gold)">118.5 millions</strong> de dons de sang sont collectés chaque année dans le monde. La Suisse en représente ~300\'000.'},
@@ -1342,9 +1342,12 @@ const DAILY_FACTS=[
   {icon:'🇨🇭',text:'En Suisse, il n\'existe <strong style="color:var(--gold)">aucune association de donneurs de sang</strong> structurée. En France, la FFDSB en fédère 2\'650. BeeMyBlood veut combler ce vide.'}
 ];
 let dfIdx=0;
+// Les faits qui décrivent le personnage fictif ne s'affichent qu'en mode démonstration.
+function dfListe(){const demo=document.documentElement.classList.contains('bmb-demo');return DAILY_FACTS.filter(f=>!f.demo||demo);}
 function nextDailyFact(){
-  dfIdx=(dfIdx+1)%DAILY_FACTS.length;
-  const f=DAILY_FACTS[dfIdx];
+  const liste=dfListe();
+  dfIdx=(dfIdx+1)%liste.length;
+  const f=liste[dfIdx];
   const icon=document.getElementById('df-icon');
   const text=document.getElementById('df-text');
   const counter=document.getElementById('df-counter');
@@ -1353,10 +1356,11 @@ function nextDailyFact(){
   setTimeout(()=>{
     icon.textContent=f.icon;
     text.innerHTML=f.text;
-    counter.textContent=(dfIdx+1)+'/'+DAILY_FACTS.length;
+    counter.textContent=(dfIdx+1)+'/'+liste.length;
     text.style.opacity='1';text.style.transform='translateX(0)';
   },200);
 }
+(function(){const c=document.getElementById('df-counter');if(c)c.textContent='1/'+dfListe().length;})();
 // Add transition to fact text
 setTimeout(()=>{
   const t=document.getElementById('df-text');
