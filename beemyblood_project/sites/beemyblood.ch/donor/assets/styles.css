@@ -210,7 +210,8 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--dark-border);padding:0 20px;height:56px;display:flex;align-items:center;gap:12px;overflow:visible}
-body:has(.bmbp-ov) header nav{z-index:3300} /* formulaire de profil ouvert : la barre reste au-dessus du voile, pour changer de langue */
+body:has(.bmbp-ov) header nav{z-index:3300;background:var(--dark)} /* formulaire de profil ouvert : la barre reste au-dessus du voile, opaque, pour changer de langue */
+body:has(.bmbp-ov) #mob-menu{z-index:3301;background:var(--dark)} /* sur téléphone, le menu qui porte le choix de langue s'ouvre aussi au-dessus du formulaire */
 .lien-evitement{position:absolute;left:-9999px;top:0;z-index:10000;padding:10px 16px;background:var(--gold);color:var(--dark);font-weight:600;border-radius:0 0 8px 0;text-decoration:none}
 .lien-evitement:focus{left:0}
 .qh-yn[aria-pressed="true"]::before{content:'✓ ';font-weight:700}

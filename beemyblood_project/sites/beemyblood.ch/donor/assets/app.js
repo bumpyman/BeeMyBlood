@@ -1284,7 +1284,7 @@ document.addEventListener('bmb-profil', bmbNotifs);
     if(ouverte&&ouverte.el!==voulue) fermer(!!voulue);
     if(voulue&&!ouverte){
       if(voulue===modale) ouvrir(modale,[],modale.querySelector('.modal-footer .btn-gold'));
-      else if(voulue===profil) ouvrir(profil,[document.querySelector('body > header')].filter(Boolean),null); // profil.js place lui-même le focus dans son formulaire ; la barre, posée au-dessus du voile (styles.css), reste active pour changer de langue
+      else if(voulue===profil) ouvrir(profil,[document.querySelector('body > header'),document.getElementById('mob-menu')].filter(Boolean),null); // profil.js place lui-même le focus dans son formulaire ; la barre, posée au-dessus du voile (styles.css), reste active pour changer de langue
       else ouvrir(menu,[document.querySelector('header')],null);
     }
   }
