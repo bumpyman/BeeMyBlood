@@ -75,4 +75,10 @@ Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots 
 - Écrans : Fluss CTS, Fluss da donaturs, Edifizi Opéra.
 - Dates : noms des jours et des mois écrits dans le code (le navigateur n’a pas de dates romanches) ; deux formes coexistent (« 17 da favrer 2026 » dans la cartographie et l’outil de maturité, « 17 favrer » dans le jumeau) : à harmoniser. Nombres au format français (espace comme séparateur de milliers).
 
+## Témoignages, Entraide et bénévolat (lots 52 et 53, 2 décembre 2026)
+- « Témoignages » (ancien nom « Récits ») est rendu par « perditgas », « un témoignage » par « ina perditga » (lots 01, 04, 13, 18 et 52) ; « La Suisse romande témoigne » par « La Svizra franzosa dat perditga ». Terme choisi sans vérification dans le Pledari Grond (le site n’a pas pu être lu) : à confirmer en priorité. Trois formes coexistent dans l’interface pour « témoignage » : « perditgas » (lot 10, page projet), « testimonis » (lots 20, 22 et 34) et « testimonianza » (lots 44 et 45) ; une seule forme est à retenir.
+- « Entraide » (ancien nom « Annonces ») est rendu par « Agid vicendaivel », l’adverbe par « vicendaivlamain » ; « Hilfsbörse » en allemand. À confirmer.
+- Correction en relecture : modifitgar (modifier), memorisar (enregistrer), notizia interna (note interne), midadas (changements).
+- Bénévolat : voluntari, voluntaria (bénévole), lavur voluntara (bénévolat), savida speziala (expertise), accessibladad (accessibilité), brev d’infurmaziun (lettre d’information), raits socialas (réseaux sociaux), fegls da bunas praticas (fiches de bonnes pratiques), schurnalists, fundaziuns, lectur da visur (lecteur d’écran), derasar (faire circuler un appel).
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
