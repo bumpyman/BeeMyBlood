@@ -17,9 +17,12 @@
   function clair() { return racine.classList.contains('light-mode'); }
 
   function appliquer(t) {
+    var avant = clair();
     racine.classList.toggle('light-mode', t === 'light');
     var b = document.getElementById('bmbTheme');
     if (b) b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    // Les pages qui dessinent en canvas (jumeau numérique du portail professionnel) redessinent à l'écoute de cet événement
+    if (avant !== clair()) { try { window.dispatchEvent(new CustomEvent('bmb-theme', { detail: t })); } catch (e) {} }
   }
 
   racine.classList.add('bmb-themes');

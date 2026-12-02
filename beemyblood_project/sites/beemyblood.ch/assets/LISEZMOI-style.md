@@ -6,8 +6,8 @@
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
-<script src="../assets/theme.js?v=20261205"></script>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261206">
+<script src="../assets/theme.js?v=20261206"></script>
 <style>/* mise en page propre à la page */</style>
 <link rel="stylesheet" href="../a11y.css">
 ```
@@ -22,7 +22,9 @@ Le thème sombre est celui par défaut, comme dans l’espace donneur. `assets/t
 
 Le script place un bouton à côté du sélecteur de langue (à défaut, en fin de barre de navigation) : une icône de soleil, nommée « Thème clair », à l’état pressé quand le thème clair est actif. Le nom est traduit dans le lot `outils-i18n/traductions-47-theme.js`.
 
-Une page qui ne charge pas `theme.js` reste en thème sombre. C’est le cas, pour l’instant, du portail professionnel et de l’espace receveur, dont une partie des couleurs est encore écrite dans la page.
+Une page qui ne charge pas `theme.js` reste en thème sombre. Le portail professionnel (avec la maturité, Flux CTS et Flux donneurs) et l’espace receveur le chargent : le bouton se place à côté de leur propre sélecteur de langue. L’espace donneur garde sa bascule dans ses paramètres, sur la même clé.
+
+À chaque changement, `theme.js` envoie l’événement `bmb-theme` sur `window`. Une page qui dessine en `canvas` (le jumeau numérique) l’écoute pour redessiner ses graphiques avec les couleurs du nouveau thème : un `canvas` ne lit pas `var()`, il lit la valeur du jeton par `getComputedStyle(document.documentElement).getPropertyValue('--ok')`. Les attributs SVG (`fill`, `stroke`, y compris ceux que Leaflet écrit pour ses cercles) acceptent `var(--ok)` et suivent le thème sans rien redessiner.
 
 ## Jetons
 
@@ -50,8 +52,11 @@ Une page qui ne charge pas `theme.js` reste en thème sombre. C’est le cas, po
 | `--crit`, `--crit-text`, `--crit-bg` | `#E66E67`, `#E66E67`, rouge à 12 % | `#B3261E`, `#B3261E`, rouge à 8 % | État critique, erreur |
 | `--red` | `#B3261E` | `#B3261E` | Aplat rouge (épingle de carte, pastille avec texte blanc) |
 | `--neutral`, `--neutral-text` | `#95918C`, `#D8D5D0` | `#6C6863`, `#56534F` | État neutre, non communiqué |
+| `--on-ok`, `--on-crit` | `#1A1A1A` | `#FFFFFF` | Texte posé sur un aplat `--ok`, `--warn` ou `--crit` (bulle de message, repère de carte, case de couverture) |
 
-Pour une teinte translucide, les pages écrivent `rgba(var(--gold-rgb),.12)` : `--gold-rgb`, `--dark-rgb`, `--ok-rgb`, `--warn-rgb`, `--crit-rgb` et `--red-rgb` donnent la couleur du thème courant en triplet.
+Pour une teinte translucide, les pages écrivent `rgba(var(--gold-rgb),.12)` : `--gold-rgb`, `--dark-rgb`, `--ok-rgb`, `--warn-rgb`, `--crit-rgb` et `--red-rgb` donnent la couleur du thème courant en triplet. `--text-rgb` sert aux voiles neutres (`rgba(var(--text-rgb),.05)`) : clairs sur fond sombre, sombres sur fond clair. Un voile neutre reste sous 10 % ; au-delà, le texte d’état posé dessus perd son contraste.
+
+Un texte blanc fixe ne se pose que sur `--red` (6,5:1 dans les deux thèmes). Sur un aplat bleu, orange ou rouge clair, le texte prend `--on-ok`, `--on-gold` ou `--on-crit`.
 
 Les anciens noms `--dark-card`, `--dark-surface`, `--text-muted` et `--red-soft` renvoient vers `--card`, `--field`, `--muted` et `--crit`.
 
@@ -59,7 +64,9 @@ Le bleu porte les états positifs, l’orange l’alerte, le rouge le critique, 
 
 ## Logo bicolore
 
-Le logo s’écrit `Bee<span style="color:#C8A960">My</span>Blood™` : « Bee » et « Blood™ » prennent la couleur du texte, « My » l’accent. `bmb.css` remplace la couleur fixe de ce `span` par le jeton `--logo-my`, qui passe 4,5:1 dans les deux thèmes (la couleur fixe tombait à 2,05:1 sur le fond clair). L’écran d’accès dessiné par `acces.js` emploie le même jeton ; dans l’espace donneur, `acces.js` applique la même règle au logo de la barre et du pied de page.
+Le logo s’écrit `Bee<span style="color:#C8A960">My</span>Blood™` : « Bee » et « Blood™ » prennent la couleur du texte, « My » l’accent. `bmb.css` remplace la couleur fixe de ce `span` par le jeton `--logo-my`, qui passe 4,5:1 dans les deux thèmes (la couleur fixe tombait à 2,05:1 sur le fond clair). L’écran d’accès dessiné par `acces.js` emploie le même jeton.
+
+Les portails écrivent directement le jeton : `Bee<span style="color:var(--logo-my)">My</span>Blood™` dans le portail professionnel, `.brand span{color:var(--logo-my)}` sur la maturité, Flux CTS et Flux donneurs, et dans l’espace donneur `<span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span>` (barre) et `<div class="app-footer-brand" style="color:var(--text)">` (pied de page), avec les jetons de `donor/assets/styles.css`. Le relais que `acces.js` posait sur l’espace donneur est retiré.
 
 ## Composants
 
@@ -105,6 +112,8 @@ node assets/outils/verifier-contraste.js
 
 Le script lit les jetons des deux thèmes de `bmb.css`, liste chaque couple texte et fond ou trait et fond, et s’arrête en erreur si un texte passe sous 4,5:1 ou un composant d’interface sous 3:1, dans l’un ou l’autre thème. Il contrôle aussi que `a11y.css` emploie les jetons `--focus`, `--field-line` et `--muted`, avec en repli la valeur du thème sombre. Un nouveau jeton de couleur s’ajoute dans les deux blocs de `bmb.css` puis dans les listes `TEXTE` ou `INTERFACE` du script, avec les fonds où il sert.
 
+Le script contrôle enfin les couleurs de catégorie des portails, hors charte et définies une fois par thème : les produits et services du schéma de Flux CTS (`--cat-urg`, `--cat-cp`, `--cat-pfc`, `--cat-mat` dans `pro/flux/index.html`, libellés à 4,5:1 sur `--field`) et les huit groupes sanguins du jumeau numérique (`COUL` dans `pro/jumeau.js`, courbes à 3:1 sur `--card`). Aucune n’est verte.
+
 `node donor/tools/check-contrast.js` vérifie de son côté la feuille de l’espace donneur.
 
 ## Pages
@@ -114,14 +123,13 @@ Le script lit les jetons des deux thèmes de `bmb.css`, liste chaque couple text
 | Récits (et relecture, affiche), collectes, chiffres, réseau, référentiel, annonces (et relecture), audits | Composants et jetons communs, thèmes sombre et clair ; le `<style>` de la page garde sa mise en page |
 | Accueil, projet et ses trois sous-pages, demande d’accès, connexion, administration | Jetons communs, thèmes sombre et clair ; les règles de la page restent dans son `<style>`, leurs teintes translucides passent par les triplets |
 | Écran d’accès (`acces.js`) et lexique (`lexique.js`) | Jetons de la page, avec en repli les valeurs du thème sombre ; dans l’espace donneur, ils suivent les jetons de `styles.css`, thème clair compris |
-| Portail professionnel (`pro/`), maturité, Flux CTS, Flux donneurs, espace receveur | Jetons communs pour les couleurs reliées ; thème sombre seulement, en attendant la seconde passe |
+| Portail professionnel (`pro/`, `cycle.js`, `jumeau.js`), maturité, Flux CTS, Flux donneurs | Jetons communs, thèmes sombre et clair, bascule à côté du sélecteur de langue ; anciens noms (`--slate-*`, `--amber-*`, `--blue-*`) reliés aux jetons en tête du `<style>` |
+| Espace receveur | Jetons communs, thèmes sombre et clair ; ses noms courts (`--dk`, `--txt`, `--gs`…) renvoient aux jetons ; ses graphiques en `canvas` lisent les jetons au moment du dessin (`bmbTok`) et prennent des couleurs de série sans vert |
+| Formulaire du profil (`profil.js`), tutoriel d’accueil de l’espace donneur | Jetons des deux feuilles, avec repli sur le thème sombre ; la barre du haut (logo, sélecteur de langue) reste au-dessus de leur voile |
 | Espace donneur | Feuille propre, mêmes valeurs |
 
 ## Reste à migrer
 
-- Portail professionnel : bleus `#3b82f6` et `#2563eb`, rouge `#c0392b`, violets, verts, l’or `#C8A960` et ses teintes `rgba(200,169,96,…)` écrits dans la page, dans ses attributs `style`, dans `cycle.js` et dans `jumeau.js`. Le thème clair y attend cette passe.
-- Maturité, Flux CTS, Flux donneurs : gris `#26263a` et `#3a3a52`, violet `#c084fc`, teintes blanches translucides propres à ces pages ; le schéma de Flux CTS garde ses couleurs de catégorie, dont un vert `#2ECC71`.
-- Espace receveur : fonds `#0D0D14`, `#161622`, `#1C1C2E`, rouge `#DC2626`, bleu `#3b82f6`, orange `#f59e0b`, violet, turquoise et textes `#E8E6E3` et `#9A9AB0`.
-- Espace donneur : ses pages écrivent encore le « My » du logo en `#C8A960` (2,05:1 en thème clair). `acces.js`, qu’elles chargent, le recolore à l’accent du thème et met « Bee » et « Blood™ » dans la couleur du texte ; écrire `var(--gold)` dans les pages rendra ce relais inutile.
-- Passerelle provisoire dans `bmb.css` : `#parGroupe>.vide` (Flux donneurs), à retirer quand la page emploiera les jetons.
+- Espace donneur : quelques couleurs écrites dans ses scripts, hors de cette passe.
 - Images de partage des récits (`recits/partage.js`, `recits/recits.js`) et affiche imprimable : couleurs propres, gardées dans les deux thèmes.
+- Rapports imprimés du portail professionnel : couleurs du thème clair écrites en clair dans le script d’impression (papier blanc).

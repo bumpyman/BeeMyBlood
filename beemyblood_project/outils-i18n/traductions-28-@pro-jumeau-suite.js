@@ -6,7 +6,7 @@ module.exports = {
   "Simuler": ["Simulate", "Simulieren", "Simulare", "Simular"],
   "Lire les résultats": ["Read the results", "Ergebnisse lesen", "Leggere i risultati", "Leger ils resultats"],
   "Comment ça marche.": ["How it works.", "So funktioniert es.", "Come funziona.", "Uschia funcziuna quai."],
-  "Le jumeau numérique est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d'été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la valeur la plus probable et la fourchette dans laquelle le résultat tombe 8 fois sur 10. Choisissez à droite, puis lancez.": [
+  "Le jumeau numérique est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d’été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la valeur la plus probable et la fourchette dans laquelle le résultat tombe 8 fois sur 10. Choisissez à droite, puis lancez.": [
     "The digital twin is a virtual copy of the region’s blood stock. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the most likely value and the range in which the result falls 8 times out of 10. Choose on the right, then run.",
     "Der digitale Zwilling ist eine virtuelle Kopie des Blutbestands der Region. Sie stellen ihm eine Frage («Wie viele Beutel sind mit diesem Profil verträglich?» oder «Was geschieht während der Sommerferien?»), er spielt die Situation einige Dutzend Mal mit etwas Zufall durch, wie im echten Leben, und gibt Ihnen dann den wahrscheinlichsten Wert und den Bereich, in dem das Ergebnis 8-mal von 10 liegt. Wählen Sie rechts und starten Sie dann.",
     "Il gemello digitale è una copia virtuale delle scorte di sangue della regione. Gli ponete una domanda («quante sacche compatibili con questo profilo?» o «che cosa succede durante le vacanze estive?»), lui ripete la situazione diverse decine di volte con un po’ di caso, come nella vita reale, poi vi dà il valore più probabile e l’intervallo in cui il risultato cade 8 volte su 10. Scegliete a destra, poi avviate.",
@@ -16,12 +16,12 @@ module.exports = {
     "Die Häufigkeiten der Blutgruppen sind europäische Durchschnittswerte; sie beschreiben nicht die tatsächliche Bevölkerung jedes Quartiers.",
     "Le frequenze dei gruppi sanguigni sono medie europee; non descrivono la popolazione reale di ogni quartiere.",
     "Las frequenzas da las gruppas da sang èn medias europeicas; ellas na descrivan betg la populaziun reala da mintga quartier."],
-  "Le stock de départ est estimé à partir du nombre de donneurs par quartier (données de démonstration), pas d'un inventaire réel.": [
+  "Le stock de départ est estimé à partir du nombre de donneurs par quartier (données de démonstration), pas d’un inventaire réel.": [
     "The starting stock is estimated from the number of donors per neighbourhood (demonstration data), not from a real inventory.",
     "Der Anfangsbestand wird aus der Anzahl Spenderinnen und Spender pro Quartier geschätzt (Demonstrationsdaten), nicht aus einem realen Inventar.",
     "Le scorte iniziali sono stimate in base al numero di donatori per quartiere (dati dimostrativi), non da un inventario reale.",
     "Il stock da partenza vegn stimà a basa dal dumber da donaturs per quartier (datas da demonstraziun), betg d’in inventari real."],
-  "Un scénario mesure l'effet d'un choix, ce n'est pas une prévision météo : la prochaine version branchera les vrais stocks, les programmes opératoires et la saisonnalité.": [
+  "Un scénario mesure l’effet d’un choix, ce n’est pas une prévision météo : la prochaine version branchera les vrais stocks, les programmes opératoires et la saisonnalité.": [
     "A scenario measures the effect of a choice; it is not a weather forecast: the next version will connect real stocks, surgical schedules and seasonality.",
     "Ein Szenario misst die Wirkung einer Entscheidung, es ist keine Wettervorhersage: Die nächste Version wird die echten Bestände, die Operationsprogramme und die Saisonalität anbinden.",
     "Uno scenario misura l’effetto di una scelta, non è una previsione meteo: la prossima versione collegherà le scorte reali, i programmi operatori e la stagionalità.",
@@ -30,7 +30,7 @@ module.exports = {
   "Jumeau numérique": ["Digital twin", "Digitaler Zwilling", "Gemello digitale", "Gemel digital"],
   "Le": ["The", "Der", "Il", "Il"],
   "jumeau numérique": ["digital twin", "digitale Zwilling", "gemello digitale", "gemel digital"],
-  "est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d'été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la": [
+  "est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d’été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la": [
     "is a virtual copy of the region’s blood stock. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the",
     "ist eine virtuelle Kopie des Blutbestands der Region. Sie stellen ihm eine Frage («Wie viele Beutel sind mit diesem Profil verträglich?» oder «Was geschieht während der Sommerferien?»), er spielt die Situation einige Dutzend Mal mit etwas Zufall durch, wie im echten Leben, und gibt Ihnen dann den",
     "è una copia virtuale delle scorte di sangue della regione. Gli ponete una domanda («quante sacche compatibili con questo profilo?» o «che cosa succede durante le vacanze estive?»), lui ripete la situazione diverse decine di volte con un po’ di caso, come nella vita reale, poi vi dà il",
@@ -67,11 +67,11 @@ module.exports = {
   "Situation normale (référence)": ["Normal situation (reference)", "Normale Situation (Referenz)", "Situazione normale (riferimento)", "Situaziun normala (referenza)"],
   "Catastrophe phase aiguë": ["Disaster, acute phase", "Katastrophe, akute Phase", "Catastrofe, fase acuta", "Catastrofa, fasa acuta"],
   "Catastrophe « worst case »": ["Disaster, worst case", "Katastrophe «Worst Case»", "Catastrofe «worst case»", "Catastrofa «worst case»"],
-  "Vacances d'été": ["Summer holidays", "Sommerferien", "Vacanze estive", "Vacanzas da stad"],
-  "Fêtes de fin d'année": ["Year-end holidays", "Festtage zum Jahresende", "Festività di fine anno", "Festas da la fin da l’onn"],
+  "Vacances d’été": ["Summer holidays", "Sommerferien", "Vacanze estive", "Vacanzas da stad"],
+  "Fêtes de fin d’année": ["Year-end holidays", "Festtage zum Jahresende", "Festività di fine anno", "Festas da la fin da l’onn"],
   "Campagne de sensibilisation": ["Awareness campaign", "Sensibilisierungskampagne", "Campagna di sensibilizzazione", "Campagna da sensibilisaziun"],
   "Marketing": ["Marketing campaign", "Marketingaktion", "Azione di marketing", "Acziun da marketing"],
-  "Appel d'urgence": ["Emergency appeal", "Notaufruf", "Appello d’urgenza", "Appel d’urgenza"],
+  "Appel d’urgence": ["Emergency appeal", "Notaufruf", "Appello d’urgenza", "Appel d’urgenza"],
   "Sensibilisation TV-radio": ["TV and radio awareness", "Sensibilisierung in TV und Radio", "Sensibilizzazione TV e radio", "Sensibilisaziun a la televisiun ed al radio"],
   "Autre": ["Other", "Anderes", "Altro", "Auter"],
   // carte
@@ -96,7 +96,7 @@ module.exports = {
   "Écart avec la situation normale": ["Gap from the normal situation", "Abweichung von der normalen Situation", "Scarto rispetto alla situazione normale", "Differenza cun la situaziun normala"],
   "différence trop faible pour être sûre": ["difference too small to be certain", "Unterschied zu klein, um sicher zu sein", "differenza troppo debole per essere sicura", "differenza memia flaivla per esser segira"],
   "normalement {0} (entre {1} et {2})": ["normally {0} (between {1} and {2})", "normalerweise {0} (zwischen {1} und {2})", "normalmente {0} (tra {1} e {2})", "normalmain {0} (tranter {1} e {2})"],
-  "Chance qu'une poche prise au hasard soit compatible": ["Chance that a randomly chosen unit is compatible", "Wahrscheinlichkeit, dass ein zufällig gewählter Beutel verträglich ist", "Probabilità che una sacca presa a caso sia compatibile", "Schanza ch’in satg tschernì per cas saja cumpatibel"],
+  "Chance qu’une poche prise au hasard soit compatible": ["Chance that a randomly chosen unit is compatible", "Wahrscheinlichkeit, dass ein zufällig gewählter Beutel verträglich ist", "Probabilità che una sacca presa a caso sia compatibile", "Schanza ch’in satg tschernì per cas saja cumpatibel"],
   "profil : {0}": ["profile: {0}", "Profil: {0}", "profilo: {0}", "profil: {0}"],
   "Recherche phénotype — {0} — {1} — {2}": ["Phenotype search — {0} — {1} — {2}", "Phänotypsuche — {0} — {1} — {2}", "Ricerca fenotipo — {0} — {1} — {2}", "Tschertga da fenotip — {0} — {1} — {2}"],
   "Scénario « {0} » (sangs rares {1}, stock total {2}) — {3} — {4}": ["Scenario “{0}” (rare blood {1}, total stock {2}) — {3} — {4}", "Szenario «{0}» (seltenes Blut {1}, Gesamtbestand {2}) — {3} — {4}", "Scenario «{0}» (sangue raro {1}, scorte totali {2}) — {3} — {4}", "Scenari «{0}» (sang rar {1}, stock total {2}) — {3} — {4}"],
@@ -109,7 +109,7 @@ module.exports = {
   "8 fois sur 10 entre": ["8 times out of 10 between", "8-mal von 10 zwischen", "8 volte su 10 tra", "8 giadas sin 10 tranter"],
   "Intensité": ["Intensity", "Intensität", "Intensità", "Intensitad"],
   "Comparé à la situation normale": ["Compared with the normal situation", "Verglichen mit der normalen Situation", "Rispetto alla situazione normale", "Cumparegliond cun la situaziun normala"],
-  "(mêmes tirages, numéro {0}) : les deux fourchettes se chevauchent, la différence est trop faible pour être attribuée au scénario plutôt qu'au hasard des dons.": [
+  "(mêmes tirages, numéro {0}) : les deux fourchettes se chevauchent, la différence est trop faible pour être attribuée au scénario plutôt qu’au hasard des dons.": [
     "(same draws, seed {0}): the two ranges overlap, the difference is too small to be attributed to the scenario rather than to the randomness of donations.",
     "(dieselben Ziehungen, Nummer {0}): Die beiden Bereiche überschneiden sich, der Unterschied ist zu klein, um ihn eher dem Szenario als dem Zufall der Spenden zuzuschreiben.",
     "(stesse estrazioni, numero {0}): i due intervalli si sovrappongono, la differenza è troppo debole per essere attribuita allo scenario piuttosto che al caso delle donazioni.",
@@ -119,8 +119,8 @@ module.exports = {
     "(dieselben Ziehungen, Nummer {0}): seltene Beutel {1} → {2}, Gesamtbestand {3} → {4} (wahrscheinlichste Werte).",
     "(stesse estrazioni, numero {0}): sacche rare {1} → {2}, scorte totali {3} → {4} (valori più probabili).",
     "(medemas tratgas, numer {0}): satgs rars {1} → {2}, stock total {3} → {4} (valurs las pli probablas)."],
-  "Piste d'action": ["Possible action", "Handlungsansatz", "Pista d’azione", "Pussaivla acziun"],
-  ": lancer une campagne ciblée « groupes rares » ou un appel d'urgence pour compenser la baisse des phénotypes rares.": [
+  "Piste d’action": ["Possible action", "Handlungsansatz", "Pista d’azione", "Pussaivla acziun"],
+  ": lancer une campagne ciblée « groupes rares » ou un appel d’urgence pour compenser la baisse des phénotypes rares.": [
     ": launch a targeted “rare groups” campaign or an emergency appeal to offset the drop in rare phenotypes.",
     ": eine gezielte Kampagne «seltene Blutgruppen» oder einen Notaufruf starten, um den Rückgang seltener Phänotypen auszugleichen.",
     ": lanciare una campagna mirata «gruppi rari» o un appello d’urgenza per compensare il calo dei fenotipi rari.",
@@ -135,7 +135,7 @@ module.exports = {
     ": die Zeitfenster der ergiebigsten Standorte verlängern und die Lagerlogistik sichern.",
     ": prolungare le fasce orarie dei siti più redditizi e mettere in sicurezza la logistica di stoccaggio.",
     ": prolungar las fanestras da temp dals lieus ils pli rentabels e segirar la logistica da magasinaziun."],
-  "Nous n'annonçons aucun chiffre avant de l'avoir simulé : changez le scénario et relancez avec le même numéro de tirage pour comparer à conditions égales.": [
+  "Nous n’annonçons aucun chiffre avant de l’avoir simulé : changez le scénario et relancez avec le même numéro de tirage pour comparer à conditions égales.": [
     "We announce no figure before simulating it: change the scenario and run again with the same seed to compare under equal conditions.",
     "Wir nennen keine Zahl, bevor wir sie simuliert haben: Ändern Sie das Szenario und starten Sie mit derselben Ziehungsnummer neu, um unter gleichen Bedingungen zu vergleichen.",
     "Non annunciamo alcuna cifra prima di averla simulata: cambiate lo scenario e rilanciate con lo stesso numero di estrazione per confrontare a parità di condizioni.",
@@ -151,7 +151,7 @@ module.exports = {
     "Seltenes Blut: über die Suche nach Blutprodukten in der Schweiz und in Europa (Register Suche labile Blutprodukte) und das Register seltener Spenderinnen und Spender gehen statt über den lokalen Bestand.",
     "Sangue raro: passare dalla ricerca di emoderivati in Svizzera e in Europa (scheda Ricerca emoderivati labili) e dal registro dei donatori rari piuttosto che dalle scorte locali.",
     "Sang rar: passar tras la tschertga da products dal sang en Svizra ed en l’Europa (tab Tschertga da products dal sang labils) ed il register da donaturs rars empè dal stock local."],
-  "Le stock local suffit pour une demande courante ; réservez via l'onglet Recherche PSL.": [
+  "Le stock local suffit pour une demande courante ; réservez via l’onglet Recherche PSL.": [
     "The local stock is sufficient for a routine request; reserve via the Labile blood products search tab.",
     "Der lokale Bestand genügt für eine gewöhnliche Anfrage; reservieren Sie über das Register Suche labile Blutprodukte.",
     "Le scorte locali bastano per una richiesta corrente; prenotate tramite la scheda Ricerca emoderivati labili.",
