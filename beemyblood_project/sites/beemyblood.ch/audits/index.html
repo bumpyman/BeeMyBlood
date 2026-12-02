@@ -155,6 +155,7 @@ fieldset{border:0;min-width:0}
     <summary>D’où viennent les questions</summary>
     <p>Les questions reprennent des bonnes pratiques du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation et sécurité des donneurs et Collecte. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.</p>
     <p><span>Questions</span> <span data-no-i18n>1.1</span> · <span id="dateGrille" data-no-i18n></span></p>
+    <p>Vos réponses restent sur cet appareil.</p>
     <p>Liste des communes : © swisstopo.</p>
     <p>Une question à corriger, une pratique à ajouter ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
   </details>
@@ -172,7 +173,7 @@ fieldset{border:0;min-width:0}
   </div>
 
   <section class="ecran" id="e-commune" aria-labelledby="tCommune" hidden>
-    <h2 id="tCommune" tabindex="-1">La commune visitée</h2>
+    <h2 id="tCommune" tabindex="-1">Notez la commune visitée</h2>
     <div class="champs">
       <div class="champ">
         <label for="rCommune">Commune</label>
@@ -209,12 +210,12 @@ fieldset{border:0;min-width:0}
 
   <section class="ecran" id="e-theme" aria-labelledby="tTheme" hidden>
     <h2 id="tTheme" tabindex="-1" data-no-i18n></h2>
-    <p class="chapo" id="introTheme" data-no-i18n></p>
+    <p class="chapo"><span id="introTheme" data-no-i18n></span> <span>Répondez avec la commune.</span></p>
     <div id="questions"></div>
   </section>
 
   <section class="ecran resume" id="e-rapport" aria-labelledby="tResume" hidden>
-    <h2 id="tResume" tabindex="-1">Votre rapport</h2>
+    <h2 id="tResume" tabindex="-1">Relisez votre rapport et remettez-le à la commune</h2>
     <p class="chapo" id="resumeQui"></p>
     <h3>Ce que la commune fait déjà</h3>
     <div id="listeOui"></div>
@@ -240,7 +241,7 @@ fieldset{border:0;min-width:0}
   </section>
 
   <section class="ecran" id="e-envoi" aria-labelledby="tEnvoi" hidden>
-    <h2 id="tEnvoi" tabindex="-1">Envoyer à l’équipe</h2>
+    <h2 id="tEnvoi" tabindex="-1">Envoyer à l’équipe (facultatif)</h2>
     <p class="chapo">Si vous le souhaitez, l’équipe BeeMyBlood peut lire votre rapport et, avec l’accord de la commune, se charger de faire connaître la ou les bonnes pratiques relevées.</p>
     <div class="boite" id="envoiBientot" hidden>
       <p>L’envoi en ligne ouvre bientôt. Enregistrez vos réponses et joignez le fichier à un courriel à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
@@ -274,7 +275,6 @@ fieldset{border:0;min-width:0}
     <button class="btn" type="button" id="precedent" data-no-i18n>Précédent</button>
     <button class="btn plein" type="button" id="suivant" data-no-i18n>Suivant</button>
   </div>
-  <p class="garde">Vos réponses restent sur cet appareil.</p>
 </div>
 
 <!-- Version imprimée, remplie au moment d'imprimer -->
@@ -352,9 +352,9 @@ fieldset{border:0;min-width:0}
 
   // ---------- Étapes : accueil, commune, thèmes 1 à 8, rapport, envoi ----------
   function etapes(){
-    var l = [{ id:'commune', nom:'La commune visitée' }];
+    var l = [{ id:'commune', nom:'Notez la commune visitée' }];
     (grille ? grille.dimensions : []).forEach(function(d, i){ l.push({ id:'theme-' + (i + 1), nom:tDim(d,'titre'), dim:d, n:i + 1 }); });
-    l.push({ id:'rapport', nom:'Votre rapport' }, { id:'envoi', nom:'Envoyer à l’équipe' });
+    l.push({ id:'rapport', nom:'Votre rapport' }, { id:'envoi', nom:'Envoyer à l’équipe (facultatif)' });
     return l;
   }
   var courante = '';

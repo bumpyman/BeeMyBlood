@@ -9,42 +9,14 @@ module.exports = {
   'Critères renseignés': ['Criteria answered', 'Beantwortete Kriterien', 'Criteri compilati', 'Criteris respundids'],
   'Votre établissement face au': ['Your institution and the', 'Ihre Institution und die', 'Il vostro istituto e il', 'Vossa instituziun e'],
   'règlement SoHO': ['SoHO Regulation', 'SoHO-Verordnung', 'regolamento SoHO', 'l’ordinaziun SoHO'],
-  'Le règlement (UE) 2024/1938 sur les substances d’origine humaine s’applique dans l’Union européenne à partir du 7 août 2027. Il couvre le sang et les composants sanguins. Cet outil sert à aider un service de transfusion ou une banque de sang hospitalière à situer sa préparation numérique, exigence par exigence, avec la référence de l’article européen.':
-    ['Regulation (EU) 2024/1938 on substances of human origin applies in the European Union from 7 August 2027. It covers blood and blood components. This tool is meant to help a blood transfusion service or a hospital blood bank assess its digital readiness, requirement by requirement, with the reference to the European article.',
-     'Die Verordnung (EU) 2024/1938 über Substanzen menschlichen Ursprungs gilt in der Europäischen Union ab dem 7. August 2027. Sie umfasst Blut und Blutbestandteile. Dieses Werkzeug soll einem Blutspendedienst oder einer Spitalblutbank helfen, ihre digitale Vorbereitung einzuschätzen, Anforderung für Anforderung, mit dem Verweis auf den europäischen Artikel.',
-     'Il regolamento (UE) 2024/1938 sulle sostanze di origine umana si applica nell’Unione europea dal 7 agosto 2027. Comprende il sangue e gli emocomponenti. Questo strumento serve ad aiutare un servizio trasfusionale o una banca del sangue ospedaliera a valutare la propria preparazione digitale, requisito per requisito, con il riferimento all’articolo europeo.',
-     'L’ordinaziun (UE) 2024/1938 davart substanzas d’origin uman vala en l’Uniun europeica a partir dals 7 d’avust 2027. Ella cumpiglia il sang e las cumponentas dal sang. Quest instrument serva a gidar in servetsch da transfusiun u ina banca da sang d’ospital a valitar sia preparaziun digitala, pretensiun per pretensiun, cun la referenza da l’artitgel europeic.'],
-  'Une vingtaine de minutes, aucune inscription. Les réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.':
-    ['About twenty minutes, no sign-up. Your answers stay in your browser. Nothing is sent to BeeMyBlood.',
-     'Rund zwanzig Minuten, ohne Anmeldung. Die Antworten bleiben in Ihrem Browser. Nichts wird an BeeMyBlood übermittelt.',
-     'Una ventina di minuti, nessuna iscrizione. Le risposte restano nel vostro browser. Nulla viene trasmesso a BeeMyBlood.',
-     'Var ventg minutas, nagina annunzia. Las respostas restan en Voss navigatur. Nagut na vegn transmess a BeeMyBlood.'],
   'Cet outil complète l’outil de maturité numérique.': ['This tool complements the digital maturity tool.', 'Dieses Werkzeug ergänzt das Werkzeug zur digitalen Reife.', 'Questo strumento completa lo strumento di maturità digitale.', 'Quest instrument cumplettescha l’instrument da maturitad digitala.'],
-  'Outil d’orientation': ['A guidance tool', 'Ein Orientierungswerkzeug', 'Uno strumento di orientamento', 'In instrument d’orientaziun'],
-  'Cet outil ne remplace ni le texte officiel du règlement ni un avis juridique ou réglementaire. Les résumés des exigences sont les nôtres; seul le texte publié au Journal officiel de l’Union européenne fait foi.':
-    ['This tool replaces neither the official text of the Regulation nor legal or regulatory advice. The summaries of the requirements are our own; only the text published in the Official Journal of the European Union is authentic.',
-     'Dieses Werkzeug ersetzt weder den amtlichen Text der Verordnung noch eine rechtliche oder regulatorische Beratung. Die Zusammenfassungen der Anforderungen stammen von uns; massgebend ist allein der im Amtsblatt der Europäischen Union veröffentlichte Text.',
-     'Questo strumento non sostituisce né il testo ufficiale del regolamento né un parere giuridico o regolatorio. I riassunti dei requisiti sono nostri; fa fede solo il testo pubblicato nella Gazzetta ufficiale dell’Unione europea.',
-     'Quest instrument na remplazza ni il text uffizial da l’ordinaziun ni in cussegl giuridic u regulatoric. Ils resumaziuns da las pretensiuns èn las nossas; mo il text publitgà en il Fegl uffizial da l’Uniun europeica è decisiv.'],
   'Lire le règlement (UE) 2024/1938 sur EUR-Lex': ['Read Regulation (EU) 2024/1938 on EUR-Lex', 'Verordnung (EU) 2024/1938 auf EUR-Lex lesen', 'Leggere il regolamento (UE) 2024/1938 su EUR-Lex', 'Leger l’ordinaziun (UE) 2024/1938 sin EUR-Lex'],
   'Votre établissement transforme et stocke, libère, importe ou exporte des produits': ['Your institution processes and stores, releases, imports or exports products', 'Ihre Institution verarbeitet und lagert, gibt frei, importiert oder exportiert Produkte', 'Il vostro istituto lavora e conserva, rilascia, importa o esporta prodotti', 'Vossa instituziun elavurescha e magasinescha, deliberescha, importa u exporta products'],
   'Votre établissement fournit des produits critiques qu’aucun autre ne pourrait remplacer': ['Your institution supplies critical products that no other could replace', 'Ihre Institution liefert kritische Produkte, die keine andere ersetzen könnte', 'Il vostro istituto fornisce prodotti critici che nessun altro potrebbe sostituire', 'Vossa instituziun furnescha products critics che nagina autra na pudess remplazzar'],
   'Je ne sais pas': ['I don’t know', 'Ich weiss es nicht', 'Non lo so', 'Jau na sai betg'],
   'Oui': ['Yes', 'Ja', 'Sì', 'Gea'],
   'Non': ['No', 'Nein', 'No', 'Na'],
-  'Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités critiques vous concernent. La qualification revient à l’autorité compétente. Dans le doute, les critères restent affichés.':
-    ['These two answers show whether the criteria specific to SoHO establishments or critical entities apply to you. The classification is for the competent authority to decide. If in doubt, the criteria remain displayed.',
-     'Diese beiden Antworten zeigen, ob die Kriterien für SoHO-Einrichtungen oder kritische Einrichtungen Sie betreffen. Die Einstufung obliegt der zuständigen Behörde. Im Zweifel bleiben die Kriterien angezeigt.',
-     'Queste due risposte indicano se i criteri propri degli istituti SoHO o delle entità critiche vi riguardano. La qualifica spetta all’autorità competente. Nel dubbio, i criteri restano visualizzati.',
-     'Questas duas respostas mussan sch’ils criteris specifics per instituziuns SoHO u per entitads criticas As pertutgan. La classificaziun è chaussa da l’autoritad cumpetenta. En cas da dubi restan ils criteris visibels.'],
-  'Huit domaines d’exigences': ['Eight areas of requirements', 'Acht Anforderungsbereiche', 'Otto ambiti di requisiti', 'Otg secturs da pretensiuns'],
-  'Pour chaque critère, indiquez s’il est en place, en partie, absent ou sans objet. Une note permet de garder une précision ou une preuve.':
-    ['For each criterion, state whether it is in place, partly in place, absent or not applicable. A note lets you keep a detail or a piece of evidence.',
-     'Geben Sie für jedes Kriterium an, ob es vorhanden, teilweise vorhanden, nicht vorhanden oder nicht zutreffend ist. In einer Notiz halten Sie eine Präzisierung oder einen Nachweis fest.',
-     'Per ogni criterio indicate se è in atto, in parte, assente o non pertinente. Una nota permette di conservare una precisazione o una prova.',
-     'Indicai per mintga criteri sch’el è existent, per part, absent u betg relevant. Ina notizia permetta da tegnair ina precisaziun u ina cumprova.'],
   'Voir le profil': ['See the profile', 'Profil anzeigen', 'Vedere il profilo', 'Mussar il profil'],
-  'Profil par domaine': ['Profile by area', 'Profil nach Bereich', 'Profilo per ambito', 'Profil per sectur'],
   'Il n’y a pas de note globale. Une moyenne cacherait un manque sérieux dans un seul domaine.':
     ['There is no overall score. An average would hide a serious gap in a single area.', 'Es gibt keine Gesamtnote. Ein Durchschnitt würde eine ernsthafte Lücke in einem einzigen Bereich verdecken.', 'Non c’è un punteggio globale. Una media nasconderebbe una lacuna seria in un solo ambito.', 'I na dat nagina nota globala. Ina media zuppentass ina mancanza seriusa en in sulet sectur.'],
   'À renseigner': ['To be answered', 'Offen', 'Da compilare', 'Da respunder'],
@@ -57,10 +29,6 @@ module.exports = {
   'Réponses détaillées': ['Detailed answers', 'Detaillierte Antworten', 'Risposte dettagliate', 'Respostas detagliadas'],
   'Réponse': ['Answer', 'Antwort', 'Risposta', 'Resposta'],
   'Imprimer ou enregistrer en PDF': ['Print or save as PDF', 'Drucken oder als PDF speichern', 'Stampare o salvare in PDF', 'Stampar u memorisar sco PDF'],
-  'Reprendre une évaluation': ['Resume an assessment', 'Eine Bewertung fortsetzen', 'Riprendere una valutazione', 'Cuntinuar ina valitaziun'],
-  'Un fichier enregistré par cet outil peut être rechargé ici, sur cet appareil ou sur un autre.':
-    ['A file saved by this tool can be loaded again here, on this device or another.', 'Eine mit diesem Werkzeug gespeicherte Datei kann hier wieder geladen werden, auf diesem oder einem anderen Gerät.', 'Un file salvato da questo strumento può essere ricaricato qui, su questo dispositivo o su un altro.', 'Ina datoteca memorisada cun quest instrument po vegnir chargiada danovamain qua, sin quest apparat u sin in auter.'],
-  'Charger un fichier de réponses': ['Load an answers file', 'Antwortdatei laden', 'Caricare un file di risposte', 'Chargiar ina datoteca da respostas'],
   'Calendrier': ['Timeline', 'Zeitplan', 'Calendario', 'Chalender'],
   'Étape': ['Milestone', 'Etappe', 'Tappa', 'Etappa'],
   '17 juillet 2024': ['17 July 2024', '17. Juli 2024', '17 luglio 2024', '17 da fanadur 2024'],
@@ -121,11 +89,6 @@ module.exports = {
   'Pour un service suisse, l’outil sert de préparation volontaire et de langage commun avec les partenaires européens. Les obligations suisses restent celles du droit suisse.':
     ['For a Swiss service, the tool serves as voluntary preparation and a common language with European partners. Swiss obligations remain those of Swiss law.', 'Für einen Schweizer Dienst dient das Werkzeug der freiwilligen Vorbereitung und als gemeinsame Sprache mit europäischen Partnern. Die Schweizer Pflichten bleiben jene des Schweizer Rechts.', 'Per un servizio svizzero, lo strumento serve da preparazione volontaria e da linguaggio comune con i partner europei. Gli obblighi svizzeri restano quelli del diritto svizzero.', 'Per in servetsch svizzer serva l’instrument sco preparaziun voluntara e sco linguatg cuminaivel cun ils partenaris europeics. Las obligaziuns svizras restan quellas dal dretg svizzer.'],
   'Être accompagné': ['Getting support', 'Begleitung', 'Essere accompagnati', 'Survegnir accumpagnament'],
-  'L’équipe BeeMyBlood peut aider un service à préparer sa mise en conformité numérique. Nous relisons votre profil avec vous, nous fixons les priorités et nous suivons la mise en place des outils. Cet accompagnement complète l’avis des autorités et des juristes.':
-    ['The BeeMyBlood team can help a service prepare its digital compliance. We review your profile with you, set priorities and follow the roll-out of the tools. This support complements the advice of authorities and lawyers.',
-     'Das BeeMyBlood-Team kann einen Dienst bei der Vorbereitung seiner digitalen Konformität unterstützen. Wir gehen Ihr Profil mit Ihnen durch, legen Prioritäten fest und begleiten die Einführung der Werkzeuge. Diese Begleitung ergänzt die Beratung durch Behörden und Juristinnen und Juristen.',
-     'Il team BeeMyBlood può aiutare un servizio a preparare la propria conformità digitale. Rileggiamo con voi il vostro profilo, fissiamo le priorità e seguiamo l’introduzione degli strumenti. Questo accompagnamento completa il parere delle autorità e dei giuristi.',
-     'Il team da BeeMyBlood po gidar in servetsch a preparar sia conformitad digitala. Nus examinain Voss profil cun Vus, fixain las prioritads e accumpagnain l’introducziun dals instruments. Quest accumpagnament cumplettescha il parairi da las autoritads e dals giurists.'],
   'Contacter l’équipe': ['Contact the team', 'Das Team kontaktieren', 'Contattare il team', 'Contactar il team'],
   'Huit domaines et cinquante critères, tirés du règlement (UE) 2024/1938 et de ses deux premiers actes d’exécution, lus le 2 décembre 2026. Chaque critère porte la référence de l’article. Le résumé est le nôtre. Chaque domaine renvoie à la dimension correspondante de l’outil de maturité numérique.':
     ['Eight areas and fifty criteria, drawn from Regulation (EU) 2024/1938 and its first two implementing acts, read on 2 December 2026. Each criterion carries the article reference. The summary is our own. Each area links to the matching dimension of the digital maturity tool.',

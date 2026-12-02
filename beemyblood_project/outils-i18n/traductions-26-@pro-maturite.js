@@ -7,16 +7,8 @@ const add = (fr, tr) => { T[fr] = tr; };
 
 // ---------- Textes fixes ----------
 [
-  ['BeeMyBlood™ — Maturité numérique de votre service', ['BeeMyBlood™ — Digital maturity of your service', 'BeeMyBlood™ — Digitale Reife Ihres Dienstes', 'BeeMyBlood™ — Maturità digitale del vostro servizio', 'BeeMyBlood™ — Maturitad digitala da Voss servetsch']],
-  ['Maturité numérique de votre service', ['Digital maturity of your service', 'Digitale Reife Ihres Dienstes', 'Maturità digitale del vostro servizio', 'Maturitad digitala da Voss servetsch']],
   ['Stade global', ['Overall stage', 'Gesamtstufe', 'Livello globale', 'Stgalim global']],
-  ['Où en est votre service dans sa', ['Where does your service stand in its', 'Wo steht Ihr Dienst in seiner', 'A che punto è il vostro servizio nella sua', 'Nua stat Voss servetsch en sia']],
   ['transformation numérique', ['digital transformation', 'digitalen Transformation', 'trasformazione digitale', 'transfurmaziun digitala']],
-  ['Quinze minutes, aucune inscription. Cochez ce qui est en place dans votre service. Vous obtenez un stade de 0 à 7, un profil par dimension, les prochaines étapes concrètes et un ordre de grandeur de la valeur récupérable. Les critères sont publiés sous licence libre et s’appliquent à tout établissement, quel que soit son logiciel.',
-    ['Fifteen minutes, no sign-up. Tick what is in place in your service. You get a stage from 0 to 7, a profile for each dimension, the next concrete steps and an order of magnitude of the recoverable value. The criteria are published under an open licence and apply to any institution, whatever its software.',
-     'Fünfzehn Minuten, ohne Anmeldung. Kreuzen Sie an, was in Ihrem Dienst umgesetzt ist. Sie erhalten eine Stufe von 0 bis 7, ein Profil pro Dimension, die nächsten konkreten Schritte und eine Grössenordnung des erschliessbaren Werts. Die Kriterien sind unter einer freien Lizenz veröffentlicht und gelten für jede Institution, unabhängig von ihrer Software.',
-     'Quindici minuti, nessuna iscrizione. Spuntate ciò che è già in atto nel vostro servizio. Ottenete un livello da 0 a 7, un profilo per dimensione, i prossimi passi concreti e un ordine di grandezza del valore recuperabile. I criteri sono pubblicati con licenza libera e valgono per qualsiasi istituto, indipendentemente dal suo software.',
-     'Quindesch minutas, nagina annunzia. Marcai tge che è introducì en Voss servetsch. Vus survegnis in stgalim da 0 fin 7, in profil per dimensiun, ils proxims pass concrets ed in urden da grondezza da la valur recuperabla. Ils criteris èn publitgads sut ina licenza libra e valan per mintga instituziun, independentamain da ses software.']],
   ['Votre établissement', ['Your institution', 'Ihre Institution', 'Il vostro istituto', 'Vossa instituziun']],
   ['Type d’établissement', ['Type of institution', 'Art der Institution', 'Tipo di istituto', 'Tip d’instituziun']],
   ['Service régional de transfusion', ['Regional blood transfusion service', 'Regionaler Blutspendedienst', 'Servizio trasfusionale regionale', 'Servetsch regiunal da transfusiun']],
@@ -25,26 +17,12 @@ const add = (fr, tr) => { T[fr] = tr; };
   ['Poches délivrées ou collectées par an', ['Units issued or collected per year', 'Abgegebene oder gesammelte Beutel pro Jahr', 'Sacche consegnate o raccolte all’anno', 'Satgs consegnads u collectads per onn']],
   ['Rendez-vous de don par an', ['Donation appointments per year', 'Spendetermine pro Jahr', 'Appuntamenti di donazione all’anno', 'Termins da donaziun per onn']],
   ['Postes administratifs à l’accueil', ['Administrative posts at reception', 'Administrative Stellen am Empfang', 'Posti amministrativi all’accoglienza', 'Plazzas administrativas a la retschavida']],
-  ['Ces valeurs servent uniquement au calcul de la valeur récupérable. Elles restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.',
-    ['These values are used only to calculate the recoverable value. They stay in your browser. Nothing is sent to BeeMyBlood.',
-     'Diese Werte dienen nur der Berechnung des erschliessbaren Werts. Sie bleiben in Ihrem Browser. Nichts wird an BeeMyBlood übermittelt.',
-     'Questi valori servono solo a calcolare il valore recuperabile. Restano nel vostro browser. Nulla viene trasmesso a BeeMyBlood.',
-     'Questas valurs servan mo per calcular la valur recuperabla. Ellas restan en Voss navigatur. Nagut na vegn transmess a BeeMyBlood.']],
-  ['Les huit dimensions', ['The eight dimensions', 'Die acht Dimensionen', 'Le otto dimensioni', 'Las otg dimensiuns']],
-  ['Cochez chaque critère en place. Les critères sont cumulatifs : le stade d’une dimension est le dernier critère atteint sans interruption.',
-    ['Tick each criterion that is in place. The criteria are cumulative: the stage of a dimension is the last criterion reached without a gap.',
-     'Kreuzen Sie jedes umgesetzte Kriterium an. Die Kriterien bauen aufeinander auf: Die Stufe einer Dimension ist das letzte Kriterium, das ohne Unterbruch erreicht ist.',
-     'Spuntate ogni criterio in atto. I criteri sono cumulativi: il livello di una dimensione è l’ultimo criterio raggiunto senza interruzioni.',
-     'Marcai mintga criteri introducì. Ils criteris èn cumulativs: il stgalim d’ina dimensiun è l’ultim criteri cuntanschì senza interrupziun.']],
   ['Voir mon résultat', ['See my result', 'Mein Ergebnis anzeigen', 'Vedere il mio risultato', 'Mussar mes resultat']],
-  ['Tout déplier', ['Expand all', 'Alle aufklappen', 'Espandi tutto', 'Avrir tut']],
   ['Recommencer', ['Start again', 'Neu beginnen', 'Ricominciare', 'Cumenzar da nov']],
   ['Résultat', ['Result', 'Ergebnis', 'Risultato', 'Resultat']],
   ['Label BeeMyBlood Ready : non atteint', ['BeeMyBlood Ready label: not reached', 'Label BeeMyBlood Ready: nicht erreicht', 'Label BeeMyBlood Ready: non raggiunto', 'Label BeeMyBlood Ready: betg cuntanschì']],
   ['Profil par dimension', ['Profile by dimension', 'Profil pro Dimension', 'Profilo per dimensione', 'Profil per dimensiun']],
   ['Prochaines étapes', ['Next steps', 'Nächste Schritte', 'Prossimi passi', 'Proxims pass']],
-  ['Le premier critère manquant de chaque dimension, en commençant par les plus en retard',
-    ['The first missing criterion in each dimension, starting with those furthest behind', 'Das erste fehlende Kriterium jeder Dimension, beginnend mit den am weitesten zurückliegenden', 'Il primo criterio mancante di ogni dimensione, cominciando da quelle più in ritardo', 'L’emprim criteri che manca en mintga dimensiun, cumenzond cun quellas las pli enavos']],
   ['Valeur récupérable, ordre de grandeur', ['Recoverable value, order of magnitude', 'Erschliessbarer Wert, Grössenordnung', 'Valore recuperabile, ordine di grandezza', 'Valur recuperabla, urden da grondezza']],
   ['Levier', ['Lever', 'Hebel', 'Leva', 'Leva']],
   ['Hypothèse', ['Assumption', 'Annahme', 'Ipotesi', 'Ipotesa']],
@@ -75,15 +53,9 @@ const add = (fr, tr) => { T[fr] = tr; };
     ['Read access through open formats, forecasts with a margin of uncertainty, electronic consent, indicators monitored.', 'Lesender Anschluss über offene Formate, Prognose mit Unsicherheitsmarge, elektronische Einwilligung, verfolgte Kennzahlen.', 'Collegamento in lettura tramite formati aperti, previsione con margine d’incertezza, consenso elettronico, indicatori monitorati.', 'Colliaziun en lectura cun formats averts, prognosa cun marscha d’incertezza, consentiment electronic, indicaturs observads.']],
   ['Échange validé dans les deux sens, appariement phénotypique, traçabilité complète conforme SoHO, indicateurs d’équité publiés.',
     ['Validated two-way exchange, phenotype matching, full traceability in line with SoHO, equity indicators published.', 'Validierter Austausch in beide Richtungen, phänotypische Zuordnung, vollständige Rückverfolgbarkeit gemäss SoHO, veröffentlichte Gerechtigkeitskennzahlen.', 'Scambio convalidato nei due sensi, abbinamento fenotipico, tracciabilità completa conforme SoHO, indicatori di equità pubblicati.', 'Barat validà en omaduas direcziuns, cumpatibilitad fenotipica, repersequitabladad cumpletta tenor SoHO, indicaturs d’equitad publitgads.']],
-  ['Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme. L’évaluation validée, avec preuves et tests de conformité, délivre le certificat et le badge, valables deux ans. Les critères sont révisés chaque année par le comité d’interopérabilité du projet.',
-    ['Grid version 1.1 of 1 December 2026, published under the CC BY 4.0 licence. The self-assessment is free and anonymous. The validated assessment, with evidence and conformance tests, awards the certificate and the badge, valid for two years. The criteria are revised every year by the project’s interoperability committee.',
-     'Raster Version 1.1 vom 1. Dezember 2026, veröffentlicht unter der Lizenz CC BY 4.0. Die Selbstbeurteilung ist kostenlos und anonym. Die validierte Beurteilung mit Nachweisen und Konformitätstests verleiht das Zertifikat und das Badge, gültig für zwei Jahre. Die Kriterien werden jedes Jahr vom Interoperabilitätskomitee des Projekts überarbeitet.',
-     'Griglia versione 1.1 del 1° dicembre 2026, pubblicata con licenza CC BY 4.0. L’autovalutazione è gratuita e anonima. La valutazione convalidata, con prove e test di conformità, rilascia il certificato e il badge, validi due anni. I criteri sono rivisti ogni anno dal comitato di interoperabilità del progetto.',
-     'Griglia versiun 1.1 dal 1. da december 2026, publitgada sut la licenza CC BY 4.0. L’autoevaluaziun è gratuita ed anonima. L’evaluaziun validada, cun cumprovas e tests da conformitad, dat il certificat ed il badge, valaivels dus onns. Ils criteris vegnan revedids mintga onn dal cumité d’interoperabilitad dal project.']],
   ['BeeMyBlood™ · Convivens Lab · HEG-Genève (HES-SO)', ['BeeMyBlood™ · Convivens Lab · HEG Geneva (HES-SO)', 'BeeMyBlood™ · Convivens Lab · HEG Genf (HES-SO)', 'BeeMyBlood™ · Convivens Lab · HEG Ginevra (HES-SO)', 'BeeMyBlood™ · Convivens Lab · HEG Genevra (HES-SO)']],
   ['Confidentialité', ['Privacy', 'Datenschutz', 'Riservatezza', 'Protecziun da datas']],
   // textes produits par le script
-  ['Stade 0.', ['Stage 0.', 'Stufe 0.', 'Livello 0.', 'Stgalim 0.']],
   ['sur 7', ['out of 7', 'von 7', 'su 7', 'da 7']],
   ['stade global sur 7', ['overall stage out of 7', 'Gesamtstufe von 7', 'livello globale su 7', 'stgalim global da 7']],
   ['Or', ['Gold', 'Gold', 'Oro', 'aur']],
@@ -93,12 +65,7 @@ const add = (fr, tr) => { T[fr] = tr; };
   ['Label BeeMyBlood Ready : non atteint (Bronze dès le stade 3)', ['BeeMyBlood Ready label: not reached (Bronze from stage 3)', 'Label BeeMyBlood Ready: nicht erreicht (Bronze ab Stufe 3)', 'Label BeeMyBlood Ready: non raggiunto (Bronzo dal livello 3)', 'Label BeeMyBlood Ready: betg cuntanschì (bronz a partir dal stgalim 3)']],
   ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', ['Digital work is still to be built: the data exist but do not leave the production system.', 'Die Digitalisierung steht noch am Anfang: Die Daten sind vorhanden, verlassen das Produktionssystem aber nicht.', 'Il digitale è ancora da costruire: i dati esistono ma non escono dal sistema di produzione.', 'La digitalisaziun sto anc vegnir construida: las datas existan, ma na bandunan betg il sistem da producziun.']],
   ['Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', ['First exports in place. The next step is to make these exports regular and documented.', 'Erste Exporte sind eingerichtet. Der nächste Schritt besteht darin, diese Exporte regelmässig und dokumentiert zu machen.', 'Prime esportazioni in atto. Il prossimo passo consiste nel rendere queste esportazioni regolari e documentate.', 'Emprimas exportaziuns introducidas. Il proxim pass è da far questas exportaziuns regularas e documentadas.']],
-  ['Le service publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', ['The service publishes and exports. Online tools for donors and the operations log are the next projects.', 'Der Dienst veröffentlicht und exportiert. Online-Werkzeuge für Spendende und das Betriebsprotokoll sind die nächsten Baustellen.', 'Il servizio pubblica ed esporta. Gli strumenti online per i donatori e il registro delle operazioni sono i prossimi cantieri.', 'Il servetsch publitgescha ed exporta. Ils instruments online per las donaturas e pels donaturs ed il protocol da las operaziuns èn ils proxims projects.']],
   ['Base solide, éligible au label Bronze. Le raccordement en lecture et la prévision ouvrent le stade suivant.', ['A solid base, eligible for the Bronze label. Read access and forecasting open the next stage.', 'Solide Grundlage, berechtigt zum Label Bronze. Der lesende Anschluss und die Prognose öffnen die nächste Stufe.', 'Base solida, idonea al label Bronzo. Il collegamento in lettura e la previsione aprono il livello successivo.', 'Basa solida, che dat dretg al label bronz. La colliaziun en lectura e la prognosa avran il proxim stgalim.']],
-  ['Le service lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', ['The service reads its data through open formats and plans ahead. Electronic consent, margins of uncertainty and monitored indicators lead to stage 5.', 'Der Dienst liest seine Daten über offene Formate und plant voraus. Elektronische Einwilligung, Unsicherheitsmarge und verfolgte Kennzahlen führen zu Stufe 5.', 'Il servizio legge i propri dati tramite formati aperti e anticipa. Consenso elettronico, margine d’incertezza e indicatori monitorati portano al livello 5.', 'Il servetsch legia sias datas cun formats averts e planisescha ordavant. Consentiment electronic, marscha d’incertezza ed indicaturs observads mainan al stgalim 5.']],
-  ['Service avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', ['An advanced service, eligible for the Silver label. Compared scenarios, controlled write-back and assisted matching lead to stage 6.', 'Fortgeschrittener Dienst, berechtigt zum Label Silber. Verglichene Szenarien, kontrollierte Rückschreibungen und unterstützte Zuordnung führen zu Stufe 6.', 'Servizio avanzato, idoneo al label Argento. Scenari confrontati, scritture controllate e abbinamento assistito portano al livello 6.', 'Servetsch avanzà, che dat dretg al label argient. Scenaris cumparegliads, inscripziuns controlladas e cumpatibilitad assistida mainan al stgalim 6.']],
-  ['Service de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', ['A reference service. What remains is validated two-way exchange, demonstrated SoHO compliance and publication of the indicators.', 'Referenzdienst. Es bleiben der validierte Austausch in beide Richtungen, die nachgewiesene SoHO-Konformität und die Veröffentlichung der Kennzahlen.', 'Servizio di riferimento. Restano lo scambio convalidato nei due sensi, la conformità SoHO dimostrata e la pubblicazione degli indicatori.', 'Servetsch da referenza. I restan il barat validà en omaduas direcziuns, la conformitad SoHO cumprovada e la publicaziun dals indicaturs.']],
-  ['Service exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.', ['An exemplary service, eligible for the Gold label. The sector needs to hear about your experience.', 'Vorbildlicher Dienst, berechtigt zum Label Gold. Die Blutversorgung braucht Ihre Erfahrungen.', 'Servizio esemplare, idoneo al label Oro. La filiera ha bisogno della vostra esperienza.', 'Servetsch exemplaric, che dat dretg al label aur. La chadaina dal sang ha basegn da Vossas experientschas.']],
   ['{0} · vers le stade {1}', ['{0} · towards stage {1}', '{0} · zu Stufe {1}', '{0} · verso il livello {1}', '{0} · vers il stgalim {1}']],
   ['Toutes les dimensions sont au stade 7.', ['All dimensions are at stage 7.', 'Alle Dimensionen sind auf Stufe 7.', 'Tutte le dimensioni sono al livello 7.', 'Tut las dimensiuns èn al stgalim 7.']],
   ['Achats hors canton évités', ['Out-of-canton purchases avoided', 'Vermiedene ausserkantonale Zukäufe', 'Acquisti fuori cantone evitati', 'Cumpras ordaifer il chantun evitadas']],
@@ -295,13 +262,11 @@ const DIMS = [
     ] },
 ];
 
-const ajoutePoint = a => a.map(s => /[.!?]$/.test(s) ? s : s + '.');
 DIMS.forEach(d => {
   add(d.nom[0], d.nom.slice(1));
   add(d.ico + ' ' + d.nom[0], d.nom.slice(1).map(s => d.ico + ' ' + s));     // barres du résultat
   add(d.desc[0], d.desc.slice(1));
   d.zero.forEach(z => add(z[0], z.slice(1)));
-  add(d.zero[0][0] + '.', ajoutePoint(d.zero[0].slice(1)));                 // ligne « Stade 0. … » sous le titre
   add(d.depart[0], d.depart.slice(1));                                      // « Point de départ : … » des prochaines étapes
   d.crit.forEach(c => c.forEach(x => add(x[0], x.slice(1))));
 });
