@@ -25,4 +25,13 @@ repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashbo
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».
 - « tscherner cun quità » pour « choisir avec soin ».
 
+## Portail professionnel (lots `traductions-23` à `32-@pro`, décembre 2026)
+- Produits et clinique : products dal sang labils, concentrat da trombocits, plasma fresc congelà, eritrocitaferesa, reacziun transfusiunala, sbagl da transfusiun, quasi-sbagl, tschertga d’anticorps (RAI), emprova da cumpatibilitad, alloimmunisaziun, refractaritad, iperviscositad, malsogna hemolitica dal nausch-naschì, exclusiun temporara / permanenta (CIT / CID).
+- Logistique et stocks : stock da segirezza, limita critica, limita d’alarm, cuvrida (couverture), empustaziun (commande), satgs magasinads, satgs dal di, deposit, rata d’occupaziun, punctaziun dal basegn, charta da chalur, unitad mobila, bus da collecta.
+- Cycle du don : retschavida (accueil), prelevaziun, letg da prelevaziun, post da prelevaziun, abel(a) da donar, spustar / spustament (ajournement), absenza, fanestra da temp, regurdientscha (le référentiel écrit « regurdanza » : à unifier), impronta (empreinte d’un journal), code da clom, cua (file d’attente), protocol d’audit, consentiment electronic.
+- Jumeau numérique : gemel digital, simulaziun ad eveniments discrets, replicaziun, interval da fidanza, marscha d’incertezza, stresa (fourchette), tratga (tirage), perioda d’iniziaziun, post da regulaziun, chalira (canicule).
+- Maturité numérique : stgalim (stade), colliaziun, barat (échange), inscripziuns controlladas, pled-clav, alloschament, cunvegna da datas, inspecziun d’exercizi, punctadi da raritad, co-concepziun, pazients partenaris, « Allegra, » comme salutation de courriel.
+- Écrans : Fluss CTS, Fluss da donaturs, Edifizi Opéra.
+- Dates : noms des jours et des mois écrits dans le code (le navigateur n’a pas de dates romanches) ; deux formes coexistent (« 17 da favrer 2026 » dans la cartographie et l’outil de maturité, « 17 favrer » dans le jumeau) : à harmoniser. Nombres au format français (espace comme séparateur de milliers).
+
 Contact conseillé pour la relecture : la Lia Rumantscha.

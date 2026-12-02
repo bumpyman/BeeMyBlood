@@ -49,6 +49,15 @@ if (!$apiKey || $apiKey === 'VOTRE_CLE_API_ICI') {
 $input = json_decode(file_get_contents('php://input'), true);
 $question = $input['question'] ?? '';
 $context = $input['context'] ?? 'pro';
+// Langue choisie dans le portail (fr par défaut) : une phrase de consigne est ajoutée à la fin des consignes système
+$langues = [
+    'en' => 'Answer in English (British spelling), with the transfusion vocabulary used in Switzerland.',
+    'de' => 'Antworte auf Deutsch (Schweizer Rechtschreibung, ss statt ß), mit dem Fachwortschatz von Blutspende SRK Schweiz und Swissmedic.',
+    'it' => 'Rispondi in italiano (della Svizzera), con il vocabolario di Trasfusione CRS Svizzera e di Swissmedic.',
+    'rm' => 'Respunda en rumantsch grischun. Sche in term medicinal manca, scriva il term tudestg u talian tranter parantesas.',
+];
+$langue = (isset($input['lang']) && is_string($input['lang']) && isset($langues[$input['lang']])) ? $input['lang'] : 'fr';
+$consigneLangue = $langue === 'fr' ? '' : "\n\nLANGUE : cette consigne remplace la règle « Réponds en français ». " . $langues[$langue];
 
 if (empty($question)) {
     http_response_code(400);
@@ -116,7 +125,7 @@ $payload = [
     'model' => $bmbConfig['model'] ?? 'claude-opus-5',
     'max_tokens' => 2048,
     'output_config' => ['effort' => 'low'],
-    'system' => $systemPrompt,
+    'system' => $systemPrompt . $consigneLangue,
     'messages' => [
         ['role' => 'user', 'content' => $question]
     ]
