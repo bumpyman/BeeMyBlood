@@ -76,3 +76,9 @@ Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots 
 - Dates : noms des jours et des mois écrits dans le code (le navigateur n’a pas de dates romanches) ; deux formes coexistent (« 17 da favrer 2026 » dans la cartographie et l’outil de maturité, « 17 favrer » dans le jumeau) : à harmoniser. Nombres au format français (espace comme séparateur de milliers).
 
 Contact conseillé pour la relecture : la Lia Rumantscha.
+
+## Conformité SoHO (lots `traductions-55` et `56-@pro-soho`, décembre 2026)
+- Droit européen : ordinaziun (règlement de l’UE ; « regulativ » écarté, à confirmer), ordinaziun d’execuziun (règlement d’exécution), acts d’execuziun, directivas (directives et lignes directrices : deux sens, à distinguer peut-être), Fegl uffizial (Journal officiel), Cumissiun europeica, pajais terz (pays tiers).
+- Acteurs : entitad SoHO, instituziun SoHO (établissement SoHO), entitads criticas, persuna responsabla, furnitur, importatur.
+- Exigences : repersequitabladad (traçabilité, forme du glossaire pro), codaziun (codification), code europeic unic, deliberaziun (libération des produits), retratg (retrait), imputabilitad, gravitad, abilitad (aptitude), unitads da datas (jeux de données), plattafurma SoHO da l’UE, pseudonimisaziun, protocol d’audit concatenà, gemel digital.
+- Interface : conformitad, criteris respundids, da respunder (à renseigner), ordaifer il profil (hors profil), betg relevant (sans objet), accumpagnament.

@@ -12,12 +12,12 @@ window.SOHO_GRILLE = {
   version: '1.0',
   date: '2026-12-02',
   bmb: {
-    consentement: 'Module Opérer, accueil : consentement confirmé par code, version datée (version de test).',
-    aptitude: 'Module Opérer, dossier donneur·se : mesures, décision d’aptitude et prochaine date de don (version de test).',
-    journal: 'Module Opérer, journal d’audit chaîné : une modification après coup se voit (version de test).',
+    consentement: 'Module Opérer, accueil: consentement confirmé par code, version datée (version de test).',
+    aptitude: 'Module Opérer, dossier donneur·se: mesures, décision d’aptitude et prochaine date de don (version de test).',
+    journal: 'Module Opérer, journal d’audit chaîné: une modification après coup se voit (version de test).',
     rapports: 'Module Opérer, rapports CSV du jour et des 30 derniers jours (version de test). Les jeux de données de la plateforme restent à couvrir.',
-    stocks: 'Jumeau numérique du portail professionnel : stock de départ lu dans les chiffres publics, suivi par groupe (version de test).',
-    simulation: 'Jumeau numérique : épisodes de pénurie simulés et comparés, par exemple canicule, panne du laboratoire ou rupture d’un groupe (version de test).'
+    stocks: 'Jumeau numérique du portail professionnel: stock de départ lu dans les chiffres publics, suivi par groupe (version de test).',
+    simulation: 'Jumeau numérique: épisodes de pénurie simulés et comparés, par exemple canicule, panne du laboratoire ou rupture d’un groupe (version de test).'
   },
   domaines: [
     { id: 'enreg', ico: '🪪', nom: 'Enregistrement et rôles', desc: 'Statut du service, informations à déclarer, personnes désignées.', dim: 'securite', crit: [
@@ -25,15 +25,15 @@ window.SOHO_GRILLE = {
       { t: 'Les informations d’enregistrement sont réunies en un seul endroit et tenues à jour', s: 'Sites, personne responsable, SoHO et activités, accords avec d’autres établissements, accréditations.', art: 'art. 35(3), 35(6)', porte: 'toutes', cap: 'Registre interne exportable vers la plateforme de l’UE ou un registre national.' },
       { t: 'La personne responsable est désignée avec sa suppléance, et tout changement est signalé sans tarder', s: 'Formation universitaire médicale, pharmaceutique ou en sciences du vivant, deux ans d’expérience.', art: 'art. 36(1) à 36(3)', porte: 'toutes', cap: 'Annuaire daté des rôles réglementaires.' },
       { t: 'L’agent chargé de la libération et le médecin de l’établissement sont désignés', s: 'Qualifications et délégations écrites.', art: 'art. 49(1), 50(1)', porte: 'etab', cap: 'Annuaire des rôles avec qualifications et délégations.' },
-      { t: 'L’autoévaluation de criticité est faite et documentée', s: 'Le service fournit-il des SoHO critiques qu’aucun autre ne pourrait remplacer ?', art: 'art. 3(34), 35(4)', porte: 'toutes', cap: 'Fiche d’autoévaluation datée, avec ses données.' },
+      { t: 'L’autoévaluation de criticité est faite et documentée', s: 'Le service fournit-il des SoHO critiques qu’aucun autre ne pourrait remplacer?', art: 'art. 3(34), 35(4)', porte: 'toutes', cap: 'Fiche d’autoévaluation datée, avec ses données.' },
       { t: 'Une modification substantielle n’est mise en œuvre qu’après accord écrit de l’autorité', s: 'Nouveaux produits, nouvelles activités, nouveaux locaux.', art: 'art. 46(2), 46(3)', porte: 'etab', cap: 'Registre des modifications et de leur statut d’approbation.' },
-      { t: 'Un compte et une personne de saisie sont prévus pour la plateforme SoHO de l’UE', s: 'Si l’État y fait enregistrer les entités, ou si l’autorité l’utilise pour les échanges.', art: 'art. 16(1), 35(5), 74(2)(f) ; IA1 art. 4(1)', porte: 'toutes', cap: 'Gestion des comptes et des accès à la plateforme.' }
+      { t: 'Un compte et une personne de saisie sont prévus pour la plateforme SoHO de l’UE', s: 'Si l’État y fait enregistrer les entités, ou si l’autorité l’utilise pour les échanges.', art: 'art. 16(1), 35(5), 74(2)(f); IA1 art. 4(1)', porte: 'toutes', cap: 'Gestion des comptes et des accès à la plateforme.' }
     ] },
     { id: 'trac', ico: '🔗', nom: 'Traçabilité et codification', desc: 'Du donneur au receveur, et retour.', dim: 'vigilance', crit: [
       { t: 'Chaque don est relié sans équivoque à son donneur, à ses produits, à ses échantillons et à ses documents', s: 'À tout moment, sans croiser plusieurs registres.', art: 'art. 42(1), 42(2)(a)', porte: 'toutes', cap: 'Identifiant de don unique repris à chaque étape.' },
       { t: 'Pour chaque poche distribuée, on retrouve l’entité qui l’a transfusée et le receveur', s: 'L’information de transfusion revient de l’hôpital vers le fournisseur.', art: 'art. 42(2)(b)', porte: 'toutes', cap: 'Retour électronique de l’information de transfusion.' },
       { t: 'Les données de qualité et le matériel en contact avec chaque produit sont retrouvables', s: 'Lots de poches et de réactifs, appareils, températures.', art: 'art. 42(2)(c)', porte: 'toutes', cap: 'Lots et équipements reliés au produit dans le système.' },
-      { t: 'Les poches distribuées portent un code unique, lisible par machine, qui ne révèle pas l’identité du donneur', s: 'Pour le sang, le format du code européen unique ne s’applique pas ; l’exigence de code unique demeure.', art: 'art. 42(3), 42(4), 43(2)(b)', porte: 'toutes', cap: 'Étiquetage par code-barres normalisé, par exemple ISBT 128.' },
+      { t: 'Les poches distribuées portent un code unique, lisible par machine, qui ne révèle pas l’identité du donneur', s: 'Pour le sang, le format du code européen unique ne s’applique pas; l’exigence de code unique demeure.', art: 'art. 42(3), 42(4), 43(2)(b)', porte: 'toutes', cap: 'Étiquetage par code-barres normalisé, par exemple ISBT 128.' },
       { t: 'Les données de traçabilité sont conservées au moins 30 ans, sous une forme sûre et lisible', s: 'Avec un plan de reprise si le service cesse son activité.', art: 'art. 42(6), 35(7)', porte: 'toutes', cap: 'Archivage électronique avec plan de migration.' },
       { t: 'Un retrait ciblé des produits concernés peut être lancé et vérifié à partir de la traçabilité', s: 'Liste des produits touchés, preuve du retrait.', art: 'art. 44(6), 37(3)(g)', porte: 'toutes', cap: 'Liste de retrait produite par le système, suivi des confirmations.' }
     ] },
@@ -56,7 +56,7 @@ window.SOHO_GRILLE = {
     { id: 'donneurs', ico: '🩸', nom: 'Protection des donneurs', desc: 'Information, aptitude, fréquence des dons, vie privée.', dim: 'donneur', crit: [
       { t: 'L’information remise avant le consentement est écrite, à jour et versionnée', s: 'Objet et usage du don, risques, droit de retrait, tests, résultats, données personnelles.', art: 'art. 53(1)(b), 55(2), 55(3)', porte: 'toutes', cap: 'Contenus versionnés et preuve de remise.', bmb: 'consentement' },
       { t: 'L’évaluation de santé et la décision d’aptitude sont enregistrées et expliquées au donneur', s: 'Entretien, mesures, décision, communication du résultat.', art: 'art. 53(1)(e) à 53(1)(g), 53(2)', porte: 'toutes', cap: 'Questionnaire et décision d’aptitude dans le dossier.', bmb: 'aptitude' },
-      { t: 'Un registre vérifie que la fréquence des dons reste dans les limites sûres et suit les indicateurs de santé', s: 'Par exemple l’hémoglobine ; registres interconnectables.', art: 'art. 53(1)(i), 53(3)', porte: 'toutes', cap: 'Contrôle automatique des intervalles entre dons.', bmb: 'aptitude' },
+      { t: 'Un registre vérifie que la fréquence des dons reste dans les limites sûres et suit les indicateurs de santé', s: 'Par exemple l’hémoglobine; registres interconnectables.', art: 'art. 53(1)(i), 53(3)', porte: 'toutes', cap: 'Contrôle automatique des intervalles entre dons.', bmb: 'aptitude' },
       { t: 'Le service ne propose aucune incitation financière, et sa promotion du don ne met pas en avant l’indemnisation', s: 'Relecture des messages de recrutement.', art: 'art. 54(1), 54(4)', porte: 'toutes', cap: 'Relecture tracée des campagnes.' },
       { t: 'La vie privée des donneurs est protégée et leur identité n’est pas révélée aux receveurs', s: 'Séparation des identités dans les systèmes.', art: 'art. 53(1)(c), 53(1)(k)', porte: 'toutes', cap: 'Identités séparées, accès par rôle.' },
       { t: 'Le service peut montrer quelles lignes directrices de l’EDQM et de l’ECDC il suit, et dans quelle mesure', s: 'Pour la protection des donneurs comme des receveurs.', art: 'art. 56(4), 56(5), 59(4), 59(5)', porte: 'toutes', cap: 'Tableau de correspondance entre procédures et lignes directrices.' }
@@ -80,7 +80,7 @@ window.SOHO_GRILLE = {
     ] },
     { id: 'echanges', ico: '🌍', nom: 'Échanges transfrontaliers', desc: 'Importations, exportations, pays tiers.', dim: 'vigilance', crit: [
       { t: 'Le service sait quels produits il reçoit d’un pays tiers ou y envoie', s: 'Pour l’Union, la Suisse est un pays tiers.', art: 'art. 3(28) à 3(30)', porte: 'toutes', cap: 'Flux d’entrée et de sortie identifiés dans le système.' },
-      { t: 'Pour importer dans l’Union, l’établissement dispose d’une autorisation et d’un accord écrit avec chaque fournisseur', s: 'Équivalence de qualité et droit d’inspection chez le fournisseur.', art: 'art. 47(1), 48(2), 48(3) ; règlement d’exécution 2026/2651', porte: 'etab', cap: 'Dossier fournisseur et accords à jour.' },
+      { t: 'Pour importer dans l’Union, l’établissement dispose d’une autorisation et d’un accord écrit avec chaque fournisseur', s: 'Équivalence de qualité et droit d’inspection chez le fournisseur.', art: 'art. 47(1), 48(2), 48(3); règlement d’exécution 2026/2651', porte: 'etab', cap: 'Dossier fournisseur et accords à jour.' },
       { t: 'Les contrôles à réception sont faits et tracés avant la libération', s: 'Documents, emballage, étiquetage, transport.', art: 'art. 48(4), 48(5)', porte: 'etab', cap: 'Contrôle de réception enregistré dans le système.' },
       { t: 'Les produits importés ont une traçabilité équivalente à celle des produits locaux', s: 'Codes et données du fournisseur repris.', art: 'art. 42(1)', porte: 'etab', cap: 'Import des codes du fournisseur.' },
       { t: 'Les produits exportés respectent le règlement, avec traçabilité et vigilance maintenues', s: 'Y compris en cas de libération exceptionnelle.', art: 'art. 51, 61(3)', porte: 'etab', cap: 'Traçabilité jusqu’au point d’exportation.' },
