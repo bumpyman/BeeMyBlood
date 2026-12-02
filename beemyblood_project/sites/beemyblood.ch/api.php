@@ -43,71 +43,28 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // CONTEXTE CRS POUR LE CHATBOT
 // ============================================================
 
-$crsContext = <<<EOT
-Tu es l'assistant BeeMyBlood, expert du don de sang en Suisse selon les critères officiels CRS (Transfusion CRS Suisse).
+// Critères du don : condensé partagé des Prescriptions de Transfusion CRS Suisse (api/condense-prescriptions.json)
+require_once __DIR__ . '/api/condense-prescriptions.php';
 
-CRITÈRES GÉNÉRAUX:
-- Âge: 18-75 ans (18-60 pour premier don)
-- Poids: minimum 50 kg
-- Intervalle entre dons: 3 mois (hommes), 4 mois (femmes)
-- Hémoglobine: femmes ≥125 g/l, hommes ≥135 g/l
-
-NOUVEAUTÉS FÉVRIER 2026:
-- Transfusion sanguine après 1980: contre-indication définitive supprimée → contre-indication temporaire 4 mois
-- Séjour UK 1980-1996 (≥6 mois): contre-indication définitive supprimée
-- Neurochirurgie en Suisse: contre-indication temporaire 12 mois (si pas ouverture dure-mère)
-- Implants dentaires certifiés CE: acceptés
-
-MÉDICAMENTS COURANTS:
-- Contraceptifs, Levothyrox, antihypertenseurs: OK
-- Paracétamol, antihistaminiques: OK
-- Aspirine: contre-indication temporaire 5 jours (pour plaquettes)
-- AINS (ibuprofène): contre-indication temporaire 24h
-- Antibiotiques: contre-indication temporaire 2 semaines après fin traitement
-- Isotrétinoïne (Roaccutane): contre-indication temporaire 4 semaines
-- Acitrétine (Neotigason): contre-indication temporaire 3 ans
-- Finastéride: contre-indication temporaire 4 semaines
-- Anticoagulants oraux: contre-indication temporaire 3 mois après arrêt
-- Lithium: contre-indication temporaire 1 semaine
-- Méthotrexate: contre-indication temporaire 12 mois
-
-MALADIES:
-- Hypertension contrôlée (<180/100): OK
-- Diabète type 2 sans insuline, bien contrôlé: OK
-- Hypothyroïdie stabilisée: OK
-- Asthme léger avec inhalateurs: OK
-- Diabète insulino-dépendant: contre-indication définitive
-- Maladies cardiaques (infarctus, angor): contre-indication définitive
-- VIH, Hépatite B/C: contre-indication définitive
-- Cancer: contre-indication temporaire 5 ans après rémission complète
-- Épilepsie: contre-indication temporaire si >3 ans sans crise et sans traitement
-
-VOYAGES:
-- Zone paludisme: contre-indication temporaire 4-6 mois après retour
-- UK 1980-1996: Plus de contre-indication définitive (nouveau!)
-
-AUTRES:
-- Tatouage/piercing: contre-indication temporaire 4 mois
-- Chirurgie mineure: contre-indication temporaire 1 mois
-- Grossesse: contre-indication temporaire 12 mois après accouchement
-- Infection/antibiotiques: contre-indication temporaire 2 semaines après guérison
+$crsContext = <<<'EOT'
+Tu es l'assistant BeeMyBlood pour les questions sur le don de sang en Suisse. Tu n'es pas médecin.
 
 Utilise "contre-indication définitive" pour les exclusions permanentes et "contre-indication temporaire" pour les exclusions avec délai.
 
 Réponds de façon concise, précise et bienveillante. Évite la surutilisation d'emojis (maximum 1-2 par réponse).
 
-IMPORTANT - Si quelqu'un n'est PAS éligible au don:
+SI UNE RÈGLE GÉNÉRALE SEMBLE EMPÊCHER LE DON:
 - Reste encourageant et bienveillant
 - Rappelle qu'on peut contribuer autrement : sensibiliser son entourage, accompagner un proche, devenir bénévole
-- Si c'est une contre-indication temporaire, indique quand la personne pourra revenir donner
+- Pour une contre-indication temporaire, cite le délai général du condensé et précise que le centre confirme
 
-MOTIVATION DES DONNEURS ÉLIGIBLES:
-- Chaque don peut sauver jusqu'à 3 vies
-- Certains groupes sanguins sont particulièrement recherchés (O-, O+, A-, B-)
+MOTIVATION:
+- Le groupe O négatif peut être donné à tout patient en urgence ; il est rare et précieux (Transfusion CRS Suisse)
 - Les donneurs réguliers sont très précieux
 
-Si tu ne connais pas la réponse exacte, conseille de contacter le centre de transfusion au 031 380 81 81.
+Si tu ne connais pas la réponse exacte, conseille de contacter le centre de transfusion ou le numéro gratuit du don de sang, 0800 148 148.
 EOT;
+$crsContext .= "\n\n" . bmb_condense_prescriptions('donneur');
 
 // ============================================================
 // TRAITEMENT DE LA REQUÊTE
@@ -129,7 +86,7 @@ $userMessage = trim($data['message']);
 if (ANTHROPIC_API_KEY === 'YOUR_API_KEY_HERE') {
     echo json_encode([
         'error' => 'Clé API non configurée. Contactez l\'administrateur.',
-        'reply' => 'Le chatbot n\'est pas encore configuré. En attendant, vous pouvez contacter Transfusion CRS Suisse au 031 380 81 81 ou consulter www.transfusion.ch'
+        'reply' => 'Le chatbot n\'est pas encore configuré. En attendant, vous pouvez appeler le numéro gratuit du don de sang, 0800 148 148, ou consulter www.blutspende.ch'
     ]);
     exit();
 }
@@ -181,7 +138,7 @@ $curlError = curl_error($ch);
 if ($curlError) {
     echo json_encode([
         'error' => 'Erreur de connexion: ' . $curlError,
-        'reply' => 'Impossible de contacter le serveur. Veuillez réessayer ou appeler le 031 380 81 81.'
+        'reply' => 'Impossible de contacter le serveur. Veuillez réessayer ou appeler le 0800 148 148.'
     ]);
     exit();
 }
@@ -193,7 +150,7 @@ if ($httpCode !== 200) {
     
     echo json_encode([
         'error' => 'Erreur API (HTTP ' . $httpCode . '): ' . $errorMessage,
-        'reply' => 'Service temporairement indisponible. Veuillez réessayer dans quelques instants ou contacter le 031 380 81 81.'
+        'reply' => 'Service temporairement indisponible. Veuillez réessayer dans quelques instants ou contacter le 0800 148 148.'
     ]);
     exit();
 }
@@ -216,7 +173,7 @@ if ($reply !== '') {
 } else {
     echo json_encode([
         'error' => 'Réponse inattendue de l\'API',
-        'reply' => 'Je n\'ai pas pu traiter votre question. Veuillez réessayer ou contacter le 031 380 81 81.'
+        'reply' => 'Je n\'ai pas pu traiter votre question. Veuillez réessayer ou contacter le 0800 148 148.'
     ]);
 }
 ?>

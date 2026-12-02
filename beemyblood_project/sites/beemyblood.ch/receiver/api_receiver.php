@@ -73,6 +73,9 @@ Tu ne poses JAMAIS de diagnostic. Si la question est urgente (symptômes graves)
 
 Contexte technique : Le portail est développé par le Convivens Lab (HEG Geneva) en partenariat avec le CTS des HUG et SIMED (UNIGE). Hébergé en Suisse (Infomaniak), conforme nLPD/RGPD.
 PROMPT;
+// Produits et analyses : condensé partagé des Prescriptions de Transfusion CRS Suisse
+require_once __DIR__ . '/../api/condense-prescriptions.php';
+$system .= "\n\n" . bmb_condense_prescriptions('receveur');
 
 // ==================== API CALL ====================
 $payload = [

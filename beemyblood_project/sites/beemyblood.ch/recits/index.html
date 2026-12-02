@@ -14,60 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
-<style>
-:root{--col:1120px}
-header.tete{padding-bottom:20px}
-.baro{max-width:var(--col);margin:0 auto 22px;padding:0 24px}
-.baro-boite{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.baro-titre{font-weight:700;font-size:15px}
-.baro-groupes{display:flex;flex-wrap:wrap;gap:6px}
-.baro-source{font-size:13px;color:var(--muted);width:100%}
-.zone{max-width:var(--col);margin:0 auto;padding:0 24px 40px}
-.scene{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:stretch}
-#carte{min-height:480px;border-radius:var(--radius);border:1px solid var(--line);background:var(--field);z-index:1}
-.recit{border-radius:var(--radius);border:1px solid var(--line);background:var(--card);overflow:hidden;display:flex;flex-direction:column}
-.recit-photo{aspect-ratio:4/3;background:var(--field) center/cover no-repeat;position:relative}
-.recit-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.fictif{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--dark);color:var(--gold-light);border:1px solid var(--gold)}
-.recit-corps{padding:18px 20px 16px;flex:1;display:flex;flex-direction:column}
-.recit-lieu{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
-.recit h2{font-size:24px;line-height:1.25;margin:6px 0 10px}
-.recit-texte{font-size:16px;color:var(--text);white-space:pre-line}
-.recit-qui{margin-top:12px;font-size:14px;color:var(--dim)}
-.recit-nav{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.recit-nav span{font-size:14px;color:var(--muted)}
-.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}
-.vignette{border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;padding:0;color:var(--text);font:inherit;text-align:left}
-.vignette[aria-current="true"]{border-color:var(--gold)}
-.vignette .v-img{aspect-ratio:4/3;background:var(--field) center/cover no-repeat}
-.vignette .v-txt{padding:8px 10px;font-size:13px;line-height:1.35}
-.vignette .v-txt b{display:block;font-size:14px}
-.vide{border:1px dashed var(--line);border-radius:var(--radius);padding:44px 24px;text-align:center}
-.vide h2{font-size:26px;margin-bottom:8px}
-.vide p{color:var(--dim);margin-bottom:18px}
-.vide .btn{margin:4px}
-.bandeau-ex{margin-bottom:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:var(--tint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
-section.proposer{max-width:760px;margin:0 auto;padding:24px 24px 56px}
-section.proposer h2{font-size:30px;margin-bottom:6px}
-section.proposer>p{color:var(--dim);margin-bottom:20px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-.champ{display:flex;flex-direction:column;gap:5px}
-.champ.large{grid-column:1/-1}
-.champ :is(input[type=text],input[type=email],select,textarea){width:100%}
-textarea{min-height:170px;resize:vertical}
-.coche{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400}
-.coche input{margin-top:5px;width:18px;height:18px;flex:none}
-.compte{font-size:13px;color:var(--muted);text-align:right}
-.message{grid-column:1/-1}
-details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
-.leaflet-container{font:inherit}
-.epingle{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-.epingle.active{background:var(--gold);width:28px;height:28px}
-@media(max-width:820px){.scene{grid-template-columns:1fr}#carte{min-height:300px}form{grid-template-columns:1fr}header.tete{padding:28px 18px 14px}.zone,.baro{padding-left:18px;padding-right:18px}}
-</style>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261204">
+<link rel="stylesheet" href="recits.css?v=20261202b">
 <link rel="stylesheet" href="../a11y.css">
-<script src="../i18n/i18n.js" data-version="20261203b"></script>
+<script src="../i18n/i18n.js" data-version="20261202s"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Récits · BeeMyBlood">
 <meta property="og:description" content="Donner du sang, en recevoir, en attendre. La Suisse romande raconte.">
@@ -81,7 +31,7 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a><a class="btn" href="#proposer">Proposer un récit</a></div>
+    <div class="bmb-menu-liens"><a href="../recits/" aria-current="page">Récits</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/">Réseau</a><a href="../annonces/">Annonces</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a><a class="btn" href="#proposer">Proposer un récit</a></div>
   </details>
 </nav>
 
@@ -89,6 +39,7 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
 <header class="tete">
   <h1>Récits</h1>
   <p>Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
+  <p class="tete-actions"><a class="btn plein" href="#proposer" id="allerProposer">Raconter mon histoire</a> <span class="tete-note">Environ trois minutes, sans compte.</span></p>
 </header>
 
 <div class="baro" id="baro" hidden>
@@ -99,10 +50,18 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
   </div>
 </div>
 
-<div class="zone">
+<div class="zone" id="lire">
   <div class="bandeau-ex" id="bandeauEx" hidden>
     <span><strong>Exemples fictifs.</strong> Ces six récits illustrent la page.</span>
     <button class="btn discret" type="button" id="quitterEx">Masquer les exemples</button>
+  </div>
+
+  <div class="lecture" id="lecture" hidden>
+    <div class="filtres" id="filtres" role="group" aria-label="Parcours par thème"></div>
+    <div class="modes" role="group" aria-label="Mode de lecture">
+      <button class="filtre" type="button" data-mode="carte" aria-pressed="true">Carte et galerie</button>
+      <button class="filtre" type="button" data-mode="fil" aria-pressed="false">Au fil des récits</button>
+    </div>
   </div>
 
   <div class="scene" id="scene" hidden>
@@ -114,6 +73,13 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
         <h2 id="rTitre"></h2>
         <p class="recit-texte" id="rTexte"></p>
         <p class="recit-qui" id="rQui"></p>
+        <div class="recit-stock" id="rStock" hidden></div>
+        <div class="recit-actions">
+          <button class="btn" type="button" id="rPartager">Partager</button>
+          <button class="btn" type="button" id="rImage">Image à partager</button>
+          <a class="recit-retrait" id="rRetrait" href="mailto:contact@beemyblood.ch">Signaler ou demander le retrait</a>
+        </div>
+        <p class="recit-retour" id="rRetour" role="status"></p>
         <div class="recit-nav">
           <button class="btn discret" type="button" id="prec">← Précédent</button>
           <span id="rang"></span>
@@ -124,69 +90,195 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
   </div>
   <div class="galerie" id="galerie" hidden></div>
 
+  <div class="fil" id="fil" hidden>
+    <div class="fil-carte"><div id="carteFil" role="application" aria-label="Carte qui suit la lecture"></div></div>
+    <ol class="fil-liste" id="filListe"></ol>
+  </div>
+
   <div class="vide" id="vide" hidden>
     <h2>Les premiers récits arrivent</h2>
     <p>Votre histoire peut ouvrir la galerie.</p>
     <a class="btn plein" href="#proposer">Proposer un récit</a>
     <button class="btn discret" type="button" id="voirEx">Voir des exemples fictifs</button>
+    <button class="btn discret" type="button" id="partagerPage">Faire connaître la page</button>
+    <p class="recit-retour" id="videRetour" role="status"></p>
   </div>
 </div>
 
-<section class="proposer" id="proposer">
-  <h2>Proposer un récit</h2>
+<section class="proposer" id="proposer" aria-labelledby="proposerTitre">
+  <h2 id="proposerTitre" tabindex="-1">Proposer un récit</h2>
   <p>Chaque récit est relu et modéré avant publication.</p>
+
+  <div class="depot-progression" id="progression" hidden>
+    <span id="etapeTexte">Étape 1 sur 6</span>
+    <div class="barre" aria-hidden="true"><span id="barre"></span></div>
+  </div>
+
   <form id="formulaire" novalidate>
-    <div class="champ">
-      <label for="fPrenom">Prénom <small>ou pseudonyme</small></label>
-      <input type="text" id="fPrenom" maxlength="40" autocomplete="given-name" required>
+    <!-- 0. Accueil -->
+    <div class="etape" data-etape="0">
+      <h3 tabindex="-1">Racontez votre histoire</h3>
+      <ul class="promesses">
+        <li>Environ trois minutes.</li>
+        <li>Aucun compte à créer.</li>
+        <li>Un prénom ou un pseudonyme suffit.</li>
+        <li>Votre brouillon reste sur cet appareil jusqu’à l’envoi.</li>
+      </ul>
+      <div class="public-prive">
+        <div>
+          <h4>Public après relecture</h4>
+          <p>Votre prénom ou pseudonyme, la commune, votre lien avec le don, le titre, le récit et la photo si vous en ajoutez une.</p>
+        </div>
+        <div>
+          <h4>Jamais publié</h4>
+          <p>Votre courriel. La commune suffit, sans adresse précise. La photo perd ses données de localisation avant l’envoi.</p>
+        </div>
+      </div>
+      <div class="brouillon" id="brouillon" hidden>
+        <p id="brouillonTexte">Un brouillon est gardé sur cet appareil.</p>
+        <button class="btn" type="button" id="reprendre">Reprendre mon brouillon</button>
+        <button class="btn discret" type="button" id="effacer">Effacer le brouillon</button>
+      </div>
     </div>
-    <div class="champ">
-      <label for="fRole">Mon lien avec le don du sang</label>
-      <select id="fRole" required>
-        <option value="receveur">J’ai reçu du sang</option>
-        <option value="proche">Un proche a reçu du sang</option>
-        <option value="donneur">Je donne mon sang</option>
-        <option value="empeche">Je ne peux malheureusement pas donner</option>
-        <option value="soignant">Je soigne</option>
-        <option value="benevole">Je suis bénévole</option>
-      </select>
+
+    <!-- 1. Lien avec le don -->
+    <fieldset class="etape" data-etape="1" hidden>
+      <legend><h3 tabindex="-1">Mon lien avec le don du sang</h3></legend>
+      <div class="choix" id="choixRole">
+        <label><input type="radio" name="role" value="receveur"><span>J’ai reçu du sang</span></label>
+        <label><input type="radio" name="role" value="proche"><span>Un proche a reçu du sang</span></label>
+        <label><input type="radio" name="role" value="donneur"><span>Je donne mon sang</span></label>
+        <label><input type="radio" name="role" value="empeche"><span>Je ne peux malheureusement pas donner</span></label>
+        <label><input type="radio" name="role" value="soignant"><span>Je soigne</span></label>
+        <label><input type="radio" name="role" value="benevole"><span>Je suis bénévole</span></label>
+      </div>
+    </fieldset>
+
+    <!-- 2. Lieu -->
+    <div class="etape" data-etape="2" hidden>
+      <h3 tabindex="-1"><label for="fCommune">Où se passe votre récit?</label></h3>
+      <p class="aide" id="aideCommune">Lieu du récit. Choisissez la commune la plus proche. Elle seule apparaît sur la carte.</p>
+      <select id="fCommune" aria-describedby="aideCommune"></select>
     </div>
-    <div class="champ">
-      <label for="fCommune">Lieu du récit</label>
-      <select id="fCommune" required></select>
+
+    <!-- 3. Nom -->
+    <div class="etape" data-etape="3" hidden>
+      <h3 tabindex="-1"><label for="fPrenom">Sous quel nom publier votre récit?</label></h3>
+      <p class="aide" id="aidePrenom">Prénom ou pseudonyme. Un pseudonyme protège votre vie privée et celle de vos proches.</p>
+      <input type="text" id="fPrenom" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" aria-describedby="aidePrenom">
     </div>
-    <div class="champ">
-      <label for="fCourriel">Courriel <small>jamais publié</small></label>
-      <input type="email" id="fCourriel" maxlength="160" autocomplete="email" required>
+
+    <!-- 4. Récit -->
+    <div class="etape" data-etape="4" hidden>
+      <h3 tabindex="-1">Votre récit</h3>
+      <div class="modes-ecriture" role="group" aria-label="Façon d’écrire">
+        <button class="filtre" type="button" data-ecriture="guide" aria-pressed="true">M’aider avec des questions</button>
+        <button class="filtre" type="button" data-ecriture="libre" aria-pressed="false">Écrire librement</button>
+      </div>
+      <div class="guide-questions" id="guide">
+        <p class="aide">Répondez à une ou plusieurs questions, en quelques mots. Votre récit est ensuite assemblé, et vous pouvez le corriger.</p>
+        <div id="questions"></div>
+        <button class="btn" type="button" id="assembler">Assembler mon récit</button>
+      </div>
+      <div class="debuts" id="debuts" hidden>
+        <p class="aide" id="debutsTitre">Pour commencer, touchez une première phrase.</p>
+        <div class="debuts-liste" id="debutsListe" role="group" aria-labelledby="debutsTitre"></div>
+      </div>
+      <div class="champ">
+        <label for="fTexte">Mon récit</label>
+        <p class="aide" id="aideTexte">Quelques phrases suffisent. Pour dicter, touchez le micro du clavier de votre téléphone.</p>
+        <textarea id="fTexte" maxlength="1200" aria-describedby="aideTexte compte"></textarea>
+        <div class="compte" id="compte">0 / 1200</div>
+      </div>
+      <div class="champ">
+        <label for="fTitre">Titre</label>
+        <p class="aide" id="aideTitre">Quelques mots, par exemple un moment ou une date.</p>
+        <input type="text" id="fTitre" maxlength="80" aria-describedby="aideTitre">
+      </div>
     </div>
-    <div class="champ large">
-      <label for="fTitre">Titre</label>
-      <input type="text" id="fTitre" maxlength="80" required>
+
+    <!-- 5. Photo -->
+    <div class="etape" data-etape="5" hidden>
+      <h3 tabindex="-1">Ajouter une photo <small>facultative</small></h3>
+      <p class="aide">Un lieu, un objet, un geste. Les visages d’autres personnes demandent leur accord.</p>
+      <div class="photo-choix">
+        <button class="btn" type="button" id="btnCamera" hidden>Prendre une photo</button>
+        <button class="btn" type="button" id="btnFichier">Choisir une image</button>
+        <input type="file" id="fCamera" accept="image/*" capture="environment" hidden>
+        <input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <div class="photo-apercu" id="photoApercu" hidden>
+        <img id="photoImg" alt="">
+        <button class="btn discret" type="button" id="retirerPhoto">Retirer la photo</button>
+      </div>
+      <div class="champ" id="champAlt" hidden>
+        <label for="fAlt">Description de la photo</label>
+        <p class="aide" id="aideAlt">Une phrase pour les personnes qui ne voient pas l’image.</p>
+        <input type="text" id="fAlt" maxlength="160" aria-describedby="aideAlt">
+      </div>
+      <label class="coche" id="cocheP" hidden><input type="checkbox" id="fAccordPhoto"><span>Les personnes visibles sur la photo ont donné leur accord.</span></label>
+      <label class="coche" id="cochePartage" hidden><input type="checkbox" id="fAccordPartage"><span>J’accepte que la photo figure aussi sur les images de partage de mon récit.</span></label>
     </div>
-    <div class="champ large">
-      <label for="fTexte">Mon récit</label>
-      <textarea id="fTexte" maxlength="1200" required></textarea>
-      <div class="compte" id="compte">0 / 1200</div>
+
+    <!-- 6. Vérifier et envoyer -->
+    <div class="etape" data-etape="6" hidden>
+      <h3 tabindex="-1">Vérifier et envoyer</h3>
+      <div class="champ">
+        <label for="fCourriel">Courriel <small>jamais publié</small></label>
+        <p class="aide" id="aideCourriel">Pour vous écrire avant la publication.</p>
+        <input type="email" id="fCourriel" maxlength="160" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="aideCourriel">
+      </div>
+      <h4 class="apercu-titre">Aperçu de ce qui sera public</h4>
+      <div class="apercu" id="apercu"></div>
+      <label class="coche"><input type="checkbox" id="fAccord"><span>J’accepte la publication de mon récit sur BeeMyBlood.</span></label>
+      <details class="regles">
+        <summary>Publication et retrait</summary>
+        <p>L’équipe de modérateur·rice·s relit chaque récit et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre récit.</p>
+      </details>
     </div>
-    <div class="champ">
-      <label for="fPhoto">Photo <small>facultative</small></label>
-      <input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp">
+
+    <!-- 7. Merci -->
+    <div class="etape" data-etape="7" hidden>
+      <h3 tabindex="-1">Merci pour votre récit</h3>
+      <p>Merci. Votre récit est bien arrivé. L’équipe vous écrit avant de le publier.</p>
+      <ol class="suite">
+        <li>Une personne de l’équipe de relecture lit votre récit.</li>
+        <li>Elle vous écrit avant toute publication, parfois pour une précision.</li>
+        <li>Votre récit rejoint ensuite la carte et la galerie.</li>
+      </ol>
+      <p class="aide">La relecture se fait à la main. Le délai dépend de la disponibilité de l’équipe.</p>
+      <div class="merci-actions">
+        <button class="btn plein" type="button" id="merciPartager">Faire connaître la page</button>
+        <button class="btn" type="button" id="autreRecit">Proposer un autre récit</button>
+        <a class="btn discret" href="#contenu">Lire les récits</a>
+      </div>
+      <p class="recit-retour" id="merciRetour" role="status"></p>
     </div>
-    <div class="champ">
-      <label for="fAlt">Description de la photo</label>
-      <input type="text" id="fAlt" maxlength="160">
+
+    <div class="message" id="message" role="alert"></div>
+    <div class="depot-actions" id="actions">
+      <button class="btn discret" type="button" id="retour" hidden>Retour</button>
+      <button class="btn plein" type="submit" id="envoyer">Commencer</button>
     </div>
-    <label class="coche"><input type="checkbox" id="fAccord" required><span>J’accepte la publication de mon récit sur BeeMyBlood.</span></label>
-    <label class="coche" id="cocheP" hidden><input type="checkbox" id="fAccordPhoto"><span>Les personnes visibles sur la photo ont donné leur accord.</span></label>
-    <details class="regles">
-      <summary>Publication et retrait</summary>
-      <p>L’équipe de modérateur·rice·s relit chaque récit et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre récit.</p>
-    </details>
-    <div class="message" id="message" role="status"></div>
-    <div class="champ large"><button class="btn plein" type="submit" id="envoyer">Envoyer mon récit</button></div>
   </form>
+  <p class="affiche-lien"><a href="affiche/">Affiche et cartons à imprimer</a> pour les salles de don, les collectes et les associations.</p>
 </section>
 </main>
+
+<dialog class="dlg" id="dlgImage" aria-labelledby="dlgTitre">
+  <h2 id="dlgTitre">Image à partager</h2>
+  <p class="aide">Carré pour les publications. Vertical pour les statuts et les stories. L’image reprend le titre, une phrase du récit, le prénom et l’adresse de la page. La photo n’y figure qu’avec l’accord de la personne.</p>
+  <div class="dlg-apercus">
+    <figure><img id="imgCarre" alt=""><figcaption>Format carré</figcaption></figure>
+    <figure><img id="imgVertical" alt=""><figcaption>Format vertical</figcaption></figure>
+  </div>
+  <div class="dlg-actions">
+    <a class="btn" id="dlCarre" href="#" download="recit-carre.png">Télécharger le format carré</a>
+    <a class="btn" id="dlVertical" href="#" download="recit-vertical.png">Télécharger le format vertical</a>
+    <button class="btn" type="button" id="partagerImage" hidden>Partager l’image</button>
+    <button class="btn discret" type="button" id="fermerDlg">Fermer</button>
+  </div>
+</dialog>
 
 <footer>
   © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
@@ -194,167 +286,8 @@ details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-(function(){
-  'use strict';
-  var SUPABASE_URL = 'https://uyrpozgbfklqfltnduvv.supabase.co';
-  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE';
-  var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:false, autoRefreshToken:false, detectSessionInUrl:false } }) : null;
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
-
-  // Lieux proposés : centre de la commune, jamais une adresse
-  var LIEUX = [
-    ['Genève',46.2044,6.1432],['Carouge',46.1817,6.1390],['Lancy',46.1840,6.1220],['Meyrin',46.2340,6.0800],['Vernier',46.2170,6.0850],['Onex',46.1830,6.1010],['Thônex',46.1880,6.1990],['Versoix',46.2830,6.1620],
-    ['Nyon',46.3833,6.2396],['Morges',46.5113,6.4985],['Lausanne',46.5197,6.6323],['Renens',46.5390,6.5880],['Vevey',46.4628,6.8419],['Montreux',46.4312,6.9107],['Yverdon-les-Bains',46.7785,6.6411],['Aigle',46.3180,6.9640],
-    ['Monthey',46.2550,6.9540],['Martigny',46.1028,7.0728],['Sion',46.2331,7.3606],['Sierre',46.2919,7.5354],
-    ['Fribourg',46.8065,7.1620],['Bulle',46.6190,7.0570],['Neuchâtel',46.9900,6.9293],['La Chaux-de-Fonds',47.1035,6.8328],['Delémont',47.3650,7.3440],['Porrentruy',47.4150,7.0750],['Bienne',47.1368,7.2468]
-  ];
-  var ROLES = { receveur:'a reçu du sang', proche:'proche d’une personne transfusée', donneur:'donne son sang', empeche:'ne peut pas donner son sang', soignant:'soigne', benevole:'bénévole' };
-
-  // Exemples fictifs, affichés seulement sur demande
-  var EXEMPLES = [
-    { prenom:'Claire', role:'proche', commune:'Lausanne', titre:'Trois poches pendant la chimiothérapie', texte:'Notre fille Léa avait sept ans quand sa leucémie a été découverte. Pendant le traitement, ses globules et ses plaquettes s’effondraient. Chaque transfusion lui rendait des couleurs en quelques heures. Nous n’avons jamais su qui avait donné.', teinte:'#7a3b4a' },
-    { prenom:'Marc', role:'receveur', commune:'Sion', titre:'Un samedi sur la route du col', texte:'Je me souviens du virage, puis du plafond des urgences. On m’a dit plus tard que huit poches avaient été nécessaires dans la nuit. Depuis, je donne à chaque collecte de mon village.', teinte:'#3b5a7a' },
-    { prenom:'Aïcha', role:'receveur', commune:'Genève', titre:'Mon échange a été reporté deux fois', texte:'Je vis avec une drépanocytose. Mon corps a développé des anticorps, alors il me faut un sang très proche du mien. Deux fois cette année, l’hôpital a dû attendre des poches compatibles. Chaque report, c’est une crise qui peut revenir.', teinte:'#7a5a2b' },
-    { prenom:'Sophie', role:'receveur', commune:'Fribourg', titre:'La naissance de Noé', texte:'L’accouchement se passait bien, puis l’hémorragie a commencé. L’équipe a transfusé en quelques minutes. J’ai tenu mon fils dans mes bras le lendemain matin.', teinte:'#4a6b4f' },
-    { prenom:'Elena', role:'receveur', commune:'Vevey', titre:'Toutes les trois semaines', texte:'Avec ma thalassémie, je reçois deux poches toutes les trois semaines depuis l’enfance. Je planifie mon travail et mes vacances autour de ces rendez-vous. Quand le stock baisse, j’y pense plus que les autres.', teinte:'#5a4a7a' },
-    { prenom:'Jean-Pierre', role:'donneur', commune:'Neuchâtel', titre:'Mon centième don', texte:'J’ai commencé à vingt ans, avec les collègues de l’usine. Le centième don, je l’ai fait avec ma petite-fille, qui donnait pour la première fois.', teinte:'#6b3b6b' }
-  ].map(function(e, i){ var l = LIEUX.filter(function(x){ return x[0]===e.commune; })[0]; e.lat=l[1]; e.lng=l[2]; e.fictif=true; e.id='ex'+i; return e; });
-
-  var recits = [], reels = [], courant = 0, carte = null, marqueurs = [], exemples = document.documentElement.classList.contains('bmb-demo');
-
-  function illustration(r){
-    var initiale = esc((r.prenom||'?').charAt(0).toUpperCase());
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(r.teinte||'#3a3a52')+'"/><stop offset="1" stop-color="#12121e"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="185" font-family="Georgia,serif" font-size="130" font-weight="700" text-anchor="middle" fill="rgba(240,236,226,.85)">'+initiale+'</text></svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-  function image(r){ return r.photo ? SUPABASE_URL + '/storage/v1/object/public/recits/' + r.photo : illustration(r); }
-
-  function afficher(){
-    recits = exemples ? EXEMPLES : reels;
-    var plein = recits.length > 0;
-    $('scene').hidden = !plein; $('galerie').hidden = !plein; $('vide').hidden = plein; $('bandeauEx').hidden = !(exemples && plein);
-    if(!plein) return;
-    if(!carte){
-      carte = L.map('carte', { scrollWheelZoom:false }).setView([46.55, 6.85], 8);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom:14 }).addTo(carte);
-    }
-    marqueurs.forEach(function(m){ if(m) carte.removeLayer(m); }); marqueurs = [];
-    recits.forEach(function(r, i){
-      if(typeof r.lat !== 'number' || typeof r.lng !== 'number'){ marqueurs.push(null); return; }
-      var m = L.marker([r.lat, r.lng], { icon: L.divIcon({ className:'', html:'<div class="epingle"></div>', iconSize:[28,28], iconAnchor:[14,28] }), title:r.titre, alt:r.titre + ', ' + r.commune, keyboard:true });
-      m.on('click', function(){ choisir(i, true); }); m.addTo(carte); marqueurs.push(m);
-    });
-    $('galerie').innerHTML = recits.map(function(r, i){
-      return '<button class="vignette" type="button" data-i="'+i+'"><div class="v-img" style="background-image:url(&quot;'+image(r)+'&quot;)"></div><div class="v-txt"><b>'+esc(r.titre)+'</b>'+esc(r.prenom)+', '+esc(r.commune)+'</div></button>';
-    }).join('');
-    setTimeout(function(){ carte.invalidateSize(); choisir(Math.min(courant, recits.length-1), false); }, 60);
-  }
-
-  function choisir(i, defiler){
-    courant = (i + recits.length) % recits.length;
-    var r = recits[courant];
-    $('rPhoto').innerHTML = '<img src="'+image(r)+'" alt="'+esc(r.photo ? (r.photo_alt || 'Photo proposée par ' + r.prenom) : '')+'">' + (r.fictif ? '<span class="fictif">Exemple fictif</span>' : '');
-    $('rLieu').textContent = r.commune;
-    $('rTitre').textContent = r.titre;
-    $('rTexte').textContent = r.texte;
-    $('rQui').textContent = r.prenom + ', ' + (ROLES[r.role] || '');
-    $('rang').textContent = (courant+1) + ' / ' + recits.length;
-    Array.prototype.forEach.call(document.querySelectorAll('.vignette'), function(v, k){ if(k===courant) v.setAttribute('aria-current','true'); else v.removeAttribute('aria-current'); });
-    marqueurs.forEach(function(m, k){ if(m && m.getElement()){ var e = m.getElement().querySelector('.epingle'); if(e) e.classList.toggle('active', k===courant); } });
-    if(typeof r.lat === 'number' && carte){ if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) carte.setView([r.lat, r.lng], 10); else carte.flyTo([r.lat, r.lng], 10, { duration:.8 }); }
-    if(defiler && window.innerWidth < 820) $('rTitre').scrollIntoView({ behavior:'smooth', block:'center' });
-  }
-
-  $('prec').addEventListener('click', function(){ choisir(courant-1, false); });
-  $('suiv').addEventListener('click', function(){ choisir(courant+1, false); });
-  $('galerie').addEventListener('click', function(e){ var b = e.target.closest('.vignette'); if(b) choisir(+b.dataset.i, true); });
-  $('voirEx').addEventListener('click', function(){ exemples = true; courant = 0; afficher(); });
-  $('quitterEx').addEventListener('click', function(){ exemples = false; courant = 0; afficher(); });
-  document.addEventListener('keydown', function(e){ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !recits.length) return; if(e.key==='ArrowRight') choisir(courant+1, false); if(e.key==='ArrowLeft') choisir(courant-1, false); });
-
-  // Récits publiés
-  function charger(){
-    if(!sb){ afficher(); return; }
-    sb.rpc('recits_publies').then(function(r){ reels = (!r.error && Array.isArray(r.data)) ? r.data : []; afficher(); }, function(){ afficher(); });
-  }
-
-  // Baromètre officiel
-  var stock = null;
-  function barometre(){
-    var s = stock; if(!s) return;
-    var jma = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/.exec(s.date || '');
-    var jour = jma ? new Date(+jma[3], +jma[2]-1, +jma[1]) : (s.date ? new Date(s.date) : null);
-    var date = (jour && !isNaN(jour)) ? jour.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
-    $('baroTitre').textContent = 'Stock de sang, ' + (s.court || s.label) + (date ? ' · mis à jour le ' + date : '');
-    $('baroGroupes').innerHTML = s.groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
-    $('baroSource').textContent = 'Baromètre de Transfusion CRS Suisse.';
-    $('baro').hidden = false;
-  }
-  fetch('../api/donnees.php').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-    if(!d || !d.stocks || !d.stocks.length) return;
-    stock = d.stocks.filter(function(x){ return /gen/i.test((x.court||'') + (x.label||'')); })[0] || d.stocks[0];
-    barometre();
-  }).catch(function(){});
-  window.addEventListener('bmb-lang', barometre);
-
-  // Formulaire
-  $('fCommune').innerHTML = LIEUX.map(function(l){ return '<option value="'+esc(l[0])+'">'+esc(l[0])+'</option>'; }).join('') + '<option value="">Autre lieu de Suisse romande</option>';
-  $('fTexte').addEventListener('input', function(){ $('compte').textContent = this.value.length + ' / 1200'; });
-  $('fPhoto').addEventListener('change', function(){ $('cocheP').hidden = !this.files.length; });
-
-  function dire(texte, type){ var m = $('message'); m.className = 'message ' + type; m.textContent = texte; m.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
-  var ERREURS = { courriel_invalide:'Vérifiez votre adresse de courriel.', prenom_manquant:'Indiquez un prénom ou un pseudonyme.', titre_manquant:'Donnez un titre à votre récit.', texte_trop_court:'Votre récit demande au moins quelques phrases.', accord_manquant:'Cochez l’accord de publication.', accord_photo_manquant:'Confirmez l’accord des personnes visibles sur la photo.', trop_de_propositions:'Trois de vos récits attendent déjà leur relecture.' };
-
-  function reduire(fichier){
-    return new Promise(function(resolve, reject){
-      var img = new Image(), url = URL.createObjectURL(fichier);
-      img.onload = function(){
-        var max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
-        var c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        c.toBlob(function(b){ b ? resolve(b) : reject(new Error('photo')); }, 'image/jpeg', .82);
-      };
-      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('photo')); };
-      img.src = url;
-    });
-  }
-  function uuid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){ var r = Math.random()*16|0; return (c==='x' ? r : (r&3|8)).toString(16); }); }
-
-  $('formulaire').addEventListener('submit', function(e){
-    e.preventDefault();
-    var p = { prenom:$('fPrenom').value.trim(), role:$('fRole').value, commune:$('fCommune').value || 'Suisse romande', courriel:$('fCourriel').value.trim(), titre:$('fTitre').value.trim(), texte:$('fTexte').value.trim(), photo_alt:$('fAlt').value.trim(), accord_publication:$('fAccord').checked, accord_photo:$('fAccordPhoto').checked };
-    var lieu = LIEUX.filter(function(l){ return l[0]===p.commune; })[0]; if(lieu){ p.lat = lieu[1]; p.lng = lieu[2]; }
-    var fichier = $('fPhoto').files[0];
-    if(p.prenom.length < 2) return dire(ERREURS.prenom_manquant, 'err');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.courriel)) return dire(ERREURS.courriel_invalide, 'err');
-    if(p.titre.length < 3) return dire(ERREURS.titre_manquant, 'err');
-    if(p.texte.length < 40) return dire(ERREURS.texte_trop_court, 'err');
-    if(!p.accord_publication) return dire(ERREURS.accord_manquant, 'err');
-    if(fichier && !p.accord_photo) return dire(ERREURS.accord_photo_manquant, 'err');
-    if(!sb) return dire('Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.', 'err');
-    var bouton = $('envoyer'); bouton.disabled = true; bouton.textContent = 'Envoi…';
-    var etape = Promise.resolve();
-    if(fichier){
-      etape = reduire(fichier).then(function(blob){
-        var chemin = 'propositions/' + uuid() + '.jpg';
-        return sb.storage.from('recits').upload(chemin, blob, { contentType:'image/jpeg', upsert:false }).then(function(r){ if(r.error) throw new Error('photo'); p.photo = chemin; });
-      });
-    }
-    etape.then(function(){ return sb.rpc('recit_proposer', { p:p }); }).then(function(r){
-      if(r.error) throw r.error;
-      $('formulaire').reset(); $('compte').textContent = '0 / 1200'; $('cocheP').hidden = true;
-      dire('Merci. Votre récit est bien arrivé. L’équipe vous écrit avant de le publier.', 'ok');
-    }).catch(function(err){
-      var code = (err && err.message) || '';
-      dire(ERREURS[code] || (code === 'photo' ? 'La photo n’a pas pu être envoyée. Essayez une autre image ou envoyez le récit seul.' : 'Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.'), 'err');
-    }).then(function(){ bouton.disabled = false; bouton.textContent = 'Envoyer mon récit'; });
-  });
-
-  charger();
-})();
-</script>
+<script src="partage.js?v=20261202b"></script>
+<script src="recits.js?v=20261202b"></script>
 <script src="../a11y.js" defer></script>
 </body>
 </html>
