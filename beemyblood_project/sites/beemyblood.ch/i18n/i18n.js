@@ -292,8 +292,36 @@
     else { sel.className += ' bmb-langue-fixe'; document.body.appendChild(sel); }
   }
 
+  // Sur téléphone, les sélecteurs de langue n'affichent que le code (FR, EN, DE, IT, RM) : le nom entier ne tient pas dans la barre.
+  // Vaut pour tous les sélecteurs du site (celui-ci, ceux de l'espace donneur, du portail professionnel et de l'écran d'accès).
+  var ETROIT = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+  function etiquettes() {
+    var court = !!(ETROIT && ETROIT.matches);
+    Array.prototype.forEach.call(document.querySelectorAll('select.bmb-langue'), function (sel) {
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (LANGUES.indexOf(o.value) < 0) return;
+        var texte = court ? o.value.toUpperCase() : o.value.toUpperCase() + ' · ' + NOMS[o.value];
+        if (o.textContent !== texte) o.textContent = texte;
+        if (o.getAttribute('aria-label') !== NOMS[o.value]) o.setAttribute('aria-label', NOMS[o.value]);
+      });
+    });
+  }
+  function suivreEtiquettes() {
+    etiquettes();
+    if (ETROIT) { if (ETROIT.addEventListener) ETROIT.addEventListener('change', etiquettes); else if (ETROIT.addListener) ETROIT.addListener(etiquettes); }
+    window.addEventListener('bmb-lang', etiquettes);
+    // sélecteurs créés après coup (écran d'accès, barre de l'espace donneur)
+    [300, 1200, 3000, 6000].forEach(function (d) { setTimeout(etiquettes, d); });
+    if (window.MutationObserver) {
+      var prevu = false;
+      new MutationObserver(function () { if (prevu) return; prevu = true; setTimeout(function () { prevu = false; etiquettes(); }, 150); })
+        .observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+
   function demarrer() {
     selecteur();
+    suivreEtiquettes();
     observer();
     var l = initiale();
     if (l !== 'fr') definir(l); else { document.documentElement.lang = 'fr'; parcourir(document.documentElement); }
