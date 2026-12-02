@@ -82,3 +82,5 @@ Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots 
 - Bénévolat : voluntari, voluntaria (bénévole), lavur voluntara (bénévolat), savida speziala (expertise), accessibladad (accessibilité), brev d’infurmaziun (lettre d’information), raits socialas (réseaux sociaux), fegls da bunas praticas (fiches de bonnes pratiques), schurnalists, fundaziuns, lectur da visur (lecteur d’écran), derasar (faire circuler un appel).
 
 Contact conseillé pour la relecture : la Lia Rumantscha.
+## Réseau élargi aux pays voisins (lot 54 et rôles de reseau/acteurs.rm.json, décembre 2026)
+- Applicaziuns per donaturas e donaturs ; carta da donatur digitala ; stritg da la vista (frottis de la joue, « vista » au sens de joue à confirmer) ; satgs da sang (poches transportées par drone) ; plasma liofilisà ; interpresa giuvna (jeune entreprise) ; Bassa Saxonia, Renania dal Nord-Vestfalia, Mecklenburg-Pomerania Anteriura (noms de Länder à confirmer) ; documentaziun permanenta dal plasma (Plasma Master File).
