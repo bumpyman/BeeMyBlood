@@ -91,11 +91,6 @@ module.exports = {
     'Ihre Gesamtstufe ist die Ihrer am wenigsten fortgeschrittenen Dimension.',
     'Il Suo livello globale è quello della Sua dimensione meno avanzata.',
     'Voss stgalim global è quel da Vossa dimensiun il pli pauc avanzada.'],
-  'Label BeeMyBlood Ready : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.': [
-    'BeeMyBlood Ready label: Bronze from stage 3, Silver from stage 5, Gold at stage 7.',
-    'Label BeeMyBlood Ready: Bronze ab Stufe 3, Silber ab Stufe 5, Gold auf Stufe 7.',
-    'Label BeeMyBlood Ready: Bronzo dal livello 3, Argento dal livello 5, Oro al livello 7.',
-    'Label BeeMyBlood Ready: bronz a partir dal stgalim 3, argient a partir dal stgalim 5, aur al stgalim 7.'],
   'Les critères sont cumulatifs : le stade d’une dimension est le dernier critère atteint sans interruption.': [
     'The criteria are cumulative: the stage of a dimension is the last criterion reached without a gap.',
     'Die Kriterien bauen aufeinander auf: Die Stufe einer Dimension ist das letzte Kriterium, das ohne Unterbruch erreicht ist.',
@@ -120,19 +115,19 @@ module.exports = {
     'Die Einrichtung liest ihre Daten über offene Formate und plant voraus. Elektronische Einwilligung, Unsicherheitsmarge und verfolgte Kennzahlen führen zu Stufe 5.',
     'La struttura legge i propri dati in formati aperti e anticipa. Consenso elettronico, margine di incertezza e indicatori monitorati portano al livello 5.',
     'L’instituziun legia sias datas en formats averts e planisescha ordavant. Consentiment electronic, marscha d’intschertezza ed indicaturs observads mainan al stgalim 5.'],
-  'Établissement avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.': [
-    'An advanced institution, eligible for the Silver label. Compared scenarios, controlled write-back and assisted matching lead to stage 6.',
-    'Fortgeschrittene Einrichtung, berechtigt zum Label Silber. Verglichene Szenarien, kontrolliertes Zurückschreiben und unterstützte Zuordnung führen zu Stufe 6.',
-    'Struttura avanzata, idonea al label Argento. Scenari confrontati, scritture controllate e abbinamento assistito portano al livello 6.',
-    'Instituziun avanzada, qualifitgada per il label argient. Scenarios cumparads, scrittiras controlladas ed attribuziun sustegnida mainan al stgalim 6.'],
+  'Établissement avancé. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.': [
+    'An advanced institution. Compared scenarios, controlled write-back and assisted matching lead to stage 6.',
+    'Fortgeschrittene Einrichtung. Verglichene Szenarien, kontrolliertes Zurückschreiben und unterstützte Zuordnung führen zu Stufe 6.',
+    'Struttura avanzata. Scenari confrontati, scritture controllate e abbinamento assistito portano al livello 6.',
+    'Instituziun avanzada. Scenarios cumparads, scrittiras controlladas ed attribuziun sustegnida mainan al stgalim 6.'],
   'Établissement de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.': [
     'A reference institution. What remains is validated two-way exchange, demonstrated SoHO compliance and publication of indicators.',
     'Referenzeinrichtung. Es bleiben der validierte Austausch in beide Richtungen, die nachgewiesene SoHO-Konformität und die Veröffentlichung der Kennzahlen.',
     'Struttura di riferimento. Restano lo scambio convalidato nei due sensi, la conformità SoHO dimostrata e la pubblicazione degli indicatori.',
     'Instituziun da referenza. I restan il barat validà en omaduas direcziuns, la conformitad SoHO cumprovada e la publicaziun dals indicaturs.'],
-  'Établissement exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.': [
-    'An exemplary institution, eligible for the Gold label. The sector needs to hear about your experience.',
-    'Vorbildliche Einrichtung, berechtigt zum Label Gold. Die Branche braucht Ihre Erfahrungen.',
-    'Struttura esemplare, idonea al label Oro. Il settore ha bisogno della Sua esperienza.',
-    'Instituziun exemplarica, qualifitgada per il label aur. Il sectur dovra Vossas experientschas.']
+  'Établissement exemplaire. La filière a besoin de votre retour d’expérience.': [
+    'An exemplary institution. The sector needs to hear about your experience.',
+    'Vorbildliche Einrichtung. Die Branche braucht Ihre Erfahrungen.',
+    'Struttura esemplare. Il settore ha bisogno della Sua esperienza.',
+    'Instituziun exemplarica. Il sectur dovra Vossas experientschas.']
 };
