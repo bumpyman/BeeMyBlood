@@ -130,7 +130,7 @@ Les tableaux du portail professionnel tiennent à 320 px : la largeur de 375 px 
 |---|---|---|
 | Légende du flux à 1,58:1 en thème clair sur téléphone (texte discret sur voile noir à 50 %) | `donor/pages/flux.html`, démonstration | `donor/assets/styles.css` : en thème clair, pastilles de la légende sur `--dark-card`, texte en `--text-dim` |
 | Tableau de compatibilité défilant inaccessible au clavier à 320 px | `donor/pages/hemorush.html` | zone défilante focalisable (`tabindex="0"`, `role="group"`, nommée par le titre de la carte) |
-| Débordement de 3 px en italien à 320 px | `donor/pages/tableau-de-bord.html`, démonstration : rangée des chapitres (« Cap. 5 · La Leggenda »), pas la rangée des paliers | `overflow-wrap:anywhere` sur la rangée |
+| Débordement de 3 px en italien à 320 px | `donor/pages/tableau-de-bord.html`, démonstration : rangée des chapitres (« Cap. 5 · La Leggenda ») ; la rangée des paliers signalée tenait dans la largeur | `overflow-wrap:anywhere` sur la rangée |
 | Tutoriel d’accueil sans choix de langue ; annonce de l’étape restée en français quand la langue arrive après l’ouverture | `donor/assets/app.js` | sélecteur de langue en tête du tutoriel ; annonce refaite à chaque changement de langue |
 | Formulaire de profil : barre de navigation inerte et sous le voile, donc plus de choix de langue ; en thème clair, barre translucide sur le voile (4,39:1) | `donor/assets/app.js`, `donor/assets/styles.css` | barre et menu du téléphone gardés actifs, opaques et au-dessus du voile pendant le formulaire |
 | Tableau comparatif défilant inaccessible au clavier à 320 px | `projet/index.html` | zone focalisable nommée par le titre de la section (attributs seulement, aucun texte changé) |
@@ -154,7 +154,7 @@ Points à faire relire en romanche (mots laissés identiques au français dans l
 
 ## 5. Remarques hors du périmètre
 
-- Le contraste du bouton d’onglet précédemment actif du portail professionnel est mesuré à 1,05:1 quand deux pages sont mesurées en même temps : la transition de couleur de 0,2 s ne s’achève pas dans un onglet de navigateur en arrière-plan. Mesuré seul, il est conforme. Défaut de mesure, pas du site.
+- Le contraste du bouton d’onglet précédemment actif du portail professionnel est mesuré à 1,05:1 quand deux pages sont mesurées en même temps : la transition de couleur de 0,2 s ne s’achève pas dans un onglet de navigateur en arrière-plan. Mesuré seul, il est conforme. Le défaut vient de la mesure.
 - Pendant le contrôle, une fusion intermédiaire de cette branche a laissé des marques de conflit dans la ligne de chargement d’`i18n.js` de 16 pages (commit `9c49ed0`). Elles ont été retirées au commit suivant, avant toute demande de fusion. Le contrôle final porte sur l’état corrigé.
 
 ## 6. Ce qui n’a pas pu être vérifié
