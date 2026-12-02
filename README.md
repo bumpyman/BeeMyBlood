@@ -44,12 +44,27 @@ The three spaces are behind a shared access module, `acces.js`, backed by Supaba
 
 The standalone digital-twin prototype has been integrated into the professional portal; its earlier standalone version is kept in `obsolete/` for reference.
 
+## Public pages: the digital orchestrator
+
+Transfusion CRS Suisse conducts the Swiss blood supply. BeeMyBlood aims to be the digital orchestrator of that chain: it connects the organisations of the chain, makes shortages and their human impact visible, and shares good practices. Four public pages serve this role, in French, English, German, Italian and Romansh.
+
+- **Récits** (`/recits`) — participatory story map: people who received blood, relatives, donors, caregivers and volunteers tell their story. Every story is reviewed before publication by designated reviewers (`/recits/relecture`).
+- **Réseau** (`/reseau`) — directory of the organisations of the transfusion chain in French-speaking Switzerland and around it.
+- **Référentiel** (`/referentiel`) — evidence library: 317 practice sheets with a verdict, a plain-language summary, practical steps, limits and sources, with dated revisions. Sources are listed per sheet; new PubMed references are checked independently before publication. Research logs are in `beemyblood_project/recherche/`, the review procedure in `beemyblood_project/outils-veille/REVISION.md`.
+- **Collectes** (`/collectes`) — map and table of announced blood drives by locality and commune, from the official calendar.
+
 ## Repository layout
 
 ```
 beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to the server)
 ├── index.html                 # landing page
 ├── projet/index.html          # project description page
+├── recits/                    # participatory stories and reviewer page
+├── reseau/                    # directory of organisations (acteurs.json and translations)
+├── referentiel/               # evidence library (pratiques.json and translations)
+├── collectes/                 # map of announced blood drives
+├── i18n/                      # translation engine and dictionaries (sources in ../../outils-i18n)
+├── assets/bmb.css             # shared stylesheet of the pages outside the donor space
 ├── donor/                     # donor space + BeeBot proxy (api.php)
 ├── pro/                       # professional portal + BeeBot Pro proxy (api.php)
 ├── receiver/                  # recipient space + BeeBot proxy (api_receiver.php)
@@ -59,6 +74,7 @@ beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to
 ├── acces/index.html           # public access request form (1 to 3 spaces)
 ├── connexion/index.html       # single login page, then choice of space
 ├── admin/index.html           # admin: approve requests, spaces, signatures, journal
+├── api/collectes.php          # full official blood-drive calendar per canton (cached 12 h)
 ├── api/donnees.php            # daily data: official stock barometer, collection dates per canton, HUG list, Swiss news (cached 1 h)
 ├── config.example.php         # copy to config.php and add your Anthropic API key
 └── obsolete/                  # superseded pages kept for reference, unlinked from the site (earlier landing pages, standalone digital twin)
@@ -80,6 +96,8 @@ beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to
 ```bash
 curl -s -X POST https://your-domain/api.php -H "Content-Type: application/json" -d '{"message":"Bonjour"}'
 ```
+
+On this project, deployment is automatic: the GitHub Actions workflow `.github/workflows/deploiement.yml` uploads the web root over FTPS on every merge into `main` that touches the site. Nothing is deleted on the server, and `config.php` and `api/cache/` are never sent. It needs the repository secrets `FTP_USER`, `FTP_PASSWORD`, `FTP_DIR` and the variable `FTP_HOST`.
 
 For local frontend work you can open the HTML files directly or serve the folder with any static server. The BeeBots need PHP.
 
