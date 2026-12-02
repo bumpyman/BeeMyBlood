@@ -9,6 +9,11 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
 <script>
 // Lightweight inline chart renderer (no CDN dependency)
+// Traduction des textes dessinés : légendes par le dictionnaire (bmbT), mois et jours par la langue choisie (le français reste tel quel)
+window.bmbTr=function(s){return typeof window.bmbT==='function'?window.bmbT(s):s};
+window.bmbEtiq=function(l,jours){var lang=window.bmbLangue||'fr',loc=window.bmbLocale||'fr-CH';if(lang==='fr')return l;
+  var M={'Jan':0,'Fév':1,'Mar':2,'Avr':3,'Mai':4,'Jun':5,'Jul':6,'Aoû':7,'Sep':8,'Sept':8,'Oct':9,'Nov':10,'Déc':11},J={'Lun':0,'Mar':1,'Mer':2,'Jeu':3,'Ven':4,'Sam':5,'Dim':6};
+  try{if(jours&&J[l]!==undefined)return new Date(2026,1,2+J[l]).toLocaleDateString(loc,{weekday:'short'});if(!jours&&M[l]!==undefined)return new Date(2026,M[l],15).toLocaleDateString(loc,{month:'short'});}catch(e){}return l};
 window.MiniChart={draw:function(canvasId,cfg){
   var c=document.getElementById(canvasId);if(!c)return;
   var ctx=c.getContext('2d');if(!ctx)return;
@@ -16,8 +21,8 @@ window.MiniChart={draw:function(canvasId,cfg){
   c.width=W*2;c.height=H*2;c.style.width=W+'px';c.style.height=H+'px';
   ctx.scale(2,2);// retina
   var pad={t:25,r:15,b:28,l:38},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
-  var data=cfg.d,labels=cfg.l,color=cfg.c||'#DC2626',name=cfg.n||'';
-  var zones=cfg.z||[];
+  var data=cfg.d,labels=cfg.l.map(function(l){return bmbEtiq(l,cfg.j)}),color=cfg.c||'#DC2626',name=bmbTr(cfg.n||'');
+  var zones=(cfg.z||[]).map(function(z){return {v:z.v,c:z.c,n:bmbTr(z.n)}});
   // calc range
   var allV=data.filter(function(v){return v!==null});
   zones.forEach(function(z){allV.push(z.v)});
@@ -70,7 +75,7 @@ drawMulti:function(canvasId,datasets,labels,yMin,yMax){
     for(var i=0;i<ds.data.length;i++){if(ds.data[i]!==null){if(!started){ctx.moveTo(xP(i),yP(ds.data[i]));started=true}else ctx.lineTo(xP(i),yP(ds.data[i]))}}
     ctx.strokeStyle=ds.color;ctx.lineWidth=2;if(ds.dash)ctx.setLineDash(ds.dash);else ctx.setLineDash([]);ctx.stroke();ctx.setLineDash([]);
     for(var i=0;i<ds.data.length;i++){if(ds.data[i]!==null){ctx.beginPath();ctx.arc(xP(i),yP(ds.data[i]),2.5,0,Math.PI*2);ctx.fillStyle=ds.color;ctx.fill()}}
-    ctx.fillStyle=ds.color;ctx.font='bold 8px sans-serif';ctx.textAlign='left';ctx.fillText('● '+ds.name,lx,14);lx+=ctx.measureText('● '+ds.name).width+12;
+    var nom=bmbTr(ds.name);ctx.fillStyle=ds.color;ctx.font='bold 8px sans-serif';ctx.textAlign='left';ctx.fillText('● '+nom,lx,14);lx+=ctx.measureText('● '+nom).width+12;
   });
   // x labels
   ctx.fillStyle='#5C5C72';ctx.font='8px sans-serif';ctx.textAlign='center';
@@ -141,6 +146,9 @@ main{margin-top:56px;max-width:1200px;margin-left:auto;margin-right:auto;padding
 .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:1000;background:rgba(13,13,20,.96);backdrop-filter:blur(20px);border-top:1px solid var(--db);padding:3px 0;padding-bottom:env(safe-area-inset-bottom,3px)}.bb{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;background:none;color:var(--tm);font-size:12.5px;font-weight:500}.bb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bb.on{color:var(--red)}
 .bm{position:fixed;bottom:60px;right:8px;z-index:1001;background:var(--dk2);border:1px solid var(--db);border-radius:var(--rs2);padding:5px;box-shadow:0 -8px 32px rgba(0,0,0,.5);flex-direction:column;gap:1px;min-width:170px;max-height:70vh;overflow-y:auto}.bm.op{display:flex}.bmi{padding:9px 12px;background:none;color:var(--txt);font-size:12.5px;font-weight:500;text-align:left;border-radius:7px;width:100%}.bmi:active{background:rgba(200,169,96,.1)}}
 @media(max-width:600px){.chb{height:260px}}
+/* Traductions : les mots longs (allemand) se coupent dans les tableaux et les rangées étroites ; le français garde sa mise en page */
+html:not([lang="fr"]) .dt th,html:not([lang="fr"]) .dt td{overflow-wrap:anywhere;hyphens:auto}
+html:not([lang="fr"]) #v-communaute .cd>div[style*="display:flex"]{flex-wrap:wrap}
 /* ancien écran d'accès neutralisé : l'entrée se fait par acces.js */
 #gate{display:none!important}
 </style><style id="bmb-chat-mobile">
@@ -156,12 +164,13 @@ main{margin-top:56px;max-width:1200px;margin-left:auto;margin-right:auto;padding
 }
 </style>
 <link rel="stylesheet" href="../a11y.css">
+<script src="../i18n/i18n.js?v=20261204" data-version="20261204u" data-espace="receiver"></script>
 </head><body>
 <!-- ==================== GATE PAGE ==================== -->
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:var(--dk);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem">
 <div style="text-align:center;max-width:400px;width:100%">
 <div style="font-size:3.55rem;margin-bottom:.5rem;filter:drop-shadow(0 0 20px rgba(200,169,96,.4))">💛</div>
-<h1 style="font-family:var(--fd);font-size:2.05rem;color:#f0ece2;margin-bottom:.25rem">Bee<span style="color:#C8A960">My</span>Blood™</h1>
+<h1 style="font-family:var(--fd);font-size:2.05rem;color:#f0ece2;margin-bottom:.25rem" translate="no">Bee<span style="color:#C8A960">My</span>Blood™</h1>
 <div style="font-size:1.03rem;color:var(--gold);margin-bottom:1.5rem;font-weight:500">Espace Receveur</div>
 <p style="font-size:0.92rem;color:var(--td);line-height:1.6;margin-bottom:2rem">Entrez votre code d'invitation pour continuer.</p>
 <div style="position:relative;margin-bottom:.75rem">
@@ -191,7 +200,7 @@ function tryGate(){
   }
 }
 </script>
-<nav><div class="nb" onclick="go('accueil')"><span class="bee">💛</span><span style="white-space:nowrap;color:#f0ece2">Bee<span style="color:#C8A960">My</span>Blood<sup style="font-size:10px;color:var(--td)">™</sup></span> <small>Receveur</small></div>
+<nav><div class="nb" onclick="go('accueil')"><span class="bee">💛</span><span style="white-space:nowrap;color:#f0ece2" translate="no">Bee<span style="color:#C8A960">My</span>Blood<sup style="font-size:10px;color:var(--td)">™</sup></span> <small>Receveur</small></div>
 <div class="nt"><button class="on" data-v="accueil" onclick="go('accueil')">Accueil</button><button class="" data-v="profil" onclick="go('profil')">Mon Sang</button><button class="" data-v="suivi" onclick="go('suivi')">Suivi</button><button class="" data-v="snap" onclick="go('snap')">HemoSnap</button><button class="" data-v="chelation" onclick="go('chelation')">Chélation</button><button class="" data-v="symptomes" onclick="go('symptomes')">Symptômes</button><button class="" data-v="twin" onclick="go('twin')">Digital Twin</button><button class="" data-v="timeline" onclick="go('timeline')">Timeline</button><button class="" data-v="parcours" onclick="go('parcours')">Parcours</button><button class="" data-v="zen" onclick="go('zen')">Zen</button></div><div class="nt-plus"><button type="button" class="nt-plus-b" onclick="toggleNavPlus()" aria-haspopup="true">Plus ⋮</button><div class="nt-drop" id="ntDrop"><button data-v="bot" onclick="go('bot')">🤖 BeeBot</button><button data-v="accomp" onclick="go('accomp')">👨‍👩‍👧 Accompagnant</button><button data-v="droits" onclick="go('droits')">⚖️ Droits</button><button data-v="communaute" onclick="go('communaute')">🤝 Communauté</button><button data-v="signaler" onclick="go('signaler')">🚨 Signaler</button><button data-v="params" onclick="go('params')">⚙️ Paramètres</button></div></div>
 <div class="nr"><button style="background:none;color:var(--gold);font-size:17px" onclick="startTour()" title="Tour guidé" aria-label="Tour guidé">❓</button><div class="av" title="Mon profil" aria-haspopup="true" onclick="toggleProfileMenu()" data-profil="initiales" data-profil-vide="👤">EM</div><div class="pm" id="profileMenu"><div class="pm-head">👤 <span data-profil="nomComplet" data-profil-vide="Mon espace">Eleonora Melis</span></div><div class="pm-sub" data-profil="resume">Beta-thalassémie majeure · O+</div><button class="pm-btn" data-profil-ouvrir>✏️ Mon profil</button><button class="pm-btn" data-reel data-bmb-demo="on">🎭 Voir la démonstration</button><button class="pm-btn" data-demo data-bmb-demo="off">↩️ Revenir à mes données</button><button class="pm-btn" onclick="go('params');toggleProfileMenu()">⚙️ Paramètres</button><button class="pm-btn" onclick="go('accomp');toggleProfileMenu()">👨‍👩‍👧 Mode accompagnant</button><button class="pm-btn" onclick="go('droits');toggleProfileMenu()">⚖️ Mes droits</button><button class="pm-btn" onclick="window.open('https://beemyblood.ch','_blank');toggleProfileMenu()">← beemyblood.ch</button></div></div></nav>
 <div class="toc" id="toC" role="status" aria-live="polite"></div><main><h1 class="sr-only">Espace receveur·se</h1>
@@ -343,7 +352,7 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 <div class="fg"><label>Fatigue (0–10)</label><input type="range" min="0" max="10" value="5" id="symF" style="width:100%;accent-color:var(--red)" oninput="this.nextElementSibling.textContent=this.value+'/10'"><span style="font-size:0.88rem;color:var(--gold)">5/10</span></div>
 <div class="fg"><label>Essoufflement</label><input type="range" min="0" max="10" value="3" id="symD" style="width:100%;accent-color:var(--red)" oninput="this.nextElementSibling.textContent=this.value+'/10'"><span style="font-size:0.88rem;color:var(--gold)">3/10</span></div>
 <div class="fg"><label>Douleurs</label><input type="range" min="0" max="10" value="2" id="symP" style="width:100%;accent-color:var(--red)" oninput="this.nextElementSibling.textContent=this.value+'/10'"><span style="font-size:0.88rem;color:var(--gold)">2/10</span></div>
-<div class="fg"><label>Signes associés</label><div class="fr"><label><input type="checkbox"> Pâleur</label><label><input type="checkbox"> Vertiges</label><label><input type="checkbox"> Céphalées</label><label><input type="checkbox"> Tachycardie</label></div></div>
+<div class="fg"><label>Signes associés</label><div class="fr"><label><input type="checkbox" value="Pâleur"> Pâleur</label><label><input type="checkbox" value="Vertiges"> Vertiges</label><label><input type="checkbox" value="Céphalées"> Céphalées</label><label><input type="checkbox" value="Tachycardie"> Tachycardie</label></div></div>
 <div class="fg"><label>SpO2</label><input type="number" class="fi" placeholder="97" min="70" max="100"></div>
 <div class="fg"><label>Notes libres</label><textarea class="fi" id="symNotes" placeholder="Comment vous sentez-vous ?"></textarea></div>
 <button class="btn bp" style="width:100%;justify-content:center" onclick="saveSym()">💾 Enregistrer</button></div>
@@ -457,9 +466,9 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 <div class="g2" style="margin-top:.75rem">
 <div class="cd" data-demo><h3>🎧 Playlist collaborative CTS</h3>
 <p style="font-size:0.86rem;color:var(--td);margin-bottom:.5rem">Les patients transfusés en ce moment partagent une playlist commune.</p>
-<div class="playlist-item"><div class="eq"><span></span><span></span><span></span></div><div><div style="font-size:0.92rem;font-weight:600">Nuvole Bianche</div><div style="font-size:0.80rem;color:var(--td)">Ludovico Einaudi</div></div></div>
-<div class="playlist-item" style="opacity:.85"><div style="width:16px"></div><div><div style="font-size:0.92rem">Comptine d'un autre été</div><div style="font-size:0.80rem;color:var(--td)">Yann Tiersen</div></div></div>
-<div class="playlist-item" style="opacity:.85"><div style="width:16px"></div><div><div style="font-size:0.92rem">Clair de Lune</div><div style="font-size:0.80rem;color:var(--td)">Debussy</div></div></div>
+<div class="playlist-item"><div class="eq"><span></span><span></span><span></span></div><div translate="no"><div style="font-size:0.92rem;font-weight:600">Nuvole Bianche</div><div style="font-size:0.80rem;color:var(--td)">Ludovico Einaudi</div></div></div>
+<div class="playlist-item" style="opacity:.85"><div style="width:16px"></div><div translate="no"><div style="font-size:0.92rem">Comptine d'un autre été</div><div style="font-size:0.80rem;color:var(--td)">Yann Tiersen</div></div></div>
+<div class="playlist-item" style="opacity:.85"><div style="width:16px"></div><div translate="no"><div style="font-size:0.92rem">Clair de Lune</div><div style="font-size:0.80rem;color:var(--td)">Debussy</div></div></div>
 <button class="btn bo bs2" style="margin-top:.5rem" onclick="toast('info','Ajout de musique en développement')">➕ Proposer un titre</button></div>
 <div class="cd"><h3>🔮 AR Éducative</h3>
 <div style="font-size:0.88rem;color:var(--td);line-height:1.6">
@@ -478,7 +487,7 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 <div class="vw" id="v-bot">
 <h2 style="font-family:var(--fd);font-size:1.40rem;margin-bottom:.4rem">🤖 BeeBot Receveur</h2>
 <div class="cd">
-<div class="chb" id="chatBox"><div class="cm cb">Bonjour<span class="bmb-prenom"></span> ! Posez-moi vos questions sur les transfusions, la thalassémie, la chélation, vos droits... 💛</div></div>
+<div class="chb" id="chatBox"><div class="cm cb">Bonjour<span class="bmb-prenom" translate="no"></span> ! Posez-moi vos questions sur les transfusions, la thalassémie, la chélation, vos droits... 💛</div></div>
 <div style="display:flex;gap:.4rem"><input type="text" class="fi" id="chatIn" placeholder="Votre question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendChat()" style="flex:1"><button class="btn bp bs2" onclick="sendChat()">Envoyer</button></div>
 <div style="display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap">
 <button class="btn bo bs2" onclick="document.getElementById('chatIn').value='Qu\x27est-ce que la RAI ?';sendChat()">RAI ?</button>
@@ -523,7 +532,7 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 <div style="font-size:0.88rem;color:var(--td);line-height:1.7">
 <div style="margin-bottom:.3rem">📊 <strong style="color:var(--txt)">Coût annuel estimé :</strong> CHF 85'000 (transfusions + chélation + suivi)</div>
 <div style="margin-bottom:.3rem">🏥 <strong style="color:var(--txt)">Pris en charge LAMal :</strong> 100% après franchise et quote-part</div>
-<div style="margin-bottom:.3rem">💳 <strong style="color:var(--txt)">Franchise max :</strong> CHF 300 (recommandé pour maladie chronique)</div>
+<div style="margin-bottom:.3rem">💳 <strong style="color:var(--txt)">Franchise ordinaire :</strong> CHF 300 (recommandé pour maladie chronique)</div>
 <div>🔄 <strong style="color:var(--txt)">Quote-part plafond :</strong> CHF 700/an</div></div>
 <div style="padding:.65rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.12);border-radius:8px;font-size:0.86rem;color:var(--td);line-height:1.6">
 <strong style="color:var(--gs)">💡 Vos droits :</strong><br>
@@ -610,13 +619,13 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 
 </div><!-- /data-demo -->
 <div class="g3" style="margin-top:.75rem">
-<div class="cd"><strong>🌍 Thalassaemia International Federation</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">232 associations, 62 pays.</div><a href="https://thalassaemia.org" target="_blank" class="btn bo bs2">→</a></div>
-<div class="cd"><strong>🇮🇹 UNITED Onlus</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">Fédération italienne thalassémie.</div><a href="https://www.unitedonlus.org" target="_blank" class="btn bo bs2">→</a></div>
-<div class="cd"><strong>🇨🇭 SPO</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">Organisation suisse des patients.</div><a href="https://www.spo.ch" target="_blank" class="btn bo bs2">→</a></div></div>
+<div class="cd"><strong translate="no">🌍 Thalassaemia International Federation</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">232 associations, 62 pays.</div><a href="https://thalassaemia.org" target="_blank" class="btn bo bs2">→</a></div>
+<div class="cd"><strong translate="no">🇮🇹 UNITED Onlus</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">Fédération italienne de la thalassémie.</div><a href="https://www.unitedonlus.org" target="_blank" class="btn bo bs2">→</a></div>
+<div class="cd"><strong translate="no">🇨🇭 SPO</strong><div style="font-size:.9rem;color:var(--td);margin:.3rem 0">Organisation suisse des patients.</div><a href="https://www.spo.ch" target="_blank" class="btn bo bs2">→</a></div></div>
 
 <div class="cd" style="margin-top:.75rem"><h3>📞 Lignes d'aide</h3><table class="dt">
 <tr><td>Urgences</td><td style="font-weight:700;color:var(--rs)">144</td></tr><tr><td>Hématologie HUG</td><td>022 372 39 49</td></tr>
-<tr><td>CTS Genève</td><td>022 372 39 51</td></tr><tr><td>Pro Mente Sana</td><td>0800 111 114</td></tr></table></div>
+<tr><td>CTS Genève</td><td>022 372 39 51</td></tr><tr><td translate="no">Pro Mente Sana</td><td>0800 111 114</td></tr></table></div>
 </div>
 
 <div class="vw" id="v-signaler">
@@ -646,8 +655,8 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 </div>
 <div class="cd"><h3>📅 Calendriers</h3>
 <div class="sr"><div class="si"><h4>Google Agenda</h4><p>Sync RDV transfusionnels</p></div><div class="tgl on" onclick="this.classList.toggle('on')"></div></div>
-<div class="sr"><div class="si"><h4>Microsoft Outlook</h4><p>Calendrier professionnel</p></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
-<div class="sr"><div class="si"><h4>Apple Calendar</h4><p>Rappels iOS</p></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+<div class="sr"><div class="si"><h4 translate="no">Microsoft Outlook</h4><p>Calendrier professionnel</p></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
+<div class="sr"><div class="si"><h4 translate="no">Apple Calendar</h4><p>Rappels iOS</p></div><div class="tgl" onclick="this.classList.toggle('on')"></div></div>
 </div></div>
 <div class="g2">
 <div class="cd" data-demo><h3>🔔 Notifications</h3>
@@ -686,7 +695,10 @@ Hébergé en Suisse · nLPD / RGPD · HL7 FHIR<br>
 function toggleProfileMenu(){var m=document.getElementById('profileMenu');m.classList.toggle('op');var d=document.getElementById('ntDrop');if(d)d.classList.remove('op')}
 function toggleNavPlus(){var d=document.getElementById('ntDrop');d.classList.toggle('op');var m=document.getElementById('profileMenu');if(m)m.classList.remove('op')}
 document.addEventListener('click',function(e){if(!e.target.closest('.nr'))document.getElementById('profileMenu').classList.remove('op');if(!e.target.closest('.nt-plus')){var d=document.getElementById('ntDrop');if(d)d.classList.remove('op')}});
-function go(v){document.querySelectorAll('.vw').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.nt button').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.nt-drop button').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.bb').forEach(function(b){b.classList.remove('on')});var e=document.getElementById('v-'+v);if(e)e.classList.add('on');document.querySelectorAll('.nt button').forEach(function(t){if(t.dataset.v===v)t.classList.add('on')});document.querySelectorAll('.nt-drop button').forEach(function(t){if(t.dataset.v===v)t.classList.add('on')});document.querySelectorAll('.bb').forEach(function(b){if(b.dataset.v===v)b.classList.add('on')});var np=document.querySelector('.nt-plus');if(np){var inDrop=document.querySelector('.nt-drop button.on');np.style.color=inDrop?'var(--dk)':'var(--gold)';np.style.background=inDrop?'var(--gold)':'rgba(200,169,96,.08)'}window.scrollTo({top:0,behavior:'smooth'});var m=document.getElementById('bMenu');if(m)m.classList.remove('op');var d=document.getElementById('ntDrop');if(d)d.classList.remove('op');setTimeout(function(){if(v==='accueil')mkCh('chHome',hD);if(v==='suivi'){mkCh('chHb',hF);mkCh('chFe',fD);}if(v==='snap')mkCh('chSnap',sD);if(v==='symptomes')mkCh('chSym',syD);if(v==='twin')mkTwin();if(v==='chelation')mkCh('chChel',cD);},150)}
+function go(v){document.querySelectorAll('.vw').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('.nt button').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.nt-drop button').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.bb').forEach(function(b){b.classList.remove('on')});var e=document.getElementById('v-'+v);if(e)e.classList.add('on');document.querySelectorAll('.nt button').forEach(function(t){if(t.dataset.v===v)t.classList.add('on')});document.querySelectorAll('.nt-drop button').forEach(function(t){if(t.dataset.v===v)t.classList.add('on')});document.querySelectorAll('.bb').forEach(function(b){if(b.dataset.v===v)b.classList.add('on')});var np=document.querySelector('.nt-plus');if(np){var inDrop=document.querySelector('.nt-drop button.on');np.style.color=inDrop?'var(--dk)':'var(--gold)';np.style.background=inDrop?'var(--gold)':'rgba(200,169,96,.08)'}window.scrollTo({top:0,behavior:'smooth'});var m=document.getElementById('bMenu');if(m)m.classList.remove('op');var d=document.getElementById('ntDrop');if(d)d.classList.remove('op');setTimeout(function(){chVue(v)},150)}
+function chVue(v){if(v==='accueil')mkCh('chHome',hD);if(v==='suivi'){mkCh('chHb',hF);mkCh('chFe',fD);}if(v==='snap')mkCh('chSnap',sD);if(v==='symptomes')mkCh('chSym',syD);if(v==='twin')mkTwin();if(v==='chelation')mkCh('chChel',cD);}
+// Changement de langue : les graphiques sont redessinés avec les légendes traduites, les témoignages reconstruits
+window.addEventListener('bmb-lang',function(){ch={};var e=document.querySelector('.vw.on');if(e)chVue(e.id.slice(2));if(typeof buildThk==='function')buildThk();var t=document.getElementById('tourOvl');if(t&&t.classList.contains('on'))renderTour()});
 function toast(t,m){var c=document.getElementById('toC');var d=document.createElement('div');d.className='to3 to-'+(t==='info'?'i':t==='warn'?'w':'ok');d.textContent=m;c.appendChild(d);setTimeout(function(){d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(function(){d.remove()},300)},3500)}
 function toggleBM(){document.getElementById('bMenu').classList.toggle('op')}
 document.addEventListener('click',function(e){var m=document.getElementById('bMenu');if(m&&m.classList.contains('op')&&!e.target.closest('.bm')&&!e.target.closest('.bb:last-child'))m.classList.remove('op')});
@@ -696,7 +708,7 @@ var hD={l:['Sept','Oct','Nov','Déc','Jan','Fév'],d:[7.2,10.1,7.8,10.4,7.5,7.8]
 var hF={l:['Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc','Jan','Fév'],d:[7.0,10.2,7.5,10.0,7.3,10.3,7.2,10.1,7.8,10.4,7.5,7.8],c:'#DC2626',n:'Hb (g/dL)',z:[{v:7,c:'#DC2626',n:'Seuil'},{v:9,c:'#22c55e',n:'Optimal'},{v:11,c:'#3b82f6',n:'Cible'}]};
 var fD={l:['Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc','Jan','Fév'],d:[1200,1150,1080,1020,980,950,920,900,880,870,885,890],c:'#C8A960',n:'Ferritine (µg/L)',z:[{v:1000,c:'#f59e0b',n:'Seuil'}]};
 var sD={l:['5/2','8/2','10/2','12/2','14/2','16/2'],d:[9.2,8.8,8.0,8.3,7.9,8.1],c:'#a855f7',n:'HemoSnap (g/dL)',z:[{v:7,c:'#DC2626',n:'Seuil'}]};
-var syD={l:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],d:[4,5,6,5,7,6,5],c:'#f59e0b',n:'Fatigue /10',z:[]};
+var syD={l:['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],j:1,d:[4,5,6,5,7,6,5],c:'#f59e0b',n:'Fatigue /10',z:[]};
 var cD={l:['Sep','Oct','Nov','Déc','Jan','Fév'],d:[95,92,98,96,94,96],c:'#22c55e',n:'Compliance %',z:[]};
 
 function mkCh(id,cfg){if(ch[id])return;ch[id]=true;MiniChart.draw(id,cfg);}
@@ -714,7 +726,7 @@ function bCompat(){var g=['O-','O+','A-','A+','B-','B+','AB-','AB+'];var c={'O-'
 
 function buildHist(){var d=[{dt:'10 fév.',l:'HUG',p:'CE E- K-',n:2,a:'7.5',b:'10.1',t:'✅'},{dt:'13 jan.',l:'HUG',p:'CE E- K-',n:2,a:'7.2',b:'10.0',t:'⚠️ Frissons'},{dt:'16 déc.',l:'HUG',p:'CE E- K-',n:2,a:'7.8',b:'10.4',t:'✅'},{dt:'18 nov.',l:'HUG',p:'CE E- K-',n:2,a:'7.2',b:'10.1',t:'✅'},{dt:'21 oct.',l:'HUG',p:'CE E- K-',n:2,a:'7.5',b:'10.3',t:'✅'},{dt:'25 aoû.',l:'CHUV',p:'CE E- K-',n:4,a:'6.5',b:'10.8',t:'⚠️ Urticaire'}];var h='';d.forEach(function(r){h+='<tr><td>'+r.dt+'</td><td>'+r.l+'</td><td style="font-size:0.82rem">'+r.p+'</td><td>'+r.n+'</td><td>'+r.a+'</td><td style="font-weight:600;color:var(--gs)">'+r.b+'</td><td><span class="tag '+(r.t.indexOf('✅')>=0?'tg2':'to2')+'">'+r.t+'</span></td></tr>'});document.getElementById('tHist').innerHTML=h}
 
-function buildDroits(){var d=[['🔍 Information','Droit d\'être informé·e clairement. Art. 10 LS Genève.'],['✅ Consentement éclairé','Pas de transfusion sans accord. Art. 46 LAMal.'],['📋 Accès au dossier','Consultez votre dossier complet. Art. 8 LPD. Également via CARA.'],['🤐 Confidentialité','Secret médical. Art. 321 CP.'],['🚫 Refus','Droit absolu si capable de discernement.'],['🏥 Qualité','CE testés et tracés (Swissmedic). Phénotypage garanti.'],['🌍 Non-discrimination','Art. 8 Constitution fédérale.'],['👤 Protection données','nLPD (2023). Hébergement Suisse. CARA conforme EPDG.']];var h='';d.forEach(function(r){h+='<div class="ai"><button class="ab" onclick="toggleAcc(this)"><span>'+r[0]+'</span><span class="cv">▼</span></button><div class="ac"><div class="aci">'+r[1]+'</div></div></div>'});document.getElementById('droitsAcc').innerHTML=h}
+function buildDroits(){var d=[['🔍 Information','Droit d\'être informé·e clairement. Art. 45 LS Genève.'],['✅ Consentement éclairé','Pas de transfusion sans accord. Art. 46 LS Genève.'],['📋 Accès au dossier','Consultez votre dossier complet. Art. 25 LPD. Également via CARA.'],['🤐 Confidentialité','Secret médical. Art. 321 CP.'],['🚫 Refus','Droit absolu si capable de discernement.'],['🏥 Qualité','CE testés et tracés (Swissmedic). Phénotypage garanti.'],['🌍 Non-discrimination','Art. 8 Constitution fédérale.'],['👤 Protection données','nLPD (2023). Hébergement Suisse. CARA conforme EPDG.']];var h='';d.forEach(function(r){h+='<div class="ai"><button class="ab" onclick="toggleAcc(this)"><span>'+r[0]+'</span><span class="cv">▼</span></button><div class="ac"><div class="aci">'+r[1]+'</div></div></div>'});document.getElementById('droitsAcc').innerHTML=h}
 function toggleAcc(b){var c=b.nextElementSibling;var o=c.classList.contains('op');document.querySelectorAll('.ac').forEach(function(x){x.classList.remove('op')});document.querySelectorAll('.ab').forEach(function(x){x.classList.remove('op')});if(!o){c.classList.add('op');b.classList.add('op')}}
 
 var thk=[
@@ -727,13 +739,13 @@ var thk=[
 var tIcons={merci:'❤️',temoignage:'📖',conseil:'💡',question:'❓'};
 function buildThk(){var h='';thk.forEach(function(t,idx){
 var icon=tIcons[t.t]||'💬';
-h+='<div class="tc"><div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem"><span>'+icon+'</span><span class="met" style="font-weight:600;color:var(--gl)">'+t.f+'</span><span class="met">'+t.d+'</span></div>';
-h+='<div class="msg">'+t.m+'</div>';
-if(t.r&&t.r.length>0){h+='<div style="margin-top:.4rem;padding-left:.75rem;border-left:2px solid var(--db)">';t.r.forEach(function(r){h+='<div style="margin-bottom:.3rem"><span style="font-size:.88rem;font-weight:600;color:var(--gold)">'+r.f+'</span> <span style="font-size:.82rem;color:var(--tm)">'+r.d+'</span><div style="font-size:.88rem;color:var(--td)">'+r.m+'</div></div>'});h+='</div>';}
+h+='<div class="tc"><div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem"><span>'+icon+'</span><span class="met" style="font-weight:600;color:var(--gl)" translate="no">'+bmbTr(t.f)+'</span><span class="met">'+t.d+'</span></div>';
+h+='<div class="msg"'+(t.u?' translate="no"':'')+'>'+t.m+'</div>';
+if(t.r&&t.r.length>0){h+='<div style="margin-top:.4rem;padding-left:.75rem;border-left:2px solid var(--db)">';t.r.forEach(function(r){h+='<div style="margin-bottom:.3rem"><span style="font-size:.88rem;font-weight:600;color:var(--gold)" translate="no">'+bmbTr(r.f)+'</span> <span style="font-size:.82rem;color:var(--tm)">'+r.d+'</span><div style="font-size:.88rem;color:var(--td)"'+(r.u?' translate="no"':'')+'>'+r.m+'</div></div>'});h+='</div>';}
 h+='<button class="btn bo" style="padding:3px 10px;font-size:.82rem;margin-top:.3rem;border-radius:6px" onclick="replyThk('+idx+')">💬 Répondre</button>';
 h+='</div>'});document.getElementById('thkW').innerHTML=h}
-function postThk(){var i=document.getElementById('thkIn');var m=i.value.trim();var tp=document.getElementById('thkType').value;if(!m){toast('warn','Écrivez un message');return}thk.unshift({t:tp,m:m,d:'17 fév.',f:'Eleonora M.',r:[]});buildThk();i.value='';toast('ok','Publié ! 💛')}
-function replyThk(idx){var r=prompt('Votre réponse :');if(r&&r.trim()){thk[idx].r.push({m:r.trim(),d:'17 fév.',f:'Eleonora M.'});buildThk();toast('ok','Réponse publiée 💛')}}
+function postThk(){var i=document.getElementById('thkIn');var m=i.value.trim();var tp=document.getElementById('thkType').value;if(!m){toast('warn','Écrivez un message');return}thk.unshift({t:tp,m:m,d:'17 fév.',f:'Eleonora M.',r:[],u:1});buildThk();i.value='';toast('ok','Publié ! 💛')}
+function replyThk(idx){var r=prompt('Votre réponse :');if(r&&r.trim()){thk[idx].r.push({m:r.trim(),d:'17 fév.',f:'Eleonora M.',u:1});buildThk();toast('ok','Réponse publiée 💛')}}
 
 function buildChk(){var items=['Carte de groupe / pièce d\'identité','Ordonnance','Liste médicaments','Carte LAMal','Livre, chargeur, écouteurs','Collation / eau','Accompagnant·e'];var h='';items.forEach(function(i){h+='<label style="display:flex;align-items:flex-start;gap:.35rem;cursor:pointer"><input type="checkbox" style="accent-color:var(--red);margin-top:3px"><span>'+i+'</span></label>'});document.getElementById('chkl').innerHTML=h}
 
@@ -766,7 +778,7 @@ function formatBotReply(s){
   }
   return mdToHtml(s);
 }
-function sendChat(){var i=document.getElementById('chatIn');var m=i.value.trim();if(!m)return;var b=document.getElementById('chatBox');b.innerHTML+='<div class="cm cu">'+m.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>';i.value='';b.scrollTop=b.scrollHeight;b.innerHTML+='<div class="cm cb" id="bT" style="opacity:.6">BeeBot réfléchit<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>';b.scrollTop=b.scrollHeight;fetch('api_receiver.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m})}).then(function(r){return r.text()}).then(function(t){return JSON.parse(t.replace(/^[sS]*?(?={)/,''))}).then(function(d){var e=document.getElementById('bT');if(e)e.remove();b.innerHTML+='<div class="cm cb">'+(d.reply?formatBotReply(d.reply):(d.error||'Erreur'))+'</div>';b.scrollTop=b.scrollHeight}).catch(function(){var e=document.getElementById('bT');if(e)e.remove();b.innerHTML+='<div class="cm cb">Erreur de connexion. 022 372 39 49.</div>';b.scrollTop=b.scrollHeight})}
+function sendChat(){var i=document.getElementById('chatIn');var m=i.value.trim();if(!m)return;var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend','<div class="cm cu" translate="no">'+m.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');i.value='';b.scrollTop=b.scrollHeight;b.insertAdjacentHTML('beforeend','<div class="cm cb" id="bT" style="opacity:.6">BeeBot réfléchit<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>');b.scrollTop=b.scrollHeight;fetch('api_receiver.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,lang:window.bmbLangue||'fr'})}).then(function(r){return r.text()}).then(function(t){return JSON.parse(t.replace(/^[sS]*?(?={)/,''))}).then(function(d){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend',(d.reply?'<div class="cm cb" translate="no">'+formatBotReply(d.reply):'<div class="cm cb">'+(d.error||'Erreur'))+'</div>');b.scrollTop=b.scrollHeight}).catch(function(){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend','<div class="cm cb">Erreur de connexion. 022 372 39 49.</div>');b.scrollTop=b.scrollHeight})}
 
 var breathTimer=null;
 function startBreath(mode){stopBreath();var el=document.getElementById('breathC');var s=mode==='calm'?[{t:'Inspirez',d:4000,s:'exp'},{t:'Retenez',d:7000,s:'exp'},{t:'Expirez',d:8000,s:'ctr'}]:[{t:'Inspirez',d:4000,s:'exp'},{t:'Retenez',d:4000,s:'exp'},{t:'Expirez',d:4000,s:'ctr'},{t:'Retenez',d:4000,s:'ctr'}];var idx=0;function tick(){el.textContent=s[idx].t;el.className='bc '+s[idx].s;breathTimer=setTimeout(function(){idx=(idx+1)%s.length;tick()},s[idx].d)}tick()}
@@ -777,7 +789,7 @@ var tourSteps=[{e:'💛',t:'Bienvenue !',p:'16 outils pour suivre vos transfusio
 var tourIdx=0;
 function startTour(){tourIdx=0;window.bmbTourAvant=document.activeElement;document.getElementById('tourOvl').classList.add('on');renderTour()}
 function closeTour(){var t=document.getElementById('tourOvl');if(!t.classList.contains('on'))return;t.classList.remove('on');var a=window.bmbTourAvant;if(a&&a.focus&&document.body.contains(a))a.focus()}
-function renderTour(){var s=tourSteps[tourIdx];var dots='';for(var i=0;i<tourSteps.length;i++)dots+='<div class="tdot'+(i===tourIdx?' on':'')+'"></div>';document.getElementById('tourCard').innerHTML='<div style="font-size:2.55rem;margin-bottom:.4rem">'+s.e+'</div><h2>'+s.t+'</h2><p>'+s.p+'</p><div class="tdots">'+dots+'</div><div style="display:flex;gap:.4rem;justify-content:center">'+(tourIdx>0?'<button class="btn bo bs2" onclick="tourIdx--;renderTour()">←</button>':'')+(tourIdx<tourSteps.length-1?'<button class="btn bp bs2" onclick="tourIdx++;renderTour()">Suivant →</button>':'<button class="btn bp bs2" onclick="closeTour()">C\'est parti ! 🚀</button>')+'</div>';var tb=document.querySelector('#tourCard .bp');if(tb)tb.focus()}
+function renderTour(){var s=tourSteps[tourIdx];var dots='';for(var i=0;i<tourSteps.length;i++)dots+='<div class="tdot'+(i===tourIdx?' on':'')+'"></div>';document.getElementById('tourCard').innerHTML='<div translate="no"><div style="font-size:2.55rem;margin-bottom:.4rem">'+s.e+'</div><h2>'+bmbTr(s.t)+'</h2><p>'+bmbTr(s.p)+'</p><div class="tdots">'+dots+'</div><div style="display:flex;gap:.4rem;justify-content:center">'+(tourIdx>0?'<button class="btn bo bs2" onclick="tourIdx--;renderTour()">←</button>':'')+(tourIdx<tourSteps.length-1?'<button class="btn bp bs2" onclick="tourIdx++;renderTour()">'+bmbTr('Suivant →')+'</button>':'<button class="btn bp bs2" onclick="closeTour()">'+bmbTr('C\'est parti ! 🚀')+'</button>')+'</div></div>';var tb=document.querySelector('#tourCard .bp');if(tb)tb.focus()}
 // Interrupteurs (.tgl) : rôle « switch », état coché suivi, nom repris du libellé voisin, Espace ou Entrée pour basculer
 function bmbBascules(){document.querySelectorAll('.tgl:not([role])').forEach(function(t){t.setAttribute('role','switch');t.setAttribute('tabindex','0');var etat=function(){t.setAttribute('aria-checked',t.classList.contains('on')?'true':'false')};etat();var s=t.parentNode&&t.parentNode.querySelector('h4,h3,strong,b');if(s){if(!s.id){bmbBascules.n=(bmbBascules.n||0)+1;s.id='bascule-'+bmbBascules.n}t.setAttribute('aria-labelledby',s.id)}if(window.MutationObserver)new MutationObserver(etat).observe(t,{attributes:true,attributeFilter:['class']});t.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t.click()}})})}
 document.addEventListener('DOMContentLoaded',function(){bmbBascules();if(window.MutationObserver){var att=null;new MutationObserver(function(){if(att)return;att=setTimeout(function(){att=null;bmbBascules()},200)}).observe(document.querySelector('main'),{childList:true,subtree:true})}});
@@ -790,7 +802,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../acces.js" data-espace="receveur" data-racine="../" defer></script>
 <script src="../profil.js?v=0.7.0d" data-espace="receveur" defer></script>
-<script src="mon-suivi.js?v=0.7.0d" defer></script>
+<script src="mon-suivi.js?v=20261204r" defer></script>
 <script src="../a11y.js" defer></script>
 <script src="../lexique.js" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();

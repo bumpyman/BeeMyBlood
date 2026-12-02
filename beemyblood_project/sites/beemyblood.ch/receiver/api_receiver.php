@@ -37,6 +37,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // ==================== INPUT ====================
 $input = json_decode(file_get_contents('php://input'), true);
 $message = trim($input['message'] ?? '');
+// Langue choisie dans l'interface (fr par défaut) : la réponse suit cette langue
+$LANGUES_REPONSE = ['en' => 'anglais', 'de' => 'allemand de Suisse', 'it' => 'italien de Suisse', 'rm' => 'romanche (rumantsch grischun)'];
+$lang = is_string($input['lang'] ?? null) ? strtolower($input['lang']) : 'fr';
 
 if (empty($message)) {
     echo json_encode(['error' => 'Message vide']);
@@ -76,6 +79,9 @@ PROMPT;
 // Produits et analyses : condensé partagé des Prescriptions de Transfusion CRS Suisse
 require_once __DIR__ . '/../api/condense-prescriptions.php';
 $system .= "\n\n" . bmb_condense_prescriptions('receveur');
+if (isset($LANGUES_REPONSE[$lang])) {
+    $system .= "\n\nLa personne a choisi l'interface en " . $LANGUES_REPONSE[$lang] . " : réponds dans cette langue, avec la même prudence et les mêmes règles.";
+}
 
 // ==================== API CALL ====================
 $payload = [
