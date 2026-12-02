@@ -152,19 +152,19 @@
 <main id="contenu" tabindex="-1">
 <!-- ==================== CONTACT ==================== -->
 <div class="view active" id="v-contact">
-  <div class="sec-header"><div class="sec-label">📬 Nous écrire</div><h1 class="sec-title">Contactez-nous</h1><div class="sec-sub">Une question, suggestion ou partenariat ? On vous répond sous 48h.</div></div>
+  <div class="sec-header"><div class="sec-label">📬 Nous écrire</div><h1 class="sec-title">Contacte-nous</h1><div class="sec-sub">Une question, suggestion ou partenariat ? On te répond sous 48h.</div></div>
 
   <!-- Contact form -->
   <div class="card" style="border:1px solid rgba(242,169,59,.2)">
     <div class="card-header"><div class="card-title">✉️ Formulaire de contact</div></div>
     <div style="display:flex;flex-direction:column;gap:12px">
       <div>
-        <label for="contact-name" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Votre nom</label>
+        <label for="contact-name" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Ton nom</label>
         <input type="text" id="contact-name" placeholder="Prénom Nom" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box">
       </div>
       <div>
         <label for="contact-email" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Email</label>
-        <input type="email" id="contact-email" placeholder="votre@email.ch" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box">
+        <input type="email" id="contact-email" placeholder="ton@email.ch" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;box-sizing:border-box">
       </div>
       <div>
         <label for="contact-subject" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Sujet</label>
@@ -182,7 +182,7 @@
       </div>
       <div>
         <label for="contact-msg" style="font-size:12px;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Message</label>
-        <textarea id="contact-msg" rows="5" placeholder="Votre message..." style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;resize:vertical;font-family:var(--font-body);box-sizing:border-box"></textarea>
+        <textarea id="contact-msg" rows="5" placeholder="Ton message..." style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;resize:vertical;font-family:var(--font-body);box-sizing:border-box"></textarea>
       </div>
       <button class="btn btn-gold" id="contact-send-btn" onclick="sendContact()" style="align-self:flex-start">📤 Envoyer</button>
       <div id="contact-status" style="font-size:13px;margin-top:4px;display:none"></div>
@@ -490,8 +490,6 @@
 <script src="../assets/app.js?v=0.7.0g"></script>
 <script>
 updateBreadcrumb('contact');
-// Le moteur de traduction ne touche pas aux zones de texte : leur texte indicatif suit la langue ici
-window.addEventListener('bmb-lang',function(){ var m=document.getElementById('contact-msg'); if(m&&window.bmbT) m.placeholder=bmbT('Votre message...'); });
 // ===== CONTACT FORM (FormSubmit.co) =====
 function sendContact(){
   var name=document.getElementById('contact-name').value.trim();

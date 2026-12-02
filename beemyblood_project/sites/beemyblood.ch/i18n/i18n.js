@@ -91,10 +91,12 @@
     return debut + res + fin;
   }
 
-  function ignore(el) {
+  // attributs : vrai pour examiner les attributs de l'élément lui-même. Le contenu d'une zone de texte (TEXTAREA) est
+  // celui de la personne et n'est jamais traduit ; ses attributs (placeholder, title, aria-label) le sont.
+  function ignore(el, attributs) {
     if (!el) return true;
     var tag = el.nodeName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || false) return true;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || (tag === 'TEXTAREA' && !attributs)) return true;
     return !!(el.closest && el.closest('[data-no-i18n], [translate="no"]'));
   }
 
@@ -125,7 +127,7 @@
   }
 
   function traduireAttrs(el) {
-    if (!el.getAttribute || ignore(el)) return;
+    if (!el.getAttribute || ignore(el, true)) return;
     ATTRS.forEach(function (nom) {
       var v = el.getAttribute(nom);
       if (v === null) return;
@@ -149,7 +151,7 @@
     if (!racine) return;
     if (racine.nodeType === 3) { traduireTexte(racine); return; }
     if (racine.nodeType !== 1 && racine.nodeType !== 9 && racine.nodeType !== 11) return;
-    if (racine.nodeType === 1) { if (ignore(racine)) return; traduireAttrs(racine); }
+    if (racine.nodeType === 1) { traduireAttrs(racine); if (ignore(racine)) return; }
     var w = document.createTreeWalker(racine, 1 | 4, null);
     var n;
     while ((n = w.nextNode())) {

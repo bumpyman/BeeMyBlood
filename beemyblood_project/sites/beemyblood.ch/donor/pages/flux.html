@@ -165,7 +165,7 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center;font-size:13px">
       <span id="fx-obj-txt" style="font-family:var(--font-mono);font-weight:700;color:var(--text-muted)">0 / 50</span>
-      <span id="fx-obj-label" style="font-size:12px;color:var(--text-dim);font-weight:600">(cible 50-70)</span>
+      <span id="fx-obj-label" style="font-size:12px;color:var(--text-dim);font-weight:600">(cible 50)</span>
     </div>
   </div>
 
@@ -534,7 +534,7 @@
         <div style="width:50px;height:50px;border-radius:50%;background:rgba(242,169,59,.15);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--gold);flex-shrink:0">64%</div>
         <div style="flex:1">
           <div style="font-size:14px;font-weight:700;color:var(--gold)">🔶 Tension plaquettes mi-mars</div>
-          <div style="font-size:13px;color:var(--text-dim)">Période grippale → augmentation leucémies · Aphérèse recommandée</div>
+          <div style="font-size:13px;color:var(--text-dim)">Période grippale → moins de donneurs disponibles · Aphérèse recommandée</div>
         </div>
       </div>
       <div style="padding:12px;background:rgba(15,149,241,.06);border:1px solid rgba(15,149,241,.15);border-radius:var(--radius);display:flex;align-items:center;gap:10px">
@@ -596,7 +596,7 @@
       <div class="fs-btn" onclick="toggleFS(this.parentElement)">⛶</div>
       <div style="font-size:32px;margin-bottom:6px">💜</div>
       <div style="font-weight:700;font-size:15px;color:var(--purple)">Concentrés plaquettaires</div>
-      <div style="font-size:14px;color:var(--text-dim);margin-top:4px;line-height:1.5">Plaquettes · <strong>5j max</strong> · Oncologie, leucémies, greffes</div>
+      <div style="font-size:14px;color:var(--text-dim);margin-top:4px;line-height:1.5">Plaquettes · <strong>7j max</strong> · Oncologie, leucémies, greffes</div>
       <div style="margin-top:6px;font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--purple)">18</div>
       <div style="font-size:15px;color:var(--text-muted)">unités en stock</div>
     </div>
@@ -886,7 +886,7 @@ function initFlux(){
   const wrap=document.getElementById('flux-wrap');if(!wrap)return;
   // ===== TIME-AWARE INITIALIZATION =====
   // CTS HUG hours: Lu/Ma/Me/Ve 7h30-15h · Jeudi 11h-19h
-  // Objectif CTS Genève : minimum 50, idéal 50-70 dons/jour
+  // Cible de la simulation : 50 dons par jour (environ 50 dons par jour dans le canton de Genève, communiqué des HUG du 10 juin 2025)
   const now=new Date();
   const h=now.getHours()+(now.getMinutes()/60);
   const day=now.getDay(); // 0=dim, 6=sam
@@ -1199,7 +1199,7 @@ function fluxEvent(w,h){
   const grp=FX_GROUPS[Math.floor(Math.random()*FX_GROUPS.length)];
   const now=new Date();const t=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
   if(isIn){
-    if(fxIn>=70)return; // Objectif max ~70 dons/jour CTS Genève
+    if(fxIn>=70)return; // plafond de la simulation
     fxIn++;fxStock++;
     const src=FX_SOURCES[Math.floor(Math.random()*FX_SOURCES.length)];
     addFeedItem(type==='plaq'?'💜':type==='plasma'?'💛':'🩸',
@@ -1230,7 +1230,7 @@ function replayDayActivity(){
   // Count-up HUD from 0 to final values
   const targetIn=fxIn,targetOut=fxOut,targetStock=fxStock,targetPlaq=fxPlaq;
   const steps=Math.min(items.length,20);
-  const countDur=steps*80; // total replay time
+  const countDur=Math.max(1,steps*80); // total replay time (au moins 1 ms : sans événement, 0/0 affichait NaN)
   let startTime=null;
   function countUp(ts){
     if(!startTime)startTime=ts;

@@ -579,7 +579,7 @@ function initMap(){
             var accuracy=pos.coords.accuracy;
             window._userPos=[lat,lng];
             // Place user marker
-            var um=L.marker([lat,lng],{icon:pulseIcon}).addTo(map).bindPopup('<strong>📍 Vous êtes ici</strong><br>Précision : ~'+Math.round(accuracy)+'m');
+            var um=L.marker([lat,lng],{icon:pulseIcon}).addTo(map).bindPopup('<strong>📍 Tu es ici</strong><br>Précision : ~'+Math.round(accuracy)+'m');
             // Always center on user position
             map.flyTo([lat,lng],14,{duration:1.2});
             setTimeout(function(){map.invalidateSize();updateRadius(document.getElementById('radius-slider').value);},1500);
@@ -613,7 +613,7 @@ function recenterMap(){
           var lat=pos.coords.latitude,lng=pos.coords.longitude;
           window._userPos=[lat,lng];
           map.flyTo([lat,lng],14,{duration:1});
-          map.eachLayer(function(l){if(l.getPopup&&l.getPopup()&&l.getPopup().getContent().indexOf('Vous êtes ici')>-1){l.setLatLng([lat,lng]);}});
+          map.eachLayer(function(l){if(l.getPopup&&l.getPopup()&&l.getPopup().getContent().indexOf('📍')>-1){l.setLatLng([lat,lng]);}});
         }catch(e){}
         setTimeout(function(){btn.style.color='';btn.style.borderColor='';},1500);
       },

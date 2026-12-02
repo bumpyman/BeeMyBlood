@@ -1085,6 +1085,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 .flux-bar{flex:1;border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.4,0,.2,1);position:relative;min-width:28px}
 .flux-bar-lbl{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}
 .flux-bar-val{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600}
+@media(max-width:360px){.flux-group-bar{gap:5px}.flux-bar{min-width:24px}} /* 8 barres tiennent dans 320 px sans défilement horizontal */
 
 /* VIDEO PLAYER */
 .vid-player{position:relative;width:100%;aspect-ratio:16/9;background:var(--black);border-radius:var(--radius);overflow:hidden;cursor:pointer}

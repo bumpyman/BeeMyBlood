@@ -21,7 +21,7 @@
     ['CE', 'Concentré érythrocytaire : poche de globules rouges, le produit le plus transfusé.'],
     ['CP', 'Concentré plaquettaire : poche de plaquettes, utile en cas de saignement ou de chimiothérapie.'],
     ['PFC', 'Plasma frais congelé : la partie liquide du sang, utilisée pour la coagulation.'],
-    ['RAI', 'Recherche d\'anticorps irréguliers : test sanguin fait avant une transfusion pour éviter une réaction.'],
+    ['RAI', 'Recherche d\'anticorps irréguliers : test sanguin fait chez le patient avant une transfusion, pour éviter une réaction. Chez le donneur, il est fait au premier don, puis après une grossesse ou une transfusion.'],
     ['ABO', 'Le système des groupes sanguins A, B, AB et O.'],
     ['Rhésus', 'Deuxième système de groupe sanguin (positif ou négatif), avec les antigènes D, C, E, c, e.'],
     ['Phénotype', 'Le « profil » détaillé du sang d\'une personne, au-delà du groupe ABO et du Rhésus. Il compte pour les personnes transfusées régulièrement.'],
@@ -105,6 +105,9 @@
       var frag=document.createDocumentFragment(), last=0, txt=node.nodeValue, m; RE.lastIndex=0;
       while((m=RE.exec(txt))){
         var k=key(m[2]); if(!k) continue;
+        // « CRS » dans un nom d'organisation (Transfusion CRS Suisse, Transfusion Interrégionale CRS, Transfusion CRS Fribourg…) :
+        // le nom reste d'un seul tenant, pour qu'il se traduise en entier
+        if(m[2]==='CRS' && (/[Tt]ransfusion(\s+[Ii]nterr[ée]gionale)?\s+$/.test(txt.slice(0,m.index+m[1].length)) || /^\s+Suisse\b/.test(txt.slice(m.index+m[0].length)))) continue;
         frag.appendChild(document.createTextNode(txt.slice(last,m.index)+m[1]));
         var ab=document.createElement('abbr'); ab.className='bmb-term'; ab.textContent=m[2]; ab.title=DICT[k]; ab.setAttribute('data-term',k); frag.appendChild(ab);
         last=m.index+m[0].length;

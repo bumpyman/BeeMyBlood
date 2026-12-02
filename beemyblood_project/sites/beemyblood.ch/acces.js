@@ -248,6 +248,8 @@
     if(document.documentElement.classList.contains('bmb-demo')) return; // en mode démonstration, le personnage fictif reste entier : il n'est jamais mêlé au nom de la personne
     var id = identite(e), racine = document.body;
     var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,OPTION:1};
+    // une phrase qui présente le personnage fictif (data-personnage-fictif, ou mot « fictif » en français) garde son prénom
+    var FICTIF = function(p){ var b = p.closest('[data-personnage-fictif]') || p.closest('p,li,label,div,span'); return !!(p.closest('[data-personnage-fictif]') || (b && /\bficti(f|ve)s?\b/i.test(b.textContent))); };
     var remplacements = {
       'Amine Konaté': id.nom,
       'Salut Amine': 'Salut '+id.prenom,
@@ -262,7 +264,7 @@
     };
     var textes = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode:function(n){
       var p=n.parentNode;
-      if(!p||SKIP[p.nodeName]||p.closest('.bmba-wrap,.bmba-user,.bmb-box')) return NodeFilter.FILTER_REJECT;
+      if(!p||SKIP[p.nodeName]||p.closest('.bmba-wrap,.bmba-user,.bmb-box')||FICTIF(p)) return NodeFilter.FILTER_REJECT;
       return Object.keys(remplacements).some(function(ancien){ return n.nodeValue.indexOf(ancien)>=0; }) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
     } });
     var identites=[], texte;
@@ -270,10 +272,10 @@
     identites.forEach(function(n){ n.nodeValue=remplacerIdentite(n.nodeValue); });
     if(d.noms.length){
       var re = new RegExp('\\b(' + d.noms.join('|') + ')\\b', 'g');
-      var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode:function(n){ var p=n.parentNode; if(!p||SKIP[p.nodeName]||p.closest('.bmba-wrap,.bmba-user,.bmb-box')) return NodeFilter.FILTER_REJECT; if(/T[ée]moignage/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });
+      var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode:function(n){ var p=n.parentNode; if(!p||SKIP[p.nodeName]||p.closest('.bmba-wrap,.bmba-user,.bmb-box')||FICTIF(p)) return NodeFilter.FILTER_REJECT; if(/T[ée]moignage/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT; return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP; } });
       var nodes=[], n; while((n=w.nextNode())) nodes.push(n);
       nodes.forEach(function(t){ t.nodeValue = t.nodeValue.replace(re, id.prenom); });
-      document.querySelectorAll('[title]').forEach(function(el){ if(re.test(el.title)) el.title = el.title.replace(re, id.prenom); re.lastIndex=0; });
+      document.querySelectorAll('[title]').forEach(function(el){ if(el.closest('[data-personnage-fictif]')) return; if(re.test(el.title)) el.title = el.title.replace(re, id.prenom); re.lastIndex=0; });
     }
     document.querySelectorAll('.bmb-prenom').forEach(function(el){ el.textContent=' '+id.prenom; });
     if(d.initiales.length){

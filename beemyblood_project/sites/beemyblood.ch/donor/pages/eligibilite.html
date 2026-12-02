@@ -189,7 +189,7 @@
       <div class="crs-cat" onclick="this.classList.toggle('open')">
         <div class="crs-cat-head">🧍 Conditions générales</div>
         <div class="crs-cat-body">
-          <div class="crs-row"><span class="crs-k">Âge</span><span class="crs-v">18–65 ans sang complet/aphérèse · Premier don : décision médicale si ≥60 ans · 65–75 ans : donneurs réguliers avec autorisation médicale annuelle</span></div>
+          <div class="crs-row"><span class="crs-k">Âge</span><span class="crs-v">18–65 ans (sang complet et aphérèse) · Premier don à 60 ans ou plus : accord d'un médecin · 65–75 ans : donneurs réguliers, évaluation médicale chaque année · Dès le 1er février 2027 : 18–59 ans acceptés, premier don de 60 à 75 ans avec l'avis d'un médecin</span></div>
           <div class="crs-row"><span class="crs-k">Poids</span><span class="crs-v"><strong style="color:var(--red-soft)">CID</strong> si <50 kg</span></div>
           <div class="crs-row"><span class="crs-k">Hémoglobine</span><span class="crs-v">Femmes ≥125 g/l · Hommes ≥135 g/l (sang total)</span></div>
           <div class="crs-row"><span class="crs-k">Fièvre (>38°C)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 2 semaines après disparition des symptômes</span></div>
@@ -547,14 +547,14 @@
 <script>
 updateBreadcrumb('eligibilite');
 const ELIG_QS=[
-  {q:'Quel âge avez-vous ?',opts:['Moins de 18 ans','18 à 35 ans','36 à 65 ans','Plus de 65 ans'],ok:[1,2],ko:'En règle générale, on donne entre 18 et 65 ans. Après 65 ans, seuls les donneurs réguliers continuent, avec l\'accord du médecin.'},
+  {q:'Quel âge avez-vous ?',opts:['Moins de 18 ans','18 à 35 ans','36 à 65 ans','Plus de 65 ans'],ok:[1,2],ko:'En règle générale, on donne entre 18 et 65 ans. Après 65 ans, seuls les donneurs réguliers continuent, jusqu\'à 75 ans, avec une évaluation médicale chaque année.'},
   {q:'Combien pesez-vous ?',opts:['Moins de 50 kg','50 kg ou plus'],ok:[1],ko:'Le poids minimum requis est de 50 kg.'},
   {q:'Vous sentez-vous en bonne santé aujourd\'hui ?',opts:['Oui, je me sens bien','Non, je suis malade ou fatigué(e)'],ok:[0],ko:'Il est préférable de donner quand vous vous sentez en pleine forme.'},
   {q:'Avez-vous séjourné hors de Suisse dans les 6 derniers mois ?',opts:['Non','Oui, dans un pays à risque (paludisme, etc.)','Oui, mais dans un pays sans risque particulier'],ok:[0,2],ko:'Certains voyages imposent un délai d\'attente. Vérifiez avec le médecin du CTS.'},
   {q:'Avez-vous pris des médicaments cette semaine (hors contraception) ?',opts:['Non','Oui, des antibiotiques','Oui, autre chose'],ok:[0],ko:'Certains médicaments imposent un délai. Le médecin du CTS vous confirmera.'},
   {q:'Avez-vous eu une intervention chirurgicale ou un tatouage dans les 4 derniers mois ?',opts:['Non','Oui'],ok:[0],ko:'Un tatouage impose 4 mois d\'attente. Après une opération, le délai dépend de l\'intervention.'},
   {q:'Avez-vous déjà donné votre sang ?',opts:['Non, c\'est ma première fois ! 🎉','Oui, il y a plus de 10 semaines','Oui, il y a moins de 10 semaines'],ok:[0,1],ko:'Il faut au moins 10 semaines entre deux dons de sang total.'},
-  {q:'Quel est votre genre biologique ? (pour le calcul de fréquence de don)',opts:['Femme','Homme','Préfère ne pas répondre'],ok:[0,1,2],ko:''},
+  {q:'Quel est votre sexe ? (pour le calcul de fréquence de don)',opts:['Femme','Homme','Préfère ne pas répondre'],ok:[0,1,2],ko:''},
 ];
 let eligStep=0,eligAnswers=[];
 function initElig(){eligStep=0;eligAnswers=[];renderElig();}

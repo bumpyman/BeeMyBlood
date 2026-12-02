@@ -418,7 +418,7 @@ let chatHistory=[]; // Multi-turn conversation history
 // "Puis-je prendre de l'acide folique" → "acide folique" (13 chars) > "puis-je" (7 chars)
 
 function chatSg(btn){const t=btn.textContent;addMsg(t,'user');btn.remove();setTimeout(()=>chatReply(t),400);}
-function chatSend(){const inp=document.getElementById('chat-in'),t=inp.value.trim();if(!t)return;inp.value='';addMsg(t,'user');setTimeout(()=>chatReply(t),400);}
+function chatSend(){const inp=document.getElementById('chat-in'),t=inp.value.trim();if(!t)return;inp.value='';addMsg(bmbEsc(t),'user');setTimeout(()=>chatReply(t),400);}
 
 async function chatReply(t){
   // Show typing indicator
