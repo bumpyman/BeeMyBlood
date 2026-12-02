@@ -212,8 +212,8 @@ module.exports = {
     "Dumondas frequentas cun tschertga immediata. Da «Poss jau dar sang sch’jau hai in tatuagi?» fin a «Co sa splega la donaziun da plachettas?»."],
 
   // ---------------------------------------------------------------- ce qui nous distingue
-  "Ce qui nous": ["What sets us", "Was uns", "Ciò che ci", "Quai che ans"],
-  "distingue": ["apart", "auszeichnet", "distingue", "distingua"],
+  "Notre": ["Our", "Unser", "La nostra", "Nossa"],
+  "différence": ["difference", "Unterschied", "differenza", "differenza"],
   "La filière sang manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.": [
     "The blood supply chain lacks digitalisation, and recent tools tackle appointment booking and centre management. BeeMyBlood covers this day-to-day work and the entire chain, from the donor’s arm to the patient’s vein, in open code, on public standards and with Swiss quality standards.",
     "Der Blutversorgung fehlt es an Digitalisierung, und neuere Werkzeuge befassen sich mit der Terminvereinbarung und der Führung des Zentrums. BeeMyBlood deckt diesen Alltag und die ganze Kette ab, vom Arm der spendenden bis zur Vene der empfangenden Person, mit offenem Code, auf öffentlichen Standards und mit dem Schweizer Qualitätsanspruch.",
