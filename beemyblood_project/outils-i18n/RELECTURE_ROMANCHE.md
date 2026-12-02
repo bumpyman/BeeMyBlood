@@ -26,4 +26,8 @@ repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashbo
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».
 - « tscherner cun quità » pour « choisir avec soin ».
 
+## Pages Annonces et Audits (lots 15 et 16, `sites/beemyblood.ch/audits/grille.rm.json`)
+- Termes forgés ou choisis sans attestation vérifiée : grilla (grille d’audit), registraziun (relevé), annunzia et tavla d’annunzias (annonce, tableau d’annonces), intermediaturs (relais locaux), derasaziun (relais d’un appel), spediziun (envoi), datoteca (fichier), navigatur (navigateur), chaschetta (case à cocher), marenda (collation), empermischun da donaziun (promesse de don), parcadi (place de stationnement), temps debels da l’onn (creux saisonniers).
+- Formes inclusives : « voluntari/a », « annunzià/ada », « deconnectà/ada » ; à harmoniser avec les doublets du reste de l’interface.
+
 Contact conseillé pour la relecture : la Lia Rumantscha.

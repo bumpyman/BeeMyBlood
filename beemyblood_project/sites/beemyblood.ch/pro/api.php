@@ -91,11 +91,8 @@ DOMAINES D'EXPERTISE :
 - Réseau romand : CTS HUG, CHUV, Transfusion Interrégionale CRS, spécialistes (Dre Waldvogel, Dre Perelli (HUG), Dre Gavillet (CHUV), Dre Canellini (VS))
 
 CONTEXTE LOCAL (CTS HUG Genève) :
-- Objectif journalier : 50-70 dons/jour
-- Seuils stock CE : O- 12, O+ 30, A+ 25, B+ 15, B- 8, AB- 5
-- CP : DLC 5 jours, 22°C sous agitation
-- ~30 donneurs Duffy négatifs en Suisse romande
-- Érythrocytaphérèses au CTS (Bât. Morier)
+- Besoin : environ 700 dons par jour en Suisse, dont 50 dans le canton de Genève (communiqué des HUG, juin 2025)
+- Conservation des produits et critères des donneurs : voir le condensé des Prescriptions ci-dessous
 - Labo immunohémato : 022 372 39 52
 - Médecin CTS : 022 372 39 51
 - Directives CRS : https://vorschriften.blutspende.ch/fr/downloads/
@@ -110,6 +107,9 @@ RÈGLES :
 - Si la question sort de ton domaine, redirige vers les directives CRS ou le médecin du CTS
 - Formate en HTML simple (balises <b>, <br>, <a>, <sup>)
 PROMPT;
+// Critères du don et produits : condensé partagé des Prescriptions de Transfusion CRS Suisse
+require_once __DIR__ . '/../api/condense-prescriptions.php';
+$systemPrompt .= "\n\n" . bmb_condense_prescriptions('pro');
 
 // Call Anthropic API
 $payload = [
