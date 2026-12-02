@@ -191,7 +191,7 @@
     <div style="font-size:24px;flex-shrink:0" id="df-icon" aria-hidden="true">💡</div>
     <div>
       <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:700;margin-bottom:2px">Le savais-tu ?</div>
-      <div style="font-size:14px;color:var(--text);line-height:1.5" id="df-text" aria-live="polite">Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C'est pourquoi les dons réguliers sont si critiques — il n'y a pas de « stock tampon ».</div>
+      <div style="font-size:14px;color:var(--text);line-height:1.5" id="df-text" aria-live="polite">Les plaquettes se conservent <strong style="color:var(--gold)">7 jours</strong> seulement. C'est pourquoi les dons réguliers comptent autant.</div>
       <button type="button" class="df-suivant" onclick="nextDailyFact()">Touche pour un autre fait → <span id="df-counter"></span></button>
     </div>
   </div>
@@ -1105,7 +1105,7 @@
         <div style="font-size:36px;margin-bottom:6px">📍</div>
         <div style="font-size:16px;font-weight:700;margin-bottom:8px">Carte interactive & Collectes</div>
         <div style="font-size:14px;color:var(--text-dim);line-height:1.7;text-align:left">
-          <strong style="color:var(--gold)">18 centres de don</strong> de la Croix-Rouge Suisse (CRS) en Suisse romande, Berne, Zurich, Tessin — avec leurs horaires et le lien de prise de rendez-vous.<br><br>
+          Les centres de don du sang, avec leurs horaires et le lien de prise de rendez-vous.<br><br>
           <div style="margin:6px 0;padding:8px 12px;background:var(--dark-surface);border-radius:8px;font-size:13px;line-height:1.9">
             📡 Géolocalisation automatique<br>
             🔍 Rayon de recherche ajustable (1-20 km)<br>
@@ -1264,7 +1264,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0e"></script>
+<script src="../assets/app.js?v=0.7.0f"></script>
 <script>
 updateBreadcrumb('dashboard');
 // refonte-multipage : page reservee, meme garde qu'impact.html au chargement.
@@ -1326,20 +1326,15 @@ function animateCountdownRing(){
 
 // ===== DAILY BLOOD FACTS =====
 const DAILY_FACTS=[
-  {icon:'💡',text:'Les plaquettes ont une durée de vie de seulement <strong style="color:var(--gold)">5 jours</strong>. C\'est pourquoi les dons réguliers sont si critiques — il n\'y a pas de « stock tampon ».'},
+  {icon:'💡',text:'Les plaquettes se conservent <strong style="color:var(--gold)">7 jours</strong> seulement. C\'est pourquoi les dons réguliers comptent autant.'},
   {icon:'🧬',demo:true,text:'Ton phénotype Duffy négatif est présent chez <strong style="color:var(--gold)"><1%</strong> de la population suisse, mais chez <strong style="color:var(--gold)">68%</strong> des personnes d\'ascendance africaine.'},
-  {icon:'🏥',text:'Le CTS de Genève vise un objectif de <strong style="color:var(--gold)">50 à 70 dons par jour</strong>. En dessous de 50, les stocks deviennent critiques. Un seul accident grave peut nécessiter 20 poches d\'un coup.'},
-  {icon:'⏱️',text:'Il faut <strong style="color:var(--gold)">48 heures</strong> entre ton don et la mise à disposition de la poche — tests sérologiques, groupage, RAI, et qualification.'},
-  {icon:'🌍',text:'<strong style="color:var(--gold)">118.5 millions</strong> de dons de sang sont collectés chaque année dans le monde. La Suisse en représente ~300\'000.'},
-  {icon:'❄️',text:'Le plasma frais congelé se conserve <strong style="color:var(--gold)">3 ans</strong> à -25°C, les érythrocytes 42 jours à 4°C, mais les plaquettes seulement 5 jours à 22°C sous agitation.'},
-  {icon:'🧪',text:'Chaque don est testé pour <strong style="color:var(--gold)">7 agents infectieux</strong> : VIH, hépatites B et C, syphilis, HTLV, paludisme, et CMV pour les dons CMV-négatifs.'},
-  {icon:'💰',text:'Le coût de production d\'un concentré érythrocytaire est de <strong style="color:var(--gold)">~210 CHF</strong>. Ton don gratuit de 30 min génère ~630 CHF de produits sanguins.'},
-  {icon:'🩸',text:'Un homme peut donner <strong style="color:var(--gold)">4 fois par an</strong>, une femme <strong style="color:var(--gold)">3 fois</strong>. Le délai minimum entre deux dons est de 76 jours.'},
-  {icon:'🔬',text:'La technique d\'<strong style="color:var(--gold)">érythrocytaphérèse</strong> permet de prélever uniquement les globules rouges et de te restituer le plasma — 2x plus de CE en un seul don.'},
-  {icon:'👶',text:'Les nouveau-nés atteints d\'incompatibilité Rhésus peuvent avoir besoin d\'une <strong style="color:var(--gold)">exsanguino-transfusion</strong> — remplacement complet de leur sang.'},
-  {icon:'🐝',text:'Le nom « BeeMyBlood » vient de l\'abeille : <strong style="color:var(--gold)">travailleuse collective</strong>, chaque individu contribue à la survie de la ruche. Comme chaque donneur.'},
-  {icon:'⚕️',text:'Aucune étude fiable n\'a montré que donner son sang nuit à la santé. Mais des dons trop fréquents peuvent causer une <strong style="color:var(--gold)">carence en fer (martiale)</strong>, surtout chez les femmes. Le CTS surveille ta ferritine.'},
-  {icon:'🇨🇭',text:'En Suisse, il n\'existe <strong style="color:var(--gold)">aucune association de donneurs de sang</strong> structurée. En France, la FFDSB en fédère 2\'650. BeeMyBlood veut combler ce vide.'}
+  {icon:'🏥',text:'En Suisse, il faut environ <strong style="color:var(--gold)">700 dons par jour</strong>, dont 50 dans le canton de Genève.'},
+  {icon:'🌍',text:'Environ <strong style="color:var(--gold)">120 millions</strong> de dons de sang sont collectés dans le monde. En Suisse, on a compté 252\'703 dons en 2025.'},
+  {icon:'❄️',text:'Le plasma frais congelé se conserve <strong style="color:var(--gold)">2 ans</strong> à −25 °C ou moins, les globules rouges jusqu\'à 42 jours entre 2 et 6 °C, les plaquettes 7 jours entre 20 et 24 °C sous agitation.'},
+  {icon:'🧪',text:'Chaque don est testé pour le <strong style="color:var(--gold)">VIH, les hépatites B, C et E et la syphilis</strong>. D\'autres analyses s\'ajoutent selon la situation.'},
+  {icon:'🩸',text:'En général, un homme peut donner <strong style="color:var(--gold)">4 fois par an</strong>, une femme <strong style="color:var(--gold)">3 fois</strong>. Il faut au moins 10 semaines entre deux dons de sang total.'},
+  {icon:'🔬',text:'L\'<strong style="color:var(--gold)">érythrocytaphérèse</strong> permet de prélever deux concentrés de globules rouges en une seule séance.'},
+  {icon:'🐝',text:'Le nom « BeeMyBlood » vient de l\'abeille : <strong style="color:var(--gold)">travailleuse collective</strong>, chaque individu contribue à la survie de la ruche. Comme chaque donneur.'}
 ];
 let dfIdx=0;
 // Les faits qui décrivent le personnage fictif ne s'affichent qu'en mode démonstration.
