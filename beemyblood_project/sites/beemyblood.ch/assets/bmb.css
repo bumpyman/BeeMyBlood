@@ -15,33 +15,72 @@
  */
 
 :root{
-  /* ===== Palette des pages hors espace donneur : or sur noir bleuté =====
-     Rôles : or = identité et accent ; bleu = positif, « efficace », « normal » ; ambre = alerte ;
-     rouge = critique ; gris = neutre ou non communiqué. Le vert est écarté, comme dans l'espace donneur
-     (daltonisme). Un texte ou un symbole accompagne toujours une couleur d'état.
+  /* ===== Charte graphique accessible d'Oscar Sirgado Dias Novo (espace donneur), étendue à tout le site =====
+     Mêmes valeurs que donor/assets/styles.css. Rôles : orange = identité, accent et alerte ; rouge = critique ;
+     bleu = positif, « efficace », « normal » ; gris = neutre ou non communiqué. Le vert est écarté (daltonisme).
+     Un texte ou un symbole accompagne toujours une couleur d'état.
+     Deux thèmes : sombre (ce bloc, par défaut) et clair (bloc :root.light-mode plus bas), choisis comme dans
+     l'espace donneur (localStorage « bmb-theme », assets/theme.js).
      Chaque jeton de texte est vérifié à 4,5:1 au moins sur les fonds où il sert, chaque jeton d'interface
-     à 3:1 au moins, par assets/outils/verifier-contraste.js. Après tout changement : node assets/outils/verifier-contraste.js */
+     à 3:1 au moins, dans les deux thèmes, par assets/outils/verifier-contraste.js.
+     Après tout changement : node assets/outils/verifier-contraste.js */
 
-  /* Fonds */
-  --dark:#0a0a12;--card:#12121e;--field:#191926;--tag:#1f1f2e;--bar:rgba(10,10,18,.92);
-  /* Or */
-  --gold:#C8A960;--gold-light:#E8D5A3;--gold-deep:#B89730;--on-gold:#0a0a12;
-  --tint:rgba(200,169,96,.1);--tint-strong:rgba(200,169,96,.14);
+  /* Fonds (--dark-rgb : le même fond en triplet, pour les voiles translucides rgba(var(--dark-rgb),.9)) */
+  --dark:#1A1A1A;--card:#212121;--field:#282828;--tag:#282828;--bar:rgba(26,26,26,.92);--dark-rgb:26,26,26;
+  /* Accent orange (anciennement l'or : les noms --gold restent) */
+  --gold:#F2A93B;--gold-light:#F7C167;--gold-deep:#E08906;--on-gold:#1A1A1A;--gold-rgb:242,169,59;
+  --tint:rgba(242,169,59,.1);--tint-strong:rgba(242,169,59,.14);
+  /* « My » du logo BeeMyBlood™ */
+  --logo-my:var(--gold);
   /* Texte : principal, secondaire, secondaire des pages d'origine, discret */
-  --text:#f0ece2;--dim:#b4b4c4;--text-dim:#8b8b9e;--muted:#8686A1;
+  --text:#F2F0EC;--dim:#AEACA7;--text-dim:#AEACA7;--muted:#95918C;
   /* Traits : --line et --line-strong sont décoratifs (sous 3:1) ; --field-line borde les champs (3:1 au moins) */
-  --line:rgba(200,169,96,.16);--line-strong:rgba(200,169,96,.45);--field-line:#6B6B89;--focus:#E8D5A3;
-  /* États : couleur du trait et du texte seul, texte sur fond teinté, fond teinté */
-  --ok:#60a5fa;--ok-text:#cfe5ff;--ok-bg:rgba(96,165,250,.12);
-  --warn:#f2c14e;--warn-text:#ffe9b0;--warn-bg:rgba(242,193,78,.1);
-  --crit:#ff6b6b;--crit-text:#ffd0d0;--crit-bg:rgba(230,57,70,.12);--red:#E63946;
-  --neutral:#9a9ab0;--neutral-text:#d6d6e2;
+  --line:rgba(242,169,59,.16);--line-strong:rgba(242,169,59,.45);--field-line:#716D68;--focus:#F2A93B;
+  /* États : couleur du trait et du texte seul, texte sur fond teinté, fond teinté, triplet pour les teintes */
+  --ok:#0F95F1;--ok-text:#42A2E4;--ok-bg:rgba(15,149,241,.12);--ok-rgb:15,149,241;
+  --warn:#F2A93B;--warn-text:#F7C167;--warn-bg:rgba(242,169,59,.12);--warn-rgb:242,169,59;
+  --crit:#E66E67;--crit-text:#E66E67;--crit-bg:rgba(179,38,30,.12);--crit-rgb:179,38,30;--red:#B3261E;--red-rgb:179,38,30;
+  --neutral:#95918C;--neutral-text:#D8D5D0;
   /* Anciens noms, gardés pour les pages d'origine */
-  --dark-card:var(--card);--text-muted:var(--muted);--red-soft:var(--crit);
+  --dark-card:var(--card);--dark-surface:var(--field);--text-muted:var(--muted);--red-soft:var(--crit);
   /* Polices, rayon, largeur de colonne */
   --font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
   --radius:16px;--col:1040px;
 }
+
+/* ===== Thème clair : mêmes valeurs que body.light-mode de l'espace donneur =====
+   La classe est posée sur <html> par assets/theme.js, avant l'affichage, sur les pages qui chargent ce script.
+   Une page qui ne le charge pas (portail professionnel, espace receveur, en attente de leur seconde passe)
+   reste en thème sombre. */
+:root.bmb-themes{color-scheme:dark}
+:root.light-mode{
+  color-scheme:light;
+  --dark:#F5F4F2;--card:#FFFFFF;--field:#EFEDE9;--tag:#EFEDE9;--bar:rgba(245,244,242,.92);--dark-rgb:245,244,242;
+  --gold:#925B0A;--gold-light:#7A4C08;--gold-deep:#7A4C08;--on-gold:#FFFFFF;--gold-rgb:146,91,10;
+  --tint:rgba(146,91,10,.08);--tint-strong:rgba(146,91,10,.12);
+  --text:#1A1A1A;--dim:#56534F;--text-dim:#56534F;--muted:#6C6863;
+  --line:rgba(146,91,10,.22);--line-strong:rgba(146,91,10,.5);--field-line:#5D5A56;--focus:#925B0A;
+  --ok:#0A67A8;--ok-text:#0A67A8;--ok-bg:rgba(15,149,241,.1);--ok-rgb:10,103,168;
+  --warn:#925B0A;--warn-text:#7A4C08;--warn-bg:rgba(242,169,59,.16);--warn-rgb:146,91,10;
+  --crit:#B3261E;--crit-text:#B3261E;--crit-bg:rgba(179,38,30,.08);--crit-rgb:179,38,30;--red:#B3261E;--red-rgb:179,38,30;
+  --neutral:#6C6863;--neutral-text:#56534F;
+}
+
+/* ===== Logo bicolore : « Bee » et « Blood™ » dans la couleur du texte, « My » dans l'accent =====
+   Les pages écrivent Bee<span style="color:#C8A960">My</span>Blood™. Cette couleur fixe tombait à 2,05:1 sur le fond
+   clair : elle est remplacée ici par le jeton --logo-my, vérifié dans les deux thèmes. */
+[style="color:#C8A960" i],[style="color:#C8A960;" i]{color:var(--logo-my)!important}
+
+/* ===== Bascule de thème (assets/theme.js) et sélecteur de langue (i18n/i18n.js) aux couleurs de la charte ===== */
+html .bmb-langue{color:var(--gold-light);background:var(--card);border-color:var(--field-line)}
+html .bmb-langue:focus-visible{outline-color:var(--focus)}
+.bmb-theme{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-4px 0;padding:0;border-radius:10px;border:1.5px solid var(--field-line);background:var(--card);color:var(--gold-light);cursor:pointer;font:inherit;line-height:1}
+.bmb-theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.bmb-theme[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.bmb-theme:hover{border-color:var(--gold)}
+.bmb-theme:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bmb-theme-fixe{position:fixed;top:12px;right:12px;z-index:1200;display:inline-flex;gap:10px;align-items:center}
+.bmb-theme-fixe .bmb-theme{margin:0}
 
 /* ===== Menu du site : liens discrets dans la barre, repliés derrière « Menu » sur écran étroit =====
    <details class="bmb-menu"><summary>Menu</summary><div class="bmb-menu-liens"><a href="…">Récits</a>…</div></details>
@@ -123,6 +162,7 @@ nav .bmb-langue{min-width:0;max-width:100%}
 :where(html.bmb) .filtre{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;cursor:pointer}
 :where(html.bmb) .filtre[aria-pressed="true"]{background:var(--tint-strong);color:var(--gold-light);border-color:var(--gold)}
 :where(html.bmb) .filtre small{color:var(--muted);font-size:13px}
+:where(html.bmb) .filtre[aria-pressed="true"] small{color:var(--dim)}
 
 /* Cartes : .boite (carte simple), .fiche (carte de contenu avec en-tête, titre, texte, listes) */
 :where(html.bmb) .boite{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}

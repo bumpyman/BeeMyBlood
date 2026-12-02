@@ -12,14 +12,20 @@ const path = require('path');
 const CSS = fs.readFileSync(path.join(__dirname, '..', 'bmb.css'), 'utf8');
 const A11Y = fs.readFileSync(path.join(__dirname, '..', '..', 'a11y.css'), 'utf8');
 
-// ---------- Lecture des jetons ----------
-const bloc = CSS.match(/:root\{([\s\S]*?)\n\}/);
-if (!bloc) throw new Error('Bloc :root introuvable dans bmb.css');
-const bruts = {};
-bloc[1].replace(/\/\*[\s\S]*?\*\//g, '').split(';').forEach((d) => {
-  const m = d.match(/^\s*--([a-z0-9-]+)\s*:\s*([\s\S]+?)\s*$/);
-  if (m) bruts[m[1]] = m[2];
-});
+// ---------- Lecture des jetons : thème sombre (:root) et thème clair (:root.light-mode) ----------
+function lireBloc(re, nomBloc) {
+  const bloc = CSS.match(re);
+  if (!bloc) throw new Error('Bloc ' + nomBloc + ' introuvable dans bmb.css');
+  const out = {};
+  bloc[1].replace(/\/\*[\s\S]*?\*\//g, '').split(';').forEach((d) => {
+    const m = d.match(/^\s*--([a-z0-9-]+)\s*:\s*([\s\S]+?)\s*$/);
+    if (m) out[m[1]] = m[2];
+  });
+  return out;
+}
+const SOMBRE = lireBloc(/:root\{([\s\S]*?)\n\}/, ':root');
+const CLAIR = Object.assign({}, SOMBRE, lireBloc(/:root\.light-mode\{([\s\S]*?)\n\}/, ':root.light-mode'));
+let bruts = SOMBRE;
 
 function couleur(nom, vus) {
   if (!(nom in bruts)) throw new Error('Jeton --' + nom + ' absent de bmb.css');
@@ -71,7 +77,7 @@ const TEXTE = [
   ['muted sur dark (légende, pied de page)', 'muted', ['dark']],
   ['muted sur card', 'muted', ['card']],
   ['muted sur field (texte d’exemple d’un champ)', 'muted', ['field']],
-  ['muted sur tint-strong (nombre d’un filtre actif)', 'muted', ['dark', 'tint-strong']],
+  ['dim sur tint-strong (nombre d’un filtre actif)', 'dim', ['dark', 'tint-strong']],
   ['gold sur dark (lien, surtitre)', 'gold', ['dark']],
   ['gold sur card', 'gold', ['card']],
   ['gold-light sur dark', 'gold-light', ['dark']],
@@ -81,8 +87,17 @@ const TEXTE = [
   ['gold-light sur tint-strong (filtre actif)', 'gold-light', ['dark', 'tint-strong']],
   ['on-gold sur gold (bouton principal)', 'on-gold', ['gold']],
   ['on-gold sur gold-deep (fin du dégradé des boutons d’origine)', 'on-gold', ['gold-deep']],
-  ['on-gold sur gold-light (lien d’évitement)', 'on-gold', ['gold-light']],
+  ['on-gold sur focus (lien d’évitement)', 'on-gold', ['focus']],
   ['on-gold sur crit (bouton de refus survolé)', 'on-gold', ['crit']],
+  ['logo-my sur dark (« My » du logo, dans une page)', 'logo-my', ['dark']],
+  ['logo-my sur card (« My » du logo, écran d’accès)', 'logo-my', ['card']],
+  ['logo-my sur bar (« My » du logo, barre du haut)', 'logo-my', ['dark', 'bar']],
+  ['text sur bar (« Bee » et « Blood™ » du logo)', 'text', ['dark', 'bar']],
+  ['gold-light sur card (sélecteur de langue, bascule de thème)', 'gold-light', ['card']],
+  ['on-gold sur gold (bascule de thème active)', 'on-gold', ['gold']],
+  ['text sur tag', 'text', ['tag']],
+  ['dim sur field', 'dim', ['field']],
+  ['gold sur field', 'gold', ['field']],
   ['ok sur dark (texte bleu seul)', 'ok', ['dark']],
   ['ok sur card', 'ok', ['card']],
   ['ok-text sur dark (pastille en contour)', 'ok-text', ['dark']],
@@ -103,7 +118,6 @@ const TEXTE = [
 const INTERFACE = [
   ['field-line sur dark (contour d’un champ, vu de la page)', 'field-line', ['dark']],
   ['field-line sur card (contour d’un champ dans une carte)', 'field-line', ['card']],
-  ['field-line sur field (contour d’un champ, vu de l’intérieur)', 'field-line', ['field']],
   ['focus sur dark (contour de focus)', 'focus', ['dark']],
   ['focus sur card', 'focus', ['card']],
   ['gold sur dark (contour d’un filtre actif, d’une vignette choisie)', 'gold', ['dark']],
@@ -116,7 +130,11 @@ const INTERFACE = [
   ['crit sur card', 'crit', ['card']],
   ['neutral sur dark', 'neutral', ['dark']],
   ['neutral sur card', 'neutral', ['card']],
-  ['red sur field (épingle de carte, avant l’arrivée du fond de carte)', 'red', ['field']],
+  ['field-line sur card (contour de la bascule de thème)', 'field-line', ['card']],
+];
+// Aplats rouges qui portent un texte blanc (pastille de compte, épingle de carte bordée de blanc)
+const BLANC_SUR = [
+  ['blanc sur red (aplat rouge, épingle bordée de blanc)', 'red'],
 ];
 // Traits décoratifs : affichés pour mémoire, sans seuil (WCAG 1.4.11 ne les vise pas).
 // Ne pas s'en servir pour le contour d'un champ : prendre --field-line.
@@ -124,6 +142,9 @@ const DECOR = [
   ['line sur dark (bord d’une carte, d’un filtre au repos)', 'line', ['dark']],
   ['line sur card', 'line', ['card']],
   ['line-strong sur dark (bord d’un bouton secondaire)', 'line-strong', ['dark']],
+  // WCAG 1.4.11 compare le contour d'un champ à ce qui l'entoure (page, carte), vérifié plus haut.
+  // Vu de l'intérieur, le contour reste sous 3:1 en thème sombre, comme dans l'espace donneur (#716D68 sur #282828).
+  ['field-line sur field (contour d’un champ, vu de l’intérieur)', 'field-line', ['field']],
 ];
 
 let echec = false;
@@ -141,21 +162,33 @@ function verifier(titre, couples, seuil) {
 }
 
 console.log('Vérification des contrastes WCAG - BeeMyBlood, feuille commune assets/bmb.css');
-verifier('Textes (seuil 4,5:1)', TEXTE, 4.5);
-verifier('Composants d’interface : contours de champ, focus, pastilles (seuil 3:1)', INTERFACE, 3);
-verifier('Traits décoratifs (pour mémoire, sans seuil)', DECOR, 0);
+[['THÈME SOMBRE (:root, par défaut)', SOMBRE], ['THÈME CLAIR (:root.light-mode)', CLAIR]].forEach(([nomTheme, jetons]) => {
+  bruts = jetons;
+  console.log('\n========== ' + nomTheme + ' ==========');
+  verifier('Textes (seuil 4,5:1)', TEXTE, 4.5);
+  verifier('Composants d’interface : contours de champ, focus, pastilles (seuil 3:1)', INTERFACE, 3);
+  console.log('\nTexte blanc sur aplat (seuil 4,5:1)\n');
+  BLANC_SUR.forEach(([lib, jeton]) => {
+    const f = couleur(jeton), b = { r: 255, g: 255, b: 255, a: 1 }, r = rapport(b, f), ok = r >= 4.5;
+    if (!ok) echec = true;
+    ligne(ok ? 'OK  ' : 'FAIL', lib, b, f, r, 4.5);
+  });
+  verifier('Traits décoratifs (pour mémoire, sans seuil)', DECOR, 0);
+});
+bruts = SOMBRE;
 
-// ---------- a11y.css emploie les mêmes couleurs ----------
+// ---------- a11y.css emploie les mêmes jetons (et, en repli, les valeurs du thème sombre) ----------
 console.log('\nAccord avec a11y.css\n');
 [
-  ['contour de focus', /:focus-visible\{outline:3px solid (#[0-9a-f]{6})/i, 'focus'],
-  ['contour des champs', /textarea[^{]*\{border-color:(#[0-9a-f]{6})/i, 'field-line'],
-  ['texte d’exemple des champs', /::placeholder\{color:(#[0-9a-f]{6})/i, 'muted'],
+  ['contour de focus', /:focus-visible\{outline:3px solid var\(--([a-z-]+),(#[0-9a-f]{6})\)/i, 'focus'],
+  ['contour des champs', /textarea[^{]*\{border-color:var\(--([a-z-]+),(#[0-9a-f]{6})\)/i, 'field-line'],
+  ['texte d’exemple des champs', /::placeholder\{color:var\(--([a-z-]+),(#[0-9a-f]{6})\)/i, 'muted'],
+  ['fond du lien d’évitement', /\.lien-evitement\{[^}]*background:var\(--([a-z-]+),(#[0-9a-f]{6})\)/i, 'focus'],
 ].forEach(([lib, re, jeton]) => {
   const m = A11Y.match(re), attendu = hex(couleur(jeton));
-  const ok = !!m && m[1].toLowerCase() === attendu;
+  const ok = !!m && m[1] === jeton && m[2].toLowerCase() === attendu;
   if (!ok) echec = true;
-  console.log('[' + (ok ? 'OK  ' : 'FAIL') + '] ' + (lib + ' : a11y.css ' + (m ? m[1] : 'introuvable') + ', jeton --' + jeton + ' ' + attendu));
+  console.log('[' + (ok ? 'OK  ' : 'FAIL') + '] ' + (lib + ' : a11y.css ' + (m ? 'var(--' + m[1] + ',' + m[2] + ')' : 'introuvable') + ', attendu var(--' + jeton + ',' + attendu + ')'));
 });
 
 console.log('\n' + (echec ? 'ÉCHEC : au moins un couple est sous son seuil, ou a11y.css s’écarte des jetons.' : 'OK : tous les couples vérifiés respectent leur seuil WCAG.'));

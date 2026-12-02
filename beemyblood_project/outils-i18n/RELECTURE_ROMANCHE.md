@@ -38,4 +38,7 @@ repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashbo
 - Termes forgés ou choisis sans attestation vérifiée : grilla (grille d’audit), registraziun (relevé), annunzia et tavla d’annunzias (annonce, tableau d’annonces), intermediaturs (relais locaux), derasaziun (relais d’un appel), spediziun (envoi), datoteca (fichier), navigatur (navigateur), chaschetta (case à cocher), marenda (collation), empermischun da donaziun (promesse de don), parcadi (place de stationnement), temps debels da l’onn (creux saisonniers).
 - Formes inclusives : « voluntari/a », « annunzià/ada », « deconnectà/ada » ; à harmoniser avec les doublets du reste de l’interface.
 
+## Bascule de thème (lot 47)
+- « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
