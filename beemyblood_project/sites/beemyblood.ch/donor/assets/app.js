@@ -44,6 +44,7 @@ function bmbGoReserved(url){
 function goChat(){
   var w=window._eligWarnings||[];
   var question='Mon test d\'éligibilité indique des points à vérifier : '+w.join(' / ')+'. Est-ce que je peux quand même donner ?';
+  if(window.bmbT&&window.bmbLangue&&window.bmbLangue!=='fr') question=bmbT('Mon test d\'éligibilité indique des points à vérifier : {0}. Est-ce que je peux quand même donner ?').replace('{0}',w.map(function(x){ return bmbT(x); }).join(' / '));
   try{ sessionStorage.setItem('bmb-chat-pending', question); }catch(e){}
   location.href='beebot.html';
 }
@@ -442,13 +443,17 @@ function showToast(msg){
   clearTimeout(t._to);t._to=setTimeout(()=>t.style.opacity='0',2000);
 }
 
+// Format des nombres et des dates selon la langue choisie (moteur i18n/i18n.js) ; français de Suisse par défaut
+function bmbLoc(){ return window.bmbLocale||'fr-CH'; }
+var _bmbCompteurs=[];
 function animateCounter(el,target,suffix='',duration=2000){
+  if(el){ el._bmbFin=target; el._bmbSuffixe=suffix; if(_bmbCompteurs.indexOf(el)<0) _bmbCompteurs.push(el); }
   const start=performance.now();const isFloat=String(target).includes('.');
   function tick(now){
     const p=Math.min((now-start)/duration,1);
     const eased=1-Math.pow(1-p,3);
     const val=isFloat?(eased*target).toFixed(0):Math.floor(eased*target);
-    el.textContent=Number(val).toLocaleString('fr-CH')+suffix;
+    el.textContent=Number(val).toLocaleString(bmbLoc())+suffix;
     if(p<1)requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -505,15 +510,65 @@ const KB=[
   {keys:['bonjour','salut','hello','hey','coucou','yo'],r:`Salut ! 👋 Comment je peux t'aider ? Tu veux savoir sur ton éligibilité, les collectes à Genève, le casque VR, ou autre chose ? Je suis là pour toi ! 🐝`},
 ];
 
+// Mots-clés des réponses locales dans les autres langues, rangés par le premier mot-clé français de chaque réponse.
+// La recherche française reste inchangée : ces mots-clés s'ajoutent seulement quand une autre langue est choisie.
+var KB_MOTS={
+  'groupe':{en:['blood group','my group','b+','b positive','phenotype','duffy','rare'],de:['blutgruppe','meine gruppe','b+','b positiv','phänotyp','duffy','selten'],it:['gruppo sanguigno','il mio gruppo','b+','b positivo','fenotipo','duffy','raro'],rm:['gruppa da sang','mia gruppa','b+','b positiv','fenotip','duffy','rar']},
+  'peur':{en:['afraid','fear','needle','anxious','anxiety','stress','scared'],de:['angst','nadel','spritze','nervös','stress'],it:['paura','ago','aghi','ansia','stress'],rm:['tema','agulla','anxietad','stress']},
+  'éligible':{en:['eligible','eligibility','conditions','criteria','requirement'],de:['tauglich','spendetauglichkeit','kriterien','voraussetzung','bedingung'],it:['idoneo','idonea','idoneità','criteri','requisiti','condizioni'],rm:['abel','abla','abilitad','criteris','premissas','cundiziuns']},
+  'où donner':{en:['where to donate','where can i','blood drive','centre','center','address','location'],de:['wo spenden','wo kann ich','blutspendeaktion','zentrum','adresse','ort'],it:['dove donare','dove posso','raccolta','centro','indirizzo','luogo'],rm:['nua donar','nua poss','collecta','center','adressa','lieu']},
+  'mal':{en:['hurt','pain','painful','sting'],de:['weh','schmerz','schmerzhaft','tut es weh'],it:['male','dolore','doloroso','fa male'],rm:['mal','dolur','fa mal']},
+  'combien de temps':{en:['how long','duration','minutes','total time'],de:['wie lange','dauer','minuten'],it:['quanto tempo','quanto dura','durata','minuti'],rm:['quant ditg','durada','minutas']},
+  'rare':{en:['rare donor','extended phenotype'],de:['seltene spender','erweiterter phänotyp'],it:['donatore raro','donatrice rara','fenotipo esteso'],rm:['donatur rar','donatura rara','fenotip extendì']},
+  'rdv':{en:['appointment','book','booking','onedoc'],de:['termin','buchen','reservieren','onedoc'],it:['appuntamento','prenotare','prenotazione','onedoc'],rm:['termin','reservar','reservaziun','onedoc']},
+  'tatouage':{en:['tattoo','piercing','microblading','permanent make-up'],de:['tattoo','tätowierung','piercing','microblading','permanent-make-up'],it:['tatuaggio','piercing','microblading','trucco permanente'],rm:['tatuagi','piercing','microblading','maquillage permanent']},
+  'voyage':{en:['travel','trip','abroad','holiday','country','travelcheck'],de:['reise','ausland','ferien','urlaub','land','travelcheck'],it:['viaggio','estero','vacanze','paese','travelcheck'],rm:['viadi','exteriur','vacanzas','pajais','travelcheck']},
+  'médicament':{en:['medication','medicine','drug','treatment','pill','antibiotic','prep','pep','ibuprofen','paracetamol','aspirin','antidepressant','anticoagulant','insulin','finasteride','isotretinoin','lithium'],de:['medikament','arznei','behandlung','tablette','pille','antibiotik','prep','pep','ibuprofen','paracetamol','aspirin','antidepressiv','blutverdünner','insulin','finasterid','isotretinoin','lithium'],it:['farmaco','farmaci','medicamento','medicina','trattamento','pillola','antibiotic','prep','pep','ibuprofene','paracetamolo','aspirina','antidepressivo','anticoagulante','insulina','finasteride','isotretinoina','litio'],rm:['medicament','tractament','pirla','antibiotic','prep','pep','ibuprofen','paracetamol','aspirin','antidepressiv','anticoagulant','insulin','finasterid','isotretinoin','litium']},
+  'dentiste':{en:['dentist','dental','tooth','teeth','scaling'],de:['zahnarzt','zahn','zähne','dentalhygiene','zahnreinigung'],it:['dentista','dentale','dente','denti','igiene dentale'],rm:['dentist','dent','dents','igiena dentala']},
+  'vaccin':{en:['vaccine','vaccination','vaccinated','rabies','tetanus'],de:['impfung','impfen','geimpft','tollwut','tetanus'],it:['vaccino','vaccinazione','vaccinato','vaccinata','rabbia','tetano'],rm:['vaccin','vaccinaziun','vaccinà','rabgia','tetanus']},
+  'test':{en:['test','analysis','screening','hiv','hepatitis'],de:['test','analyse','untersuchung','hiv','hepatitis'],it:['test','analisi','screening','hiv','epatite'],rm:['test','analisa','hiv','hepatitis']},
+  'après le don':{en:['after donating','after the donation','after donation','rest','driving','drive'],de:['nach der spende','nach dem spenden','ausruhen','autofahren','fahren'],it:['dopo la donazione','dopo il dono','riposo','guidare'],rm:['suenter la donaziun','ruassar','manar auto']},
+  'avant le don':{en:['before donating','before the donation','prepare','eat','drink','meal'],de:['vor der spende','vorbereiten','essen','trinken','mahlzeit'],it:['prima della donazione','prepararsi','mangiare','bere','pasto'],rm:['avant la donaziun','preparar','mangiar','baiver','tschavera']},
+  'fréquence':{en:['how often','frequency','interval','between donations'],de:['wie oft','häufigkeit','abstand','zwischen zwei spenden'],it:['quanto spesso','frequenza','intervallo','tra due donazioni'],rm:['quant savens','frequenza','interval','tranter duas donaziuns']},
+  'protecti':{en:['data protection','privacy','personal data','confidential'],de:['datenschutz','daten','vertraulich','privatsphäre'],it:['protezione dei dati','dati','riservat','privacy'],rm:['protecziun da datas','datas','confidenzial']},
+  'rétracter':{en:['withdraw','cancel','change my mind','regret'],de:['zurückziehen','widerrufen','absagen','bereuen'],it:['ritirare','revocare','annullare','cambiare idea'],rm:['retrair','revocar','annullar']},
+  'tique':{en:['tick','bite'],de:['zecke','zeckenstich','biss'],it:['zecca','morso','puntura di zecca'],rm:['zecca','morsa']},
+  'acide folique':{en:['folic acid','vitamin','supplement','iron','magnesium','zinc','omega'],de:['folsäure','vitamin','nahrungsergänzung','eisen','magnesium','zink','omega'],it:['acido folico','vitamin','integratore','ferro','magnesio','zinco','omega'],rm:['acid folic','vitamin','supplement','fier','magnesium','zinc','omega']},
+  'alcool':{en:['alcohol','beer','wine','party'],de:['alkohol','bier','wein','party','apéro'],it:['alcol','birra','vino','festa','aperitivo'],rm:['alcohol','biera','vin','festa']},
+  'sport':{en:['sport','exercise','gym','running','cycling','training','fitness'],de:['sport','training','fitness','joggen','laufen','velo'],it:['sport','esercizio','palestra','corsa','bicicletta','allenamento','fitness'],rm:['sport','trenament','fitness','currer','velo']},
+  'enceinte':{en:['pregnant','pregnancy','breastfeeding','baby'],de:['schwanger','schwangerschaft','stillen','baby'],it:['incinta','gravidanza','allattamento','bebè','neonato'],rm:['en speranza','gravidanza','allattar','poppin']},
+  'poids':{en:['weight','kilo','kg','thin'],de:['gewicht','kilo','kg','dünn'],it:['peso','chilo','kg','magro','magra'],rm:['paisa','kilo','kg','magher']},
+  'âge':{en:['age','old','young','retired','senior','minor'],de:['alter','alt','jung','pensioniert','senior','minderjährig'],it:['età','anziano','giovane','pensionato','minorenne'],rm:['vegliadetgna','vegl','giuven','pensiunà','minoren']},
+  'vr':{en:['virtual reality','headset','immersion'],de:['virtuelle realität','vr-brille','immersion'],it:['realtà virtuale','visore','immersione'],rm:['realitad virtuala','casco','immersiun']},
+  'hemorush':{en:['hemorush','hémorush','game','play','quiz'],de:['hemorush','hémorush','spiel','spielen','quiz'],it:['hemorush','hémorush','gioco','giocare','quiz'],rm:['hemorush','hémorush','gieu','giugar','quiz']},
+  'compatib':{en:['compatib','universal','who can receive','who can donate'],de:['kompatib','verträglich','universal','wer kann empfangen','wer kann spenden'],it:['compatib','universale','chi può ricevere','chi può donare'],rm:['cumpatib','universal','tgi po retschaiver','tgi po donar']},
+  'grossesse':{en:['pregnan'],de:['schwanger'],it:['gravidanz','incinta'],rm:['gravidanza']},
+  'opération':{en:['operation','surgery','hospital','accident'],de:['operation','chirurgie','spital','unfall'],it:['operazione','chirurgia','ospedale','incidente'],rm:['operaziun','chirurgia','ospital','accident']},
+  'formulaire':{en:['form','questionnaire','paperwork','registration'],de:['formular','fragebogen','anmeldung'],it:['modulo','questionario','registrazione'],rm:['formular','questiunari','annunzia']},
+  'comment ça se passe':{en:['how does it work','what to expect','steps','process','guide'],de:['wie läuft','ablauf','schritte','was erwartet'],it:['come funziona','cosa aspettarsi','tappe','svolgimento','guida'],rm:['co funcziuna','pass','andament','guida']},
+  'impact':{en:['impact','what is it for','saved','life','transfused'],de:['wirkung','wozu','gerettet','leben','transfundiert'],it:['impatto','a cosa serve','salvato','vita','trasfuso'],rm:['effect','per tge','salvà','vita','transfundì']},
+  'lounge':{en:['lounge','comfort','waiting','coffee','snack'],de:['lounge','komfort','warten','kaffee','imbiss'],it:['lounge','comfort','attesa','caffè','spuntino'],rm:['lounge','confort','spetgar','caffè','marenda']},
+  'fratrie':{en:['sibling','brother','sister','family','invite'],de:['geschwister','bruder','schwester','familie','einladen'],it:['fratelli','fratello','sorella','famiglia','invitare'],rm:['fragliuns','frar','sora','famiglia','envidar']},
+  'attestation':{en:['certificate','attestation','employer','proof'],de:['bestätigung','bescheinigung','arbeitgeber'],it:['attestato','certificato','datore di lavoro'],rm:['attestaziun','certificat','patrun']},
+  'flux':{en:['flow','bags','stock','screen','live'],de:['fluss','beutel','vorrat','bildschirm','live'],it:['flusso','sacche','scorte','schermo','in diretta'],rm:['flux','satgs','reserva','monitur','live']},
+  'vidéo':{en:['video','film','testimony','watch'],de:['video','film','erfahrungsbericht','ansehen'],it:['video','filmato','testimonianza','guardare'],rm:['video','film','perditga','guardar']},
+  'plaquette':{en:['platelet','plasma','red blood cell','blood product','shelf life','expiry','expire'],de:['thrombozyt','blutplättchen','plasma','erythrozyt','blutprodukt','haltbarkeit','verfall'],it:['piastrin','plasma','globuli rossi','emoderivat','emocomponent','scadenza','conservazione'],rm:['plachetta','plasma','globuls cotschens','product da sang','durabladad','scadenza']},
+  'quoi':{en:['what is blood','blood made of','component'],de:['was ist blut','woraus besteht','bestandteil'],it:['cos\'è il sangue','di cosa è fatto','componente'],rm:['tge è sang','component']},
+  'merci':{en:['thank','great','perfect','cool'],de:['danke','super','perfekt','toll'],it:['grazie','perfetto','fantastico','ottimo'],rm:['grazia','perfect','fantastic']},
+  'actualité':{en:['news','law','criteria change','discrimination','iron','ferritin'],de:['neuigkeit','aktuell','gesetz','diskriminierung','eisen','ferritin'],it:['notizi','attualità','legge','discriminazione','ferro','ferritina'],rm:['novitad','actualitad','lescha','discriminaziun','fier','ferritin']},
+  'bonjour':{en:['hello','hi ','hey'],de:['hallo','grüezi','guten tag','hoi','salü'],it:['ciao','buongiorno','salve'],rm:['allegra','bun di','chau']}
+};
 let chatApiAvailable=null; // null=unknown, true/false after first attempt
 
 function findBestKBMatch(text){
   var tl=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  var best=null,bestLen=0;
+  var best=null,bestLen=0,lg=window.bmbLangue||'fr';
   for(var i=0;i<KB.length;i++){
     if(KB[i].demo&&!bmbDemo()) continue;
-    for(var j=0;j<KB[i].keys.length;j++){
-      var kn=KB[i].keys[j].normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    // mots-cl\u00e9s fran\u00e7ais, toujours cherch\u00e9s, puis ceux de la langue choisie (KB_MOTS, plus bas)
+    var cles=KB[i].keys.concat((lg!=='fr'&&KB_MOTS[KB[i].keys[0]]&&KB_MOTS[KB[i].keys[0]][lg])||[]);
+    for(var j=0;j<cles.length;j++){
+      var kn=cles[j].normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       if(tl.includes(kn)&&kn.length>bestLen){bestLen=kn.length;best=KB[i];}
     }
   }
@@ -531,7 +586,7 @@ function toggleBeeBot(){var p=document.getElementById('beebot-panel');p.classLis
 async function sendBeeBot(){
   var inp=document.getElementById('beebot-in');var q=inp.value.trim();if(!q)return;inp.value='';
   var msgs=document.getElementById('beebot-msgs');
-  msgs.innerHTML+='<div class="beebot-msg user">'+q+'</div>';
+  msgs.innerHTML+='<div class="beebot-msg user" data-no-i18n>'+q+'</div>';
   msgs.scrollTop=msgs.scrollHeight;
   // Typing indicator
   var typEl=document.createElement('div');typEl.className='beebot-msg bot';typEl.innerHTML='<span style="opacity:.5">🐝 réflexion…</span>';
@@ -544,7 +599,7 @@ async function sendBeeBot(){
     var resp=await fetch('/donor/api.php',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:q,history:[{role:'user',content:q}]})
+      body:JSON.stringify({message:q,history:[{role:'user',content:q}],lang:window.bmbLangue||'fr'})
     });
     if(!resp.ok) throw new Error('HTTP '+resp.status);
     var data=JSON.parse((await resp.text()).replace(/^[\s\S]*?(?=\{)/,''));
@@ -567,11 +622,12 @@ async function sendBeeBot(){
   }
   if(!apiOk){
     var answer=match?match.r:getLocalFallback(q);
+    if(window.bmbT) answer=bmbT(answer); // réponse locale dans la langue choisie (lot traductions-42-@donor-beebot)
     msgs.innerHTML+='<div class="beebot-msg bot">'+answer+'</div>';
     msgs.scrollTop=msgs.scrollHeight;
   }
 }
-function quickBot(q){document.getElementById('beebot-in').value=q;sendBeeBot();}
+function quickBot(q){document.getElementById('beebot-in').value=window.bmbT?bmbT(q):q;sendBeeBot();}
 
 // ===== SQUAD FILTER =====
 
@@ -914,7 +970,7 @@ function bmbRenderDonnees(d){
   if(liste){
     liste.innerHTML=actus.length ? actus.map(function(a){ return '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:74px;font-family:var(--font-mono);font-size:11px;color:var(--gold);padding-top:2px">'+bmbEsc(a.date)+'</div><div style="flex:1"><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px;line-height:1.4">'+bmbEsc(a.titre)+'</a><div style="font-size:11px;color:var(--text-muted)">'+bmbEsc(a.source)+'</div></div></div>'; }).join('')+'<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Sélection automatique (Google Actualités, Suisse, français), actualisée chaque jour. Les titres sont ceux des médias.</div>'
       : 'Actualités indisponibles pour le moment.';
-    var dd=document.getElementById('actus-jour-date'); if(dd&&d.maj) dd.textContent=new Date(d.maj).toLocaleDateString('fr-CH');
+    var dd=document.getElementById('actus-jour-date'); if(dd&&d.maj) dd.textContent=new Date(d.maj).toLocaleDateString(bmbLoc());
   }
   // collectes : Genève en liste (calendrier HUG lu chaque jour), autres régions vers leur calendrier officiel
   var REGIONS_COLL=[
@@ -961,7 +1017,7 @@ function bmbRenderDonnees(d){
     window.bmbCollectesGeneveHtml=(cs.length ? '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Genève — calendrier du CTS des HUG</div>'+cs.map(function(c){ return '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:86px;font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700">'+bmbEsc(c.date||'')+'</div><div style="flex:1"><a href="'+bmbEsc(c.url||'#')+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px">'+bmbEsc(c.titre)+'</a><div style="font-size:12px;color:var(--text-muted)">'+bmbEsc([c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '))+(c.debut?' · '+bmbEsc(c.debut)+(c.fin?'–'+bmbEsc(c.fin):''):'')+'</div></div>'+bmbReserverBtn(c.url, (c.date_iso||'')+' '+(c.localite||''), 'geneve')+bmbIcsBtn(c.titre, c.date_iso, (c.debut||'')+' – '+(c.fin||''), [c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '), c.url)+'</div>'; }).join('') : '<div>Aucune collecte annoncée par les HUG pour le moment.</div>')
       +'<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Source : calendrier officiel du CTS des HUG, actualisé chaque jour.</div>';
     cl.innerHTML=window.bmbCollectesGeneveHtml;
-    var cm=document.getElementById('collectes-hug-maj'); if(cm&&d.maj) cm.textContent='màj '+new Date(d.maj).toLocaleDateString('fr-CH');
+    var cm=document.getElementById('collectes-hug-maj'); if(cm&&d.maj) cm.textContent='màj '+new Date(d.maj).toLocaleDateString(bmbLoc());
   }
 }
 function bmbChargerDonnees(){
@@ -1296,3 +1352,42 @@ document.addEventListener('bmb-profil', bmbNotifs);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',preparer); else preparer();
 })();
+
+// ===== LANGUE (moteur i18n/i18n.js, dictionnaire de l'espace donneur) =====
+// Le sélecteur est posé ici plutôt que par le moteur : celui-ci le placerait au bout de la barre de navigation,
+// hors de l'écran sur un téléphone. Grand écran : dans la barre, avant la cloche. Téléphone : en tête du menu « Plus ».
+(function(){
+  var NOMS={fr:'Français',en:'English',de:'Deutsch',it:'Italiano',rm:'Rumantsch'}, LANGUES=['fr','en','de','it','rm'];
+  function courante(){ return window.bmbLangue||document.documentElement.lang||'fr'; }
+  function liste(id){
+    var s=document.createElement('select'); if(id) s.id=id;
+    s.className='bmb-langue'; s.setAttribute('data-no-i18n',''); s.setAttribute('aria-label','Langue · Language · Sprache · Lingua · Lingua');
+    LANGUES.forEach(function(l){ var o=document.createElement('option'); o.value=l; o.lang=l; o.textContent=l.toUpperCase()+' · '+NOMS[l]; s.appendChild(o); });
+    s.value=courante();
+    s.addEventListener('change',function(){ if(window.bmbI18n) window.bmbI18n.set(s.value); });
+    return s;
+  }
+  var droite=document.querySelector('header nav .nav-right');
+  if(!droite||document.getElementById('bmbLangue')) return;
+  var st=document.createElement('style'); st.id='bmb-langue-css';
+  st.textContent='.bmb-langue{font:inherit;font-size:13px;font-weight:600;color:var(--text);background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:10px;padding:6px 6px;min-height:34px;max-width:140px;cursor:pointer}'
+    +'.nav-right .bmb-langue{margin-right:2px}@media(max-width:640px){.nav-right .bmb-langue{display:none}}'
+    +'.mob-langue{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.mob-langue .bmb-langue{max-width:none;min-height:44px;font-size:15px}';
+  document.head.appendChild(st);
+  droite.insertBefore(liste('bmbLangue'),droite.firstChild);
+  var mob=document.getElementById('mob-menu');
+  if(mob){
+    var bloc=document.createElement('div'); bloc.className='mob-langue';
+    var lab=document.createElement('label'); lab.className='mob-section-label'; lab.htmlFor='bmb-langue-mob'; lab.setAttribute('data-no-i18n',''); lab.textContent='🌐 Langue · Language · Sprache · Lingua';
+    var s2=liste('bmb-langue-mob'); s2.removeAttribute('aria-label');
+    bloc.appendChild(lab); bloc.appendChild(s2); mob.insertBefore(bloc,mob.firstChild);
+  }
+  window.addEventListener('bmb-lang',function(e){ document.querySelectorAll('.bmb-langue').forEach(function(s){ s.value=e.detail; }); });
+})();
+// Textes composés par les scripts de l'espace : refaits dans la langue choisie
+window.addEventListener('bmb-lang',function(){
+  try{ updateNavOverflow(); }catch(e){}
+  // compteurs déjà arrivés à leur valeur : nombre réécrit au format de la langue (2 s après, pour ceux encore en cours)
+  setTimeout(function(){ _bmbCompteurs.forEach(function(el){ if(el._bmbFin!=null) el.textContent=Number(el._bmbFin).toLocaleString(bmbLoc())+(el._bmbSuffixe||''); }); },2100);
+  try{ if(BMB_DONNEES&&BMB_DONNEES.maj){ var j=new Date(BMB_DONNEES.maj).toLocaleDateString(bmbLoc()), a=document.getElementById('actus-jour-date'), c=document.getElementById('collectes-hug-maj'); if(a) a.textContent=j; if(c) c.textContent='màj '+j; } }catch(e){}
+});

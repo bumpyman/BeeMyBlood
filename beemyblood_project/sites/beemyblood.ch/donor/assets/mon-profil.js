@@ -20,7 +20,7 @@
   function donnees(){ return (typeof BMB_DONNEES !== 'undefined' && BMB_DONNEES) || null; }
   function dansPages(){ return /\/pages\//.test(location.pathname); }
   function page(f){ return dansPages() ? f : 'pages/' + f; }
-  function dateFr(iso){ var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('fr-CH', { day:'numeric', month:'long', year:'numeric' }); }
+  function dateFr(iso){ var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }); }
   function carte(titre, corps, extra){ return '<div class="card" style="margin-bottom:14px"><div class="card-header"><div class="card-title">'+titre+'</div>'+(extra||'')+'</div>'+corps+'</div>'; }
   function vide(t){ return '<div style="font-size:14px;color:var(--text-dim);line-height:1.6;padding:4px 0">'+t+'</div>'; }
 
@@ -165,7 +165,7 @@
   function rendreImpact(c){
     var v = V(), n = +v.nbDons || 0, l = dons();
     c.innerHTML = carte('💛 Mon impact', n
-      ? '<div style="display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px">'+stat(String(n),'Don'+(n>1?'s':''),'var(--gold)')+stat('~'+(n*3),'Personnes aidées, au plus','var(--red-soft)')+stat((n*0.45).toFixed(1).replace('.',',')+' L','Sang donné, environ','var(--blue)')+'</div>'
+      ? '<div style="display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin:6px 0 12px">'+stat(String(n),'Don'+(n>1?'s':''),'var(--gold)')+stat('~'+(n*3),'Personnes aidées, au plus','var(--red-soft)')+stat((window.bmbLangue && window.bmbLangue !== 'fr' ? (n*0.45).toLocaleString(window.bmbLocale, { minimumFractionDigits:1, maximumFractionDigits:1 }) : (n*0.45).toFixed(1).replace('.',','))+' L','Sang donné, environ','var(--blue)')+'</div>'
         + '<div style="font-size:14px;color:var(--text-dim);line-height:1.6">Chaque don est séparé en trois produits, globules rouges, plasma et plaquettes, qui peuvent aider jusqu’à trois personnes. Le suivi de tes poches jusqu’au patient sera disponible quand le centre sera raccordé à BeeMyBlood.</div>'
         + (l.length ? '<div style="margin-top:12px;font-size:14px"><strong>Dernier don enregistré :</strong> '+esc(dateFr(l[0].d))+(l[0].l?', '+esc(l[0].l):'')+'</div>' : '')
       : vide('Ton impact apparaîtra ici après ton premier don. Un don prend environ 45 minutes et peut aider jusqu’à trois personnes.')
@@ -201,6 +201,7 @@
     ajouterDon(d, l);
   });
   document.addEventListener('bmb-profil', tout);
+  window.addEventListener('bmb-lang', tout); // dates et textes composés refaits dans la langue choisie (moteur i18n/i18n.js)
   document.addEventListener('bmb-donnees', function(){ majNiveau(); majStocks(); majCollectes(); });
   function init(){ tout(); if(location.hash === '#don'){ setTimeout(function(){ var b = document.querySelector('[data-bmb="don"]'); if(b) b.click(); }, 400); } }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 50); }); else setTimeout(init, 50);

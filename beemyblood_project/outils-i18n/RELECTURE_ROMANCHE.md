@@ -47,6 +47,16 @@ Termes forgés ou calqués, sans vérification dans une source de référence, �
 - Interface : carta d’urgenza, regurdientscha (rappel), fidaivladad (adhésion au traitement, « compliance »), gemel digital, scrinadi (dépistage), patrunadi, padrin/madritscha (parrain, marraine).
 - Formes de politesse : « Vus » et « Voss » avec majuscule, comme dans les autres lots.
 
+## Espace donneur (lots 34 à 45, décembre 2026)
+Fichiers concernés : `outils-i18n/traductions-34-@donor-…js` à `traductions-45-@donor-…js`, assemblés dans `sites/beemyblood.ch/i18n/donor.rm.json`. Le tutoiement du français est rendu par « ti » ; les passages qui vouvoient (test d'éligibilité, questionnaire, contact) par « Vus ».
+- Don et critères : abilitad da donar (aptitude), temp d'spetga (délai d'attente), allontanaziun dal tartar (détartrage), zecca ou zecla (tique, les deux formes coexistent : à trancher), piztgada en il det (piqûre au doigt), tgirunza (infirmière), malsogna sexualmain transmissibla, anonimisaziun, cumbel (pli du coude), punctura, hematom, preemplenida (pré-remplissage), agiunta 7.x (annexe des Prescriptions).
+- Produits et laboratoire : plachettas, Maschaidas (plaquettes « Mélanges »), aferesa, eritrocitaferesa, fracziunament, concentrat d'eritrocits, provettas, transfusiun da barat (échange transfusionnel), fenotipisà, alloimmunisaziuns, satg (poche).
+- Jeu HémoRush et défis : Emprender (mode Apprentissage), Survivenza (Survie), Undas (Vagues), Scad. (péremption), squadra (escouade), sfida (défi), bostg da padrinadi et figliol (parrainage, filleul), Recrutader Rar, Eroi Fragliuns, Retschavider-Testimoni.
+- Services hospitaliers : arsentada greva (brûlure grave), chirurgia da l'anca (hanche), Persunas arsas (service des brûlés), Tgira intensiva, Urgenzas creschids.
+- Divers : casc ou chaschiel (casque VR, deux formes à unifier), egliers VR, sulegl da saira, riva da la mar (plage), stiva (lounge), rampignar (escalade), trav da navigaziun, scursanidas da tastatura, segnalibers, colonia d'avieuls (ruche), vatgas narras (vache folle), farcla (en furma da farcla : falciforme), sideropenia, Explorader da cumpatibilitad, tavla da bord persunala.
+- Emprunts gardés : badge, lounge, highlights, tote bag, Buddy System, Streak, combo, Game Over, tutorial, Wallet, quiz.
+- Formats : dates JJ.MM.AAAA rendues « DD.MM.OOOO » dans les textes d'aide ; heures 7.30–15.00.
+
 ## Bascule de thème (lot 47)
 - « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
 
