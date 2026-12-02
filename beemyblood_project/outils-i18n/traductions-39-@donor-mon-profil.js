@@ -146,7 +146,7 @@ module.exports = {
   "Chap. 4": ["Ch. 4","Kap. 4","Cap. 4","Cap. 4"],
   "Le Mentor": ["The Mentor","Der Mentor","Il Mentore","Il Mentor"],
   "Chap. 5": ["Ch. 5","Kap. 5","Cap. 5","Cap. 5"],
-  "La Légende": ["The Legend","Die Legende","La Leggenda","La Legenda"],
+  "La Légende": ["The Legend","Legende","La Leggenda","La Legenda"],
   "« Le Fidèle revient, non par obligation, mais parce qu'il sait que quelqu'un compte sur lui. »": ["“The Faithful one returns, not out of obligation, but because he knows someone is counting on him.”","«Der Treue kehrt zurück, nicht aus Pflicht, sondern weil er weiss, dass jemand auf ihn zählt.»","«Il Fedele ritorna, non per obbligo, ma perché sa che qualcuno conta su di lui.»","«Il Fidel turna, betg per obligaziun, mabain perquai ch’el sa che insatgi fa quint cun el.»"],
   "🩸 Mon groupe sanguin": ["🩸 My blood group","🩸 Meine Blutgruppe","🩸 Il mio gruppo sanguigno","🩸 Mia gruppa da sang"],
   "Mon groupe &": ["My group &","Meine Blutgruppe &","Il mio gruppo &","Mia gruppa &"],
