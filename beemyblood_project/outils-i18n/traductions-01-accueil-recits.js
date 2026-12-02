@@ -56,11 +56,11 @@ module.exports = {
     "Una sola donazione può aiutare fino a tre persone. Il sangue umano resta impossibile da fabbricare.",
     "Ina suletta donaziun po gidar fin a trais persunas. Sang uman na pon ins anc adina betg fabritgar."],
   "Juste héroïque!": ["Simply heroic!", "Einfach heldenhaft!", "Semplicemente eroico!", "Simplamain eroic!"],
-  "Un acte que personne ne peut accomplir à votre place, et que BeeMyBlood traite comme tel: accueil, reconnaissance, retour d'impact.": [
-    "An act nobody can carry out in your place, and one BeeMyBlood treats as such: welcome, recognition, feedback on your impact.",
-    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann und die BeeMyBlood entsprechend würdigt: Empfang, Anerkennung, Rückmeldung zur Wirkung.",
-    "Un atto che nessuno può compiere al posto Suo e che BeeMyBlood tratta come tale: accoglienza, riconoscimento, riscontro sull'impatto.",
-    "In act che nagin na po far en Voss lieu e che BeeMyBlood tracta sco tal: accogliment, renconuschientscha, resun davart l'effect."],
+  "Un acte que personne ne peut accomplir à votre place, et qui sauve des vies.": [
+    "An act nobody can carry out in your place, and one that saves lives.",
+    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann und die Leben rettet.",
+    "Un atto che nessuno può compiere al posto Suo e che salva vite.",
+    "In act che nagin na po far en Voss lieu e che salva vitas."],
   "Donner du sang, en recevoir, en attendre. La Suisse romande raconte.": [
     "Giving blood, receiving it, waiting for it. French-speaking Switzerland tells its stories.",
     "Blut spenden, Blut erhalten, auf Blut warten. Die Westschweiz erzählt.",

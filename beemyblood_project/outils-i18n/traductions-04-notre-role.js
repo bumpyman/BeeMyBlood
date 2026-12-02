@@ -18,11 +18,11 @@ module.exports = {
   "Première édition, 50 fiches. Une édition élargie est en préparation.": ["First edition, 50 sheets. An extended edition is in preparation.", "Erste Ausgabe, 50 Merkblätter. Eine erweiterte Ausgabe ist in Vorbereitung.", "Prima edizione, 50 schede. Un'edizione ampliata è in preparazione.", "Emprima ediziun, 50 fegls. Ina ediziun extendida è en preparaziun."],
   "Voir le réseau →": ["See the network →", "Netzwerk ansehen →", "Vedere la rete →", "Guardar la rait →"],
   "Partager les meilleures pratiques": ["Sharing best practices", "Die besten Praktiken teilen", "Condividere le migliori pratiche", "Parter las meglras praticas"],
-  "Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, pour les campagnes médiatiques, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine.": [
-    "Up-to-date, easy-to-apply recommendations for recruiting and retaining donors, for media campaigns, for organising blood drives, and for managing stocks and blood compatibility.",
-    "Aktuelle und einfach umsetzbare Empfehlungen für die Gewinnung und Bindung von Spender:innen, für Medienkampagnen, die Organisation von Blutspendeaktionen sowie das Management der Vorräte und der Blutverträglichkeit.",
-    "Raccomandazioni aggiornate e facili da applicare per il reclutamento e la fidelizzazione di donatrici e donatori, per le campagne mediatiche, l'organizzazione delle raccolte e la gestione delle scorte e della compatibilità sanguigna.",
-    "Recumandaziuns actualas e simplas d'applitgar per la recrutaziun e la fidelisaziun da donaturas e donaturs, per las campagnas en las medias, l'organisaziun da las collectas e la gestiun da las reservas e da la cumpatibilitad dal sang."],
+  "Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine.": [
+    "Up-to-date, easy-to-apply recommendations for recruiting and retaining donors, for organising blood drives, and for managing stocks and blood compatibility.",
+    "Aktuelle und einfach umsetzbare Empfehlungen für die Gewinnung und Bindung von Spender:innen, die Organisation von Blutspendeaktionen sowie das Management der Vorräte und der Blutverträglichkeit.",
+    "Raccomandazioni aggiornate e facili da applicare per il reclutamento e la fidelizzazione di donatrici e donatori, l'organizzazione delle raccolte e la gestione delle scorte e della compatibilità sanguigna.",
+    "Recumandaziuns actualas e simplas d'applitgar per la recrutaziun e la fidelisaziun da donaturas e donaturs, l'organisaziun da las collectas e la gestiun da las reservas e da la cumpatibilitad dal sang."],
   "Davantage visibiliser les pénuries": ["Making shortages more visible", "Engpässe sichtbarer machen", "Rendere più visibili le carenze", "Far pli visiblas las mancanzas"],
   "Des récits et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines.": [
     "Stories and maps show the concrete effect that a low blood stock has on human lives.",
@@ -30,11 +30,11 @@ module.exports = {
     "Racconti e mappe mostrano l'effetto concreto che scorte di sangue basse hanno sulle vite umane.",
     "Istorgias e chartas mussan l'effect concret ch'ina reserva da sang bassa ha sin vitas umanas."],
   "Optimiser et sécuriser la chaîne transfusionnelle": ["Optimising and securing the transfusion chain", "Die Transfusionskette optimieren und sichern", "Ottimizzare e rendere sicura la catena trasfusionale", "Optimar e segirar la chadaina da transfusiun"],
-  "Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi, à cause d’une péremption, d’un écart de température ou d’une commande en excès.": [
-    "Forecasting stocks, planning drives in the right place at the right time, and preventing units from being destroyed unused because of expiry, a temperature deviation or over-ordering.",
-    "Vorräte vorhersagen, Blutspendeaktionen am richtigen Ort und zur richtigen Zeit planen und verhindern, dass Beutel ungenutzt vernichtet werden, weil sie verfallen, falsch temperiert oder zu viel bestellt wurden.",
-    "Prevedere le scorte, pianificare le raccolte nel posto giusto e al momento giusto, ed evitare che delle sacche siano distrutte senza essere servite, per scadenza, per uno scarto di temperatura o per un ordine in eccesso.",
-    "Prevair las reservas, planisar las collectas al dretg lieu ed al dretg mument, ed evitar che satgs vegnian destruids senza avair servì, pervia da scadenza, d'ina divergenza da temperatura u d'ina empustaziun memia gronda."],
+  "Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi.": [
+    "Forecasting stocks, planning drives in the right place at the right time, and preventing units from being destroyed unused.",
+    "Vorräte vorhersagen, Blutspendeaktionen am richtigen Ort und zur richtigen Zeit planen und verhindern, dass Beutel ungenutzt vernichtet werden.",
+    "Prevedere le scorte, pianificare le raccolte nel posto giusto e al momento giusto, ed evitare che delle sacche siano distrutte senza essere servite.",
+    "Prevair las reservas, planisar las collectas al dretg lieu ed al dretg mument, ed evitar che satgs vegnian destruids senza avair servì."],
   "Un objectif commun": ["A shared goal", "Ein gemeinsames Ziel", "Un obiettivo comune", "Ina finamira cuminaivla"],
   "Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s.": [
     "More donations, fewer units destroyed unused, costs avoided for hospitals and a better quality of life for patients.",
