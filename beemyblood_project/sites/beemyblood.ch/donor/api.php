@@ -81,6 +81,13 @@ if (!isset($data['message']) || empty(trim($data['message']))) {
 
 $userMessage = trim($data['message']);
 
+// Langue choisie dans l'espace donneur (paramètre « lang » envoyé par donor/assets/app.js) : la réponse suit cette langue
+$bmbLangues = ['en' => 'anglais', 'de' => 'allemand de Suisse (tutoiement, « ss » au lieu de « ß »)', 'it' => 'italien de Suisse (tutoiement)', 'rm' => 'romanche, rumantsch grischun (tutoiement)'];
+$bmbLangue = isset($data['lang']) && is_string($data['lang']) ? strtolower(trim($data['lang'])) : 'fr';
+if (isset($bmbLangues[$bmbLangue])) {
+    $crsContext .= "\n\nLANGUE : la personne utilise l'espace en " . $bmbLangues[$bmbLangue] . ". Réponds dans cette langue, même si les consignes ci-dessus sont rédigées en français.";
+}
+
 // Vérifier la clé API
 if (ANTHROPIC_API_KEY === 'YOUR_API_KEY_HERE') {
     echo json_encode([

@@ -93,7 +93,7 @@
   function complet(){ var p = lire(); return champs.filter(function(c){ return c.req; }).every(function(c){ return p[c.id] !== undefined && p[c.id] !== ''; }); }
 
   // ---------- Valeurs calculées ----------
-  function dateFr(d, court){ d = new Date(d); return isNaN(d) ? '' : d.toLocaleDateString('fr-CH', court ? { day:'numeric', month:'long' } : { day:'numeric', month:'long', year:'numeric' }); }
+  function dateFr(d, court){ d = new Date(d); return isNaN(d) ? '' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', court ? { day:'numeric', month:'long' } : { day:'numeric', month:'long', year:'numeric' }); }
   function phenoTexte(ph){
     if(!ph) return '';
     var s = function(k){ return ph[k] === '+' ? '+' : ph[k] === '-' ? '−' : ''; }, out = [];
@@ -301,6 +301,7 @@
     var attendre = function(n){ if(window.BeeAcces && window.BeeAcces.onDeverrouille){ window.BeeAcces.onDeverrouille(function(){ synchroniser().then(function(){ appliquer(); if(ESPACE === 'receveur' || document.body.hasAttribute('data-profil-demander')) setTimeout(proposer, 900); }); }); } else if(n > 0) setTimeout(function(){ attendre(n-1); }, 300); };
     attendre(20);
     setTimeout(appliquer, 1800); // après la personnalisation faite par acces.js
+    window.addEventListener('bmb-lang', appliquer); // dates refaites dans la langue choisie (moteur i18n/i18n.js)
   }
   window.BeeProfil = { lire:lire, enregistrer:ecrire, ouvrir:ouvrir, complet:complet, appliquer:appliquer, valeurs:valeurs, identite:identite, proposer:proposer, demo:demo, phenoTexte:phenoTexte, espace:ESPACE };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

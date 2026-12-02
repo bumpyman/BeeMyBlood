@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=0.7.0f">
+<script src="../../i18n/i18n.js?v=20261204" data-version="20261202d" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -433,7 +434,7 @@ async function chatReply(t){
     // Base locale seulement quand l'assistant est indisponible
     await delay(500+Math.random()*300);
     typing.remove();
-    addMsg(match.r,'bot');
+    addMsg(bmbLocal(match.r),'bot');
     chatHistory.push({role:'user',content:t},{role:'assistant',content:match.r.replace(/<[^>]*>/g,'')});
     return;
   }
@@ -446,7 +447,8 @@ async function chatReply(t){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
         message:t,
-        history:chatHistory.slice(-20)
+        history:chatHistory.slice(-20),
+        lang:window.bmbLangue||'fr'
       })
     });
     const data=JSON.parse((await resp.text()).replace(/^[\s\S]*?(?=\{)/,''));
@@ -467,19 +469,21 @@ async function chatReply(t){
     if(chatApiAvailable===null) chatApiAvailable=false;
     // Fallback to local KB or generic response
     if(match){
-      addMsg(match.r,'bot');
+      addMsg(bmbLocal(match.r),'bot');
       chatHistory.push({role:'assistant',content:match.r.replace(/<[^>]*>/g,'')});
     } else {
-      const fb=getLocalFallback(t);
+      const fb=bmbLocal(getLocalFallback(t));
       addMsg(fb,'bot');
       chatHistory.push({role:'assistant',content:fb.replace(/<[^>]*>/g,'')});
     }
   }
 }
 
+// Réponses locales de secours : dans la langue choisie (lot traductions-42-@donor-beebot)
+function bmbLocal(h){ return window.bmbT?bmbT(h):h; }
 function addMsg(html,type){
   const c=document.getElementById('chat-msgs'),m=document.createElement('div');
-  m.className='msg '+type;m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;
+  m.className='msg '+type;if(type==='user')m.setAttribute('data-no-i18n','');m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;
 }
 
 // Question en attente venant d'une autre page (ex: resultat d'eligibilite -> goChat() dans app.js)
