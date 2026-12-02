@@ -71,6 +71,10 @@
    clair : elle est remplacée ici par le jeton --logo-my, vérifié dans les deux thèmes. */
 [style="color:#C8A960" i],[style="color:#C8A960;" i]{color:var(--logo-my)!important}
 
+/* ===== Passerelle provisoire (à retirer à la seconde passe des portails) =====
+   Flux donneurs (pro/flux/) : le gris #8b8b9e de la page, posé sur le fond de bloc de la charte, tombait à 4,17:1. */
+#parGroupe>.vide{color:var(--dim)}
+
 /* ===== Bascule de thème (assets/theme.js) et sélecteur de langue (i18n/i18n.js) aux couleurs de la charte ===== */
 html .bmb-langue{color:var(--gold-light);background:var(--card);border-color:var(--field-line)}
 html .bmb-langue:focus-visible{outline-color:var(--focus)}
