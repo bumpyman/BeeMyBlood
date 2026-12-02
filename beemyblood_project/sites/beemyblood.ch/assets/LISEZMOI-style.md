@@ -124,12 +124,12 @@ Le script contrôle enfin les couleurs de catégorie des portails, hors charte e
 | Accueil, projet et ses trois sous-pages, demande d’accès, connexion, administration | Jetons communs, thèmes sombre et clair ; les règles de la page restent dans son `<style>`, leurs teintes translucides passent par les triplets |
 | Écran d’accès (`acces.js`) et lexique (`lexique.js`) | Jetons de la page, avec en repli les valeurs du thème sombre ; dans l’espace donneur, ils suivent les jetons de `styles.css`, thème clair compris |
 | Portail professionnel (`pro/`, `cycle.js`, `jumeau.js`), maturité, Flux CTS, Flux donneurs | Jetons communs, thèmes sombre et clair, bascule à côté du sélecteur de langue ; anciens noms (`--slate-*`, `--amber-*`, `--blue-*`) reliés aux jetons en tête du `<style>` |
-| Espace receveur | Jetons communs dans le `<style>` et les attributs `style`, thèmes sombre et clair ; ses noms courts (`--dk`, `--txt`, `--gs`…) renvoient aux jetons |
+| Espace receveur | Jetons communs, thèmes sombre et clair ; ses noms courts (`--dk`, `--txt`, `--gs`…) renvoient aux jetons ; ses graphiques en `canvas` lisent les jetons au moment du dessin (`bmbTok`) et prennent des couleurs de série sans vert |
+| Formulaire du profil (`profil.js`), tutoriel d’accueil de l’espace donneur | Jetons des deux feuilles, avec repli sur le thème sombre ; la barre du haut (logo, sélecteur de langue) reste au-dessus de leur voile |
 | Espace donneur | Feuille propre, mêmes valeurs |
 
 ## Reste à migrer
 
-- Espace receveur : les graphiques dessinés en `canvas` (`MiniChart` et les jeux de données de suivi, dans ses `<script>`) gardent leurs couleurs propres, dont un vert pour les seuils optimaux et la compliance, et leurs traits gris `#5C5C72` ; le bouton « Plus » recolorié par script garde l’or `rgba(200,169,96,.08)`. À reprendre après la fusion de la branche `defauts-portails`, qui corrige le code de cet espace.
 - Espace donneur : quelques couleurs écrites dans ses scripts, hors de cette passe.
 - Images de partage des récits (`recits/partage.js`, `recits/recits.js`) et affiche imprimable : couleurs propres, gardées dans les deux thèmes.
 - Rapports imprimés du portail professionnel : couleurs du thème clair écrites en clair dans le script d’impression (papier blanc).
