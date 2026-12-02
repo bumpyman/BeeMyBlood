@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "date": "2026-12-02",
+  "source": "Référentiel BeeMyBlood, fiches des maillons Recrutement, Fidélisation et sécurité des donneurs, Collecte (édition du 1er décembre 2026)",
+  "dimensions": [
+    {
+      "id": "lieu",
+      "titre": "Lieu et accès",
+      "intro": "Où la collecte a lieu et comment on y arrive.",
+      "criteres": [
+        { "id": "lieu-1", "texte": "Une collecte a lieu régulièrement dans la commune ou à proximité.", "fiches": ["Proximité du lieu de don", "Sites fixes et collectes mobiles"] },
+        { "id": "lieu-2", "texte": "La commune met durablement une salle à disposition pour les collectes.", "fiches": ["Rôle de la commune dans les collectes", "Salle, confort et intimité"] },
+        { "id": "lieu-3", "texte": "La salle est accessible de plain-pied ou par ascenseur, chauffée, avec toilettes et point d’eau à proximité.", "fiches": ["Salle, confort et intimité"] },
+        { "id": "lieu-4", "texte": "Un espace permet un entretien médical confidentiel.", "fiches": ["Salle, confort et intimité"] },
+        { "id": "lieu-5", "texte": "Une place est réservée au véhicule du service de transfusion, et les personnes qui viennent donner trouvent à se garer.", "fiches": ["Rôle de la commune dans les collectes", "Salle, confort et intimité"] },
+        { "id": "lieu-6", "texte": "Des collectes ont lieu près des lieux de travail ou d’étude de la commune.", "fiches": ["Proximité du lieu de don", "Collectes en entreprise"] }
+      ]
+    },
+    {
+      "id": "calendrier",
+      "titre": "Calendrier et fréquence",
+      "intro": "Quand les collectes ont lieu et comment les dates sont choisies.",
+      "criteres": [
+        { "id": "calendrier-1", "texte": "La date est fixée trois à quatre mois à l’avance avec le service régional de transfusion.", "fiches": ["Organisation d’une collecte dans sa commune"] },
+        { "id": "calendrier-2", "texte": "La date évite les vacances et les manifestations locales.", "fiches": ["Organisation d’une collecte dans sa commune"] },
+        { "id": "calendrier-3", "texte": "Le calendrier tient compte des creux de l’année, comme les fêtes, les vacances et la grippe.", "fiches": ["Anticipation des creux saisonniers"] },
+        { "id": "calendrier-4", "texte": "La commune accueille des collectes le soir ou le week-end.", "fiches": ["Horaires élargis en centre fixe", "Rôle de la commune dans les collectes"] },
+        { "id": "calendrier-5", "texte": "Une action locale accompagne la Journée mondiale des donneurs de sang, le 14 juin.", "fiches": ["Journée mondiale et campagnes médias"] }
+      ]
+    },
+    {
+      "id": "communication",
+      "titre": "Communication locale",
+      "intro": "Comment la population apprend qu’une collecte a lieu.",
+      "criteres": [
+        { "id": "communication-1", "texte": "La date, l’heure et le lieu paraissent sur les panneaux, le journal, le site et les réseaux de la commune.", "fiches": ["Annonce locale des dates de collecte", "Rôle de la commune dans les collectes"] },
+        { "id": "communication-2", "texte": "La commune utilise les affiches et les textes prêts à l’emploi du service de transfusion.", "fiches": ["Annonce locale des dates de collecte"] },
+        { "id": "communication-3", "texte": "Les annonces répondent aux questions fréquentes sur la durée, la douleur, l’aptitude, le lieu et l’horaire.", "fiches": ["Réponses aux freins des donneurs potentiels"] },
+        { "id": "communication-4", "texte": "Les canaux varient selon l’âge du public visé, du journal local aux réseaux sociaux.", "fiches": ["Canaux de communication selon l’âge", "Réseaux sociaux pour recruter"] },
+        { "id": "communication-5", "texte": "Les messages disent que donner est utile, approuvé par l’entourage et à la portée de chacun.", "fiches": ["Contenu des messages d’appel au don"] },
+        { "id": "communication-6", "texte": "Les messages posent la question « Si vous en aviez besoin, accepteriez-vous une transfusion ? »", "fiches": ["Message de réciprocité aux non-donneurs"] }
+      ]
+    },
+    {
+      "id": "relais",
+      "titre": "Partenaires et relais",
+      "intro": "Les personnes et les organisations qui portent la collecte avec la commune.",
+      "criteres": [
+        { "id": "relais-1", "texte": "Un petit comité, avec une personne responsable et une suppléante, prépare les collectes avec le service de transfusion.", "fiches": ["Comité et ambassadeurs de collecte"] },
+        { "id": "relais-2", "texte": "La commune tient une liste de relais locaux et leur remet un dossier prêt à l’emploi.", "fiches": ["Appui des élus et des relais locaux"] },
+        { "id": "relais-3", "texte": "Des ambassadeurs invitent de vive voix dans leur société locale, leur entreprise ou leur classe.", "fiches": ["Comité et ambassadeurs de collecte", "Invitation de vive voix"] },
+        { "id": "relais-4", "texte": "Les entreprises et les institutions voisines sont prévenues ou associées aux collectes.", "fiches": ["Annonce locale des dates de collecte", "Collectes en entreprise"] },
+        { "id": "relais-5", "texte": "Le personnel communal peut donner sur son temps de travail.", "fiches": ["Temps de travail accordé pour donner", "Rôle de la commune dans les collectes"] },
+        { "id": "relais-6", "texte": "Une section de samaritains ou un groupe de bénévoles participe aux collectes.", "fiches": ["Bénévoles à la collecte"] }
+      ]
+    },
+    {
+      "id": "accueil",
+      "titre": "Accueil le jour de la collecte",
+      "intro": "Ce que vit une personne de son arrivée à son départ.",
+      "criteres": [
+        { "id": "accueil-1", "texte": "Des bénévoles tiennent l’accueil et la collation, et signalent au personnel tout signe de malaise.", "fiches": ["Bénévoles à la collecte"] },
+        { "id": "accueil-2", "texte": "Chaque personne de l’équipe salue, explique le déroulement et remercie.", "fiches": ["Accueil par le personnel et les bénévoles"] },
+        { "id": "accueil-3", "texte": "Les arrivées sont réparties par des rendez-vous, avec de la place pour les personnes sans rendez-vous.", "fiches": ["Prise de rendez-vous pour le don", "Temps d’attente à la collecte"] },
+        { "id": "accueil-4", "texte": "L’invitation propose de remplir le questionnaire médical en ligne avant de venir.", "fiches": ["Questionnaire rempli en ligne avant la collecte"] },
+        { "id": "accueil-5", "texte": "La collation est installée près de la salle de prélèvement, bien en vue, avec une contribution de la commune.", "fiches": ["Collation après le don", "Rôle de la commune dans les collectes"] },
+        { "id": "accueil-6", "texte": "L’avis des personnes qui ont donné est recueilli à la collation.", "fiches": ["Mesure de la satisfaction des donneurs"] }
+      ]
+    },
+    {
+      "id": "fidelisation",
+      "titre": "Fidélisation et remerciement",
+      "intro": "Ce qui donne envie de revenir.",
+      "criteres": [
+        { "id": "fidelisation-1", "texte": "À la collation, chaque donneur·se apprend la date de son prochain don possible et la prochaine collecte de la commune.", "fiches": ["Prochain rendez-vous pris sur place", "Collation après le don"] },
+        { "id": "fidelisation-2", "texte": "Les remerciements sont relayés publiquement après la collecte.", "fiches": ["Rôle de la commune dans les collectes", "Appui des élus et des relais locaux"] },
+        { "id": "fidelisation-3", "texte": "Les donneur·ses sont invité·es à venir avec un proche.", "fiches": ["Parrainage : un donneur amène un proche"] },
+        { "id": "fidelisation-4", "texte": "Des équipes se forment pour donner ensemble, au travail, dans un club, une classe ou en famille.", "fiches": ["Don en groupe ou en équipe"] },
+        { "id": "fidelisation-5", "texte": "Une amicale ou un club de donneurs entretient le lien entre deux collectes.", "fiches": ["Associations et clubs de donneurs"] },
+        { "id": "fidelisation-6", "texte": "Les étapes du parcours de donneur·se sont reconnues lors d’un moment local.", "fiches": ["Médailles, diplômes et reconnaissance"] }
+      ]
+    },
+    {
+      "id": "jeunes",
+      "titre": "Jeunes et nouveaux donneurs",
+      "intro": "Comment la commune accueille les personnes qui donnent pour la première fois.",
+      "criteres": [
+        { "id": "jeunes-1", "texte": "Une personne du service de transfusion intervient dans une école de la commune avant une collecte.", "fiches": ["Sensibilisation au don à l’école", "Recrutement des jeunes donneurs"] },
+        { "id": "jeunes-2", "texte": "Des jeunes invitent d’autres jeunes et proposent de venir ensemble.", "fiches": ["Recrutement des jeunes donneurs"] },
+        { "id": "jeunes-3", "texte": "Les collectes dans les gymnases, écoles professionnelles ou hautes écoles prévoient boissons, en-cas salé, espace de repos et personnel en plus.", "fiches": ["Jeunes donneurs et collectes scolaires"] },
+        { "id": "jeunes-4", "texte": "Les nouveaux donneur·ses reçoivent avant de venir une information sur le déroulement du don.", "fiches": ["Préparation avant le premier rendez-vous", "Réponses aux freins des donneurs potentiels"] },
+        { "id": "jeunes-5", "texte": "Un concours de dons entre hautes écoles ou entre équipes a lieu, suivi d’une relance.", "fiches": ["Compétitions entre universités ou facultés"] }
+      ]
+    },
+    {
+      "id": "suivi",
+      "titre": "Suivi et chiffres",
+      "intro": "Ce que la commune sait de ses collectes et ce qu’elle en fait.",
+      "criteres": [
+        { "id": "suivi-1", "texte": "L’objectif de la collecte est fixé avec le service de transfusion, à partir des promesses de don.", "fiches": ["Estimation du nombre de donneurs attendus"] },
+        { "id": "suivi-2", "texte": "L’organisation locale suit les inscriptions et relance quand elles manquent.", "fiches": ["Prise de rendez-vous pour le don"] },
+        { "id": "suivi-3", "texte": "La commune connaît le nombre de dons de ses collectes passées et les périodes où il baisse.", "fiches": ["Statistiques de donneurs par région et population", "Anticipation des creux saisonniers"] },
+        { "id": "suivi-4", "texte": "Les relais locaux reçoivent des nouvelles après chaque collecte.", "fiches": ["Appui des élus et des relais locaux"] },
+        { "id": "suivi-5", "texte": "Les remarques et les plaintes sont notées et reçoivent une réponse.", "fiches": ["Mesure de la satisfaction des donneurs"] }
+      ]
+    }
+  ]
+}
