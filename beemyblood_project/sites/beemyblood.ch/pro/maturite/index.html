@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeeMyBlood™ — Maturité numérique de votre établissement</title>
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261211d" data-espace="pro"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261212a" data-espace="pro"></script>
 <meta name="description" content="Auto-évaluation gratuite de la maturité numérique d’un service de transfusion, d’une banque de sang hospitalière ou d’un centre de collecte, sur une échelle de 0 à 7 et huit dimensions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -139,6 +139,8 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
   .dim-tete h3{font-size:18px}
   .crit .ligne{grid-template-columns:24px 22px 1fr;gap:8px;padding:10px}
   .crit .det-b,.crit .det{padding-left:12px}
+  /* sur téléphone, le radar répète les barres du profil : il n’est pas affiché */
+  #radar{display:none}.res-grid{gap:0}
   #res-val th:nth-child(2),#res-val td:nth-child(2),#resultats thead th:nth-child(2){display:none}
 }
 </style>
@@ -207,14 +209,17 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
 
     <div class="card">
       <h2>Valeur récupérable, ordre de grandeur</h2>
-      <div class="grid no-print" style="margin-bottom:14px">
+      <details class="plie no-print" style="margin:0 0 12px">
+        <summary>Modifier les valeurs de votre établissement</summary>
+      <div class="grid" style="margin-bottom:10px">
         <div><label class="f" for="type">Type d’établissement</label>
           <select id="type"><option value="regional">Service régional de transfusion</option><option value="hopital">Banque de sang hospitalière</option><option value="collecte">Centre ou site de collecte</option></select></div>
         <div><label class="f" for="poches">Poches délivrées ou collectées par an</label><input type="number" id="poches" min="0" step="100" value="22000" inputmode="numeric"></div>
         <div><label class="f" for="rdv">Rendez-vous de don par an</label><input type="number" id="rdv" min="0" step="100" value="9000" inputmode="numeric"></div>
         <div><label class="f" for="postes">Postes administratifs à l’accueil</label><input type="number" id="postes" min="0" step="1" value="3" inputmode="numeric"></div>
       </div>
-      <p class="note no-print" style="margin:-4px 0 12px">Ces valeurs servent uniquement au calcul de la valeur récupérable.</p>
+      <p class="note" style="margin:0">Ces valeurs servent uniquement au calcul de la valeur récupérable.</p>
+      </details>
       <table><thead><tr><th>Levier</th><th>Hypothèse</th><th style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th scope="row">Total</th><td></td><th class="num" id="res-val-tot"></th></tr></tfoot></table>
       <details class="plie">
         <summary>Hypothèses du calcul</summary>

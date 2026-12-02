@@ -27,6 +27,11 @@ module.exports = {
     'Dieses Werkzeug ersetzt weder den amtlichen Text der Verordnung noch eine rechtliche oder regulatorische Beratung.',
     'Questo strumento non sostituisce né il testo ufficiale del regolamento né un parere giuridico o regolatorio.',
     'Quest instrument na remplazza ni il text uffizial da l’ordinaziun ni in cussegl giuridic u regulatoric.'],
+  'Huit domaines et cinquante critères, tirés du règlement (UE) 2024/1938 et de ses deux premiers actes d’exécution. Le résumé est le nôtre. Chaque domaine renvoie à la dimension correspondante de l’outil de maturité numérique.': [
+    'Eight areas and fifty criteria, drawn from Regulation (EU) 2024/1938 and its first two implementing acts. The summary is ours. Each area refers to the corresponding dimension of the digital maturity tool.',
+    'Acht Bereiche und fünfzig Kriterien aus der Verordnung (EU) 2024/1938 und ihren ersten beiden Durchführungsrechtsakten. Die Zusammenfassung stammt von uns. Jeder Bereich verweist auf die entsprechende Dimension des Werkzeugs zur digitalen Reife.',
+    'Otto ambiti e cinquanta criteri, tratti dal regolamento (UE) 2024/1938 e dai suoi primi due atti di esecuzione. Il riassunto è nostro. Ogni ambito rimanda alla dimensione corrispondente dello strumento di maturità digitale.',
+    'Otg secturs e tschuncanta criteris, tratgs da l’ordinaziun (UE) 2024/1938 e da ses emprims dus acts d’execuziun. La resumaziun è nossa. Mintga sectur renviescha a la dimensiun correspundenta da l’instrument da maturitad digitala.'],
   'Calendrier du règlement': ['Timeline of the Regulation', 'Zeitplan der Verordnung', 'Calendario del regolamento', 'Chalender da l’ordinaziun'],
   'En savoir plus sur la méthode': ['More about the method', 'Mehr zur Methode', 'Saperne di più sul metodo', 'Dapli davart la metoda'],
   'Vos réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.': [
@@ -78,6 +83,7 @@ module.exports = {
     'Diese Werte dienen nur der Berechnung des erschliessbaren Werts.',
     'Questi valori servono solo a calcolare il valore recuperabile.',
     'Questas valurs servan mo per calcular la valur recuperabla.'],
+  'Modifier les valeurs de votre établissement': ['Change your institution’s figures', 'Werte Ihrer Einrichtung ändern', 'Modificare i valori della Sua struttura', 'Midar las valurs da Vossa instituziun'],
   'Hypothèses du calcul': ['Calculation assumptions', 'Annahmen der Berechnung', 'Ipotesi del calcolo', 'Ipotesas dal calcul'],
   '8 dimensions, 7 critères chacune.': ['8 dimensions, 7 criteria each.', '8 Dimensionen mit je 7 Kriterien.', '8 dimensioni, 7 criteri ciascuna.', '8 dimensiuns, 7 criteris per mintgina.'],
   'Votre stade global est celui de votre dimension la moins avancée.': [
