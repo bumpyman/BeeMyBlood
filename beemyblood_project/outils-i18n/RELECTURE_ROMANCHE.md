@@ -82,5 +82,11 @@ Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots 
 - Bénévolat : voluntari, voluntaria (bénévole), lavur voluntara (bénévolat), savida speziala (expertise), accessibladad (accessibilité), brev d’infurmaziun (lettre d’information), raits socialas (réseaux sociaux), fegls da bunas praticas (fiches de bonnes pratiques), schurnalists, fundaziuns, lectur da visur (lecteur d’écran), derasar (faire circuler un appel).
 
 Contact conseillé pour la relecture : la Lia Rumantscha.
+
+## Conformité SoHO (lots `traductions-55` et `56-@pro-soho`, décembre 2026)
+- Droit européen : ordinaziun (règlement de l’UE ; « regulativ » écarté, à confirmer), ordinaziun d’execuziun (règlement d’exécution), acts d’execuziun, directivas (directives et lignes directrices : deux sens, à distinguer peut-être), Fegl uffizial (Journal officiel), Cumissiun europeica, pajais terz (pays tiers).
+- Acteurs : entitad SoHO, instituziun SoHO (établissement SoHO), entitads criticas, persuna responsabla, furnitur, importatur.
+- Exigences : repersequitabladad (traçabilité, forme du glossaire pro), codaziun (codification), code europeic unic, deliberaziun (libération des produits), retratg (retrait), imputabilitad, gravitad, abilitad (aptitude), unitads da datas (jeux de données), plattafurma SoHO da l’UE, pseudonimisaziun, protocol d’audit concatenà, gemel digital.
+- Interface : conformitad, criteris respundids, da respunder (à renseigner), ordaifer il profil (hors profil), betg relevant (sans objet), accumpagnament.
 ## Réseau élargi aux pays voisins (lot 54 et rôles de reseau/acteurs.rm.json, décembre 2026)
 - Applicaziuns per donaturas e donaturs ; carta da donatur digitala ; stritg da la vista (frottis de la joue, « vista » au sens de joue à confirmer) ; satgs da sang (poches transportées par drone) ; plasma liofilisà ; interpresa giuvna (jeune entreprise) ; Bassa Saxonia, Renania dal Nord-Vestfalia, Mecklenburg-Pomerania Anteriura (noms de Länder à confirmer) ; documentaziun permanenta dal plasma (Plasma Master File).
