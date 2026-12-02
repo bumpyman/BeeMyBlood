@@ -335,5 +335,5 @@ module.exports = {
   "❓ FAQ": ["❓ FAQ", "❓ FAQ", "❓ Domande frequenti", "❓ Dumondas frequentas"],
   "🔒 Confidentialité": ["🔒 Privacy", "🔒 Datenschutz", "🔒 Riservatezza", "🔒 Protecziun da datas"],
   "⚖️ Mentions légales": ["⚖️ Legal notice", "⚖️ Impressum", "⚖️ Note legali", "⚖️ Impressum"],
-  "📊 Maturité numérique de votre service": ["📊 Digital maturity of your service", "📊 Digitale Reife Ihres Dienstes", "📊 Maturità digitale del Suo servizio", "📊 Maturitad digitala da Voss servetsch"],
+  "📊 Maturité numérique de votre établissement": ["📊 Digital maturity of your institution", "📊 Digitale Reife Ihrer Einrichtung", "📊 Maturità digitale della Sua struttura", "📊 Maturitad digitala da Vossa instituziun"],
 };

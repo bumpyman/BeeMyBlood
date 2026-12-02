@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeeMyBlood™ — Maturité numérique de votre service</title>
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261211c" data-espace="pro"></script>
+<title>BeeMyBlood™ — Maturité numérique de votre établissement</title>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261212a" data-espace="pro"></script>
 <meta name="description" content="Auto-évaluation gratuite de la maturité numérique d’un service de transfusion, d’une banque de sang hospitalière ou d’un centre de collecte, sur une échelle de 0 à 7 et huit dimensions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--slate-900:var(--dark);--slate-800:var(--card);--slate-700:rgba(var(--gold-rgb),.16);--slate-600:var(--field-line);--slate-500:var(--muted);--slate-400:var(--text-dim);--amber-400:var(--gold-light);--amber-500:var(--gold);--blue-400:var(--ok-text);--red-400:var(--crit-text);--ink:var(--text)}
-html{scroll-behavior:smooth}
 body{background:var(--slate-900);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
 a{color:var(--amber-400)}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid rgba(var(--gold-rgb),.15);position:sticky;top:0;background:var(--bar);backdrop-filter:blur(12px);z-index:20}
@@ -22,39 +21,76 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .hdr-droite{display:flex;align-items:center;gap:16px}
 .bmb-langue{font:inherit;font-size:14px;font-weight:600;border:1.5px solid;border-radius:10px;padding:7px 8px;cursor:pointer;min-height:44px}.bmb-langue:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.hdr-droite .bmb-theme{margin:0;width:44px;height:44px}
 .hdr-stage{font-size:14px;color:var(--slate-400);text-align:right}.hdr-stage b{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--amber-400);line-height:1.1}
-main{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+main{max-width:860px;margin:0 auto;padding:28px 20px 80px}
 h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1.15;margin-bottom:10px}
 h1 em{color:var(--amber-500);font-style:normal}
-.lead{font-size:17px;color:var(--slate-400);max-width:760px;margin-bottom:22px}
-.card{background:var(--slate-800);border:1px solid var(--slate-700);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.lead{font-size:17px;color:var(--slate-400);max-width:760px;margin-bottom:6px}
+/* blocs nettement délimités : fond de carte, contour --field-line (3:1 contre la page et la carte) */
+.card{background:var(--slate-800);border:1.5px solid var(--field-line);border-radius:16px;padding:20px 22px;margin-bottom:16px}
 .card h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-400);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .card h2 .st{font-family:'Playfair Display',serif;font-size:22px;color:var(--amber-400);text-transform:none;letter-spacing:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.appel{margin:22px 0 4px}
+.appel h2{font-family:'Playfair Display',serif;font-size:24px;line-height:1.25}
+.appel p{color:var(--slate-400);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 label.f{display:block;font-size:14px;color:var(--slate-400);margin-bottom:6px}
-select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;background:var(--slate-900);border:1px solid var(--slate-600);color:var(--ink);font:inherit;font-size:16px}
-.dim{margin-bottom:14px}
-.dim-head{display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none}
-.dim-head .ico{font-size:26px;width:38px;text-align:center}
-.dim-head h3{font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}
-.dim-head p{font-size:14px;color:var(--slate-400)}
-.dim-stage{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--amber-400);min-width:64px;text-align:right}
+select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;background:var(--field);border:1px solid var(--slate-600);color:var(--ink);font:inherit;font-size:16px}
+/* progression */
+.progression{margin:12px 0 14px}
+.ou{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px;font-weight:600;color:var(--amber-400)}
+.ou small{font-weight:400;color:var(--muted);font-size:13.5px}
+.barre{height:6px;border-radius:3px;background:rgba(var(--text-rgb),.08);margin-top:6px;overflow:hidden}
+.barre span{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+.sommaire{margin-top:6px}
+.sommaire summary{cursor:pointer;font-size:14px;color:var(--amber-400);min-height:32px;display:inline-flex;align-items:center}
+.sommaire summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sommaire ol{list-style:none;display:flex;flex-direction:column;gap:2px;margin:6px 0 4px}
+.sommaire button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:15px}
+.sommaire button:hover{background:var(--tint)}
+.sommaire button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.sommaire button[aria-current=step]{background:var(--tint-strong);color:var(--amber-400);font-weight:600}
+.sommaire .cpt{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.sommaire button[aria-current=step] .cpt{color:var(--dim)}
+/* une dimension */
+.dim-tete{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px}
+.dim-tete .ico{font-size:28px;width:38px;text-align:center;flex:none}
+.dim-tete h3{font-size:21px;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.dim-tete h3:focus{outline:none}.dim-tete h3:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dim-tete .mots{font-size:15px;color:var(--slate-400)}
+.dim-stage{margin-left:auto;font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--amber-400);text-align:right;flex:none}
 .dim-stage small{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--slate-400);display:block;font-weight:500}
-.crit{list-style:none;margin-top:12px;display:none;gap:6px;flex-direction:column}
-.dim.open .crit{display:flex}
-.crit li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid rgba(var(--text-rgb),.05)}
-.crit li.ok{background:rgba(var(--ok-rgb),.07);border-color:rgba(var(--ok-rgb),.25)}
-.crit li.skip{opacity:.55}
-.zero-ligne{margin-top:6px;font-size:13.5px;color:var(--amber-400)}.zero-ligne b{font-weight:700}
-.crit li.zero{background:none;border-style:dashed}.crit li.zero .n{color:var(--slate-400)}.crit li.zero.ici{background:rgba(var(--gold-rgb),.08);border-color:rgba(var(--gold-rgb),.45);border-style:solid}.crit li.zero.ici .n{color:var(--amber-400)}.crit li.zero .txt{font-size:15px}.crit li.zero .txt small{display:block;color:var(--slate-400);font-size:13px;margin-top:2px}
-.crit input{width:22px;height:22px;accent-color:var(--amber-500);margin-top:2px;cursor:pointer}
-.crit .n{font-family:'Playfair Display',serif;font-size:18px;color:var(--amber-400);font-weight:800;display:flex;align-items:center;gap:6px}
-.crit label{cursor:pointer;font-size:15px}
-.crit label small{display:block;color:var(--slate-400);font-size:13px;margin-top:2px}
-.chev{transition:transform .2s;color:var(--slate-400)}.dim.open .chev{transform:rotate(90deg)}
+.zero{font-size:14.5px;color:var(--slate-400);margin:4px 0 10px}
+.crit{list-style:none;display:flex;flex-direction:column;gap:8px}
+.crit li{border-radius:12px;border:1.5px solid var(--field-line);background:var(--card)}
+.crit li.ok{border-color:var(--ok);background:var(--ok-bg)}
+.crit .ligne{display:grid;grid-template-columns:34px 22px 1fr;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;border-radius:10px;min-height:48px}
+.crit .ligne:hover{background:var(--tint)}
+.crit .ligne:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.crit .n{font-family:'Playfair Display',serif;font-size:18px;color:var(--amber-400);font-weight:800;text-align:center}
+.crit input{width:22px;height:22px;accent-color:var(--amber-500);cursor:pointer}
+.crit .txt{font-size:15.5px}
+.crit li.skip .txt{color:var(--slate-400)}
+.crit .det-b{all:unset;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;color:var(--amber-400);padding:0 12px 8px 68px;min-height:28px}
+.crit .det-b::before{content:'▸';transition:transform .2s}
+.crit .det-b[aria-expanded=true]::before{transform:rotate(90deg)}
+.crit .det-b:hover{text-decoration:underline}
+.crit .det-b:focus-visible{outline:3px solid var(--focus);outline-offset:-2px;border-radius:6px}
+.crit .det{font-size:14px;color:var(--slate-400);padding:0 12px 10px 68px}
+.plie{margin-top:12px}
+.plie>summary{cursor:pointer;color:var(--amber-400);font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:8px}
+.plie>summary::-webkit-details-marker{display:none}
+.plie>summary::before{content:'▸';transition:transform .2s}
+.plie[open]>summary::before{transform:rotate(90deg)}
+.plie>summary:hover{text-decoration:underline}
+.plie>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.plie>*:not(summary){margin-top:8px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.btn{padding:12px 20px;border-radius:12px;border:1px solid var(--slate-600);background:var(--slate-800);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.btn.gold{background:var(--amber-500);color:var(--slate-900);border-color:var(--amber-500)}
+.btn{padding:12px 20px;border-radius:12px;border:1.5px solid var(--slate-600);background:var(--slate-800);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.gold{background:var(--amber-500);color:var(--on-gold);border-color:var(--amber-500)}
 .btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn.petit{padding:8px 14px;font-size:14px;min-height:40px}
+.nav-etapes{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
 .big{font-family:'Playfair Display',serif;font-size:64px;line-height:1;color:var(--amber-400)}.big small{font-family:'DM Sans',sans-serif;font-size:16px;color:var(--slate-400);display:block;font-weight:500;margin-top:6px}
@@ -68,77 +104,88 @@ select,input[type=number]{width:100%;padding:11px 12px;border-radius:10px;backgr
 .bar .tr{height:10px;border-radius:5px;background:var(--slate-700);overflow:hidden}.bar .fl{height:100%;background:linear-gradient(90deg,var(--amber-500),var(--amber-400));border-radius:5px;transition:width .5s}
 .bar b{text-align:right;font-family:'Playfair Display',serif;color:var(--amber-400)}
 .gaps{list-style:none;display:flex;flex-direction:column;gap:8px}
-.gaps li{padding:10px 14px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid rgba(var(--text-rgb),.06);font-size:15px}
+.gaps li{padding:10px 14px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid var(--field-line);font-size:15px}
 .gaps li b{color:var(--amber-400)}
 .gaps li small{display:block;color:var(--slate-400);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--slate-700);vertical-align:top}
 th{color:var(--slate-400);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 td.num{text-align:right;white-space:nowrap;font-weight:700}
-.note{font-size:13px;color:var(--slate-400);margin-top:10px}
+.note{font-size:13.5px;color:var(--slate-400);margin-top:10px}
+.points{list-style:none;display:flex;flex-direction:column;gap:8px}
+.points li{display:flex;gap:10px;align-items:baseline;font-size:15.5px}
+.points li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);transform:translateY(-2px)}
 .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.stage{padding:12px 14px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid rgba(var(--text-rgb),.06);font-size:14px}
+.stage{padding:12px 14px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid var(--field-line);font-size:14px}
 .stage b{font-family:'Playfair Display',serif;font-size:20px;color:var(--amber-400);display:block}
 footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px solid rgba(var(--gold-rgb),.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.hidden{display:none}
 #radar{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--slate-800);border:1px solid var(--amber-500);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--slate-800);border:1px solid var(--amber-500);color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;max-width:calc(100% - 32px)}
 .toast.show{opacity:1}
 @media print{
-  header,.btns,.dim .crit,footer .noprint,.no-print{display:none!important}
+  header,.btns,footer .noprint,.no-print,.appel,.progression,.nav-etapes,#e-dim{display:none!important}
+  #resultats{display:block!important}
   body{background:#fff;color:#111}
   .card{border:1px solid #ccc;background:#fff;break-inside:avoid}
-  .big,.dim-stage,.bar b,.gaps li b,.card h2 .st{color:#7a5a12}
+  .big,.bar b,.gaps li b,.card h2 .st{color:#7a5a12}
   main{padding:0}
-  #resultats{display:block!important}
 }
 @media(max-width:640px){
   header{padding:12px 16px}.brand{font-size:19px}.hdr-stage{display:none}
-  h1{font-size:26px}.card{padding:16px}
+  main{padding:20px 16px 60px}
+  h1{font-size:26px}.card{padding:16px}.appel h2{font-size:21px}
   html:not([lang=fr]) table{font-size:13px}html:not([lang=fr]) th,html:not([lang=fr]) td{padding:8px 5px;hyphens:auto}
   .bar{grid-template-columns:110px 1fr 30px}
-  .dim-head h3{font-size:16px}.dim-head p{display:none}
+  .dim-tete h3{font-size:18px}
+  .crit .ligne{grid-template-columns:24px 22px 1fr;gap:8px;padding:10px}
+  .crit .det-b,.crit .det{padding-left:12px}
+  /* sur téléphone, le radar répète les barres du profil : il n’est pas affiché */
+  #radar{display:none}.res-grid{gap:0}
+  #res-val th:nth-child(2),#res-val td:nth-child(2),#resultats thead th:nth-child(2){display:none}
 }
 </style>
 <link rel="stylesheet" href="../../a11y.css?v=20261206">
 </head>
 <body>
 <header>
-  <a class="brand" href="../../">Bee<span>My</span>Blood™ <small>Maturité numérique de votre service</small></a>
+  <a class="brand" href="../../">Bee<span>My</span>Blood™ <small>Maturité numérique de votre établissement</small></a>
   <div class="hdr-droite"><div class="hdr-stage">Stade global<b id="hdr-stage">–</b></div>
   <select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select></div>
 </header>
 
 <main>
-  <h1>Où en est votre service dans sa <em>transformation numérique</em> ?</h1>
-  <p class="lead">Quinze minutes, aucune inscription. Cochez ce qui est en place dans votre service. Vous obtenez un stade de 0 à 7, un profil par dimension, les prochaines étapes concrètes et un ordre de grandeur de la valeur récupérable. Les critères sont publiés sous licence libre et s’appliquent à tout établissement, quel que soit son logiciel.</p>
+  <h1>Où en est votre établissement dans sa <em>transformation numérique</em> ?</h1>
+  <p class="lead">Utilisez la grille ci-dessous pour évaluer le niveau de maturité de votre établissement</p>
   <p class="note no-print"><a href="../soho/">Guide de préparation au règlement SoHO →</a></p>
 
-  <div class="card">
-    <h2>Votre établissement</h2>
-    <div class="grid">
-      <div><label class="f" for="type">Type d’établissement</label>
-        <select id="type"><option value="regional">Service régional de transfusion</option><option value="hopital">Banque de sang hospitalière</option><option value="collecte">Centre ou site de collecte</option></select></div>
-      <div><label class="f" for="poches">Poches délivrées ou collectées par an</label><input type="number" id="poches" min="0" step="100" value="22000" inputmode="numeric"></div>
-      <div><label class="f" for="rdv">Rendez-vous de don par an</label><input type="number" id="rdv" min="0" step="100" value="9000" inputmode="numeric"></div>
-      <div><label class="f" for="postes">Postes administratifs à l’accueil</label><input type="number" id="postes" min="0" step="1" value="3" inputmode="numeric"></div>
-    </div>
-    <p class="note">Ces valeurs servent uniquement au calcul de la valeur récupérable. Elles restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.</p>
+  <!-- La grille commence ici : une dimension par étape, puis le résultat -->
+  <div class="appel" id="appel">
+    <h2>Cochez ce qui est en place dans votre établissement</h2>
+    <p>Une dimension à la fois. Arrêtez-vous au premier critère non rempli.</p>
+  </div>
+  <div class="progression">
+    <p class="ou"><span id="ouTitre" data-no-i18n></span> <small id="ouCompte" data-no-i18n></small></p>
+    <div class="barre" aria-hidden="true"><span id="barre"></span></div>
+    <details class="sommaire" id="sommaire"><summary>Toutes les étapes</summary><ol id="listeEtapes"></ol></details>
   </div>
 
-  <div class="card">
-    <h2>Les huit dimensions <span style="font-size:13px;text-transform:none;letter-spacing:0;font-weight:500">Cochez chaque critère en place. Les critères sont cumulatifs : le stade d’une dimension est le dernier critère atteint sans interruption.</span></h2>
-    <div id="dims"></div>
-    <div class="btns">
-      <button class="btn gold" onclick="calculer(true)">Voir mon résultat</button>
-      <button class="btn" onclick="toutOuvrir()">Tout déplier</button>
-      <button class="btn" onclick="reinit()">Recommencer</button>
+  <section class="card" id="e-dim" aria-labelledby="dim-titre">
+    <div class="dim-tete">
+      <span class="ico" id="dim-ico" aria-hidden="true"></span>
+      <div><h3 id="dim-titre" tabindex="-1" data-no-i18n></h3><p class="mots" id="dim-mots" data-no-i18n></p></div>
+      <div class="dim-stage"><span id="dim-stade" data-no-i18n>0</span><small>sur 7</small></div>
     </div>
-  </div>
+    <p class="zero">Stade 0 : aucun critère rempli.</p>
+    <ul class="crit" id="crit"></ul>
+    <details class="plie">
+      <summary>En savoir plus sur le stade 0</summary>
+      <p class="note" id="dim-zero" data-no-i18n></p>
+    </details>
+  </section>
 
-  <div id="resultats" class="hidden">
+  <div id="resultats" hidden>
     <div class="card">
-      <h2>Résultat <span class="st" id="res-date"></span></h2>
+      <h2><span id="res-titre" tabindex="-1">Résultat</span> <span class="st" id="res-date"></span></h2>
       <div class="res-grid">
         <div>
           <div class="big" id="res-stage">–<small id="res-stage-lbl"></small></div>
@@ -155,45 +202,78 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
     </div>
 
     <div class="card">
-      <h2>Prochaines étapes <span style="font-size:13px;text-transform:none;letter-spacing:0;font-weight:500">Le premier critère manquant de chaque dimension, en commençant par les plus en retard</span></h2>
+      <h2>Prochaines étapes</h2>
       <ul class="gaps" id="res-gaps"></ul>
+      <details class="plie" id="res-gaps-suite"><summary id="res-gaps-sum" data-no-i18n></summary><ul class="gaps" id="res-gaps-plus"></ul></details>
     </div>
 
     <div class="card">
       <h2>Valeur récupérable, ordre de grandeur</h2>
+      <details class="plie no-print" style="margin:0 0 12px">
+        <summary>Modifier les valeurs de votre établissement</summary>
+      <div class="grid" style="margin-bottom:10px">
+        <div><label class="f" for="type">Type d’établissement</label>
+          <select id="type"><option value="regional">Service régional de transfusion</option><option value="hopital">Banque de sang hospitalière</option><option value="collecte">Centre ou site de collecte</option></select></div>
+        <div><label class="f" for="poches">Poches délivrées ou collectées par an</label><input type="number" id="poches" min="0" step="100" value="22000" inputmode="numeric"></div>
+        <div><label class="f" for="rdv">Rendez-vous de don par an</label><input type="number" id="rdv" min="0" step="100" value="9000" inputmode="numeric"></div>
+        <div><label class="f" for="postes">Postes administratifs à l’accueil</label><input type="number" id="postes" min="0" step="1" value="3" inputmode="numeric"></div>
+      </div>
+      <p class="note" style="margin:0">Ces valeurs servent uniquement au calcul de la valeur récupérable.</p>
+      </details>
       <table><thead><tr><th>Levier</th><th>Hypothèse</th><th style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th scope="row">Total</th><td></td><th class="num" id="res-val-tot"></th></tr></tfoot></table>
-      <p class="note">Hypothèses reprises du dossier BeeMyBlood : une poche achetée hors canton coûte 267 francs et une prévision fiable en évite un cinquième ; des rappels réglés sur le besoin réduisent les absences d’un tiers, un créneau récupéré vaut 150 francs ; un point de péremption en moins vaut 200 francs par poche ; l’accueil numérique libère une heure par jour et par poste à 60 francs. Chaque levier est pondéré par l’écart restant de la dimension concernée. Ce sont des ordres de grandeur, à remplacer par vos propres mesures.</p>
+      <details class="plie">
+        <summary>Hypothèses du calcul</summary>
+        <p class="note">Hypothèses reprises du dossier BeeMyBlood : une poche achetée hors canton coûte 267 francs et une prévision fiable en évite un cinquième ; des rappels réglés sur le besoin réduisent les absences d’un tiers, un créneau récupéré vaut 150 francs ; un point de péremption en moins vaut 200 francs par poche ; l’accueil numérique libère une heure par jour et par poste à 60 francs. Chaque levier est pondéré par l’écart restant de la dimension concernée. Ce sont des ordres de grandeur, à remplacer par vos propres mesures.</p>
+      </details>
     </div>
 
     <div class="btns">
-      <button class="btn gold" onclick="window.print()">Imprimer le rapport</button>
-      <button class="btn" onclick="exporter()">Enregistrer mes réponses</button>
+      <button class="btn gold" type="button" onclick="window.print()">Imprimer le rapport</button>
+      <button class="btn" type="button" onclick="exporter()">Enregistrer mes réponses</button>
+      <button class="btn" type="button" onclick="document.getElementById('f-import').click()">Reprendre des réponses enregistrées</button>
       <a class="btn" id="mail-eval" href="#">Demander une évaluation validée</a>
+      <button class="btn" type="button" onclick="reinit()">Recommencer</button>
+    </div>
+
+    <div class="card">
+      <h2>Méthode</h2>
+      <ul class="points">
+        <li>8 dimensions, 7 critères chacune.</li>
+        <li>Votre stade global est celui de votre dimension la moins avancée.</li>
+        <li>Label BeeMyBlood Ready : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</li>
+      </ul>
+      <details class="plie">
+        <summary>En savoir plus sur la méthode</summary>
+        <p style="font-size:15px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension part d’un stade 0, la situation où aucun critère n’est rempli, puis comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort. Le label BeeMyBlood Ready reprend ces stades : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</p>
+        <p style="font-size:15px">Les critères sont cumulatifs : le stade d’une dimension est le dernier critère atteint sans interruption.</p>
+        <div class="stages">
+          <div class="stage"><b>0 à 1</b>Papier et tableurs. Les données existent, mais restent inaccessibles hors du système de production.</div>
+          <div class="stage"><b>2 à 3</b>Exports réguliers, premiers outils en ligne pour les donneurs, journal des opérations tenu à jour.</div>
+          <div class="stage"><b>4 à 5</b>Raccordement en lecture par formats ouverts, prévision avec marge d’incertitude, consentement électronique, indicateurs suivis.</div>
+          <div class="stage"><b>6 à 7</b>Échange validé dans les deux sens, appariement phénotypique, traçabilité complète conforme SoHO, indicateurs d’équité publiés.</div>
+        </div>
+        <p class="note">Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme.</p>
+        <p class="note">Vos réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.</p>
+      </details>
     </div>
   </div>
 
-  <div class="card">
-    <h2>Méthode</h2>
-    <p style="font-size:15px;margin-bottom:12px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension part d’un stade 0, la situation où aucun critère n’est rempli, puis comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort. Le label BeeMyBlood Ready reprend ces stades : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</p>
-    <div class="stages">
-      <div class="stage"><b>0 à 1</b>Papier et tableurs. Les données existent, mais restent inaccessibles hors du système de production.</div>
-      <div class="stage"><b>2 à 3</b>Exports réguliers, premiers outils en ligne pour les donneurs, journal des opérations tenu à jour.</div>
-      <div class="stage"><b>4 à 5</b>Raccordement en lecture par formats ouverts, prévision avec marge d’incertitude, consentement électronique, indicateurs suivis.</div>
-      <div class="stage"><b>6 à 7</b>Échange validé dans les deux sens, appariement phénotypique, traçabilité complète conforme SoHO, indicateurs d’équité publiés.</div>
-    </div>
-    <p class="note">Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme. L’évaluation validée, avec preuves et tests de conformité, délivre le certificat et le badge, valables deux ans. Les critères sont révisés chaque année par le comité d’interopérabilité du projet.</p>
-    <p class="note no-print"><a href="../soho/">Conformité SoHO: situer votre établissement face au règlement (UE) 2024/1938</a></p>
+  <div class="nav-etapes">
+    <button class="btn" type="button" id="precedent" data-no-i18n>Précédent</button>
+    <button class="btn gold" type="button" id="suivant" data-no-i18n>Suivant</button>
   </div>
+  <p class="note no-print" style="margin-top:14px"><button class="btn petit" type="button" onclick="document.getElementById('f-import').click()">Reprendre des réponses enregistrées</button></p>
+  <input type="file" id="f-import" accept="application/json,.json" hidden>
 </main>
 
 <footer>
   <span>BeeMyBlood™ · Convivens Lab · HEG-Genève (HES-SO)</span>
   <span><a href="../../projet/">Le projet</a> · <a href="../../projet/confidentialite/">Confidentialité</a></span>
 </footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// ---------- Grille de maturité, version 1.1 ----------
+// ---------- Grille de maturité, version 1.1 (critères, stades et calculs inchangés) ----------
 var DIMS = [
   {id:'donnees', ico:'🔗', nom:'Données et raccordement', desc:'Comment vos données sortent du système de production et y reviennent.', zero:['Les données restent enfermées dans le logiciel de production', 'Toute extraction se demande à l’éditeur du logiciel, souvent contre paiement.'], crit:[
     ['Les données de stock, de dons et de commandes peuvent être extraites du système de production', 'Au moins sous forme de fichier, par une personne du service.'],
@@ -268,43 +348,72 @@ var DIMS = [
     ['Les indicateurs du service sont publiés dans un observatoire accessible à tous', 'Mise à jour au moins trimestrielle.'],
   ]},
 ];
-var CLE = 'bmb_maturite_v1';
+// Ligne de mots-clés sous le titre : la description quand elle en est déjà une, sinon une ligne écrite pour l'en-tête
+var MOTS = { donnees: 'Extraction, exports, formats ouverts, échange dans les deux sens' };
+var CLE = 'bmb_maturite_v1', CLE_ETAB = 'bmb_maturite_etab';
 var etat = {};
 try { etat = JSON.parse(localStorage.getItem(CLE) || '{}'); } catch (e) { etat = {}; }
+var T = function (s) { return window.bmbT ? window.bmbT(s) : s; };
+function $(id) { return document.getElementById(id); }
 
-function rendre() {
-  var h = '';
-  DIMS.forEach(function (d) {
-    h += '<div class="dim" id="dim-' + d.id + '"><div class="dim-head" role="button" tabindex="0" aria-expanded="false" onclick="basculer(\'' + d.id + '\')"><span class="ico">' + d.ico + '</span><div style="flex:1"><h3>' + d.nom + '</h3><p>' + d.desc + '</p><p class="zero-ligne" id="z-' + d.id + '"><b>Stade 0.</b> ' + d.zero[0] + '. ' + d.zero[1] + '</p></div><div class="dim-stage"><span id="st-' + d.id + '">0</span><small>sur 7</small></div><span class="chev">▶</span></div><ul class="crit">';
-    h += '<li class="zero" id="li-' + d.id + '-0"><span class="n">0</span><div class="txt">' + d.zero[0] + '<small>' + d.zero[1] + '</small></div></li>';
-    d.crit.forEach(function (c, i) {
-      var id = d.id + '-' + (i + 1); var chk = (etat[d.id] || [])[i] ? ' checked' : '';
-      h += '<li id="li-' + id + '"><span class="n">' + (i + 1) + ' <input type="checkbox" id="' + id + '"' + chk + ' onchange="coche(\'' + d.id + '\',' + i + ',this.checked)"></span><label for="' + id + '">' + c[0] + '<small>' + c[1] + '</small></label></li>';
-    });
-    h += '</ul></div>';
-  });
-  document.getElementById('dims').innerHTML = h;
-  DIMS.forEach(function (d) { majDim(d.id); });
-  var ouvert = false; DIMS.forEach(function (d) { if (!ouvert && stade(d.id) < 7) { document.getElementById('dim-' + d.id).classList.add('open'); ouvert = true; } });
-  majEntete(); majOuvert();
-}
-// l'état déplié ou replié de chaque dimension est annoncé
-function majOuvert() { document.querySelectorAll('.dim').forEach(function (e) { var t = e.querySelector('.dim-head'); if (t) t.setAttribute('aria-expanded', e.classList.contains('open') ? 'true' : 'false'); }); }
-function basculer(id) { document.getElementById('dim-' + id).classList.toggle('open'); majOuvert(); }
-function toutOuvrir() { document.querySelectorAll('.dim').forEach(function (e) { e.classList.add('open'); }); majOuvert(); }
-function coche(id, i, v) { etat[id] = etat[id] || [false, false, false, false, false, false, false]; etat[id][i] = v; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} majDim(id); majEntete(); if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); }
+// ---------- Calcul (inchangé) ----------
 function stade(id) { var a = etat[id] || []; var s = 0; for (var i = 0; i < 7; i++) { if (a[i]) s = i + 1; else break; } return s; }
-function majDim(id) {
-  var s = stade(id); document.getElementById('st-' + id).textContent = s;
-  document.getElementById('li-' + id + '-0').classList.toggle('ici', s === 0);
-  document.getElementById('z-' + id).style.display = s === 0 ? '' : 'none';
-  var a = etat[id] || [];
-  for (var i = 0; i < 7; i++) { var li = document.getElementById('li-' + id + '-' + (i + 1)); li.classList.toggle('ok', i < s); li.classList.toggle('skip', !!a[i] && i >= s); }
-}
 function stadeGlobal() { return Math.min.apply(null, DIMS.map(function (d) { return stade(d.id); })); }
-function majEntete() { document.getElementById('hdr-stage').textContent = stadeGlobal() + ' / 7'; }
+function majEntete() { $('hdr-stage').textContent = stadeGlobal() + ' / 7'; }
+function coche(id, i, v) { etat[id] = etat[id] || [false, false, false, false, false, false, false]; etat[id][i] = v; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} majDim(id); majEntete(); afficher(false, true); }
+function majDim(id) {
+  var s = stade(id), a = etat[id] || []; $('dim-stade').textContent = s;
+  for (var i = 0; i < 7; i++) { var li = $('li-' + id + '-' + (i + 1)); if (!li) continue; li.classList.toggle('ok', i < s); li.classList.toggle('skip', !!a[i] && i >= s); }
+}
+
+// ---------- Étapes : huit dimensions, puis le résultat ----------
+function etapes() { var l = DIMS.map(function (d, i) { return { id: 'dim-' + d.id, d: d, n: i + 1 }; }); l.push({ id: 'resultat', nom: 'Résultat' }); return l; }
+var courante = '';
+function aller(id) { if (location.hash.slice(1) === id) afficher(); else location.hash = id; }
+function afficher(focus, seulCompte) {
+  var l = etapes(), id = location.hash.slice(1), k = 0;
+  l.forEach(function (e, i) { if (e.id === id) k = i; });
+  var e = l[k], changement = courante !== e.id; courante = e.id;
+  $('e-dim').hidden = !e.d; $('resultats').hidden = !!e.d; $('appel').hidden = !e.d;
+  if (e.d && !seulCompte) dessinerDim(e.d);
+  if (!e.d && !seulCompte) calculer();
+  $('ouTitre').textContent = e.d ? T('Dimension {0} sur {1}').replace('{0}', e.n).replace('{1}', DIMS.length) : T('Résultat');
+  $('ouCompte').textContent = e.d ? T('stade {0} sur 7').replace('{0}', stade(e.d.id)) : '';
+  $('barre').style.width = Math.round(k / (l.length - 1) * 100) + '%';
+  $('listeEtapes').innerHTML = l.map(function (x) {
+    var c = x.d ? '<span class="cpt" data-no-i18n>' + T('stade {0} sur 7').replace('{0}', stade(x.d.id)) + '</span>' : '';
+    return '<li><button type="button" data-aller="' + x.id + '"' + (x.id === e.id ? ' aria-current="step"' : '') + '><span data-no-i18n>' + (x.d ? x.n + '. ' + T(x.d.nom) : T(x.nom)) + '</span>' + c + '</button></li>';
+  }).join('');
+  $('precedent').textContent = T('Précédent'); $('precedent').hidden = k === 0;
+  $('suivant').hidden = k === l.length - 1;
+  $('suivant').textContent = T(e.n === DIMS.length ? 'Voir mon résultat' : 'Suivant');
+  majEntete();
+  if (changement && focus !== false) { $('sommaire').open = false; var h = e.d ? $('dim-titre') : $('res-titre'); var y = $('ouTitre').getBoundingClientRect().top + window.scrollY - 90; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); h.focus({ preventScroll: true }); }
+}
+function decaler(n) { var l = etapes(), k = 0; l.forEach(function (e, i) { if (e.id === courante) k = i; }); if (l[k + n]) aller(l[k + n].id); }
+window.addEventListener('hashchange', function () { afficher(); });
+$('precedent').addEventListener('click', function () { decaler(-1); });
+$('suivant').addEventListener('click', function () { decaler(1); });
+$('listeEtapes').addEventListener('click', function (ev) { var b = ev.target.closest('[data-aller]'); if (b) aller(b.dataset.aller); });
+
+function dessinerDim(d) {
+  $('dim-ico').textContent = d.ico;
+  $('dim-titre').textContent = T(d.nom);
+  $('dim-mots').textContent = T(MOTS[d.id] || d.desc);
+  $('dim-zero').textContent = T(d.zero[0]) + '. ' + T(d.zero[1]);
+  var h = '';
+  d.crit.forEach(function (c, i) {
+    var id = d.id + '-' + (i + 1), chk = (etat[d.id] || [])[i] ? ' checked' : '';
+    h += '<li id="li-' + id + '"><label class="ligne" for="' + id + '"><span class="n">' + (i + 1) + '</span><input type="checkbox" id="' + id + '"' + chk + ' onchange="coche(\'' + d.id + '\',' + i + ',this.checked)"><span class="txt">' + c[0] + '</span></label>'
+      + '<button type="button" class="det-b" aria-expanded="false" aria-controls="det-' + id + '">Voir le détail</button><p class="det" id="det-' + id + '" hidden>' + c[1] + '</p></li>';
+  });
+  $('crit').innerHTML = h;
+  majDim(d.id);
+}
+$('crit').addEventListener('click', function (ev) { var b = ev.target.closest('.det-b'); if (!b) return; var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); $(b.getAttribute('aria-controls')).hidden = !o; });
+
 function label(s) { return s >= 7 ? ['or', 'Or'] : s >= 5 ? ['argent', 'Argent'] : s >= 3 ? ['bronze', 'Bronze'] : ['none', null]; }
-var PHRASES = ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', 'Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', 'Le service publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', 'Base solide, éligible au label Bronze. Le raccordement en lecture et la prévision ouvrent le stade suivant.', 'Le service lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', 'Service avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', 'Service de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', 'Service exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.'];
+var PHRASES = ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', 'Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', 'L’établissement publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', 'Base solide, éligible au label Bronze. Le raccordement en lecture et la prévision ouvrent le stade suivant.', 'L’établissement lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', 'Établissement avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', 'Établissement de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', 'Établissement exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.'];
 function fr(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
 // date du résultat dans la langue choisie ; le navigateur ne connaît pas les mois en romanche
 var MOIS_RM = ['schaner', 'favrer', 'mars', 'avrigl', 'matg', 'zercladur', 'fanadur', 'avust', 'settember', 'october', 'november', 'december'];
@@ -312,26 +421,26 @@ function dateLongue(d) {
   if (window.bmbLangue === 'rm') return d.getDate() + ' da ' + MOIS_RM[d.getMonth()] + ' ' + d.getFullYear();
   return d.toLocaleDateString(window.bmbLocale || 'fr-CH', { day: 'numeric', month: 'long', year: 'numeric' });
 }
-// changement de langue : le résultat affiché (date, courriel) est recalculé, les autres textes sont traduits par le moteur
-window.addEventListener('bmb-lang', function () { if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); });
-function calculer(defiler) {
-  var g = stadeGlobal(); var res = document.getElementById('resultats'); res.classList.remove('hidden');
-  document.getElementById('res-stage').firstChild.textContent = g;
-  document.getElementById('res-stage-lbl').textContent = 'stade global sur 7';
-  document.getElementById('res-date').textContent = dateLongue(new Date());
-  var l = label(g); var b = document.getElementById('res-badge'); b.className = 'badge ' + l[0]; b.textContent = l[1] ? '🏅 Label BeeMyBlood Ready : niveau ' + l[1] + ' atteignable' : 'Label BeeMyBlood Ready : non atteint (Bronze dès le stade 3)';
-  document.getElementById('res-phrase').textContent = PHRASES[g];
-  // barres
+window.addEventListener('bmb-lang', function () { afficher(false); });
+function calculer() {
+  var g = stadeGlobal();
+  $('res-stage').firstChild.textContent = g;
+  $('res-stage-lbl').textContent = 'stade global sur 7';
+  $('res-date').textContent = dateLongue(new Date());
+  var l = label(g); var b = $('res-badge'); b.className = 'badge ' + l[0]; b.textContent = l[1] ? '🏅 Label BeeMyBlood Ready : niveau ' + l[1] + ' atteignable' : 'Label BeeMyBlood Ready : non atteint (Bronze dès le stade 3)';
+  $('res-phrase').textContent = PHRASES[g];
   var bars = ''; DIMS.forEach(function (d) { var s = stade(d.id); bars += '<div class="bar"><span>' + d.ico + ' ' + d.nom + '</span><div class="tr"><div class="fl" style="width:' + (s / 7 * 100) + '%"></div></div><b>' + s + '</b></div>'; });
-  document.getElementById('res-bars').innerHTML = bars;
+  $('res-bars').innerHTML = bars;
   // écarts, triés par stade croissant
   var tri = DIMS.slice().sort(function (a, b2) { return stade(a.id) - stade(b2.id); }); var gaps = '';
   tri.forEach(function (d) { var s = stade(d.id); if (s >= 7) return; var c = d.crit[s]; gaps += '<li><b>' + d.nom + ' · vers le stade ' + (s + 1) + '</b> ' + c[0] + '<small>' + c[1] + (s === 0 ? ' Point de départ : ' + d.zero[0].charAt(0).toLowerCase() + d.zero[0].slice(1) + '.' : '') + '</small></li>'; });
-  document.getElementById('res-gaps').innerHTML = gaps || '<li>Toutes les dimensions sont au stade 7.</li>';
-  // radar
+  // les trois dimensions les plus en retard d'abord, les autres repliées
+  var lg = gaps.split('</li>').filter(Boolean).map(function (x) { return x + '</li>'; });
+  $('res-gaps').innerHTML = lg.length ? lg.slice(0, 3).join('') : '<li>Toutes les dimensions sont au stade 7.</li>';
+  $('res-gaps-suite').hidden = lg.length <= 3; $('res-gaps-plus').innerHTML = lg.slice(3).join('');
+  $('res-gaps-sum').textContent = T('Voir les {0} autres dimensions').replace('{0}', Math.max(0, lg.length - 3));
   radar(DIMS.map(function (d) { return stade(d.id); }));
-  // valeur
-  var poches = +document.getElementById('poches').value || 0, rdv = +document.getElementById('rdv').value || 0, postes = +document.getElementById('postes').value || 0;
+  var poches = +$('poches').value || 0, rdv = +$('rdv').value || 0, postes = +$('postes').value || 0;
   var ecart = function (id) { return (7 - stade(id)) / 7; };
   var lev = [
     ['Achats hors canton évités', 'Une poche sur cinq achetée à 267 francs, un cinquième évitable, pondéré par l’écart en anticipation', poches * 0.2 * 0.2 * 267 * ecart('anticipation')],
@@ -340,13 +449,10 @@ function calculer(defiler) {
     ['Temps administratif libéré', 'Une heure par jour et par poste, 250 jours, 60 francs, pondérée par l’écart du quotidien', postes * 250 * 60 * ecart('quotidien')],
   ];
   var tot = 0, rows = ''; lev.forEach(function (x) { tot += x[2]; rows += '<tr><td>' + x[0] + '</td><td style="color:var(--slate-400)">' + x[1] + '</td><td class="num">' + fr(x[2]) + ' fr.</td></tr>'; });
-  document.getElementById('res-val').innerHTML = rows; document.getElementById('res-val-tot').textContent = fr(tot) + ' fr. par an';
-  // courriel
+  $('res-val').innerHTML = rows; $('res-val-tot').textContent = fr(tot) + ' fr. par an';
   // le courriel est rédigé dans la langue choisie (bmbT rend le français tel quel en français)
-  var T = window.bmbT || function (s) { return s; };
   var corps = T('Bonjour,') + '\n\n' + T('Notre établissement a réalisé l’auto-évaluation BeeMyBlood (stade global {0}/7 : {1}).').replace('{0}', g).replace('{1}', DIMS.map(function (d) { return T(d.nom) + ' ' + stade(d.id); }).join(', ')) + '\n' + T('Nous souhaitons une évaluation validée.') + '\n\n' + T('Établissement :') + '\n' + T('Personne de contact :') + '\n';
-  document.getElementById('mail-eval').href = 'mailto:david-zacharie.issom@hesge.ch?subject=' + encodeURIComponent(T('Évaluation validée BeeMyBlood Ready')) + '&body=' + encodeURIComponent(corps);
-  if (defiler) { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); var titre = res.querySelector('h2'); if (titre) { titre.setAttribute('tabindex', '-1'); titre.focus({ preventScroll: true }); } }
+  $('mail-eval').href = 'mailto:david-zacharie.issom@hesge.ch?subject=' + encodeURIComponent(T('Évaluation validée BeeMyBlood Ready')) + '&body=' + encodeURIComponent(corps);
 }
 function radar(v) {
   var n = v.length, cx = 190, cy = 190, R = 140, s = '';
@@ -355,17 +461,46 @@ function radar(v) {
   for (var j = 0; j < n; j++) { var a2 = -Math.PI / 2 + j * 2 * Math.PI / n; var x = cx + R * Math.cos(a2), y = cy + R * Math.sin(a2); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(var(--gold-rgb),.16)"/>'; var lx = cx + (R + 22) * Math.cos(a2), ly = cy + (R + 22) * Math.sin(a2); s += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 5).toFixed(1) + '" text-anchor="middle" font-size="15">' + DIMS[j].ico + '</text>'; poly.push((cx + R * v[j] / 7 * Math.cos(a2)).toFixed(1) + ',' + (cy + R * v[j] / 7 * Math.sin(a2)).toFixed(1)); }
   s += '<polygon points="' + poly.join(' ') + '" fill="rgba(var(--gold-rgb),.28)" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>';
   poly.forEach(function (p) { var c = p.split(','); s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="var(--gold-light)"/>'; });
-  document.getElementById('radar').innerHTML = s;
+  $('radar').innerHTML = s;
 }
+
+// ---------- Valeurs de l'établissement (calcul de la valeur récupérable) ----------
+try { var ve = JSON.parse(localStorage.getItem(CLE_ETAB) || 'null'); if (ve) ['type', 'poches', 'rdv', 'postes'].forEach(function (k) { if (ve[k] != null && ve[k] !== '') $(k).value = ve[k]; }); } catch (e) {}
+function sauverEtab() { var o = {}; ['type', 'poches', 'rdv', 'postes'].forEach(function (k) { o[k] = $(k).value; }); try { localStorage.setItem(CLE_ETAB, JSON.stringify(o)); } catch (e) {} }
+['type', 'poches', 'rdv', 'postes'].forEach(function (k) { $(k).addEventListener(k === 'type' ? 'change' : 'input', function () { sauverEtab(); calculer(); }); });
+
+// ---------- Fichier ----------
 function exporter() {
-  var data = { grille: '1.1', date: new Date().toISOString(), type: document.getElementById('type').value, poches: document.getElementById('poches').value, rdv: document.getElementById('rdv').value, stades: {}, reponses: etat };
+  var data = { grille: '1.1', date: new Date().toISOString(), type: $('type').value, poches: $('poches').value, rdv: $('rdv').value, postes: $('postes').value, stades: {}, reponses: etat };
   DIMS.forEach(function (d) { data.stades[d.id] = stade(d.id); }); data.stadeGlobal = stadeGlobal();
   var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'beemyblood-maturite-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
-  toast('Réponses enregistrées dans un fichier.');
+  toast(T('Réponses enregistrées dans un fichier.'));
 }
-function reinit() { if (!confirm('Effacer toutes les réponses ?')) return; etat = {}; try { localStorage.removeItem(CLE); } catch (e) {} document.getElementById('resultats').classList.add('hidden'); rendre(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function toast(t) { var e = document.getElementById('toast'); e.textContent = t; e.classList.add('show'); setTimeout(function () { e.classList.remove('show'); }, 2500); }
-rendre();
+// Reprend un fichier produit par « Enregistrer mes réponses » : seules les cases des huit dimensions et les valeurs de l'établissement sont lues
+function importer(f) {
+  var lr = new FileReader();
+  lr.onload = function () {
+    try {
+      var d = JSON.parse(lr.result);
+      if (!d || !/^1\.\d+$/.test(String(d.grille || '')) || !d.reponses || typeof d.reponses !== 'object') throw new Error('format');
+      var propre = {};
+      DIMS.forEach(function (dm) { var a = d.reponses[dm.id]; if (Array.isArray(a)) propre[dm.id] = [0, 1, 2, 3, 4, 5, 6].map(function (i) { return a[i] === true; }); });
+      etat = propre; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
+      if (['regional', 'hopital', 'collecte'].indexOf(d.type) >= 0) $('type').value = d.type;
+      ['poches', 'rdv', 'postes'].forEach(function (k) { if (d[k] != null && /^\d{1,9}$/.test(String(d[k]))) $(k).value = d[k]; });
+      sauverEtab();
+      if (courante === 'resultat') afficher(false); else aller('resultat');
+      toast(T('Réponses chargées.'));
+    } catch (e) { toast(T('Ce fichier ne vient pas de cet outil.')); }
+  };
+  lr.readAsText(f);
+}
+$('f-import').addEventListener('change', function (e) { if (e.target.files[0]) importer(e.target.files[0]); e.target.value = ''; });
+function reinit() { if (!confirm(T('Effacer toutes les réponses ?'))) return; etat = {}; try { localStorage.removeItem(CLE); } catch (e) {} aller('dim-' + DIMS[0].id); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('show'); setTimeout(function () { e.classList.remove('show'); }, 2500); }
+window.addEventListener('beforeprint', function () { if (courante !== 'resultat') { $('resultats').hidden = false; calculer(); } $('res-gaps-suite').open = true; });
+window.addEventListener('afterprint', function () { if (courante !== 'resultat') $('resultats').hidden = true; });
+afficher(false);
 </script>
 <script src="../../a11y.js?v=20261206" defer></script>
 </body>

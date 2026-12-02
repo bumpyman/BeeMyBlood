@@ -66,7 +66,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
     <p class="muted" style="margin-bottom:8px">Les personnes chargées de la relecture des témoignages relisent aussi les annonces d’entraide, sur <a href="../annonces/relecture/">/annonces/relecture/</a>. Le courriel de dépôt n’est jamais publié.</p>
     <div class="wrap" id="annonces">Chargement…</div></div>
   <div class="card hidden" id="pan-audits"><h2>Audits reçus <span class="badge" id="nbAudits">…</span></h2>
-    <p class="muted" style="margin-bottom:8px">Relevés envoyés par des bénévoles depuis <a href="../audits/">/audits/</a>. Rien n’est publié. Pour lire un relevé en entier ou l’imprimer, téléchargez son fichier puis importez-le dans la grille.</p>
+    <p class="muted" style="margin-bottom:8px">Relevés envoyés par des bénévoles depuis <a href="../audits/">/audits/</a>. Rien n’est publié. Pour lire un rapport en entier ou l’imprimer, téléchargez son fichier puis ouvrez-le sur la page Audits avec « Reprendre des réponses enregistrées ».</p>
     <div class="wrap" id="audits">Chargement…</div></div>
   <div class="card hidden" id="pan-benevoles"><h2>Bénévoles <span class="badge" id="nbBenevoles">…</span></h2>
     <p class="muted" style="margin-bottom:8px">Propositions envoyées depuis le formulaire « Devenir bénévole » de <a href="../projet/#benevole">la page projet</a>. Le courriel n’est jamais publié.</p>
@@ -206,7 +206,7 @@ document.getElementById('annonces').addEventListener('click', function(e){
   sb.rpc('annonce_decider',{p_id:b.dataset.id,p_statut:b.dataset.an,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerAnnonces(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
 });
 var STATUTS_AUDIT={recu:'Reçu',lu:'Lu',archive:'Archivé'};
-var LIB_AUDIT={en_place:'en place',en_partie:'en partie',absent:'absent',sans_objet:'sans objet'};
+var LIB_AUDIT={en_place:'oui',en_partie:'en partie',absent:'non',sans_objet:'ne s’applique pas'};
 var auditsRecus=[];
 function resumeAudit(c){
   var n={en_place:0,en_partie:0,absent:0,sans_objet:0}, rep=(c&&c.reponses)||{};

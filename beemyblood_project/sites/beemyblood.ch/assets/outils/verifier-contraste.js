@@ -122,6 +122,12 @@ const TEXTE = [
   ['ok-text sur field (état positif dans un champ, une case)', 'ok-text', ['field']],
   ['crit-text sur card (texte rouge d’une carte)', 'crit-text', ['card']],
   ['warn-text sur card (texte ambre d’une carte)', 'warn-text', ['card']],
+  // outils par étapes (Audits, Conformité SoHO, Maturité numérique)
+  ['gold-light sur tint-strong, dans une carte (réponse choisie)', 'gold-light', ['card', 'tint-strong']],
+  ['text sur ok-bg, dans une carte (critère coché, maturité)', 'text', ['card', 'ok-bg']],
+  ['gold-light sur ok-bg, dans une carte (numéro du critère coché)', 'gold-light', ['card', 'ok-bg']],
+  ['text sur tint, dans une carte (ligne de critère survolée)', 'text', ['card', 'tint']],
+  ['text-dim sur card (mots-clés, consignes des outils)', 'text-dim', ['card']],
 ];
 const INTERFACE = [
   ['field-line sur dark (contour d’un champ, vu de la page)', 'field-line', ['dark']],
@@ -139,6 +145,11 @@ const INTERFACE = [
   ['neutral sur dark', 'neutral', ['dark']],
   ['neutral sur card', 'neutral', ['card']],
   ['field-line sur card (contour de la bascule de thème)', 'field-line', ['card']],
+  ['field-line sur dark (contour d’un bloc des outils : carte, question, critère)', 'field-line', ['dark']],
+  ['field-line sur card (contour d’une question ou d’un critère dans une carte)', 'field-line', ['card']],
+  ['ok sur card (contour d’un critère coché ou d’une réponse En place)', 'ok', ['card']],
+  ['gold sur card (contour de la réponse choisie)', 'gold', ['card']],
+  ['gold sur dark (barre de progression des outils)', 'gold', ['dark']],
 ];
 // Aplats rouges qui portent un texte blanc (pastille de compte, épingle de carte bordée de blanc)
 const BLANC_SUR = [
@@ -150,6 +161,8 @@ const DECOR = [
   ['line sur dark (bord d’une carte, d’un filtre au repos)', 'line', ['dark']],
   ['line sur card', 'line', ['card']],
   ['line-strong sur dark (bord d’un bouton secondaire)', 'line-strong', ['dark']],
+  // le fond de carte se distingue peu du fond de page : le contour --field-line (3:1, plus haut) délimite les blocs
+  ['card sur dark (fond d’un bloc des outils, vu de la page)', 'card', ['dark']],
   // WCAG 1.4.11 compare le contour d'un champ à ce qui l'entoure (page, carte), vérifié plus haut.
   // Vu de l'intérieur, le contour reste sous 3:1 en thème sombre, comme dans l'espace donneur (#716D68 sur #282828).
   ['field-line sur field (contour d’un champ, vu de l’intérieur)', 'field-line', ['field']],
