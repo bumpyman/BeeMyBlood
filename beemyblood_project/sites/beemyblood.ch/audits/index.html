@@ -9,56 +9,78 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Audits · BeeMyBlood™</title>
-<meta name="description" content="Une grille d’entretien pour les bénévoles qui rencontrent une commune et relèvent ce qui aide le don de sang, fondée sur le Référentiel BeeMyBlood.">
+<meta name="description" content="Un audit, ici, c’est une visite à une commune qui accueille des collectes de sang. Le ou la bénévole note avec elle ce qu’elle fait pour que ses habitants viennent donner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/bmb.css?v=20261206">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>
-:root{--col:980px}
-.intro{margin-bottom:22px}
-.intro p{margin-bottom:8px;color:var(--dim)}
-.intro .version{font-size:14px;color:var(--muted)}
-.etapes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;list-style:none}
-.etapes a{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;text-decoration:none;color:var(--dim)}
-.etapes a:hover,.etapes a:focus-visible{color:var(--gold-light);border-color:var(--gold)}
-section.bloc{margin-bottom:28px;scroll-margin-top:80px}
-section.bloc>h2{font-size:28px;margin-bottom:6px}
-section.bloc>.chapo{color:var(--dim);margin-bottom:14px}
+:root{--col:760px}
+header.tete{padding-bottom:10px}
+.ecran>h2{font-size:26px;line-height:1.25;margin-bottom:6px;scroll-margin-top:80px}
+.ecran>h2:focus{outline:none}
+.ecran>h2:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.ecran .chapo{color:var(--dim);margin-bottom:14px}
+.accroche{font-size:19px;line-height:1.5;margin-bottom:10px}
+.trois{list-style:none;counter-reset:t;margin:18px 0 22px;display:flex;flex-direction:column;gap:10px}
+.trois li{counter-increment:t;display:flex;gap:12px;align-items:baseline;font-size:16.5px}
+.trois li::before{content:counter(t);flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--tint-strong);color:var(--gold-light);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.petit{font-size:14px;color:var(--muted);margin-top:12px}
+/* progression */
+.progression{padding:0 0 8px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.ou{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:15px;font-weight:600;color:var(--gold-light)}
+.ou small{font-weight:400;color:var(--muted);font-size:13.5px}
+.barre{height:6px;border-radius:3px;background:rgba(var(--text-rgb),.08);margin-top:6px;overflow:hidden}
+.barre span{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+.sommaire{margin-top:6px}
+.sommaire summary{cursor:pointer;font-size:14px;color:var(--gold-light);min-height:32px;display:inline-flex;align-items:center}
+.sommaire summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sommaire ol{list-style:none;display:flex;flex-direction:column;gap:2px;margin:6px 0 4px}
+.sommaire button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:15px}
+.sommaire button:hover{background:var(--tint)}
+.sommaire button:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.sommaire button[aria-current=step]{background:var(--tint-strong);color:var(--gold-light);font-weight:600}
+.sommaire .cpt{color:var(--muted);font-size:13.5px;white-space:nowrap}
+/* champs */
 .champs{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .champ{display:flex;flex-direction:column;gap:5px;min-width:0}
 .champ.large{grid-column:1/-1}
 .champ :is(input,select,textarea){width:100%}
+.aide{font-size:14px;color:var(--muted)}
 input[type=date]{font:inherit;font-size:16px;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:10px;padding:9px 12px;color-scheme:dark}
-textarea{min-height:90px;resize:vertical}
-.dimension{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px 8px;margin-bottom:18px;scroll-margin-top:80px}
-.dimension>h2{font-size:24px;line-height:1.25}
-.dimension>.chapo{color:var(--dim);margin:4px 0 12px}
+html.light-mode input[type=date]{color-scheme:light}
+textarea{min-height:70px;resize:vertical}
+/* questions */
 fieldset{border:0;min-width:0}
-.critere{border-top:1px solid var(--line);padding:14px 0 12px}
-.critere legend{font-size:16.5px;font-weight:600;line-height:1.45;padding:0;margin-bottom:6px;float:left;width:100%}
-.critere legend+*{clear:both}
-.appuis{list-style:none;font-size:14px;color:var(--dim);margin:0 0 10px}
-.appuis li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:5px}
-.appuis .lib{color:var(--muted)}
-.choix{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.choix label{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1.5px solid var(--field-line);border-radius:10px;font-weight:500;font-size:15px;cursor:pointer}
-.choix input{width:18px;height:18px;margin:0;accent-color:var(--gold)}
-.choix label:has(input:checked){border-color:var(--gold);background:var(--tint-strong);color:var(--gold-light)}
-.choix label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
-.critere .champ textarea{min-height:60px}
-.imp{display:none}
-.synthese{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
-.synthese th,.synthese td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.synthese th{font-weight:600;color:var(--dim);font-size:13px}
-.synthese td.n{text-align:center;font-variant-numeric:tabular-nums}
-.tableau{overflow-x:auto}
-.listes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.listes h3{font-size:16px;margin-bottom:6px;color:var(--gold-light)}
-.listes ul{margin-left:18px;font-size:15px;color:var(--text)}
-.listes li{margin-bottom:5px}
-.listes .vide{color:var(--muted);font-size:14px}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* blocs nettement délimités : fond de carte et contour --field-line (3:1 contre la page et la carte) */
+#accueil,#e-commune,#e-rapport,#e-envoi{background:var(--card);border:1.5px solid var(--field-line);border-radius:14px;padding:18px 18px 20px}
+.q{background:var(--card);border:1.5px solid var(--field-line);border-radius:14px;padding:14px 16px 10px;margin-bottom:12px}
+.q legend{font-size:17px;font-weight:600;line-height:1.4;padding:0;margin-bottom:10px;float:left;width:100%}
+.q legend+*{clear:both}
+.rep{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px}
+.rep label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;min-height:44px;border:1.5px solid var(--field-line);border-radius:10px;font-weight:500;font-size:15px;cursor:pointer}
+.rep input{width:18px;height:18px;margin:0;accent-color:var(--gold);flex:none}
+.rep label:has(input:checked){border-color:var(--gold);background:var(--tint-strong);color:var(--gold-light);font-weight:700}
+.rep label:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.plus{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+.lien{all:unset;cursor:pointer;font-size:14px;color:var(--gold-light);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.lien:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.pourquoi{font-size:14.5px;color:var(--dim);background:rgba(var(--text-rgb),.04);border-radius:10px;padding:10px 12px;margin-top:6px}
+.pourquoi ul{list-style:none;margin-top:6px}
+.pourquoi li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px}
+.zone-note{margin-top:6px}
+.zone-note label{font-size:14px;color:var(--dim);display:block;margin-bottom:4px}
+/* navigation */
+.nav-etapes{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.nav-etapes .btn{min-height:44px}
+.garde{font-size:13.5px;color:var(--muted);margin-top:10px}
+/* résumé */
+.resume h3{font-size:18px;margin:18px 0 6px;color:var(--gold-light)}
+.resume ul{margin-left:20px}
+.resume li{margin-bottom:5px}
+.resume .vide{color:var(--muted);font-size:15px}
+.resume details summary{cursor:pointer;color:var(--gold-light);font-size:15px;margin-top:6px;min-height:32px;display:inline-flex;align-items:center}
 .fichier{position:relative}
 .fichier input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 .fichier:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
@@ -67,40 +89,31 @@ fieldset{border:0;min-width:0}
 .coche{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400;margin:6px 0 12px}
 .coche input{margin-top:5px;width:18px;height:18px;flex:none}
 .message{margin-top:12px}
-@media(max-width:720px){.champs,.listes{grid-template-columns:1fr}.dimension{padding:14px 14px 6px}section.bloc>h2{font-size:24px}}
+.message:empty{display:none}
+#imprimable{display:none}
+@media(max-width:560px){#accueil,#e-commune,#e-rapport,#e-envoi{padding:14px 14px 16px}.q{padding:12px 12px 8px}.champs{grid-template-columns:1fr}.rep{grid-template-columns:1fr 1fr}.rep label{padding:8px 10px}.ecran>h2{font-size:23px}.accroche{font-size:17.5px}}
 @media print{
   @page{margin:16mm 14mm}
   html.bmb body{background:#fff!important;color:#000!important;font-size:11pt;line-height:1.45}
-  nav,footer,.etapes,.actions,.no-imp,#envoi,.bmb-pill,.bmb-langue,.choix,.critere .champ,.champ textarea,.champ select,.champ input{display:none!important}
-  .imp{display:block}
-  span.imp{display:inline}
+  nav,footer,.bmb-langue,.bmb-theme,#accueil,#parcours{display:none!important}
+  #imprimable{display:block}
   header.tete,main.page{max-width:none;padding:0!important}
-  header.tete h1{font-size:22pt;color:#000}
-  header.tete p,.intro p,.chapo,section.bloc>.chapo{color:#333!important}
-  h2,h3,legend{color:#000!important}
+  header.tete h1{font-size:20pt;color:#000}
+  #imprimable h2{font-size:14pt;margin:14pt 0 4pt;color:#000}
+  #imprimable h3{font-size:12pt;margin:10pt 0 3pt;color:#000}
+  #imprimable ul{margin-left:16pt}
+  #imprimable table{width:100%;border-collapse:collapse;font-size:10pt}
+  #imprimable th,#imprimable td{text-align:left;vertical-align:top;padding:3pt 4pt;border-bottom:1px solid #bbb;color:#000}
+  #imprimable tr{break-inside:avoid}
+  #imprimable .texte{white-space:pre-wrap}
   a{color:#000!important;text-decoration:none!important}
-  .dimension{border:1px solid #999;background:#fff!important;break-inside:auto;padding:10px 12px 4px;margin-bottom:10px}
-  .critere{border-top:1px solid #ccc;break-inside:avoid;padding:8px 0 6px}
-  .critere legend{font-size:11pt}
-  .appuis{font-size:9pt;color:#333!important;margin-bottom:4px}
-  .appuis .lib{color:#333!important}
-  .verdict{border:1px solid #555!important;color:#000!important;background:#fff!important;font-size:8.5pt;padding:0 6px}
-  .reponse-imp{font-weight:700}
-  .champ{display:block}
-  .champ label{font-size:10pt}
-  .imp.valeur-imp{display:block}
-  .valeur-imp{border-bottom:1px solid #999;min-height:1.4em;padding:2px 0 4px;margin-bottom:6px;white-space:pre-wrap}
-  .synthese th,.synthese td{border-bottom:1px solid #bbb;color:#000!important}
-  .listes h3{color:#000!important}
-  .listes ul{color:#000!important}
-  section.bloc{break-inside:auto}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261207" data-version="20261210t"></script>
+<script src="../i18n/i18n.js?v=20261207" data-version="20261211a"></script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Audits · BeeMyBlood">
-<meta property="og:description" content="Une grille d’entretien pour repérer, avec les communes, ce qui aide le don de sang.">
+<meta property="og:title" content="Audit d’une commune · BeeMyBlood">
+<meta property="og:description" content="Une visite à une commune qui accueille des collectes de sang, pour noter avec elle ce qu’elle fait pour que ses habitants viennent donner.">
 <meta property="og:url" content="https://www.beemyblood.ch/audits/">
 <meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
 <meta property="og:locale" content="fr_CH">
@@ -117,144 +130,155 @@ fieldset{border:0;min-width:0}
 
 <main id="contenu" class="page">
 <header class="tete" style="padding-left:0;padding-right:0">
-  <h1>Audits</h1>
-  <p>Une grille d’entretien pour repérer, avec les communes, ce qui aide le don de sang.</p>
+  <h1>Audit d’une commune</h1>
 </header>
-
-<div class="intro">
-  <p>Vous rencontrez une commune ou une organisation locale de collectes. Vous relevez ce qui s’y fait, sans noter ni classer. Les pratiques qui marchent pourront être partagées avec d’autres communes.</p>
-  <p>Chaque critère renvoie à une fiche du Référentiel. Le verdict de la fiche dit la solidité des preuves. « Peu étudié » signale une pratique recommandée par les professionnels, dont l’effet n’a pas été mesuré.</p>
-  <p>La grille reste dans votre navigateur. Vous pouvez l’imprimer, l’enregistrer en fichier et, si vous le souhaitez, l’envoyer à l’équipe.</p>
-  <p class="version"><span>Grille</span> <span data-no-i18n>1.0</span> · <span id="dateGrille" data-no-i18n></span></p>
-</div>
-
-<ul class="etapes" aria-label="Parties de la grille" id="etapes">
-  <li><a href="#rencontre">Rencontre</a></li>
-  <li><a href="#grille">Grille</a></li>
-  <li><a href="#synthese">Synthèse</a></li>
-  <li><a href="#envoi">Envoi</a></li>
-</ul>
 
 <p class="message" id="etatChargement" role="status"></p>
 
-<section class="bloc" id="rencontre" aria-labelledby="tRencontre">
-  <h2 id="tRencontre">Rencontre</h2>
-  <p class="chapo">Une fonction suffit pour les personnes rencontrées. Leur nom n’est pas nécessaire.</p>
-  <div class="champs">
-    <div class="champ">
-      <label for="rCommune">Commune</label>
-      <input type="text" id="rCommune" maxlength="80" list="listeCommunes" autocomplete="off">
-      <span class="imp valeur-imp" data-miroir="rCommune"></span>
-      <datalist id="listeCommunes"></datalist>
-    </div>
-    <div class="champ">
-      <label for="rCanton">Canton</label>
-      <select id="rCanton">
-        <option value="">Choisir</option>
-        <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option>
-      </select>
-      <span class="imp valeur-imp" data-miroir="rCanton"></span>
-    </div>
-    <div class="champ">
-      <label for="rDate">Date de la rencontre</label>
-      <input type="date" id="rDate">
-      <span class="imp valeur-imp" data-miroir="rDate"></span>
-    </div>
-    <div class="champ">
-      <label for="rOrganisation">Organisation rencontrée <small>commune, société locale, organisation de collectes</small></label>
-      <input type="text" id="rOrganisation" maxlength="120">
-      <span class="imp valeur-imp" data-miroir="rOrganisation"></span>
-    </div>
-    <div class="champ">
-      <label for="rFonctions">Fonction des personnes rencontrées</label>
-      <input type="text" id="rFonctions" maxlength="160">
-      <span class="imp valeur-imp" data-miroir="rFonctions"></span>
-    </div>
-    <div class="champ">
-      <label for="rBenevole">Bénévole BeeMyBlood <small>prénom</small></label>
-      <input type="text" id="rBenevole" maxlength="60" autocomplete="given-name">
-      <span class="imp valeur-imp" data-miroir="rBenevole"></span>
-    </div>
-  </div>
-</section>
-
-<section class="bloc" id="grille" aria-labelledby="tGrille">
-  <h2 id="tGrille">Grille</h2>
-  <p class="chapo">Pour chaque critère, choisissez ce qui correspond le mieux et ajoutez une note si besoin.</p>
-  <div id="dimensions"></div>
-</section>
-
-<section class="bloc" id="synthese" aria-labelledby="tSynthese">
-  <h2 id="tSynthese">Synthèse</h2>
-  <p class="chapo">Un état des lieux par dimension. La grille ne calcule pas de note globale.</p>
-  <div class="tableau"><table class="synthese" id="tableSynthese"></table></div>
-  <div class="listes">
-    <div><h3>Pratiques en place</h3><div id="listeEnPlace"></div></div>
-    <div><h3>Pistes à discuter</h3><div id="listePistes"></div></div>
-  </div>
-  <div class="champs">
-    <div class="champ large">
-      <label for="sForces">Points forts à faire connaître</label>
-      <textarea id="sForces" maxlength="2000"></textarea>
-      <div class="imp valeur-imp" data-miroir="sForces"></div>
-    </div>
-    <div class="champ large">
-      <label for="sPistes">Pistes retenues avec la commune</label>
-      <textarea id="sPistes" maxlength="2000"></textarea>
-      <div class="imp valeur-imp" data-miroir="sPistes"></div>
-    </div>
-  </div>
-</section>
-
-<section class="bloc" aria-labelledby="tFichier">
-  <h2 id="tFichier" class="no-imp">Enregistrer</h2>
-  <p class="chapo no-imp">Les réponses sont gardées dans ce navigateur. Un fichier permet de les reprendre ailleurs.</p>
+<!-- Accueil : ce que c'est, à quoi ça sert, comment ça se passe -->
+<section class="ecran" id="accueil" aria-label="Présentation">
+  <p class="accroche">Un audit, ici, c’est une visite à une commune qui accueille des collectes de sang. Vous notez avec elle ce qu’elle fait pour que ses habitants viennent donner.</p>
+  <p>Les idées qui marchent sont ensuite partagées avec d’autres communes.</p>
+  <ol class="trois">
+    <li>Vous prenez rendez-vous avec la commune.</li>
+    <li>Pendant la visite, vous répondez aux questions, thème par thème.</li>
+    <li>Vous obtenez un rapport à lui remettre, et vous pouvez l’envoyer à l’équipe.</li>
+  </ol>
   <div class="actions">
-    <button class="btn plein" type="button" id="imprimer">Imprimer ou enregistrer en PDF</button>
-    <button class="btn" type="button" id="exporter">Exporter le fichier</button>
-    <span class="btn fichier"><span aria-hidden="true">Importer un fichier</span><input type="file" id="importer" accept="application/json,.json" aria-label="Importer un fichier"></span>
-    <button class="btn refus" type="button" id="effacer">Effacer la grille</button>
+    <button class="btn plein" type="button" id="commencer">Commencer</button>
+    <button class="btn" type="button" id="reprendreVisite" hidden><span>Reprendre la visite en cours</span></button>
+    <span class="btn discret fichier"><span aria-hidden="true">Reprendre des réponses enregistrées</span><input type="file" class="importer" accept="application/json,.json" aria-label="Reprendre des réponses enregistrées"></span>
   </div>
-  <p class="message" id="messageFichier" role="status"></p>
+  <p class="message" id="messageAccueil" role="status"></p>
+  <p class="petit"><span>8 thèmes, 45 questions.</span></p>
+  <details class="methode">
+    <summary>D’où viennent les questions</summary>
+    <p>Les questions reprennent des bonnes pratiques du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation et sécurité des donneurs et Collecte. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.</p>
+    <p><span>Questions</span> <span data-no-i18n>1.1</span> · <span id="dateGrille" data-no-i18n></span></p>
+    <p>Liste des communes : © swisstopo.</p>
+    <p>Une question à corriger, une pratique à ajouter ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+  </details>
 </section>
 
-<section class="bloc" id="envoi" aria-labelledby="tEnvoi">
-  <h2 id="tEnvoi">Envoyer à l’équipe</h2>
-  <p class="chapo">Facultatif. L’équipe BeeMyBlood lit le relevé et peut, avec l’accord de la commune, faire connaître une pratique. Rien n’est publié automatiquement.</p>
-  <div class="boite" id="envoiBientot" hidden>
-    <p>L’envoi en ligne ouvre bientôt. Exportez le fichier et joignez-le à un courriel à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+<!-- Parcours par étapes -->
+<div id="parcours" hidden>
+  <div class="progression">
+    <p class="ou"><span id="ouTitre" data-no-i18n></span> <small id="ouCompte" data-no-i18n></small></p>
+    <div class="barre" aria-hidden="true"><span id="barre"></span></div>
+    <details class="sommaire" id="sommaire">
+      <summary>Toutes les étapes</summary>
+      <ol id="listeEtapes"></ol>
+    </details>
   </div>
-  <div class="boite connexion" id="envoiConnexion" hidden>
-    <p class="note">Pour éviter les envois abusifs, l’envoi demande une connexion par un code reçu par courriel.</p>
-    <div id="etapeCourriel">
-      <label for="cCourriel">Votre courriel</label>
-      <input type="email" id="cCourriel" maxlength="160" autocomplete="email">
-      <button class="btn plein" type="button" id="cEnvoyer">Recevoir un code</button>
-    </div>
-    <div id="etapeCode" hidden>
-      <label for="cCode">Code reçu par courriel</label>
-      <input type="text" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
-      <button class="btn plein" type="button" id="cValider">Me connecter</button>
-    </div>
-    <p class="info" id="cInfo" role="status"></p>
-  </div>
-  <div class="boite" id="envoiPret" hidden>
-    <p class="note"><span>Connecté·e avec</span> <span id="qui" data-no-i18n></span></p>
-    <label class="coche"><input type="checkbox" id="accordCommune"><span>La commune sait que ce relevé est transmis à l’équipe BeeMyBlood.</span></label>
-    <div class="actions">
-      <button class="btn plein" type="button" id="envoyer">Envoyer le relevé</button>
-      <button class="btn discret" type="button" id="deconnecter">Se déconnecter</button>
-    </div>
-  </div>
-  <p class="message" id="messageEnvoi" role="status"></p>
-</section>
 
-<details class="methode no-imp">
-  <summary>Méthode</summary>
-  <p>La grille reprend des fiches du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation et sécurité des donneurs et Collecte. Chaque critère cite les fiches qui le fondent. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.</p>
-  <p>Liste des communes : © swisstopo.</p>
-  <p>Un critère à corriger, une pratique à ajouter ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
-</details>
+  <section class="ecran" id="e-commune" aria-labelledby="tCommune" hidden>
+    <h2 id="tCommune" tabindex="-1">La commune visitée</h2>
+    <div class="champs">
+      <div class="champ">
+        <label for="rCommune">Commune</label>
+        <input type="text" id="rCommune" maxlength="80" list="listeCommunes" autocomplete="off">
+        <datalist id="listeCommunes"></datalist>
+      </div>
+      <div class="champ">
+        <label for="rCanton">Canton</label>
+        <select id="rCanton">
+          <option value="">Choisir</option>
+          <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="rDate">Date de la visite</label>
+        <input type="date" id="rDate">
+      </div>
+      <div class="champ">
+        <label for="rFonctions">Qui vous a reçu ?</label>
+        <input type="text" id="rFonctions" maxlength="160" aria-describedby="aFonctions">
+        <span class="aide" id="aFonctions">Sa fonction suffit, par exemple secrétaire communale. Inutile d’écrire son nom.</span>
+      </div>
+      <div class="champ">
+        <label for="rOrganisation">Autre organisation présente</label>
+        <input type="text" id="rOrganisation" maxlength="120" aria-describedby="aOrganisation">
+        <span class="aide" id="aOrganisation">Facultatif. Par exemple une section de samaritains.</span>
+      </div>
+      <div class="champ">
+        <label for="rBenevole">Votre prénom</label>
+        <input type="text" id="rBenevole" maxlength="60" autocomplete="given-name">
+      </div>
+    </div>
+  </section>
+
+  <section class="ecran" id="e-theme" aria-labelledby="tTheme" hidden>
+    <h2 id="tTheme" tabindex="-1" data-no-i18n></h2>
+    <p class="chapo" id="introTheme" data-no-i18n></p>
+    <div id="questions"></div>
+  </section>
+
+  <section class="ecran resume" id="e-rapport" aria-labelledby="tResume" hidden>
+    <h2 id="tResume" tabindex="-1">Votre rapport</h2>
+    <p class="chapo" id="resumeQui"></p>
+    <h3>Ce que la commune fait déjà</h3>
+    <div id="listeOui"></div>
+    <h3>Pistes à discuter</h3>
+    <div id="listePistes"></div>
+    <div class="champs" style="margin-top:18px">
+      <div class="champ large">
+        <label for="sForces">Points forts à faire connaître</label>
+        <textarea id="sForces" maxlength="2000"></textarea>
+      </div>
+      <div class="champ large">
+        <label for="sPistes">Pistes retenues avec la commune</label>
+        <textarea id="sPistes" maxlength="2000"></textarea>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:18px">
+      <button class="btn plein" type="button" id="imprimer">Imprimer ou enregistrer en PDF</button>
+      <button class="btn" type="button" id="exporter">Enregistrer mes réponses</button>
+      <span class="btn fichier"><span aria-hidden="true">Reprendre des réponses enregistrées</span><input type="file" class="importer" accept="application/json,.json" aria-label="Reprendre des réponses enregistrées"></span>
+      <button class="btn refus" type="button" id="effacer">Tout effacer</button>
+    </div>
+    <p class="message" id="messageFichier" role="status"></p>
+  </section>
+
+  <section class="ecran" id="e-envoi" aria-labelledby="tEnvoi" hidden>
+    <h2 id="tEnvoi" tabindex="-1">Envoyer à l’équipe</h2>
+    <p class="chapo">Si vous le souhaitez, l’équipe BeeMyBlood peut lire votre rapport et, avec l’accord de la commune, se charger de faire connaître la ou les bonnes pratiques relevées.</p>
+    <div class="boite" id="envoiBientot" hidden>
+      <p>L’envoi en ligne ouvre bientôt. Enregistrez vos réponses et joignez le fichier à un courriel à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+    </div>
+    <div class="boite connexion" id="envoiConnexion" hidden>
+      <p class="note">Pour envoyer, connectez-vous avec un code reçu par courriel.</p>
+      <div id="etapeCourriel">
+        <label for="cCourriel">Votre courriel</label>
+        <input type="email" id="cCourriel" maxlength="160" autocomplete="email">
+        <button class="btn plein" type="button" id="cEnvoyer">Recevoir un code</button>
+      </div>
+      <div id="etapeCode" hidden>
+        <label for="cCode">Code reçu par courriel</label>
+        <input type="text" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+        <button class="btn plein" type="button" id="cValider">Me connecter</button>
+      </div>
+      <p class="info" id="cInfo" role="status"></p>
+    </div>
+    <div class="boite" id="envoiPret" hidden>
+      <p class="note"><span>Connecté·e avec</span> <span id="qui" data-no-i18n></span></p>
+      <label class="coche"><input type="checkbox" id="accordCommune"><span>La commune sait que ce rapport est transmis à l’équipe BeeMyBlood.</span></label>
+      <div class="actions">
+        <button class="btn plein" type="button" id="envoyer">Envoyer à l’équipe</button>
+        <button class="btn discret" type="button" id="deconnecter">Se déconnecter</button>
+      </div>
+    </div>
+    <p class="message" id="messageEnvoi" role="status"></p>
+  </section>
+
+  <div class="nav-etapes">
+    <button class="btn" type="button" id="precedent" data-no-i18n>Précédent</button>
+    <button class="btn plein" type="button" id="suivant" data-no-i18n>Suivant</button>
+  </div>
+  <p class="garde">Vos réponses restent sur cet appareil.</p>
+</div>
+
+<!-- Version imprimée, remplie au moment d'imprimer -->
+<div id="imprimable"></div>
 </main>
 
 <footer>
@@ -268,29 +292,36 @@ fieldset{border:0;min-width:0}
   var SUPABASE_URL = 'https://uyrpozgbfklqfltnduvv.supabase.co';
   var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE';
   var CLE = 'bmb-audit';
-  var STATUTS = [['en_place','En place'],['en_partie','En partie'],['absent','Absent'],['sans_objet','Sans objet']];
-  var LIB = { en_place:'En place', en_partie:'En partie', absent:'Absent', sans_objet:'Sans objet', '':'Non renseigné' };
+  // Les codes des réponses (en_place…) restent ceux de la version 1.0 : fichiers, stockage et base les lisent tels quels.
+  var STATUTS = [['en_place','Oui'],['en_partie','En partie'],['absent','Non'],['sans_objet','Ne s’applique pas']];
+  var LIB = { en_place:'Oui', en_partie:'En partie', absent:'Non', sans_objet:'Ne s’applique pas', '':'Sans réponse' };
   var VERDICTS = { 'Efficace':['est-ok','✓'], 'Probablement efficace':['est-probable','↗'], 'Preuves mitigées':['est-alerte','≈'], 'Sans effet démontré':['est-critique','✕'], 'Peu étudié':['est-neutre','?'] };
   var CANTONS = { GE:'Genève', VD:'Vaud', VS:'Valais', FR:'Fribourg', NE:'Neuchâtel', JU:'Jura', BE:'Berne' };
-  var CHAMPS = ['rCommune','rCanton','rDate','rOrganisation','rFonctions','rBenevole','sForces','sPistes'];
   var CLES = { rCommune:'commune', rCanton:'canton', rDate:'date', rOrganisation:'organisation', rFonctions:'fonctions', rBenevole:'benevole' };
   function $(id){ return document.getElementById(id); }
+  function T(s){ return window.bmbT ? window.bmbT(s) : s; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function lire(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function ecrire(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
   function oublier(k){ try{ localStorage.removeItem(k); }catch(e){} }
-  function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
+  var MOIS_RM = ['schaner','favrer','mars','avrigl','matg','zercladur','fanadur','avust','settember','october','november','december'];
+  function jour(d){
+    var j = d ? new Date(d + 'T12:00:00') : null; if(!j || isNaN(j)) return '';
+    if(window.bmbLangue === 'rm') return j.getDate() + ' da ' + MOIS_RM[j.getMonth()] + ' ' + j.getFullYear();
+    return j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' });
+  }
 
   var grille = null, trad = null, verdicts = {}, communes = [];
-  function vide(){ return { grille:'1.0', rencontre:{ commune:'', canton:'', date:'', organisation:'', fonctions:'', benevole:'' }, reponses:{}, synthese:{ forces:'', pistes:'' }, modifie_le:'' }; }
+  function vide(){ return { grille:'1.1', rencontre:{ commune:'', canton:'', date:'', organisation:'', fonctions:'', benevole:'' }, reponses:{}, synthese:{ forces:'', pistes:'' }, modifie_le:'' }; }
   var etat = vide();
   try{ var s = JSON.parse(lire(CLE) || 'null'); if(s && typeof s === 'object') etat = nettoyer(s) || vide(); }catch(e){}
 
-  // Ne garde d'un état lu (stockage ou fichier) que les champs attendus, de taille bornée
+  // Ne garde d'un état lu (stockage ou fichier, versions 1.0 et 1.1) que les champs attendus, de taille bornée
   function nettoyer(d){
     if(!d || typeof d !== 'object' || !/^1\.\d+$/.test(String(d.grille || ''))) return null;
     function txt(v, n){ return typeof v === 'string' ? v.slice(0, n) : ''; }
     var r = d.rencontre || {}, sy = d.synthese || {}, e = vide();
+    e.grille = String(d.grille);
     e.rencontre = { commune:txt(r.commune,80), canton:(CANTONS[r.canton] ? r.canton : ''), date:(/^\d{4}-\d{2}-\d{2}$/.test(r.date || '') ? r.date : ''), organisation:txt(r.organisation,120), fonctions:txt(r.fonctions,160), benevole:txt(r.benevole,60) };
     e.synthese = { forces:txt(sy.forces,2000), pistes:txt(sy.pistes,2000) };
     var rep = d.reponses || {};
@@ -304,133 +335,189 @@ fieldset{border:0;min-width:0}
   }
   function sauver(){
     etat.modifie_le = new Date().toISOString();
-    if(!ecrire(CLE, JSON.stringify(etat))) $('messageFichier').className = 'message err', $('messageFichier').textContent = 'Ce navigateur ne garde pas les réponses. Exportez le fichier avant de fermer la page.';
+    if(grille) etat.grille = grille.version;
+    if(!ecrire(CLE, JSON.stringify(etat))) dire('messageFichier', 'Ce navigateur ne garde pas les réponses. Enregistrez-les avant de fermer la page.', 'err');
   }
+  function commence(){ return !!(etat.rencontre.commune || Object.keys(etat.reponses).length); }
 
   function tDim(d, champ){ return (trad && trad.dimensions[d.id] && trad.dimensions[d.id][champ]) || d[champ]; }
   function tCrit(c){ return (trad && trad.criteres[c.id]) || c.texte; }
   function tFiche(f){ return (trad && trad.fiches[f]) || f; }
-
   function badge(f){
-    var v = verdicts[f];
-    if(!v) return '';
+    var v = verdicts[f]; if(!v) return '';
     var vd = VERDICTS[v] || ['est-neutre','?'];
     return '<span class="verdict ' + vd[0] + '"><span aria-hidden="true">' + vd[1] + '</span><span>' + esc(v) + '</span></span>';
   }
+  function compte(d){ return d.criteres.filter(function(c){ return (etat.reponses[c.id] || {}).statut; }).length; }
 
-  function dessinerGrille(){
-    if(!grille) return;
-    var html = grille.dimensions.map(function(d){
-      return '<section class="dimension" id="d-' + d.id + '" aria-labelledby="h-' + d.id + '"><h2 id="h-' + d.id + '" data-no-i18n>' + esc(tDim(d,'titre')) + '</h2><p class="chapo" data-no-i18n>' + esc(tDim(d,'intro')) + '</p>'
-        + d.criteres.map(function(c){
-          var r = etat.reponses[c.id] || {};
-          return '<fieldset class="critere" data-c="' + c.id + '"><legend data-no-i18n>' + esc(tCrit(c)) + '</legend>'
-            + '<ul class="appuis">' + c.fiches.map(function(f){ return '<li><span class="lib">Fiche</span> <a href="../referentiel/?q=' + encodeURIComponent(f) + '" data-no-i18n>' + esc(tFiche(f)) + '</a>' + badge(f) + '</li>'; }).join('') + '</ul>'
-            + '<div class="choix">' + STATUTS.map(function(s){ return '<label><input type="radio" name="c-' + c.id + '" value="' + s[0] + '"' + (r.statut === s[0] ? ' checked' : '') + '><span>' + s[1] + '</span></label>'; }).join('') + '</div>'
-            + '<p class="imp"><span>Relevé</span> · <span class="reponse-imp">' + esc(LIB[r.statut || '']) + '</span></p>'
-            + '<div class="champ"><label for="n-' + c.id + '">Note</label><textarea id="n-' + c.id + '" data-c="' + c.id + '" maxlength="600">' + esc(r.note || '') + '</textarea></div>'
-            + '<div class="imp valeur-imp" data-no-i18n>' + esc(r.note || '') + '</div>'
-            + '</fieldset>';
-        }).join('') + '</section>';
+  // ---------- Étapes : accueil, commune, thèmes 1 à 8, rapport, envoi ----------
+  function etapes(){
+    var l = [{ id:'commune', nom:'La commune visitée' }];
+    (grille ? grille.dimensions : []).forEach(function(d, i){ l.push({ id:'theme-' + (i + 1), nom:tDim(d,'titre'), dim:d, n:i + 1 }); });
+    l.push({ id:'rapport', nom:'Votre rapport' }, { id:'envoi', nom:'Envoyer à l’équipe' });
+    return l;
+  }
+  var courante = '';
+  function aller(id){ if(location.hash.slice(1) === id) afficher(); else location.hash = id; }
+  // focus false : pas de défilement ni de focus ; seulCompte : l'écran reste tel quel, seuls les compteurs changent
+  function afficher(focus, seulCompte){
+    var id = location.hash.slice(1), l = etapes(), k = -1;
+    l.forEach(function(e, i){ if(e.id === id) k = i; });
+    if(k < 0 || !grille){ courante = ''; $('accueil').hidden = false; $('parcours').hidden = true; $('reprendreVisite').hidden = !commence(); return; }
+    var e = l[k], changement = courante !== id; courante = id;
+    $('accueil').hidden = true; $('parcours').hidden = false;
+    ['commune','theme','rapport','envoi'].forEach(function(x){ $('e-' + x).hidden = x !== (e.dim ? 'theme' : e.id); });
+    if(e.dim && !seulCompte) dessinerTheme(e.dim);
+    if(e.id === 'rapport' && !seulCompte) dessinerResume();
+    // progression
+    var titre = e.dim ? T('Thème {0} sur {1}').replace('{0}', e.n).replace('{1}', grille.dimensions.length) : T(e.nom);
+    $('ouTitre').textContent = titre;
+    $('ouCompte').textContent = e.dim ? compte(e.dim) + ' / ' + e.dim.criteres.length : '';
+    $('barre').style.width = Math.round(k / (l.length - 1) * 100) + '%';
+    $('listeEtapes').innerHTML = l.map(function(x){
+      var c = x.dim ? '<span class="cpt" data-no-i18n>' + compte(x.dim) + ' / ' + x.dim.criteres.length + '</span>' : '';
+      return '<li><button type="button" data-aller="' + x.id + '"' + (x.id === id ? ' aria-current="step"' : '') + '><span' + (x.dim ? ' data-no-i18n' : '') + '>' + esc(x.dim ? x.n + '. ' + x.nom : x.nom) + '</span>' + c + '</button></li>';
     }).join('');
-    $('dimensions').innerHTML = html;
+    $('precedent').textContent = T('Précédent');
+    $('suivant').hidden = k === l.length - 1;
+    $('suivant').textContent = T(e.id === 'commune' ? 'Commencer les questions' : (e.n === grille.dimensions.length ? 'Voir votre rapport' : (e.id === 'rapport' ? 'Envoyer à l’équipe' : 'Suivant')));
+    if(changement && focus !== false){ $('sommaire').open = false; window.scrollTo(0, 0); var h = document.querySelector('#parcours .ecran:not([hidden]) h2'); if(h) h.focus({ preventScroll:true }); }
   }
+  function decaler(n){
+    var l = etapes(), k = -1; l.forEach(function(e, i){ if(e.id === courante) k = i; });
+    if(k + n < 0){ location.hash = ''; history.replaceState(null, '', location.pathname + location.search); afficher(); $('commencer').focus(); return; }
+    if(l[k + n]) aller(l[k + n].id);
+  }
+  window.addEventListener('hashchange', function(){ afficher(); });
+  $('precedent').addEventListener('click', function(){ decaler(-1); });
+  $('suivant').addEventListener('click', function(){ decaler(1); });
+  $('listeEtapes').addEventListener('click', function(e){ var b = e.target.closest('[data-aller]'); if(b) aller(b.dataset.aller); });
+  $('commencer').addEventListener('click', function(){ aller('commune'); });
+  $('reprendreVisite').addEventListener('click', function(){
+    var cible = 'commune';
+    if(etat.rencontre.commune && grille){ cible = 'rapport'; for(var i = 0; i < grille.dimensions.length; i++){ if(compte(grille.dimensions[i]) < grille.dimensions[i].criteres.length){ cible = 'theme-' + (i + 1); break; } } }
+    aller(cible);
+  });
 
-  function dessinerSynthese(){
-    if(!grille) return;
-    var tete = '<thead><tr><th scope="col">Dimension</th>' + STATUTS.map(function(s){ return '<th scope="col">' + s[1] + '</th>'; }).join('') + '<th scope="col">Non renseigné</th></tr></thead>';
-    var enPlace = [], pistes = [];
-    var corps = grille.dimensions.map(function(d){
-      var n = { en_place:0, en_partie:0, absent:0, sans_objet:0, '':0 };
-      d.criteres.forEach(function(c){
-        var st = (etat.reponses[c.id] || {}).statut || '';
-        n[st]++;
-        if(st === 'en_place') enPlace.push(c);
-        if(st === 'en_partie' || st === 'absent') pistes.push(c);
-      });
-      return '<tr><th scope="row" data-no-i18n>' + esc(tDim(d,'titre')) + '</th>' + ['en_place','en_partie','absent','sans_objet',''].map(function(k){ return '<td class="n" data-no-i18n>' + n[k] + '</td>'; }).join('') + '</tr>';
+  // ---------- Un thème ----------
+  function dessinerTheme(d){
+    $('tTheme').textContent = tDim(d,'titre');
+    $('introTheme').textContent = tDim(d,'intro');
+    $('questions').innerHTML = d.criteres.map(function(c){
+      var r = etat.reponses[c.id] || {};
+      return '<fieldset class="q" data-c="' + c.id + '"><legend data-no-i18n>' + esc(tCrit(c)) + '</legend>'
+        + '<div class="rep">' + STATUTS.map(function(s){ return '<label><input type="radio" name="c-' + c.id + '" value="' + s[0] + '"' + (r.statut === s[0] ? ' checked' : '') + '><span>' + s[1] + '</span></label>'; }).join('') + '</div>'
+        + '<div class="plus"><button type="button" class="lien" aria-expanded="false" aria-controls="p-' + c.id + '">Pourquoi cette question ?</button>'
+        + '<button type="button" class="lien" aria-expanded="' + (r.note ? 'true' : 'false') + '" aria-controls="z-' + c.id + '">' + (r.note ? 'Note' : 'Ajouter une note') + '</button></div>'
+        + '<div class="pourquoi" id="p-' + c.id + '" hidden><p>Elle vient de ces bonnes pratiques du Référentiel BeeMyBlood. Le verdict dit ce que montrent les études.</p><ul>'
+        + c.fiches.map(function(f){ return '<li><a href="../referentiel/?q=' + encodeURIComponent(f) + '" data-no-i18n>' + esc(tFiche(f)) + '</a>' + badge(f) + '</li>'; }).join('') + '</ul></div>'
+        + '<div class="zone-note" id="z-' + c.id + '"' + (r.note ? '' : ' hidden') + '><label for="n-' + c.id + '">Note</label><textarea id="n-' + c.id + '" data-c="' + c.id + '" maxlength="600" data-no-i18n>' + esc(r.note || '') + '</textarea></div>'
+        + '</fieldset>';
     }).join('');
-    $('tableSynthese').innerHTML = '<caption class="sr-only">Nombre de critères par réponse et par dimension</caption>' + tete + '<tbody>' + corps + '</tbody>';
-    function liste(rows){ return rows.length ? '<ul>' + rows.map(function(c){ return '<li data-no-i18n>' + esc(tCrit(c)) + '</li>'; }).join('') + '</ul>' : '<p class="vide">Aucun critère pour le moment.</p>'; }
-    $('listeEnPlace').innerHTML = liste(enPlace);
-    $('listePistes').innerHTML = liste(pistes);
   }
+  $('questions').addEventListener('click', function(e){
+    var b = e.target.closest('.lien'); if(!b) return;
+    var p = $(b.getAttribute('aria-controls')), o = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', o ? 'true' : 'false'); p.hidden = !o;
+    if(o && p.classList.contains('zone-note')) p.querySelector('textarea').focus();
+  });
 
-  function miroirs(){
-    Array.prototype.forEach.call(document.querySelectorAll('[data-miroir]'), function(m){
-      var el = $(m.dataset.miroir), v = el ? el.value : '';
-      if(el && el.tagName === 'SELECT') v = v ? el.options[el.selectedIndex].text : '';
-      if(el && el.type === 'date') v = jour(v);
-      m.textContent = v;
-      if(el && (el.type === 'date' || el.tagName === 'SELECT')) m.removeAttribute('data-no-i18n'); else m.setAttribute('data-no-i18n','');
-    });
-  }
-
-  function remplirChamps(){
-    Object.keys(CLES).forEach(function(id){ $(id).value = etat.rencontre[CLES[id]] || ''; });
+  // ---------- Rapport ----------
+  function dessinerResume(){
+    if(!grille) return;
+    var oui = [], partie = [], non = [], n = 0, total = 0;
+    grille.dimensions.forEach(function(d){ d.criteres.forEach(function(c){
+      total++; var st = (etat.reponses[c.id] || {}).statut || ''; if(st) n++;
+      if(st === 'en_place') oui.push(c); if(st === 'en_partie') partie.push(c); if(st === 'absent') non.push(c);
+    }); });
+    var qui = [];
+    if(etat.rencontre.commune) qui.push('<span data-no-i18n>' + esc(etat.rencontre.commune) + '</span>');
+    if(etat.rencontre.date) qui.push('<span data-no-i18n>' + esc(jour(etat.rencontre.date)) + '</span>');
+    $('resumeQui').innerHTML = (qui.length ? qui.join(' · ') + ' · ' : '') + '<span data-no-i18n>' + esc(T('{0} questions répondues sur {1}.').replace('{0}', n).replace('{1}', total)) + '</span>';
+    function liste(rows){ return '<ul>' + rows.map(function(c){ return '<li data-no-i18n>' + esc(tCrit(c)) + '</li>'; }).join('') + '</ul>'; }
+    $('listeOui').innerHTML = oui.length ? liste(oui) : '<p class="vide">Rien pour le moment.</p>';
+    // Deux ou trois pistes d'abord : ce qui est déjà en partie fait, puis ce qui manque ; le reste est replié.
+    var pistes = partie.concat(non), tete = pistes.slice(0, 3), reste = pistes.slice(3);
+    $('listePistes').innerHTML = pistes.length ? liste(tete) + (reste.length ? '<details><summary data-no-i18n>' + esc(T('Voir les {0} autres pistes').replace('{0}', reste.length)) + '</summary>' + liste(reste) + '</details>' : '') : '<p class="vide">Rien pour le moment.</p>';
     $('sForces').value = etat.synthese.forces || '';
     $('sPistes').value = etat.synthese.pistes || '';
-    listeCommunes(); miroirs();
   }
 
+  // ---------- Version imprimée ----------
+  function imprimable(){
+    if(!grille) return;
+    var r = etat.rencontre, lignes = [['Commune', r.commune], ['Canton', r.canton ? CANTONS[r.canton] : ''], ['Date de la visite', jour(r.date)], ['Qui vous a reçu ?', r.fonctions], ['Autre organisation présente', r.organisation], ['Bénévole', r.benevole]];
+    var h = '<table><tbody>' + lignes.filter(function(x){ return x[1]; }).map(function(x){ return '<tr><th scope="row">' + T(x[0]) + '</th><td data-no-i18n>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    var oui = [], pistes = [];
+    grille.dimensions.forEach(function(d){ d.criteres.forEach(function(c){ var st = (etat.reponses[c.id] || {}).statut; if(st === 'en_place') oui.push(c); if(st === 'en_partie' || st === 'absent') pistes.push(c); }); });
+    function liste(rows){ return rows.length ? '<ul>' + rows.map(function(c){ return '<li data-no-i18n>' + esc(tCrit(c)) + '</li>'; }).join('') + '</ul>' : '<p>' + T('Rien pour le moment.') + '</p>'; }
+    h += '<h2>' + T('Ce que la commune fait déjà') + '</h2>' + liste(oui) + '<h2>' + T('Pistes à discuter') + '</h2>' + liste(pistes);
+    if(etat.synthese.forces) h += '<h2>' + T('Points forts à faire connaître') + '</h2><p class="texte" data-no-i18n>' + esc(etat.synthese.forces) + '</p>';
+    if(etat.synthese.pistes) h += '<h2>' + T('Pistes retenues avec la commune') + '</h2><p class="texte" data-no-i18n>' + esc(etat.synthese.pistes) + '</p>';
+    h += '<h2>' + T('Toutes les réponses') + '</h2>';
+    grille.dimensions.forEach(function(d){
+      h += '<h3 data-no-i18n>' + esc(tDim(d,'titre')) + '</h3><table><tbody>' + d.criteres.map(function(c){ var x = etat.reponses[c.id] || {}; return '<tr><td data-no-i18n>' + esc(tCrit(c)) + (x.note ? '<br><em>' + esc(x.note) + '</em>' : '') + '</td><td style="width:24%" data-no-i18n>' + esc(T(LIB[x.statut || ''])) + '</td></tr>'; }).join('') + '</tbody></table>';
+    });
+    $('imprimable').innerHTML = h;
+  }
+  window.addEventListener('beforeprint', imprimable);
+
+  // ---------- Saisie ----------
+  function remplirChamps(){ Object.keys(CLES).forEach(function(id){ $(id).value = etat.rencontre[CLES[id]] || ''; }); listeCommunes(); }
   function listeCommunes(){
     var c = $('rCanton').value;
     $('listeCommunes').innerHTML = communes.filter(function(x){ return !c || x[1] === c; }).map(function(x){ return '<option value="' + esc(x[0]) + '">'; }).join('');
   }
-
-  // Saisie
   document.addEventListener('input', function(e){
     var el = e.target;
-    if(CLES[el.id]){ etat.rencontre[CLES[el.id]] = el.value; if(el.id === 'rCanton') listeCommunes(); miroirs(); sauver(); return; }
-    if(el.id === 'sForces' || el.id === 'sPistes'){ etat.synthese[el.id === 'sForces' ? 'forces' : 'pistes'] = el.value; miroirs(); sauver(); return; }
-    if(el.tagName === 'TEXTAREA' && el.dataset.c){
-      var r = etat.reponses[el.dataset.c] || (etat.reponses[el.dataset.c] = { statut:'', note:'' });
-      r.note = el.value; var m = el.parentNode.nextElementSibling; if(m) m.textContent = el.value; sauver();
-    }
+    if(CLES[el.id]){ etat.rencontre[CLES[el.id]] = el.value; if(el.id === 'rCanton') listeCommunes(); sauver(); return; }
+    if(el.id === 'sForces' || el.id === 'sPistes'){ etat.synthese[el.id === 'sForces' ? 'forces' : 'pistes'] = el.value; sauver(); return; }
+    if(el.tagName === 'TEXTAREA' && el.dataset.c){ var r = etat.reponses[el.dataset.c] || (etat.reponses[el.dataset.c] = { statut:'', note:'' }); r.note = el.value; sauver(); }
   });
   document.addEventListener('change', function(e){
     var el = e.target;
-    if(el.id === 'rCanton' || el.id === 'rDate'){ etat.rencontre[CLES[el.id]] = el.value; if(el.id === 'rCanton') listeCommunes(); miroirs(); sauver(); return; }
+    if(el.id === 'rCanton' || el.id === 'rDate'){ etat.rencontre[CLES[el.id]] = el.value; if(el.id === 'rCanton') listeCommunes(); sauver(); return; }
     if(el.type === 'radio' && el.name.indexOf('c-') === 0){
       var id = el.name.slice(2), r = etat.reponses[id] || (etat.reponses[id] = { statut:'', note:'' });
-      r.statut = el.value;
-      var f = el.closest('fieldset'), imp = f && f.querySelector('.reponse-imp'); if(imp) imp.textContent = LIB[el.value];
-      dessinerSynthese(); sauver();
+      r.statut = el.value; sauver(); afficher(false, true);
     }
   });
 
-  // Fichier
-  function dire(id, texte, type){ var m = $(id); m.className = 'message ' + type; m.textContent = texte; }
-  $('imprimer').addEventListener('click', function(){ miroirs(); window.print(); });
+  // ---------- Fichier ----------
+  function dire(id, texte, type){ var m = $(id); m.className = 'message ' + type; m.textContent = T(texte); }
+  $('imprimer').addEventListener('click', function(){ imprimable(); window.print(); });
   $('exporter').addEventListener('click', function(){
     var nom = 'audit-' + ((etat.rencontre.commune || 'commune').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'commune') + '-' + (etat.rencontre.date || new Date().toISOString().slice(0,10)) + '.json';
+    if(grille) etat.grille = grille.version;
     var blob = new Blob([JSON.stringify(etat, null, 1)], { type:'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     dire('messageFichier', 'Le fichier est enregistré dans vos téléchargements.', 'ok');
   });
-  $('importer').addEventListener('change', function(){
-    var f = this.files[0], champ = this; if(!f) return;
-    if(f.size > 200000){ dire('messageFichier', 'Ce fichier ne semble pas être une grille BeeMyBlood.', 'err'); champ.value = ''; return; }
-    var lecteur = new FileReader();
-    lecteur.onload = function(){
-      var d = null; try{ d = nettoyer(JSON.parse(lecteur.result)); }catch(e){ d = null; }
-      champ.value = '';
-      if(!d){ dire('messageFichier', 'Ce fichier ne semble pas être une grille BeeMyBlood.', 'err'); return; }
-      if(Object.keys(etat.reponses).length && !confirm('Remplacer les réponses en cours par celles du fichier ?')) return;
-      etat = d; sauver(); remplirChamps(); dessinerGrille(); dessinerSynthese();
-      dire('messageFichier', 'Le fichier est importé.', 'ok');
-    };
-    lecteur.readAsText(f);
+  Array.prototype.forEach.call(document.querySelectorAll('.importer'), function(champ){
+    champ.addEventListener('change', function(){
+      var f = champ.files[0], msg = courante ? 'messageFichier' : 'messageAccueil'; if(!f) return;
+      if(f.size > 200000){ dire(msg, 'Ce fichier ne vient pas de cette page.', 'err'); champ.value = ''; return; }
+      var lecteur = new FileReader();
+      lecteur.onload = function(){
+        var d = null; try{ d = nettoyer(JSON.parse(lecteur.result)); }catch(e){ d = null; }
+        champ.value = '';
+        if(!d){ dire(msg, 'Ce fichier ne vient pas de cette page.', 'err'); return; }
+        if(commence() && !confirm(T('Remplacer les réponses en cours par celles du fichier ?'))) return;
+        etat = d; sauver(); remplirChamps();
+        if(courante) afficher(false); else aller('rapport');
+        dire('messageFichier', 'Les réponses sont reprises.', 'ok');
+      };
+      lecteur.readAsText(f);
+    });
   });
   $('effacer').addEventListener('click', function(){
-    if(!confirm('Effacer toutes les réponses de cette grille ? Exportez d’abord le fichier si vous voulez les garder.')) return;
-    etat = vide(); oublier(CLE); remplirChamps(); dessinerGrille(); dessinerSynthese();
-    dire('messageFichier', 'La grille est vide.', 'ok');
+    if(!confirm(T('Effacer toutes les réponses ? Enregistrez-les d’abord si vous voulez les garder.'))) return;
+    etat = vide(); oublier(CLE); remplirChamps(); dessinerResume();
+    dire('messageFichier', 'Toutes les réponses sont effacées.', 'ok');
   });
-  window.addEventListener('beforeprint', miroirs);
 
-  // Envoi à l'équipe : connexion par code reçu par courriel, puis fonction audit_envoyer
+  // ---------- Envoi à l'équipe : connexion par code reçu par courriel, puis fonction audit_envoyer ----------
   var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true } }) : null;
   var courriel = '';
   function bientot(){ $('envoiBientot').hidden = false; $('envoiConnexion').hidden = true; $('envoiPret').hidden = true; }
@@ -445,62 +532,63 @@ fieldset{border:0;min-width:0}
   }
   $('cEnvoyer').addEventListener('click', function(){
     var email = $('cCourriel').value.trim().toLowerCase(), bouton = this;
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $('cInfo').textContent = 'Vérifiez votre adresse de courriel.'; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $('cInfo').textContent = T('Vérifiez votre adresse de courriel.'); return; }
     bouton.disabled = true; courriel = email;
-    sb.auth.signInWithOtp({ email:email, options:{ shouldCreateUser:true, emailRedirectTo: location.href.split('#')[0] } }).then(function(r){
+    sb.auth.signInWithOtp({ email:email, options:{ shouldCreateUser:true, emailRedirectTo: location.href.split('#')[0] + '#envoi' } }).then(function(r){
       bouton.disabled = false;
-      if(r.error){ $('cInfo').textContent = 'Le code n’a pas pu être envoyé. Réessayez dans une minute.'; return; }
-      $('etapeCourriel').hidden = true; $('etapeCode').hidden = false; $('cInfo').textContent = 'Un code vient d’être envoyé à votre adresse.'; $('cCode').focus();
-    }, function(){ bouton.disabled = false; $('cInfo').textContent = 'Le code n’a pas pu être envoyé. Réessayez dans une minute.'; });
+      if(r.error){ $('cInfo').textContent = T('Le code n’a pas pu être envoyé. Réessayez dans une minute.'); return; }
+      $('etapeCourriel').hidden = true; $('etapeCode').hidden = false; $('cInfo').textContent = T('Un code vient d’être envoyé à votre adresse.'); $('cCode').focus();
+    }, function(){ bouton.disabled = false; $('cInfo').textContent = T('Le code n’a pas pu être envoyé. Réessayez dans une minute.'); });
   });
   $('cValider').addEventListener('click', function(){
     var token = $('cCode').value.replace(/\s/g, '');
-    if(!token){ $('cInfo').textContent = 'Saisissez le code reçu.'; return; }
+    if(!token){ $('cInfo').textContent = T('Saisissez le code reçu.'); return; }
     sb.auth.verifyOtp({ email:courriel, token:token, type:'email' })
       .then(function(r){ if(!r.error) return r; return sb.auth.verifyOtp({ email:courriel, token:token, type:'signup' }).then(function(r2){ return r2.error ? r : r2; }); })
       .then(function(r){
-        if(r.error || !r.data || !r.data.session){ $('cInfo').textContent = 'Ce code n’est plus valable. Demandez-en un nouveau.'; $('etapeCourriel').hidden = false; $('etapeCode').hidden = true; return; }
+        if(r.error || !r.data || !r.data.session){ $('cInfo').textContent = T('Ce code n’est plus valable. Demandez-en un nouveau.'); $('etapeCourriel').hidden = false; $('etapeCode').hidden = true; return; }
         $('cInfo').textContent = ''; ouvrir(r.data.session); $('accordCommune').focus();
       });
   });
   $('deconnecter').addEventListener('click', function(){ sb.auth.signOut().then(function(){ $('envoiPret').hidden = true; $('envoiConnexion').hidden = false; $('etapeCourriel').hidden = false; $('etapeCode').hidden = true; $('cCode').value = ''; dire('messageEnvoi', 'Vous êtes déconnecté·e.', 'ok'); }); });
-  var ERREURS = { commune_manquante:'Indiquez la commune rencontrée.', trop_envois:'Vous avez déjà envoyé plusieurs relevés aujourd’hui. Réessayez demain.', non_connecte:'Votre session a expiré. Reconnectez-vous.', trop_long:'Le relevé est trop long pour être envoyé. Raccourcissez les notes.' };
+  var ERREURS = { commune_manquante:'Indiquez la commune visitée, à la première étape.', trop_envois:'Vous avez déjà fait plusieurs envois aujourd’hui. Réessayez demain.', non_connecte:'Votre session a expiré. Reconnectez-vous.', trop_long:'Votre rapport est trop long pour être envoyé. Raccourcissez les notes.' };
   $('envoyer').addEventListener('click', function(){
-    if(!etat.rencontre.commune.trim()){ dire('messageEnvoi', ERREURS.commune_manquante, 'err'); $('rCommune').focus(); return; }
-    if(!Object.keys(etat.reponses).some(function(k){ return etat.reponses[k].statut; })){ dire('messageEnvoi', 'Remplissez au moins un critère avant l’envoi.', 'err'); return; }
+    if(!etat.rencontre.commune.trim()){ dire('messageEnvoi', ERREURS.commune_manquante, 'err'); return; }
+    if(!Object.keys(etat.reponses).some(function(k){ return etat.reponses[k].statut; })){ dire('messageEnvoi', 'Répondez à au moins une question avant l’envoi.', 'err'); return; }
     if(!$('accordCommune').checked){ dire('messageEnvoi', 'Cochez la case qui confirme que la commune est informée.', 'err'); return; }
-    var bouton = this; bouton.disabled = true; bouton.textContent = 'Envoi…';
-    var p = JSON.parse(JSON.stringify(etat)); p.grille = grille ? grille.version : '1.0';
+    var bouton = this; bouton.disabled = true; bouton.textContent = T('Envoi…');
+    var p = JSON.parse(JSON.stringify(etat)); p.grille = grille ? grille.version : '1.1';
     sb.rpc('audit_envoyer', { p:p }).then(function(r){
       if(r.error) throw r.error;
-      dire('messageEnvoi', 'Merci. Le relevé est bien arrivé. L’équipe vous écrit si elle souhaite en faire connaître une pratique.', 'ok');
+      dire('messageEnvoi', 'Merci. Votre rapport est bien arrivé. L’équipe vous écrit si elle souhaite faire connaître une bonne pratique de cette commune.', 'ok');
     }).catch(function(err){
       var code = (err && err.message) || '';
-      dire('messageEnvoi', ERREURS[code] || 'L’envoi n’a pas abouti. Exportez le fichier et joignez-le à un courriel à contact@beemyblood.ch.', 'err');
-    }).then(function(){ bouton.disabled = false; bouton.textContent = 'Envoyer le relevé'; });
+      dire('messageEnvoi', ERREURS[code] || 'L’envoi n’a pas abouti. Enregistrez vos réponses et joignez le fichier à un courriel à contact@beemyblood.ch.', 'err');
+    }).then(function(){ bouton.disabled = false; bouton.textContent = T('Envoyer à l’équipe'); });
   });
 
-  // Chargement : grille, verdicts du Référentiel, communes, traductions
+  // ---------- Chargement : questions, verdicts du Référentiel, communes, traductions ----------
   function traduire(){
     var l = window.bmbLangue || 'fr';
     $('dateGrille').textContent = grille ? jour(grille.date) : '';
-    if(l === 'fr'){ trad = null; dessinerGrille(); dessinerSynthese(); miroirs(); return; }
-    fetch('grille.' + l + '.json?v=20261204a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ trad = d; }, function(){ trad = null; }).then(function(){ dessinerGrille(); dessinerSynthese(); miroirs(); });
+    if(l === 'fr'){ trad = null; afficher(false); return; }
+    fetch('grille.' + l + '.json?v=20261211a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ trad = d; }, function(){ trad = null; }).then(function(){ afficher(false); });
   }
   window.addEventListener('bmb-lang', traduire);
   remplirChamps();
-  fetch('grille.json?v=20261204a').then(function(r){ if(!r.ok) throw new Error('grille'); return r.json(); }).then(function(g){
-    grille = g; traduire();
+  fetch('grille.json?v=20261211a').then(function(r){ if(!r.ok) throw new Error('grille'); return r.json(); }).then(function(g){
+    grille = g; traduire(); afficher();
     return fetch('../referentiel/pratiques.json?v=20261203c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       ((d && d.pratiques) || []).forEach(function(p){ verdicts[p.titre] = p.verdict; });
-      dessinerGrille();
+      afficher(false);
     }, function(){});
-  }).catch(function(){ dire('etatChargement', 'La grille n’a pas pu se charger. Rechargez la page.', 'err'); });
+  }).catch(function(){ dire('etatChargement', 'Les questions n’ont pas pu se charger. Rechargez la page.', 'err'); });
   fetch('../collectes/localites.json?v=20261203').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.communes) return;
     communes = Object.keys(d.communes).map(function(k){ return d.communes[k]; }).sort(function(a, b){ return a[0].localeCompare(b[0], 'fr'); });
     listeCommunes();
   }).catch(function(){});
+  afficher();
   preparerEnvoi();
 })();
 </script>
