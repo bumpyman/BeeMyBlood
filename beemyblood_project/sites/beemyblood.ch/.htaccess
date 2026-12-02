@@ -1,0 +1,10 @@
+# BeeMyBlood : pages toujours à jour.
+# Sans consigne, le navigateur décide seul de réafficher une page ou un script déjà vus, parfois pendant des heures :
+# après une mise en ligne, les personnes déjà venues voyaient l'ancienne version.
+# « no-cache » ne supprime pas la mémoire du navigateur : il lui demande de vérifier auprès du serveur avant de
+# réutiliser sa copie (réponse courte « inchangé » quand rien n'a bougé).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
