@@ -21,7 +21,7 @@ module.exports = {
   "Volume total reçu à vie": ["Total volume received in a lifetime", "Insgesamt erhaltenes Volumen im Leben", "Volume totale ricevuto nella vita", "Volumen total retschavì durant la vita"],
   "≈ 124 poches · ≈ 94 donneurs différents": ["≈ 124 units · ≈ 94 different donors", "≈ 124 Beutel · ≈ 94 verschiedene Spenderinnen und Spender", "≈ 124 sacche · ≈ 94 donatori diversi", "≈ 124 satgs · ≈ 94 donaturs differents"],
   "Bonjour Eleonora 👋": ["Hello Eleonora 👋", "Guten Tag Eleonora 👋", "Buongiorno Eleonora 👋", "Bun di Eleonora 👋"],
-  "Beta-thalassémie majeure · O+": ["Beta-thalassaemia major · O+", "Beta-Thalassämie major · O+", "Beta-talassemia major · O+", "Beta-talassemia major · O+"],
+  "Bêta-thalassémie majeure · O+": ["Beta-thalassaemia major · O+", "Beta-Thalassämie major · O+", "Beta-talassemia major · O+", "Beta-talassemia major · O+"],
   "26 ans ·": ["26 years ·", "26 Jahre ·", "26 anni ·", "26 onns ·"],
   "β majeure": ["β major", "β major", "β major", "β major"],
 
