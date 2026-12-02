@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased — after v0.8.0
+
+- Assistants (BeeBots): the four relays now read a shared digest of the Transfusion CRS Suisse prescriptions in force (`api/condense-prescriptions.json`, written in our own words, each point with its document, version and start date, plus the changes announced for 01.02.2027). The assistant quotes the version it relies on and always refers the eligibility decision to the centre's staff. `outils-veille/controle_condense.py` flags an outdated digest.
+- Donor space: factual statements checked against the prescriptions and official pages (shelf lives, tests on each donation, intervals, waiting times), unsourced figures removed, report in `recherche/veille/rapport_exactitude_espace_donneur_2026-12.md`.
+- Recipient space: legal references corrected after reading the official texts (Geneva health act art. 45 and 46, FADP art. 25), ordinary deductible of CHF 300.
+- `annonces/`: notice board for joint campaigns (venue, volunteers, equipment, events), reviewed before publication by the reviewers of the stories; `audits/`: interview grid for volunteers meeting a commune, 8 dimensions and 45 criteria, each tied to sheets of the evidence library, kept in the browser, printable, optional sending to the team. Database: `supabase/2026-12-02-annonces-audits.sql`, to run once.
+- `chiffres/`: 291 public figures on blood donation by region and population group, each re-read at its source, with definitions, limits and no ranking of regions; check script `outils-veille/controler_chiffres.py`.
+- `recits/`: six-step submission designed for phones, guided writing, draft kept on the device, share images generated in the browser, printable poster and cards with a QR code, short address `/raconter/`, scrolling reading mode; research notes in `recherche/recits_participation_2026-12.md`. Optional migration `supabase/2026-12-02-recits-participation.sql`.
+- `collectes/`: period filter (this week, 2 weeks, 1 month, 3 months, custom dates), list of upcoming drives by date, compact list of communes.
+- Project page: block « Notre rôle » taken from the landing page; site menu with eight entries on every public page.
+- Translations: project page, FAQ, legal pages, access request, sign-in screens and the recipient space in English, German, Italian and Romansh; per-space dictionaries (`data-espace`, lots named `traductions-NN-@espace-….js`) so that large spaces do not weigh on other pages.
+- Evidence library: three verdicts changed by decision of the project lead, with dated revision notes.
+
 ## v0.8.0 — 2026-12-02 — digital orchestrator of the blood chain: stories, network, evidence library, blood-drive map, five languages
 
 First release since v0.6.2: it also contains the v0.7.0 changes described below, which were deployed in September but never tagged.
