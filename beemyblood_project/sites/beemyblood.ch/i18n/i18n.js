@@ -302,8 +302,8 @@
         if (LANGUES.indexOf(o.value) < 0) return;
         var texte = court ? o.value.toUpperCase() : o.value.toUpperCase() + ' · ' + NOMS[o.value];
         if (o.textContent !== texte) o.textContent = texte;
-        // nom lu par un lecteur d'écran : il contient le texte affiché (critère 2.5.3), « Deutsch (DE) » pour « DE » ; au-delà de 640 px, le texte affiché suffit
-        var nom = court ? NOMS[o.value] + ' (' + o.value.toUpperCase() + ')' : null;
+        // nom lu par un lecteur d'écran : il contient le texte affiché (critère 2.5.3), « Deutsch, DE » pour « DE » ; au-delà de 640 px, le texte affiché suffit
+        var nom = court ? NOMS[o.value] + ', ' + o.value.toUpperCase() : null;
         if (nom) { if (o.getAttribute('aria-label') !== nom) o.setAttribute('aria-label', nom); }
         else if (o.hasAttribute('aria-label')) o.removeAttribute('aria-label');
       });
