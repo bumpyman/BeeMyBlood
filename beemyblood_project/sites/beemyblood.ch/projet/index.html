@@ -190,7 +190,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261207" data-version="20261210t"></script>
+<script src="../i18n/i18n.js?v=20261207" data-version="20261210b"></script>
 </head>
 <body>
 
@@ -355,7 +355,7 @@ footer a{color:var(--gold)}
         </div>
         <div class="bv-champ">
           <label for="bvCourriel">Courriel</label>
-          <p class="bv-aide" id="bvCourrielAide">Pour vous répondre. Il n’est jamais publié.</p>
+          <p class="bv-aide" id="bvCourrielAide">Pour vous répondre. Il n’est jamais rendu public.</p>
           <input type="email" id="bvCourriel" maxlength="160" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="bvCourrielAide bvCourrielErr">
           <p class="bv-err" id="bvCourrielErr" hidden></p>
         </div>
@@ -376,7 +376,7 @@ footer a{color:var(--gold)}
         </div>
 
         <fieldset class="bv-roles" id="bvRoles" aria-describedby="bvRolesAide bvRolesErr">
-          <legend>Ce que j’aimerais faire</legend>
+          <legend>J’aimerais aider dans ces domaines</legend>
           <p class="bv-aide" id="bvRolesAide">Plusieurs choix possibles.</p>
           <p class="bv-err" id="bvRolesErr" hidden></p>
 
@@ -431,6 +431,11 @@ footer a{color:var(--gold)}
                 <label class="bv-role"><input type="checkbox" name="role" value="langue_it"><span><b>En italien</b></span></label>
                 <label class="bv-role"><input type="checkbox" name="role" value="langue_rm"><span><b>En romanche</b></span></label>
                 <label class="bv-role"><input type="checkbox" name="role" value="langue_en"><span><b>En anglais</b></span></label>
+                <label class="bv-role"><input type="checkbox" name="role" value="langue_autre" id="bvLangueAutreCase"><span><b>Dans une autre langue</b></span></label>
+              </div>
+              <div class="bv-champ" style="margin-top:4px">
+                <label for="bvLangueAutre">Laquelle <small>facultatif</small></label>
+                <input type="text" id="bvLangueAutre" maxlength="60">
               </div>
             </fieldset>
           </details>
@@ -480,6 +485,11 @@ footer a{color:var(--gold)}
               <label class="bv-role"><input type="checkbox" name="role" value="expertise_soins"><span><b>Soins</b></span></label>
               <label class="bv-role"><input type="checkbox" name="role" value="expertise_droit"><span><b>Droit</b></span></label>
               <label class="bv-role"><input type="checkbox" name="role" value="expertise_donnees"><span><b>Protection des données</b></span></label>
+              <label class="bv-role"><input type="checkbox" name="role" value="expertise_autre" id="bvExpertiseAutreCase"><span><b>Autre domaine</b></span></label>
+              <div class="bv-champ" style="margin-top:4px">
+                <label for="bvExpertiseAutre">Lequel <small>facultatif</small></label>
+                <input type="text" id="bvExpertiseAutre" maxlength="60">
+              </div>
             </fieldset>
           </details>
 
@@ -550,7 +560,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 </script>
 <script src="../lexique.js?v=20261207" defer></script>
 <script src="../a11y.js?v=20261206" defer></script>
-<script src="benevole.js?v=20261210a" defer></script>
+<script src="benevole.js?v=20261210b" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();

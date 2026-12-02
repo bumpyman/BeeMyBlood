@@ -13,13 +13,13 @@
 --   communes_rencontre                                    Communes
 --   organisations_liste, annonces_relire, mise_en_relation   Organisations du don du sang
 --   pratiques_relire, etude_signaler                      Bonnes pratiques
---   langue_de, langue_it, langue_rm, langue_en            Traduire ou relire le site
+--   langue_de, langue_it, langue_rm, langue_en, langue_autre   Traduire ou relire le site (autre langue précisée en texte libre)
 --   essais_site                                           Essais et accessibilité
 --   tech_dev, tech_donnees                                Technique
 --   image                                                 Image
 --   com_reseaux, com_presse                               Faire connaître
 --   soutien_fonds                                         Soutenir le projet
---   expertise_transfusion, expertise_soins, expertise_droit, expertise_donnees   Expertise
+--   expertise_transfusion, expertise_soins, expertise_droit, expertise_donnees, expertise_autre   Expertise (autre domaine précisé en texte libre)
 --   autre                                                 Autre (précision en texte libre)
 
 create table if not exists public.benevoles (
@@ -54,9 +54,9 @@ language sql immutable set search_path = public as $$
   select array[
     'temoignages_relire','temoignages_accompagner','terrain_stand','terrain_affiche','communes_rencontre',
     'organisations_liste','annonces_relire','mise_en_relation','pratiques_relire','etude_signaler',
-    'langue_de','langue_it','langue_rm','langue_en','essais_site','tech_dev','tech_donnees','image',
+    'langue_de','langue_it','langue_rm','langue_en','langue_autre','essais_site','tech_dev','tech_donnees','image',
     'com_reseaux','com_presse','soutien_fonds','expertise_transfusion','expertise_soins','expertise_droit',
-    'expertise_donnees','autre'
+    'expertise_donnees','expertise_autre','autre'
   ]::text[]
 $$;
 
