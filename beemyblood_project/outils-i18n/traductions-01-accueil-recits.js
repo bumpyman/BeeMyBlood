@@ -43,11 +43,11 @@ module.exports = {
     "è un bene raro e prezioso che si offre e si riceve, fuori da ogni scambio di mercato.",
     "è in bain rar e prezius ch'ins regala e retschaiva, ordaifer mintga barat da martgà."],
   "Trop rare!": ["Too rare!", "Zu selten!", "Troppo raro!", "Memia rar!"],
-  "Seule une personne sur quarante donne son sang en Suisse. Un geste hors du commun.": [
-    "Only one person in forty gives blood in Switzerland. An uncommon act.",
-    "Nur eine von vierzig Personen spendet in der Schweiz Blut. Eine aussergewöhnliche Geste.",
-    "In Svizzera solo una persona su quaranta dona il sangue. Un gesto fuori dal comune.",
-    "Mo ina da quaranta persunas dat sang en Svizra. In gest extraordinari."],
+  "Seule une personne sur quarante donne son sang en Suisse. Un geste hors du commun que tout le monde ne peut réaliser, faute d’éligibilité.": [
+    "Only one person in forty gives blood in Switzerland. An uncommon act, and one that not everyone can perform, because not everyone is eligible.",
+    "Nur eine von vierzig Personen spendet in der Schweiz Blut. Eine aussergewöhnliche Geste, die nicht allen möglich ist, weil nicht alle die Spendekriterien erfüllen.",
+    "In Svizzera solo una persona su quaranta dona il sangue. Un gesto fuori dal comune che non tutti possono compiere, perché non tutti sono idonei.",
+    "Mo ina da quaranta persunas dat sang en Svizra. In gest extraordinari che betg tuts na pon far, perquai che betg tuts n’èn idonis."],
   "1 don, 3 vies": ["1 donation, 3 lives", "1 Spende, 3 Leben", "1 donazione, 3 vite", "1 donaziun, 3 vitas"],
   "Hyper précieux!": ["Truly precious!", "Äusserst kostbar!", "Preziosissimo!", "Fitg prezius!"],
   "Un seul don peut aider jusqu'à trois personnes. Le sang humain reste impossible à fabriquer.": [
@@ -56,11 +56,11 @@ module.exports = {
     "Una sola donazione può aiutare fino a tre persone. Il sangue umano resta impossibile da fabbricare.",
     "Ina suletta donaziun po gidar fin a trais persunas. Sang uman na pon ins anc adina betg fabritgar."],
   "Juste héroïque!": ["Simply heroic!", "Einfach heldenhaft!", "Semplicemente eroico!", "Simplamain eroic!"],
-  "Un acte que personne ne peut accomplir à votre place, et qui sauve des vies.": [
-    "An act nobody can carry out in your place, and one that saves lives.",
-    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann und die Leben rettet.",
-    "Un atto che nessuno può compiere al posto Suo e che salva vite.",
-    "In act che nagin na po far en Voss lieu e che salva vitas."],
+  "Un acte que personne ne peut accomplir à votre place, et quelques minutes qui sauvent des vies.": [
+    "An act nobody can carry out in your place, and a few minutes that save lives.",
+    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann, und ein paar Minuten, die Leben retten.",
+    "Un atto che nessuno può compiere al posto Suo, e pochi minuti che salvano vite.",
+    "In act che nagin na po far en Voss lieu, ed in pèr minutas che salvan vitas."],
   "Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.": ["Giving blood, receiving it, waiting for it. French-speaking Switzerland speaks out.", "Blut spenden, Blut erhalten, auf Blut warten. Die Westschweiz berichtet.", "Donare il sangue, riceverlo, aspettarlo. La Svizzera romanda testimonia.", "Dar sang, retschaiver sang, spetgar sin sang. La Svizra franzosa dat perditga."],
   "Lire les témoignages →": ["Read the testimonials →", "Erfahrungsberichte lesen →", "Leggere le testimonianze →", "Leger las perditgas →"],
   "Pourquoi BeeMyBlood": ["Why BeeMyBlood", "Warum BeeMyBlood", "Perché BeeMyBlood", "Pertge BeeMyBlood"],
