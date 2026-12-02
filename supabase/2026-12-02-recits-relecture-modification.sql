@@ -110,14 +110,14 @@ begin
   end if;
 
   -- Champs changés
-  if n.titre is distinct from r.titre then v_champs := v_champs || 'titre'; v_avant := v_avant || jsonb_build_object('titre', r.titre); v_apres := v_apres || jsonb_build_object('titre', n.titre); end if;
-  if n.texte is distinct from r.texte then v_champs := v_champs || 'texte'; v_avant := v_avant || jsonb_build_object('texte', r.texte); v_apres := v_apres || jsonb_build_object('texte', n.texte); end if;
-  if n.prenom is distinct from r.prenom then v_champs := v_champs || 'prenom'; v_avant := v_avant || jsonb_build_object('prenom', r.prenom); v_apres := v_apres || jsonb_build_object('prenom', n.prenom); end if;
-  if n.commune is distinct from r.commune then v_champs := v_champs || 'commune'; v_avant := v_avant || jsonb_build_object('commune', r.commune, 'lat', r.lat, 'lng', r.lng); v_apres := v_apres || jsonb_build_object('commune', n.commune, 'lat', n.lat, 'lng', n.lng); end if;
-  if n.role is distinct from r.role then v_champs := v_champs || 'role'; v_avant := v_avant || jsonb_build_object('role', r.role); v_apres := v_apres || jsonb_build_object('role', n.role); end if;
-  if n.photo_chemin is distinct from r.photo_chemin then v_champs := v_champs || 'photo'; v_avant := v_avant || jsonb_build_object('photo', r.photo_chemin); v_apres := v_apres || jsonb_build_object('photo', n.photo_chemin); end if;
-  if n.photo_alt is distinct from r.photo_alt then v_champs := v_champs || 'photo_alt'; v_avant := v_avant || jsonb_build_object('photo_alt', r.photo_alt); v_apres := v_apres || jsonb_build_object('photo_alt', n.photo_alt); end if;
-  if n.accord_photo_partage is distinct from r.accord_photo_partage then v_champs := v_champs || 'accord_photo_partage'; v_avant := v_avant || jsonb_build_object('accord_photo_partage', r.accord_photo_partage); v_apres := v_apres || jsonb_build_object('accord_photo_partage', n.accord_photo_partage); end if;
+  if n.titre is distinct from r.titre then v_champs := array_append(v_champs, 'titre'); v_avant := v_avant || jsonb_build_object('titre', r.titre); v_apres := v_apres || jsonb_build_object('titre', n.titre); end if;
+  if n.texte is distinct from r.texte then v_champs := array_append(v_champs, 'texte'); v_avant := v_avant || jsonb_build_object('texte', r.texte); v_apres := v_apres || jsonb_build_object('texte', n.texte); end if;
+  if n.prenom is distinct from r.prenom then v_champs := array_append(v_champs, 'prenom'); v_avant := v_avant || jsonb_build_object('prenom', r.prenom); v_apres := v_apres || jsonb_build_object('prenom', n.prenom); end if;
+  if n.commune is distinct from r.commune then v_champs := array_append(v_champs, 'commune'); v_avant := v_avant || jsonb_build_object('commune', r.commune, 'lat', r.lat, 'lng', r.lng); v_apres := v_apres || jsonb_build_object('commune', n.commune, 'lat', n.lat, 'lng', n.lng); end if;
+  if n.role is distinct from r.role then v_champs := array_append(v_champs, 'role'); v_avant := v_avant || jsonb_build_object('role', r.role); v_apres := v_apres || jsonb_build_object('role', n.role); end if;
+  if n.photo_chemin is distinct from r.photo_chemin then v_champs := array_append(v_champs, 'photo'); v_avant := v_avant || jsonb_build_object('photo', r.photo_chemin); v_apres := v_apres || jsonb_build_object('photo', n.photo_chemin); end if;
+  if n.photo_alt is distinct from r.photo_alt then v_champs := array_append(v_champs, 'photo_alt'); v_avant := v_avant || jsonb_build_object('photo_alt', r.photo_alt); v_apres := v_apres || jsonb_build_object('photo_alt', n.photo_alt); end if;
+  if n.accord_photo_partage is distinct from r.accord_photo_partage then v_champs := array_append(v_champs, 'accord_photo_partage'); v_avant := v_avant || jsonb_build_object('accord_photo_partage', r.accord_photo_partage); v_apres := v_apres || jsonb_build_object('accord_photo_partage', n.accord_photo_partage); end if;
 
   if cardinality(v_champs) = 0 and v_note is null then return jsonb_build_object('ok', true, 'champs', '[]'::jsonb); end if;
   -- Le titre, le texte, la photo et l'accord de partage ne changent qu'avec l'accord de la personne
