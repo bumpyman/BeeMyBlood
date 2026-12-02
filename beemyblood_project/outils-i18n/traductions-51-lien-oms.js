@@ -2,8 +2,6 @@
 module.exports = {
   "Voir le site de l’European Blood Alliance →": ["See the European Blood Alliance website →", "Zur Website der European Blood Alliance →", "Vedere il sito della European Blood Alliance →", "Guardar la pagina da la European Blood Alliance →"],
   "Mettre fin aux pénuries de sang d’ici 2033.": ["Ending blood shortages by 2033.", "Blutengpässe bis 2033 beenden.", "Porre fine alle carenze di sangue entro il 2033.", "Far fin a las mancanzas da sang fin il 2033."],
-  "Tout le monde ne peut pas donner.": ["Not everyone can give.", "Nicht alle können spenden.", "Non tutti possono donare.", "Betg tuts pon dar."],
-  "Si vous le pouvez, votre geste compte d’autant plus.": ["If you can, your gesture counts all the more.", "Wenn Sie es können, zählt Ihre Geste umso mehr.", "Se Lei può, il Suo gesto conta ancora di più.", "Sche Vus pudais, quinta Voss gest anc dapli."],
   "Pour les établissements:": ["For establishments:", "Für Einrichtungen:", "Per le strutture:", "Per ils stabiliments:"],
   "évaluer son niveau de maturité numérique": ["assess your level of digital maturity", "den eigenen digitalen Reifegrad einschätzen", "valutare il proprio livello di maturità digitale", "valitar l’agen nivel da madirezza digitala"],
   "Guide de préparation au règlement SoHO": ["Guide to preparing for the SoHO Regulation", "Leitfaden zur Vorbereitung auf die SoHO-Verordnung", "Guida alla preparazione al regolamento SoHO", "Guid per la preparaziun al reglament SoHO"],
