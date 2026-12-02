@@ -1,0 +1,354 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr" class="bmb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annonces · BeeMyBlood™</title>
+<meta name="description" content="Associations, communes, écoles, clubs et bénévoles cherchent des partenaires pour une collecte de sang, une campagne commune ou un coup de main.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
+<style>
+.annonce h2{font-size:22px}
+.annonce .periode{font-size:14px;color:var(--gold-light);font-weight:600;margin-bottom:8px}
+.annonce .texte{white-space:pre-line}
+.annonce .qui{font-size:14.5px;color:var(--dim);margin-bottom:12px}
+.annonce .qui a{margin-left:4px}
+.annonce .liens{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.annonce .contact{font-size:15px;color:var(--text)}
+.fictif{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--dark);color:var(--gold-light);border:1px solid var(--gold)}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.liste .fiche{margin-bottom:0}
+.vide{border:1px dashed var(--line);border-radius:var(--radius);padding:40px 22px;text-align:center}
+.vide h2{font-size:26px;margin-bottom:8px}
+.vide p{color:var(--dim);margin-bottom:18px}
+.vide .btn{margin:4px}
+.bandeau-ex{margin-bottom:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);background:var(--tint);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+section.deposer{max-width:760px;margin:28px auto 0;scroll-margin-top:80px}
+section.deposer h2{font-size:30px;margin-bottom:6px}
+section.deposer>p{color:var(--dim);margin-bottom:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.champ{display:flex;flex-direction:column;gap:5px;min-width:0}
+.champ.large{grid-column:1/-1}
+.champ :is(input,select,textarea){width:100%}
+input[type=date],input[type=url]{font:inherit;font-size:16px;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:10px;padding:9px 12px}
+input[type=date]{color-scheme:dark}
+textarea{min-height:150px;resize:vertical}
+.coche{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400}
+.coche input{margin-top:5px;width:18px;height:18px;flex:none}
+.compte{font-size:13px;color:var(--muted);text-align:right}
+.message{grid-column:1/-1}
+details.regles{grid-column:1/-1;font-size:14px;color:var(--dim)}
+.outils select{min-width:0}
+@media(max-width:720px){form{grid-template-columns:1fr}section.deposer h2{font-size:26px}.liste{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../a11y.css">
+<script src="../i18n/i18n.js" data-version="20261204a"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Annonces · BeeMyBlood">
+<meta property="og:description" content="Trouver des partenaires pour une collecte de sang, une campagne commune ou un coup de main.">
+<meta property="og:url" content="https://www.beemyblood.ch/annonces/">
+<meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
+<meta property="og:locale" content="fr_CH">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a><a class="btn" href="#deposer">Déposer une annonce</a></div>
+  </details>
+</nav>
+
+<main id="contenu" class="page">
+<header class="tete" style="padding-left:0;padding-right:0">
+  <h1>Annonces</h1>
+  <p>Trouver des partenaires pour une collecte de sang, une campagne commune ou un coup de main.</p>
+</header>
+
+<div class="outils">
+  <label for="canton">Canton</label>
+  <select id="canton">
+    <option value="">Tous</option>
+    <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option><option value="CH">Suisse entière</option>
+  </select>
+  <label for="periode">Période</label>
+  <select id="periode">
+    <option value="">Toutes les dates à venir</option>
+    <option value="0">En cours</option>
+    <option value="30">Dans les 30 jours</option>
+    <option value="90">Dans les 3 mois</option>
+  </select>
+</div>
+<div class="filtres" id="filtres" role="group" aria-label="Type d’annonce"></div>
+
+<div class="bandeau-ex" id="bandeauEx" hidden>
+  <span><strong>Exemples fictifs.</strong> Ces annonces illustrent la page.</span>
+  <button class="btn discret" type="button" id="quitterEx">Masquer les exemples</button>
+</div>
+<p class="note" id="compte" role="status"></p>
+<div class="liste" id="liste"></div>
+
+<div class="vide" id="vide" hidden>
+  <h2 id="videTitre">Aucune annonce pour le moment</h2>
+  <p id="videTexte">Votre annonce peut ouvrir le tableau.</p>
+  <a class="btn plein" href="#deposer" id="videDeposer">Déposer la première annonce</a>
+  <button class="btn discret" type="button" id="voirEx">Voir des exemples fictifs</button>
+</div>
+
+<section class="deposer" id="deposer" aria-labelledby="tDeposer">
+  <h2 id="tDeposer">Déposer une annonce</h2>
+  <p>L’équipe relit chaque annonce avant de la publier.</p>
+  <div class="boite" id="bientot" hidden>
+    <p>Le dépôt des annonces ouvre bientôt. En attendant, écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+  </div>
+  <form id="formulaire" novalidate>
+    <div class="champ">
+      <label for="fType">Je cherche</label>
+      <select id="fType" required>
+        <option value="campagne">Des partenaires pour une campagne commune</option>
+        <option value="lieu">Un lieu de collecte</option>
+        <option value="benevoles">Des bénévoles</option>
+        <option value="materiel">Du matériel à emprunter ou à prêter</option>
+        <option value="evenement">Un événement où tenir un stand</option>
+        <option value="relais">Des relais pour un appel au don</option>
+        <option value="autre">Autre chose</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="fOrganisation">Organisation <small>ou « bénévole »</small></label>
+      <input type="text" id="fOrganisation" maxlength="120" autocomplete="organization" required>
+    </div>
+    <div class="champ large">
+      <label for="fTitre">Titre</label>
+      <input type="text" id="fTitre" maxlength="90" required>
+    </div>
+    <div class="champ large">
+      <label for="fTexte">Annonce</label>
+      <textarea id="fTexte" maxlength="800" required aria-describedby="compte2"></textarea>
+      <div class="compte" id="compte2">0 / 800</div>
+    </div>
+    <div class="champ">
+      <label for="fCanton">Canton</label>
+      <select id="fCanton" required>
+        <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option><option value="CH">Suisse entière</option>
+      </select>
+    </div>
+    <div class="champ">
+      <label for="fCommune">Commune <small>facultative</small></label>
+      <input type="text" id="fCommune" maxlength="80" list="listeCommunes" autocomplete="off">
+      <datalist id="listeCommunes"></datalist>
+    </div>
+    <div class="champ">
+      <label for="fDebut">Du</label>
+      <input type="date" id="fDebut" required>
+    </div>
+    <div class="champ">
+      <label for="fFin">Au <small>l’annonce disparaît après cette date</small></label>
+      <input type="date" id="fFin" required>
+    </div>
+    <div class="champ large">
+      <label for="fLien">Lien <small>facultatif</small></label>
+      <input type="url" id="fLien" maxlength="300" placeholder="https://">
+    </div>
+    <div class="champ">
+      <label for="fCourriel">Votre courriel <small>jamais publié</small></label>
+      <input type="email" id="fCourriel" maxlength="160" autocomplete="email" required>
+    </div>
+    <div class="champ">
+      <label for="fContact">Contact à publier <small>facultatif</small></label>
+      <input type="text" id="fContact" maxlength="160">
+    </div>
+    <label class="coche"><input type="checkbox" id="fContactPublic"><span>Publier ce contact sur l’annonce. Sans cette case, les personnes intéressées passent par l’équipe.</span></label>
+    <label class="coche"><input type="checkbox" id="fAccord" required><span>J’accepte la publication de cette annonce sur BeeMyBlood après relecture.</span></label>
+    <details class="regles">
+      <summary>Publication et retrait</summary>
+      <p>L’équipe relit chaque annonce avant de la publier et peut vous écrire pour la préciser. Votre courriel sert à cet échange et reste privé. Une annonce ne cite aucune personne sans son accord.</p>
+      <p>L’annonce quitte le tableau après sa date de fin. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour la retirer plus tôt.</p>
+    </details>
+    <div class="message" id="message" role="status"></div>
+    <div class="champ large"><button class="btn plein" type="submit" id="envoyer">Envoyer l’annonce</button></div>
+  </form>
+</section>
+
+<details class="methode">
+  <summary>Méthode</summary>
+  <p>Le tableau réunit les annonces de la chaîne du sang : services de transfusion, associations, communes, écoles, clubs, organisations d’événements, entreprises et bénévoles. Une annonce publiée ici n’engage que son auteur.</p>
+  <p>Quand le nom de l’organisation figure dans le Réseau, l’annonce renvoie à sa fiche. Liste des communes : © swisstopo.</p>
+</details>
+</main>
+
+<footer>
+  © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  var SUPABASE_URL = 'https://uyrpozgbfklqfltnduvv.supabase.co';
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE';
+  var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, { auth:{ persistSession:false, autoRefreshToken:false, detectSessionInUrl:false } }) : null;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth()+1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function plus(n){ var d = new Date(); d.setDate(d.getDate() + n); return iso(d); }
+  function jour(s){ var j = s ? new Date(s + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
+
+  var TYPES = [
+    ['campagne','Campagne commune','Campagnes'],
+    ['lieu','Lieu de collecte','Lieux'],
+    ['benevoles','Bénévoles','Bénévoles'],
+    ['materiel','Matériel','Matériel'],
+    ['evenement','Stand lors d’un événement','Événements'],
+    ['relais','Relais d’un appel au don','Relais'],
+    ['autre','Autre','Autres']
+  ];
+  var LIB = {}; TYPES.forEach(function(t){ LIB[t[0]] = t[1]; });
+  var CANTONS = ['GE','VD','VS','FR','NE','JU','BE','CH'];
+
+  // Exemples fictifs, affichés seulement sur demande. Les dates suivent le jour de consultation.
+  var EXEMPLES = [
+    { type:'benevoles', titre:'Deux personnes pour l’accueil d’une collecte', texte:'Notre section accueille une collecte un samedi matin. Nous cherchons deux personnes pour l’accueil et la collation, de 8 h à 12 h.', organisation:'Section de samaritains (exemple)', canton:'VD', commune:'Morges', debut:plus(20), fin:plus(20) },
+    { type:'evenement', titre:'Un stand au tournoi de football des écoles', texte:'Le tournoi réunit plusieurs centaines de familles. Une association du don de sang peut y tenir un stand d’information toute la journée.', organisation:'Club de football (exemple)', canton:'FR', commune:'Bulle', debut:plus(45), fin:plus(46) },
+    { type:'campagne', titre:'Campagne commune avant les fêtes', texte:'Trois communes voisines veulent annoncer ensemble les collectes de décembre, avec la même affiche et le même texte. Nous cherchons d’autres communes et un graphiste bénévole.', organisation:'Commune (exemple)', canton:'NE', commune:'', debut:plus(5), fin:plus(70) }
+  ].map(function(e, i){ e.id = 'ex' + i; e.fictif = true; return e; });
+
+  var reelles = [], exemples = document.documentElement.classList.contains('bmb-demo'), type = '', ouvert = false, acteurs = {};
+
+  function visibles(){
+    var base = exemples ? EXEMPLES : reelles, auj = plus(0), c = $('canton').value, p = $('periode').value;
+    return base.filter(function(a){
+      if(a.fin < auj) return false;
+      if(c && a.canton !== c) return false;
+      if(p !== ''){ var limite = plus(+p); if(a.debut > limite) return false; if(p === '0' && a.debut > auj) return false; }
+      return true;
+    });
+  }
+
+  function lienReseau(org){
+    var nom = acteurs[plat(org)];
+    return nom ? '<a href="../reseau/?q=' + encodeURIComponent(nom) + '">Voir dans le Réseau</a>' : '';
+  }
+  function contact(a){
+    if(a.fictif) return '';
+    var c = String(a.contact || '').trim();
+    if(c){
+      var lien = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) ? 'mailto:' + c : (/^\+?[0-9 ().-]{6,}$/.test(c) ? 'tel:' + c.replace(/[^0-9+]/g, '') : '');
+      return '<span class="contact"><span>Contact</span> · ' + (lien ? '<a href="' + esc(lien) + '" data-no-i18n>' + esc(c) + '</a>' : '<span data-no-i18n>' + esc(c) + '</span>') + '</span>';
+    }
+    return '<a href="mailto:contact@beemyblood.ch?subject=' + encodeURIComponent('Annonce : ' + a.titre) + '">Répondre par l’équipe BeeMyBlood</a>';
+  }
+  function periode(a){ return a.debut === a.fin ? '<span data-no-i18n>' + esc(jour(a.debut)) + '</span>' : 'Du ' + esc(jour(a.debut)) + ' au ' + esc(jour(a.fin)); }
+
+  function dessiner(){
+    var tous = visibles(), rows = tous.filter(function(a){ return !type || a.type === type; });
+    var base = exemples ? EXEMPLES : reelles;
+    $('filtres').innerHTML = '<button class="filtre" type="button" data-t="" aria-pressed="' + (type === '' ? 'true' : 'false') + '">Toutes <small>' + tous.length + '</small></button>'
+      + TYPES.map(function(t){ var n = tous.filter(function(a){ return a.type === t[0]; }).length; return '<button class="filtre" type="button" data-t="' + t[0] + '" aria-pressed="' + (type === t[0] ? 'true' : 'false') + '"' + (n ? '' : ' style="opacity:.45"') + '>' + t[2] + ' <small>' + n + '</small></button>'; }).join('');
+    $('filtres').hidden = !base.length;
+    $('bandeauEx').hidden = !exemples;
+    $('vide').hidden = base.length > 0;
+    $('compte').textContent = !base.length ? '' : rows.length ? rows.length + (rows.length > 1 ? ' annonces' : ' annonce') : 'Aucune annonce pour ces critères.';
+    $('liste').innerHTML = rows.map(function(a){
+      var lieu = a.commune || '';
+      return '<article class="fiche annonce"><div class="fiche-tete"><span class="maillon">' + esc(LIB[a.type] || '') + '</span><span class="portee" data-no-i18n>' + esc(a.canton) + '</span>' + (a.fictif ? '<span class="fictif">Exemple fictif</span>' : '') + '</div>'
+        + '<h2 data-no-i18n>' + esc(a.titre) + '</h2>'
+        + '<p class="periode">' + periode(a) + '</p>'
+        + '<p class="texte" data-no-i18n>' + esc(a.texte) + '</p>'
+        + '<p class="qui"><span data-no-i18n>' + esc(a.organisation) + (lieu ? ', ' + esc(lieu) : '') + '</span>' + (a.fictif ? '' : lienReseau(a.organisation)) + '</p>'
+        + '<div class="liens">' + (a.lien && /^https?:\/\//.test(a.lien) ? '<a href="' + esc(a.lien) + '" target="_blank" rel="noopener nofollow ugc">Lien de l’annonce</a>' : '') + contact(a) + '</div>'
+        + '</article>';
+    }).join('');
+  }
+
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; type = b.dataset.t || ''; dessiner(); var n = $('filtres').querySelector('[data-t="' + type + '"]'); if(n) n.focus(); });
+  $('canton').addEventListener('change', dessiner);
+  $('periode').addEventListener('change', dessiner);
+  $('voirEx').addEventListener('click', function(){ exemples = true; type = ''; dessiner(); $('quitterEx').focus(); });
+  $('quitterEx').addEventListener('click', function(){ exemples = false; type = ''; dessiner(); $('voirEx').focus(); });
+  window.addEventListener('bmb-lang', dessiner);
+
+  function bientot(){
+    ouvert = false;
+    $('bientot').hidden = false; $('formulaire').hidden = true;
+    $('videTitre').textContent = 'Le tableau des annonces ouvre bientôt';
+    $('videTexte').textContent = 'Le dépôt des annonces ouvre bientôt. En attendant, écrivez à contact@beemyblood.ch.';
+    $('videDeposer').hidden = true;
+  }
+  function charger(){
+    if(!sb){ bientot(); dessiner(); return; }
+    sb.rpc('annonces_publiees').then(function(r){
+      if(r.error || !Array.isArray(r.data)){ bientot(); }
+      else { ouvert = true; reelles = r.data.filter(function(a){ return a && a.titre && a.debut && a.fin; }); }
+      dessiner();
+    }, function(){ bientot(); dessiner(); });
+  }
+
+  // Réseau : relier une annonce à la fiche de l'organisation quand le nom correspond
+  fetch('../reseau/acteurs.json?v=20261203').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    ((d && d.acteurs) || []).forEach(function(a){ acteurs[plat(a.nom)] = a.nom; });
+    dessiner();
+  }).catch(function(){});
+
+  // Communes proposées selon le canton
+  var communes = [];
+  function listeCommunes(){ var c = $('fCanton').value; $('listeCommunes').innerHTML = communes.filter(function(x){ return c === 'CH' || x[1] === c; }).map(function(x){ return '<option value="' + esc(x[0]) + '">'; }).join(''); }
+  fetch('../collectes/localites.json?v=20261203').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || !d.communes) return;
+    communes = Object.keys(d.communes).map(function(k){ return d.communes[k]; }).sort(function(a, b){ return a[0].localeCompare(b[0], 'fr'); });
+    listeCommunes();
+  }).catch(function(){});
+  $('fCanton').addEventListener('change', listeCommunes);
+
+  // Formulaire
+  $('fDebut').min = plus(0); $('fFin').min = plus(0);
+  $('fDebut').addEventListener('change', function(){ if(this.value) $('fFin').min = this.value; });
+  $('fTexte').addEventListener('input', function(){ $('compte2').textContent = this.value.length + ' / 800'; });
+  function dire(texte, type){ var m = $('message'); m.className = 'message ' + type; m.textContent = texte; m.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+  var ERREURS = {
+    courriel_invalide:'Vérifiez votre adresse de courriel.', titre_manquant:'Donnez un titre à votre annonce.', texte_trop_court:'Décrivez votre annonce en quelques phrases.',
+    organisation_manquante:'Indiquez votre organisation, ou « bénévole ».', periode_invalide:'Vérifiez les dates. La fin doit suivre le début, dans un délai d’un an.',
+    lien_invalide:'Le lien doit commencer par https://', contact_manquant:'Indiquez le contact à publier, ou décochez la case.', accord_manquant:'Cochez l’accord de publication.',
+    trop_de_propositions:'Plusieurs de vos annonces attendent déjà leur relecture.', depot_sature:'Beaucoup d’annonces arrivent en ce moment. Réessayez dans une heure.', trop_long:'L’annonce est trop longue.'
+  };
+  $('formulaire').addEventListener('submit', function(e){
+    e.preventDefault();
+    var p = { type:$('fType').value, titre:$('fTitre').value.trim(), texte:$('fTexte').value.trim(), organisation:$('fOrganisation').value.trim(), canton:$('fCanton').value, commune:$('fCommune').value.trim(), debut:$('fDebut').value, fin:$('fFin').value, lien:$('fLien').value.trim(), courriel:$('fCourriel').value.trim(), contact_public:$('fContactPublic').checked, accord:$('fAccord').checked };
+    if($('fContactPublic').checked) p.contact = $('fContact').value.trim();
+    var auj = plus(0), max = p.debut ? new Date(p.debut + 'T12:00:00') : null; if(max){ max.setDate(max.getDate() + 366); max = iso(max); }
+    if(p.organisation.length < 2) return dire(ERREURS.organisation_manquante, 'err');
+    if(p.titre.length < 3) return dire(ERREURS.titre_manquant, 'err');
+    if(p.texte.length < 20) return dire(ERREURS.texte_trop_court, 'err');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(p.debut) || !/^\d{4}-\d{2}-\d{2}$/.test(p.fin) || p.fin < p.debut || p.fin < auj || p.fin > max) return dire(ERREURS.periode_invalide, 'err');
+    if(p.lien && !/^https?:\/\/[^\s<>"]+$/.test(p.lien)) return dire(ERREURS.lien_invalide, 'err');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.courriel)) return dire(ERREURS.courriel_invalide, 'err');
+    if(p.contact_public && !p.contact) return dire(ERREURS.contact_manquant, 'err');
+    if(!p.accord) return dire(ERREURS.accord_manquant, 'err');
+    if(!sb || !ouvert) return dire('Le dépôt des annonces ouvre bientôt. En attendant, écrivez à contact@beemyblood.ch.', 'err');
+    var bouton = $('envoyer'); bouton.disabled = true; bouton.textContent = 'Envoi…';
+    sb.rpc('annonce_proposer', { p:p }).then(function(r){
+      if(r.error) throw r.error;
+      $('formulaire').reset(); $('compte2').textContent = '0 / 800'; listeCommunes();
+      dire('Merci. Votre annonce est bien arrivée. L’équipe la relit avant de la publier.', 'ok');
+    }).catch(function(err){
+      var code = (err && err.message) || '';
+      dire(ERREURS[code] || 'Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.', 'err');
+    }).then(function(){ bouton.disabled = false; bouton.textContent = 'Envoyer l’annonce'; });
+  });
+
+  charger();
+})();
+</script>
+<script src="../a11y.js" defer></script>
+<script src="../lexique.js" defer></script>
+</body>
+</html>
