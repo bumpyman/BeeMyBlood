@@ -37,6 +37,14 @@
   }
   form.addEventListener('change', function(e){ if(e.target.name === 'role') { compter(); if(roles().length) effacerErreur('bvRolesErr', null); } });
   $('bvAutre').addEventListener('input', function(){ if(this.value.trim()) $('bvAutreCase').checked = true; compter(); });
+  $('bvLangueAutre').addEventListener('input', function(){ if(this.value.trim()) $('bvLangueAutreCase').checked = true; compter(); });
+  $('bvExpertiseAutre').addEventListener('input', function(){ if(this.value.trim()) $('bvExpertiseAutreCase').checked = true; compter(); });
+  // Les précisions libres (autre langue, autre domaine d'expertise, autre chose) partent dans le même champ « autre ».
+  function autre(){
+    var parts = [], l = $('bvLangueAutre').value.trim(), e = $('bvExpertiseAutre').value.trim(), a = $('bvAutre').value.trim();
+    if(l) parts.push('Langue : ' + l); if(e) parts.push('Expertise : ' + e); if(a) parts.push(a);
+    return parts.join(' ; ').slice(0, 200);
+  }
   window.addEventListener('bmb-lang', compter);
 
   function roles(){ return Array.prototype.map.call(form.querySelectorAll('input[name="role"]:checked'), function(i){ return i.value; }); }
@@ -44,7 +52,7 @@
   function valeurs(){
     return {
       nom: $('bvNom').value.trim(), courriel: $('bvCourriel').value.trim().toLowerCase(), region: $('bvRegion').value,
-      roles: roles(), autre: $('bvAutre').value.trim(), temps: temps(), disponibilite: $('bvDispo').value.trim(),
+      roles: roles(), autre: autre(), temps: temps(), disponibilite: $('bvDispo').value.trim(),
       message: $('bvMessage').value.trim(), consentement: $('bvAccord').checked, langue: window.bmbLangue || document.documentElement.lang || 'fr'
     };
   }
