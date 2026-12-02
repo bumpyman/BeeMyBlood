@@ -1,0 +1,468 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr" class="bmb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiffres · BeeMyBlood™</title>
+<meta name="description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population, avec la source et l’année de chaque chiffre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
+<style>
+.cadre{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:22px;font-size:16px;color:var(--dim);max-width:820px}
+.cadre p+p{margin-top:6px}
+h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
+h3.sous{font-family:var(--font-display);font-size:20px;line-height:1.3;margin:22px 0 8px}
+.intro{color:var(--dim);font-size:16px;max-width:820px;margin-bottom:12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;list-style:none}
+.service{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.service h3{font-family:var(--font-display);font-size:20px;line-height:1.3}
+.service .qui{font-size:14px;color:var(--muted);margin-top:2px}
+.service .perim{font-size:14px;color:var(--dim);margin-top:6px}
+.service ul.cles{list-style:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.service ul.cles li{margin-top:6px;font-size:15px;color:var(--dim)}
+.service ul.cles b{color:var(--text);font-size:17px}
+.service .vide{margin-top:10px;font-size:15px;color:var(--neutral-text)}
+.defile{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;margin:8px 0 6px}
+.defile:focus-visible{outline-offset:2px}
+table.donnees{border-collapse:collapse;width:100%;font-size:14.5px}
+table.donnees caption{text-align:left;padding:10px 12px 4px;color:var(--dim);font-size:14px}
+table.donnees th,table.donnees td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.donnees thead th{color:var(--gold-light);font-weight:600;white-space:nowrap;background:var(--card)}
+table.donnees td.nb{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.donnees th.nb{text-align:right}
+table.donnees .def{display:block;font-size:13px;color:var(--muted);margin-top:3px;max-width:420px}
+#tabTous{min-width:980px}#tabTous td:nth-child(3){min-width:260px}
+table.donnees .src{font-size:13.5px;max-width:300px}
+table.donnees .src .pg{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+table.donnees tbody tr:hover{background:rgba(200,169,96,.05)}
+.tri{background:none;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:0;display:inline-flex;gap:4px;align-items:center}
+.tri:hover{color:var(--gold)}
+.tri .sens{font-size:11px;color:var(--muted)}
+.oui{color:var(--ok-text)}
+.non{color:var(--neutral-text)}
+.barres{list-style:none;margin:6px 0 4px;max-width:760px}
+.barres li{margin-top:10px}
+.barres .lib{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:15px;color:var(--dim)}
+.barres .lib b{color:var(--text)}
+.barres .piste{height:14px;background:var(--field);border-radius:7px;margin-top:4px;overflow:hidden}
+.barres .barre{height:100%;background:var(--gold);border-radius:7px;min-width:2px}
+figure.graph{margin:10px 0 18px}
+figure.graph figcaption{font-size:14px;color:var(--muted);margin-top:6px;max-width:760px}
+details.tab{margin-top:6px;font-size:14.5px}
+details.tab summary{cursor:pointer;color:var(--gold-light)}
+.type{font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--neutral);color:var(--neutral-text);white-space:nowrap}
+.type.calc{border-color:var(--gold);color:var(--gold-light);border-style:dashed}
+.type.enq{border-color:var(--warn);color:var(--warn-text)}
+.limites{border:1px solid var(--line-strong);border-radius:14px;padding:16px 18px;margin:30px 0 10px;background:var(--card)}
+.limites h2{font-size:22px;margin-bottom:6px}
+.limites ul{margin:6px 0 0 20px;color:var(--dim);font-size:15.5px}
+.limites li{margin-top:6px}
+.liens{margin:6px 0 0 20px;font-size:16px;color:var(--dim)}
+.liens li{margin-top:6px}
+.suite{display:block;margin:12px auto 0}
+details.methode strong{color:var(--text)}
+details.methode ul{margin:6px 0 0 20px}
+details.methode li{margin-top:5px}
+.saut{position:absolute;left:-9999px}
+.saut:focus{position:static;display:inline-block;margin-bottom:8px;font-weight:600}
+h2[tabindex="-1"]:focus{outline:0}
+@media(max-width:640px){.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
+</style>
+<link rel="stylesheet" href="../a11y.css">
+<script src="../i18n/i18n.js" data-version="20261204r"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chiffres · BeeMyBlood">
+<meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
+<meta property="og:url" content="https://www.beemyblood.ch/chiffres/">
+<meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
+<meta property="og:locale" content="fr_CH">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
+  </details>
+</nav>
+
+<header class="tete">
+  <h1>Chiffres</h1>
+  <p>Les chiffres publics du don de sang en Suisse, par région et par groupe de population.</p>
+</header>
+
+<main class="page" id="contenu" data-sans-lexique>
+  <div class="cadre">
+    <p>Chaque chiffre vient d’un rapport public. Sa source et son année figurent à côté.</p>
+    <p>Les services de transfusion ne comptent pas tous de la même façon. Un chiffre se lit avec sa définition.</p>
+    <p>Aucune région n’est classée. Les régions s’entraident : une région qui collecte moins reçoit des poches de ses voisines.</p>
+  </div>
+  <p class="note" id="noteLangue" hidden>Les définitions et les références restent en français, comme dans les rapports cités.</p>
+  <p class="note" id="etat" role="status">Chargement…</p>
+
+  <h2 class="titre" id="regions">Par région</h2>
+  <p class="intro">Onze périmètres : la Suisse entière et les dix services régionaux de transfusion. Les chiffres clés viennent de la dernière année publiée.</p>
+  <ul class="grille" id="services"></ul>
+
+  <h3 class="sous" id="titreDispo">Chiffres publiés par service</h3>
+  <div class="defile" tabindex="0" role="region" aria-labelledby="titreDispo">
+    <table class="donnees" id="dispo"></table>
+  </div>
+  <p class="note">« Non trouvé » : aucun chiffre de ce type dans les rapports et les pages consultés le <span class="dateVerif" data-no-i18n></span>.</p>
+
+  <h2 class="titre" id="population">Rapporté à la population</h2>
+  <p class="intro">BeeMyBlood ne fait ce calcul que lorsque le service et la population couvrent le même territoire : la Suisse entière, le canton de Fribourg, Saint-Gall avec les deux Appenzell. Ailleurs, une partie des dons vient d’autres cantons ou le périmètre n’est pas publié.</p>
+  <figure class="graph">
+    <ul class="barres" id="grRatio"></ul>
+    <figcaption>Dons de 2025 pour 1000 habitants. Population résidante permanente au 31 décembre 2025 (OFS, STATPOP). Les dons ne sont pas comptés de la même façon : sang complet, plaquettes et plasma à Fribourg ; sang complet et plaquettes à Saint-Gall.</figcaption>
+    <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Dons pour 1000 habitants"><table class="donnees" id="tabRatio"></table></div></details>
+  </figure>
+  <h3 class="sous">Part des habitants de 18 à 75 ans qui donnent</h3>
+  <p class="intro">Deux services seulement permettent ce calcul, avec deux définitions différentes. Les deux valeurs ne se comparent pas.</p>
+  <div class="defile" tabindex="0" role="region" aria-label="Part des habitants de 18 à 75 ans qui donnent">
+    <table class="donnees" id="tabPart"></table>
+  </div>
+
+  <h2 class="titre" id="groupes">Par groupe de population</h2>
+  <p class="intro">Aucun chiffre national récent par âge ou par sexe n’est publié. Quelques services en donnent pour leur région.</p>
+
+  <h3 class="sous">Femmes et hommes</h3>
+  <figure class="graph">
+    <ul class="barres" id="grSexe"></ul>
+    <figcaption>Suisse italienne : personnes ayant fait au moins un don de sang dans l’année, dons de plaquettes et de plasma exclus.</figcaption>
+    <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Femmes et hommes"><table class="donnees" id="tabSexe"></table></div></details>
+  </figure>
+
+  <h3 class="sous">Les plus jeunes et les plus âgés</h3>
+  <figure class="graph">
+    <ul class="barres" id="grAge"></ul>
+    <figcaption>Fribourg : personnes venues donner au moins une fois dans l’année.</figcaption>
+    <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Les plus jeunes et les plus âgés"><table class="donnees" id="tabAge"></table></div></details>
+  </figure>
+
+  <h3 class="sous" id="titreAgeMoyen">Âge moyen des personnes qui donnent</h3>
+  <div class="defile" tabindex="0" role="region" aria-labelledby="titreAgeMoyen"><table class="donnees" id="tabAgeMoyen"></table></div>
+
+  <h3 class="sous" id="titrePremiers">Premiers dons et nouveaux donneurs</h3>
+  <p class="intro">Chaque service définit ces personnes à sa manière. Le tableau suit l’ordre des régions, sans classement.</p>
+  <div class="defile" tabindex="0" role="region" aria-labelledby="titrePremiers"><table class="donnees" id="tabPremiers"></table></div>
+
+  <h3 class="sous">Enquête nationale de 2010</h3>
+  <figure class="graph">
+    <ul class="barres" id="grEnquete"></ul>
+    <figcaption>Personnes de 18 à 45 ans qui déclarent avoir donné leur sang au moins une fois dans leur vie. Enquête téléphonique de la ZHAW auprès de 904 personnes, septembre et octobre 2010. Ces réponses surestiment le nombre de donneurs.</figcaption>
+    <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Enquête nationale de 2010"><table class="donnees" id="tabEnquete"></table></div></details>
+  </figure>
+
+  <h2 class="titre" id="evolution">Évolution</h2>
+  <div class="outils">
+    <label for="serie">Série</label>
+    <select id="serie"></select>
+  </div>
+  <figure class="graph">
+    <ul class="barres" id="grSerie"></ul>
+    <figcaption id="legSerie"></figcaption>
+    <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Évolution"><table class="donnees" id="tabSerie"></table></div></details>
+  </figure>
+
+  <h2 class="titre" id="localites">Par localité</h2>
+  <p class="intro">Deux services publient les dons recueillis lors de chaque collecte mobile : Neuchâtel-Jura et la Suisse italienne. Un lieu qui reçoit peu de collectes recueille naturellement peu de dons. Les collectes annoncées dans chaque commune se trouvent sur la page <a href="../collectes/">Collectes</a>.</p>
+  <div class="outils">
+    <label for="locService">Région</label>
+    <select id="locService"><option value="">Toutes</option></select>
+    <label for="locAnnee">Année</label>
+    <select id="locAnnee"></select>
+    <label for="locRecherche">Chercher</label>
+    <input type="search" id="locRecherche" autocomplete="off">
+  </div>
+  <p class="note" id="locCompte" role="status"></p>
+  <div class="defile" tabindex="0" role="region" aria-label="Dons par localité">
+    <table class="donnees" id="tabLoc"></table>
+  </div>
+
+  <h2 class="titre" id="tous" tabindex="-1">Tous les chiffres</h2>
+  <a class="saut" href="#limites">Passer le tableau</a>
+  <div class="outils">
+    <label for="recherche">Chercher</label>
+    <input type="search" id="recherche" autocomplete="off">
+    <label for="fRegion">Région</label>
+    <select id="fRegion"><option value="">Toutes</option></select>
+    <label for="fTheme">Thème</label>
+    <select id="fTheme"><option value="">Tous</option></select>
+    <label for="fAnnee">Année</label>
+    <select id="fAnnee"><option value="">Toutes</option></select>
+  </div>
+  <p class="note" id="compte" role="status"></p>
+  <div class="defile" tabindex="0" role="region" aria-label="Tous les chiffres">
+    <table class="donnees" id="tabTous"></table>
+  </div>
+  <button class="btn suite" type="button" id="suite" hidden>Afficher la suite</button>
+
+  <section class="limites" id="limites" aria-labelledby="titreLimites">
+    <h2 id="titreLimites">À lire avant de comparer</h2>
+    <ul>
+      <li>Les services régionaux ne recouvrent pas toujours les cantons. Zurich recueille environ un quart de ses dons hors du canton. Le service des Grisons collecte aussi à Glaris et dans des localités saint-galloises.</li>
+      <li>Une personne peut donner hors de sa région de domicile, près de son travail par exemple. Un chiffre régional décrit le lieu du don. Le domicile des donneurs n’est pas publié.</li>
+      <li>« Donneurs actifs » n’a pas le même sens partout : un don en deux ans à Fribourg, un don dans l’année en Suisse italienne, deux dons en deux ans pour les donneurs réguliers de Berne, Vaud et Valais.</li>
+      <li>Les enquêtes surestiment le nombre de donneurs. Dans l’Enquête suisse sur la santé 2012, le nombre de donneurs déclarés est 1,6 à 2,4 fois plus élevé que le nombre enregistré par les services (<a href="https://pubmed.ncbi.nlm.nih.gov/27994526/" target="_blank" rel="noopener" data-no-i18n>Volken et al., 2016</a>).</li>
+      <li>Les chiffres décrivent l’activité d’un service. Ils ne disent rien de la générosité des habitants d’une région.</li>
+    </ul>
+  </section>
+
+  <h2 class="titre" id="plus">Pour aller plus loin</h2>
+  <ul class="liens">
+    <li><a href="../collectes/">Collectes</a> : les collectes annoncées par commune en Suisse romande.</li>
+    <li><a href="../referentiel/?maillon=Recrutement">Référentiel, recrutement</a> : fiches « Statistiques de donneurs par région et population », « Recrutement des jeunes donneurs », « Messages adaptés aux hommes », « Recrutement de donneurs issus de minorités ».</li>
+    <li><a href="../referentiel/?maillon=Collecte">Référentiel, collecte</a> : fiches « Proximité du lieu de don », « Rôle de la commune dans les collectes », « Jeunes donneurs et collectes scolaires », « Sites fixes et collectes mobiles ».</li>
+    <li><a href="../referentiel/?maillon=Fid%C3%A9lisation%20et%20s%C3%A9curit%C3%A9%20des%20donneurs">Référentiel, fidélisation</a> : fiche « Donneurs réguliers plus âgés ».</li>
+  </ul>
+
+  <details class="methode">
+    <summary>Méthode</summary>
+    <p><strong>Sources.</strong> Rapports annuels et pages publiques de Transfusion CRS Suisse et des services régionaux de transfusion. Chaque chiffre a été relu dans le document d’origine le <span class="dateVerif" data-no-i18n></span>. Les rapports en PDF ont été lus page par page ; les graphiques sans valeur écrite ne sont pas repris.</p>
+    <ul id="listeSources" data-no-i18n></ul>
+    <p><strong>Population.</strong> <a href="https://www.bfs.admin.ch/asset/fr/px-x-0102010000_101" target="_blank" rel="noopener">Population résidante permanente par canton et par âge</a>. <span>Office fédéral de la statistique (STATPOP). Utilisation libre, source obligatoire (OPEN-BY). État au 31 décembre 2025.</span></p>
+    <p><strong>Calculs.</strong> Dons pour 1000 habitants : dons de l’année divisés par la population, multipliés par 1000. Part des habitants qui donnent : personnes qui donnent divisées par la population de 18 à 75 ans, multipliées par 100. Chaque calcul porte la mention « Calcul BeeMyBlood » et sa formule dans le fichier de données.</p>
+    <p><strong>Chiffres écartés.</strong> Un chiffre qui n’a pas pu être relu dans sa source, ou dont la définition manque pour le comparer, reste hors de la page.</p>
+    <ul id="listeEcartes" data-no-i18n></ul>
+    <p><strong>Données.</strong> <a href="chiffres.json" data-no-i18n>chiffres.json</a> : un enregistrement par chiffre, avec sa définition, son périmètre, sa source, sa page et sa date de vérification. Mise à jour chaque année, à la parution des rapports annuels.</p>
+    <p>Une erreur à signaler ? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>.</p>
+  </details>
+</main>
+
+<footer>
+  © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener" data-no-i18n>HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  function T(s){ return window.bmbT ? window.bmbT(s) : s; }
+  function locale(){ var l = window.bmbLocale || 'fr-CH'; return l === 'rm-CH' ? 'de-CH' : l; }
+
+  var D = null, svc = {}, ordre = [];
+  var THEMES = { dons:'Dons', donneurs:'Donneurs', nouveaux:'Premiers dons et nouveaux donneurs', age:'Âge', age_sexe:'Âge et sexe', lieux:'Lieux de collecte', localites:'Par localité', part:'Part de la population', population:'Rapporté à la population' };
+  var CLES = { ch:['ch-dons-2025','ch-regulier-2025','ch-mobile-2025'], zh:['zh-dons-2025','zh-mobile-2025','zh-horscanton-2025'], tir:['tir-sc-2025','tir-reguliers-2025','tir-nouveaux-2025'],
+    fr:['fr-dons-2025','fr-actifs-2025','fr-premiers-2025'], nej:['nej-sc-2025','nej-actifs-2025','nej-nouveaux-2025'], ge:['ge-var-2024','ge-hug-2026'],
+    gr:['gr-dons-2025','gr-actifs-2025','gr-sc-equipes-2025'], sg:['sg-prel-2025','sg-donneurs-2025','sg-premiers-2025'], zs:['zs-sc-2025','zs-actifs-2025','zs-premiers-2025'],
+    ti:['ti-dons-2025','ti-actifs-2025','ti-nouveaux-2025'], nw:['nw-pop','nw-lieux'] };
+
+  function nombre(v){
+    var abs = Math.abs(v), dec = (Math.round(abs) === abs) ? 0 : (Math.round(abs*10) === abs*10 ? 1 : 2);
+    var s = new Intl.NumberFormat(locale(), { minimumFractionDigits:dec, maximumFractionDigits:dec }).format(abs);
+    return (v < 0 ? '−' : '') + s;
+  }
+  // valeur et unité, en un texte que le moteur de traduction reconnaît (« {0} dons »)
+  function valeur(c){ return c.unite === '%' ? nombre(c.valeur) + ' %' : nombre(c.valeur) + ' ' + c.unite; }
+  // romanche : les navigateurs n’ont pas toujours les noms de mois ; la date reste alors en chiffres
+  function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; if(!j || isNaN(j)) return ''; return window.bmbLangue === 'rm' ? j.getDate() + '.' + (j.getMonth() + 1) + '.' + j.getFullYear() : j.toLocaleDateString(locale(), { day:'numeric', month:'long', year:'numeric' }); }
+  function par(id){ return D.chiffres.filter(function(c){ return c.id === id; })[0]; }
+  function typeHtml(c){
+    var k = c.type === 'calcul BeeMyBlood' ? 'calc' : c.type === 'enquête' ? 'enq' : '';
+    var lib = c.type === 'calcul BeeMyBlood' ? 'Calcul BeeMyBlood' : c.type === 'enquête' ? 'Enquête' : 'Publié';
+    return '<span class="type ' + k + '">' + lib + '</span>';
+  }
+  function sourceHtml(c){
+    return '<span class="src"><a href="' + esc(c.source.url) + '" target="_blank" rel="noopener" data-no-i18n>' + esc(c.source.editeur + ', ' + c.source.titre) + '</a><span class="pg" data-no-i18n>' + esc(c.source.page) + '</span></span>';
+  }
+  function barres(cible, items){
+    var max = Math.max.apply(null, items.map(function(i){ return Math.abs(i.v); }).concat([1]));
+    $(cible).innerHTML = items.map(function(i){
+      return '<li><div class="lib"><span>' + i.lib + '</span><b>' + esc(i.txt) + '</b></div><div class="piste" aria-hidden="true"><div class="barre" style="width:' + (Math.abs(i.v) / max * 100).toFixed(1) + '%"></div></div></li>';
+    }).join('');
+  }
+  function tableau(cible, entetes, lignes, legende){
+    $(cible).innerHTML = (legende ? '<caption>' + legende + '</caption>' : '') + '<thead><tr>' + entetes.map(function(h){ return '<th scope="col"' + (h.nb ? ' class="nb"' : '') + '>' + h.t + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + lignes.map(function(l){ return '<tr>' + l.map(function(x, k){ return (k === 0 ? '<th scope="row">' : '<td' + (entetes[k].nb ? ' class="nb"' : '') + '>') + x + (k === 0 ? '</th>' : '</td>'); }).join('') + '</tr>'; }).join('') + '</tbody>';
+  }
+  var ENT = [{t:'Région'},{t:'Groupe'},{t:'Indicateur'},{t:'Valeur',nb:true},{t:'Année',nb:true},{t:'Source'}];
+  function ligne(c){ return [esc(c.region), esc(c.groupe), esc(c.indicateur) + '<span class="def" data-no-i18n>' + esc(c.definition) + '</span>', esc(valeur(c)), esc(c.annee), sourceHtml(c)]; }
+
+  // ---------- Par région ----------
+  function regions(){
+    $('services').innerHTML = D.services.map(function(s){
+      var cles = (CLES[s.id] || []).map(par).filter(Boolean);
+      var aDons = s.publie.indexOf('dons') >= 0 && s.id !== 'ge';
+      return '<li class="service"><h3>' + esc(s.nom) + '</h3><p class="qui" data-no-i18n>' + esc(s.service) + '</p><p class="perim">' + esc(s.perimetre) + '</p>'
+        + (cles.length ? '<ul class="cles">' + cles.map(function(c){ return '<li><b>' + esc(valeur(c)) + '</b><br><span>' + esc(c.indicateur) + '</span> · <span data-no-i18n>' + esc(c.annee) + '</span></li>'; }).join('') + '</ul>' : '')
+        + (aDons ? '' : '<p class="vide">Aucun nombre annuel de dons publié en ligne.</p>') + '</li>';
+    }).join('');
+    var COLS = [['dons','Dons'],['donneurs','Donneurs'],['nouveaux','Premiers dons'],['age','Âge'],['sexe','Sexe'],['localites','Par localité']];
+    function a(s, k){
+      var cs = D.chiffres.filter(function(c){ return c.service === s.id && c.type !== 'enquête'; });
+      if(k === 'age') return cs.some(function(c){ return c.theme === 'age' || c.theme === 'age_sexe'; });
+      if(k === 'sexe') return cs.some(function(c){ return /Femmes|Hommes/.test(c.groupe); });
+      if(k === 'dons') return cs.some(function(c){ return c.theme === 'dons' && c.unite === 'dons' && c.valeur > 0; });
+      return cs.some(function(c){ return c.theme === k; });
+    }
+    tableau('dispo', [{t:'Région'}].concat(COLS.map(function(c){ return {t:c[1]}; })), D.services.map(function(s){
+      return [esc(s.nom)].concat(COLS.map(function(c){ return a(s, c[0]) ? '<span class="oui"><span aria-hidden="true">✓ </span>Publié</span>' : '<span class="non">Non trouvé</span>'; }));
+    }));
+  }
+
+  // ---------- Rapporté à la population ----------
+  function population(){
+    var r = ['ch-ratio-dons-2025','fr-ratio-dons-2025','sg-ratio-dons-2025'].map(par);
+    barres('grRatio', r.map(function(c){ return { lib:esc(c.region), txt:valeur(c), v:c.valeur }; }));
+    tableau('tabRatio', [{t:'Région'},{t:'Dons'},{t:'Population',nb:true},{t:'Dons pour 1000 habitants',nb:true},{t:'Source'}], r.map(function(c){
+      var n = par(c.calcul.numerateur);
+      return [esc(c.region), esc(valeur(n)) + '<span class="def" data-no-i18n>' + esc(n.definition) + '</span>', esc(nombre(c.calcul.denominateur_valeur)), esc(nombre(c.valeur)), sourceHtml(n)];
+    }));
+    var p = ['fr-ratio-actifs-2025','sg-ratio-donneurs-2025'].map(par);
+    tableau('tabPart', [{t:'Région'},{t:'Personnes qui donnent'},{t:'Habitants de 18 à 75 ans',nb:true},{t:'Part',nb:true},{t:'Source'}], p.map(function(c){
+      var n = par(c.calcul.numerateur);
+      return [esc(c.region), esc(valeur(n)) + '<span class="def" data-no-i18n>' + esc(n.definition) + '</span>', esc(nombre(c.calcul.denominateur_valeur)), esc(valeur(c)), sourceHtml(n)];
+    }));
+  }
+
+  // ---------- Groupes ----------
+  function groupes(){
+    var sx = ['ti-actifs-f-2024','ti-actifs-h-2024','ti-actifs-f-2025','ti-actifs-h-2025'].map(par);
+    barres('grSexe', sx.map(function(c){ return { lib:'<span>' + esc(c.groupe) + '</span> · <span data-no-i18n>' + c.annee + '</span>', txt:valeur(c), v:c.valeur }; }));
+    tableau('tabSexe', ENT, sx.map(ligne));
+    var ag = ['fr-m20-f-2025','fr-m20-h-2025','fr-p70-f-2025','fr-p70-h-2025'].map(par);
+    barres('grAge', ag.map(function(c){ return { lib:'<span>' + esc(c.groupe) + '</span> · <span data-no-i18n>' + c.annee + '</span>', txt:valeur(c), v:c.valeur }; }));
+    tableau('tabAge', ENT, ['fr-m20-f-2024','fr-m20-h-2024','fr-p70-f-2024','fr-p70-h-2024'].map(par).concat(ag).map(ligne));
+    tableau('tabAgeMoyen', ENT, D.chiffres.filter(function(c){ return c.theme === 'age'; }).sort(rangRegion).map(ligne));
+    tableau('tabPremiers', ENT, D.chiffres.filter(function(c){ return c.theme === 'nouveaux' && (c.annee === 2025); }).sort(rangRegion).map(ligne));
+    var en = ['zhaw-tous','zhaw-h3345','zhaw-f1832'].map(par);
+    barres('grEnquete', en.map(function(c){ return { lib:esc(c.groupe), txt:valeur(c), v:c.valeur }; }));
+    tableau('tabEnquete', ENT, en.map(ligne));
+  }
+  function rangRegion(a, b){ return ordre.indexOf(a.service) - ordre.indexOf(b.service) || String(a.groupe).localeCompare(String(b.groupe)) || a.annee - b.annee; }
+
+  // ---------- Évolution ----------
+  var series = [];
+  function preparerSeries(){
+    var g = {};
+    D.chiffres.forEach(function(c){
+      if(['dons','donneurs','nouveaux'].indexOf(c.theme) < 0 || typeof c.annee !== 'number' || c.unite === '%') return;
+      var k = c.service + '|' + c.indicateur + '|' + c.groupe;
+      (g[k] = g[k] || []).push(c);
+    });
+    series = Object.keys(g).map(function(k){ return g[k].sort(function(a, b){ return a.annee - b.annee; }); }).filter(function(s){ return s.length >= 2; })
+      .sort(function(a, b){ return ordre.indexOf(a[0].service) - ordre.indexOf(b[0].service) || b.length - a.length; });
+  }
+  function optionsSeries(){
+    var v = $('serie').value || '0';
+    $('serie').innerHTML = series.map(function(s, i){ return '<option value="' + i + '" data-no-i18n>' + esc(T(s[0].region) + ' : ' + T(s[0].indicateur)) + '</option>'; }).join('');
+    $('serie').value = v;
+  }
+  function serie(){
+    var s = series[+$('serie').value || 0]; if(!s) return;
+    barres('grSerie', s.map(function(c){ return { lib:'<span data-no-i18n>' + c.annee + '</span>', txt:valeur(c), v:c.valeur }; }));
+    $('legSerie').innerHTML = '<span>' + esc(s[0].region) + '</span> · <span>' + esc(s[0].indicateur) + '</span>. <span data-no-i18n>' + esc(s[s.length - 1].definition) + '</span>';
+    tableau('tabSerie', ENT, s.map(ligne));
+  }
+
+  // ---------- Localités ----------
+  var triLoc = { col:'valeur', sens:-1 };
+  function localites(){
+    var srv = $('locService').value, an = +$('locAnnee').value, q = plat($('locRecherche').value.trim());
+    var rows = D.chiffres.filter(function(c){ return c.theme === 'localites' && (!srv || c.service === srv) && c.annee === an && (!q || plat(c.localite).indexOf(q) >= 0); });
+    rows.sort(function(a, b){
+      var x = triLoc.col === 'valeur' ? a.valeur - b.valeur : triLoc.col === 'region' ? a.region.localeCompare(b.region, 'fr') : a.localite.localeCompare(b.localite, 'fr');
+      return x * triLoc.sens || a.localite.localeCompare(b.localite, 'fr');
+    });
+    function th(col, lib, nb){ var s = triLoc.col === col ? (triLoc.sens > 0 ? 'ascending' : 'descending') : 'none';
+      return '<th scope="col"' + (nb ? ' class="nb"' : '') + ' aria-sort="' + s + '"><button class="tri" type="button" data-loc="' + col + '">' + lib + '<span class="sens" aria-hidden="true">' + (s === 'ascending' ? '▲' : s === 'descending' ? '▼' : '↕') + '</span></button></th>'; }
+    $('tabLoc').innerHTML = '<thead><tr>' + th('localite', 'Lieu') + th('region', 'Région') + th('valeur', 'Dons', true) + '<th scope="col">Source</th></tr></thead><tbody>'
+      + rows.map(function(c){ return '<tr><th scope="row" data-no-i18n>' + esc(c.localite) + (c.note ? '<span class="def">' + esc(c.note) + '</span>' : '') + '</th><td>' + esc(c.region) + '</td><td class="nb">' + esc(nombre(c.valeur)) + '</td><td>' + sourceHtml(c) + '</td></tr>'; }).join('') + '</tbody>';
+    $('locCompte').textContent = rows.length + (rows.length > 1 ? ' lieux' : ' lieu');
+  }
+
+  // ---------- Tableau complet ----------
+  var tri = { col:'region', sens:1 }, limite = 40;
+  var COLONNES = [['region','Région'],['groupe','Groupe'],['indicateur','Indicateur'],['valeur','Valeur',1],['annee','Année',1],['type','Type'],['source','Source'],['verifie_le','Vérifié le']];
+  function filtrees(){
+    var q = plat($('recherche').value.trim()), r = $('fRegion').value, th = $('fTheme').value, an = $('fAnnee').value;
+    return D.chiffres.filter(function(c){
+      if(r && c.service !== r) return false;
+      if(th && c.theme !== th) return false;
+      if(an && String(c.annee) !== an) return false;
+      if(!q) return true;
+      return plat([c.region, T(c.region), c.groupe, T(c.groupe), c.indicateur, T(c.indicateur), c.definition, c.localite, c.source.editeur, c.source.titre, c.annee].join(' ')).indexOf(q) >= 0;
+    });
+  }
+  function cle(c, col){
+    if(col === 'region') return ordre.indexOf(c.service);
+    if(col === 'source') return c.source.editeur;
+    if(col === 'indicateur') return T(c.indicateur) + ' ' + (c.localite || '');
+    if(col === 'groupe') return T(c.groupe);
+    return c[col];
+  }
+  function tous(){
+    var rows = filtrees().map(function(c, i){ return [c, i]; });
+    rows.sort(function(a, b){
+      var x = cle(a[0], tri.col), y = cle(b[0], tri.col);
+      var d = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'fr', { numeric:true });
+      return d * tri.sens || a[1] - b[1];
+    });
+    rows = rows.map(function(x){ return x[0]; });
+    $('tabTous').innerHTML = '<caption>Un chiffre par ligne, avec sa définition et sa source.</caption><thead><tr>' + COLONNES.map(function(k){
+      var s = tri.col === k[0] ? (tri.sens > 0 ? 'ascending' : 'descending') : 'none';
+      return '<th scope="col"' + (k[2] ? ' class="nb"' : '') + ' aria-sort="' + s + '"><button class="tri" type="button" data-col="' + k[0] + '">' + k[1] + '<span class="sens" aria-hidden="true">' + (s === 'ascending' ? '▲' : s === 'descending' ? '▼' : '↕') + '</span></button></th>';
+    }).join('') + '</tr></thead><tbody>' + rows.slice(0, limite).map(function(c){
+      return '<tr><th scope="row">' + esc(c.region) + '</th><td>' + esc(c.groupe) + '</td><td>' + esc(c.indicateur) + (c.localite ? ' · <span data-no-i18n>' + esc(c.localite) + '</span>' : '')
+        + '<span class="def" data-no-i18n>' + esc(c.definition) + (c.note ? ' ' + esc(c.note) : '') + (c.calcul ? ' ' + esc(c.calcul.formule) + '.' : '') + '</span></td>'
+        + '<td class="nb">' + esc(valeur(c)) + '</td><td class="nb">' + esc(c.annee) + '</td><td>' + typeHtml(c) + '</td><td>' + sourceHtml(c) + '</td><td data-no-i18n>' + esc(jour(c.verifie_le)) + '</td></tr>';
+    }).join('') + '</tbody>';
+    var n = rows.length;
+    $('compte').textContent = n ? n + (n > 1 ? ' chiffres' : ' chiffre') : 'Aucun chiffre pour cette recherche.';
+    $('suite').hidden = n <= limite;
+  }
+
+  function filtresInit(){
+    $('fRegion').insertAdjacentHTML('beforeend', D.services.map(function(s){ return '<option value="' + s.id + '">' + esc(s.nom) + '</option>'; }).join(''));
+    var th = Object.keys(THEMES).filter(function(k){ return D.chiffres.some(function(c){ return c.theme === k; }); });
+    $('fTheme').insertAdjacentHTML('beforeend', th.map(function(k){ return '<option value="' + k + '">' + THEMES[k] + '</option>'; }).join(''));
+    var ans = D.chiffres.map(function(c){ return String(c.annee); }).filter(function(a, i, t){ return t.indexOf(a) === i; }).sort().reverse();
+    $('fAnnee').insertAdjacentHTML('beforeend', ans.map(function(a){ return '<option value="' + a + '" data-no-i18n>' + a + '</option>'; }).join(''));
+    var srvLoc = D.services.filter(function(s){ return D.chiffres.some(function(c){ return c.theme === 'localites' && c.service === s.id; }); });
+    $('locService').insertAdjacentHTML('beforeend', srvLoc.map(function(s){ return '<option value="' + s.id + '">' + esc(s.nom) + '</option>'; }).join(''));
+    var al = D.chiffres.filter(function(c){ return c.theme === 'localites'; }).map(function(c){ return c.annee; }).filter(function(a, i, t){ return t.indexOf(a) === i; }).sort().reverse();
+    $('locAnnee').innerHTML = al.map(function(a){ return '<option value="' + a + '" data-no-i18n>' + a + '</option>'; }).join('');
+    var vus = {};
+    $('listeSources').innerHTML = D.chiffres.map(function(c){ return c.source; }).filter(function(s){ if(vus[s.url]) return false; vus[s.url] = 1; return true; })
+      .map(function(s){ return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.editeur + ', ' + s.titre) + '</a></li>'; }).join('');
+    $('listeEcartes').innerHTML = D.ecartes.map(function(e){ return '<li>' + esc(e.element) + '. ' + esc(e.raison) + ' <a href="' + esc(e.source) + '" target="_blank" rel="noopener">Source</a></li>'; }).join('');
+  }
+
+  function tout(){
+    Array.prototype.forEach.call(document.querySelectorAll('.dateVerif'), function(e){ e.textContent = jour(D.verifie_le); });
+    $('noteLangue').hidden = (window.bmbLangue || 'fr') === 'fr';
+    regions(); population(); groupes(); optionsSeries(); serie(); localites(); tous();
+    $('etat').textContent = D.chiffres.length + ' chiffres publics, vérifiés le ' + jour(D.verifie_le) + '.';
+  }
+
+  $('serie').addEventListener('change', serie);
+  ['locService','locAnnee'].forEach(function(id){ $(id).addEventListener('change', localites); });
+  $('locRecherche').addEventListener('input', localites);
+  $('tabLoc').addEventListener('click', function(e){ var b = e.target.closest('[data-loc]'); if(!b) return; var c = b.dataset.loc; triLoc = { col:c, sens: triLoc.col === c ? -triLoc.sens : (c === 'valeur' ? -1 : 1) }; localites(); var nb = $('tabLoc').querySelector('[data-loc="' + c + '"]'); if(nb) nb.focus(); });
+  ['recherche'].forEach(function(id){ $(id).addEventListener('input', function(){ limite = 40; tous(); }); });
+  ['fRegion','fTheme','fAnnee'].forEach(function(id){ $(id).addEventListener('change', function(){ limite = 40; tous(); }); });
+  $('tabTous').addEventListener('click', function(e){ var b = e.target.closest('[data-col]'); if(!b) return; var c = b.dataset.col; tri = { col:c, sens: tri.col === c ? -tri.sens : (c === 'valeur' ? -1 : 1) }; tous(); var nb = $('tabTous').querySelector('[data-col="' + c + '"]'); if(nb) nb.focus(); });
+  $('suite').addEventListener('click', function(){ limite += 40; tous(); });
+  window.addEventListener('bmb-lang', function(){ if(D) tout(); });
+
+  fetch('chiffres.json?v=20261202a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+    D = d; ordre = D.services.map(function(s){ return s.id; });
+    D.services.forEach(function(s){ svc[s.id] = s; });
+    preparerSeries(); filtresInit(); tout();
+  }).catch(function(){ $('etat').textContent = 'Les chiffres n’ont pas pu se charger. Rechargez la page.'; });
+})();
+</script>
+<script src="../lexique.js" defer></script>
+<script src="../a11y.js" defer></script>
+</body>
+</html>

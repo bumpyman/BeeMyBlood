@@ -20,6 +20,11 @@ Les fiches du référentiel et les rôles du réseau sont traduits en rumantsch 
 ## Termes attestés mais inhabituels ou nouveaux dans ce sens
 repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashboard, sdreglientar et schelentar (décongeler, congeler), enquagl et enquagliada (caillot, coagulation), cella-tschep, magugl, schiliez, gnirunchel, stapun, ensainas (badges), emprender automatic, maschina da retschertga, boxa da sfradar, chadaina da sfradentar, propaganda a bucca, Mesaglina Cotschna, hemoglobin et ferritin au masculin.
 
+## Page Chiffres (lot 17)
+- Termes forgés ou calqués : collecta (prélèvement, rendu comme la collecte), collecta externa, collectas mobilas, cartoteca dals donaturs (Spenderstamm), afaresa (aphérèse), plachettas (plaquettes), sang cumplet, perimeter, enquista per telefon, surestimar.
+- Noms de lieux à confirmer : Jura bernais, Svizra dal nordvest, Svizra centrala, Appenzell Dadora et Appenzell Dadens, Basilea-Citad et Basilea-Champagna, Soloturn, Mesolcina.
+- « Donaturas e donaturs » est abrégé en « donaturs » dans les libellés courts des colonnes.
+
 ## Passages incertains
 - Fiches sur les causes de destruction des poches (vocabulaire technique dense : « satg che perda », « satg furà u rut », « plasma hemolisà »).
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».

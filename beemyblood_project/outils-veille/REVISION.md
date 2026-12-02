@@ -28,6 +28,19 @@ Source : https://vorschriften.blutspende.ch/fr/downloads/ (articles, annexes, d�
 
 Vérifier que les liens de `sites/beemyblood.ch/reseau/acteurs.json` répondent encore, et rouvrir les pages des organisations dont le rôle a pu changer. Dater la vérification (`verifie_le`).
 
+## 4. Chiffres par région et par groupe de population (chaque année, à la parution des rapports annuels)
+
+Page : `sites/beemyblood.ch/chiffres/`, données `chiffres/chiffres.json`. Les rapports paraissent entre avril et juin ; STATPOP (population) paraît fin août.
+
+1. Ouvrir le rapport annuel de chaque service : Transfusion CRS Suisse (`jahresbericht<année>.blutspende.ch`, page « Approvisionnement national en sang »), Blutspende Zürich (Geschäftsbericht), Transfusion interrégionale CRS (rapport de gestion, « Chiffres clés »), Transfusion CRS Fribourg (rapport d'activité), Service neuchâtelois et jurassien (rapport d'activité), Blutspende SRK Graubünden (Jahresbericht), Blutspende SRK Ostschweiz (Jahresbericht), Blutspendedienst Zentralschweiz (Jahresbericht, site bsd-luzern.ch), Servizio trasfusionale della Svizzera italiana (rendiconto.donatori.ch), HUG (communiqués et page du Centre de transfusion), Blutspende SRK Nordwestschweiz (chercher un premier rapport public). Les adresses de l'année écoulée sont dans le champ `source.url` de chaque chiffre.
+2. Télécharger les PDF dans un dossier de travail hors du dépôt et lire le texte page par page (pypdf). Un graphique sans valeur écrite ne fournit aucun chiffre. Une valeur lue sur un graphique dont l'année est ambiguë est vérifiée en affichant la page.
+3. Ajouter une entrée par chiffre nouveau dans `chiffres.json` : `id`, `service`, `region`, `theme`, `groupe`, `indicateur` (reprendre un libellé existant quand le sens est le même), `valeur`, `unite`, `annee`, `perimetre`, `definition` (celle du rapport, sinon « Le rapport ne précise pas la définition »), `type`, `source` (`titre`, `editeur`, `url`, `page`), `verifie_le`. Garder les années précédentes : elles font les séries de la vue « Évolution ».
+4. Population : après la parution de STATPOP, refaire les calculs « Calcul BeeMyBlood » (champ `calcul`) avec la population au 31 décembre de l'année des dons, uniquement pour les périmètres qui coïncident avec des cantons entiers (Suisse, Fribourg, Saint-Gall avec les deux Appenzell). Revoir cette liste si un service change de périmètre.
+5. Un chiffre qui n'a pas pu être relu, ou dont la définition manque, va dans `ecartes` avec sa raison.
+6. Lancer `python controler_chiffres.py` (forme du fichier, champs obligatoires, calculs, adresses qui répondent ; option `--sans-reseau` pour ne contrôler que la forme). Corriger chaque erreur.
+7. Un libellé d'indicateur, de groupe, de région ou d'unité nouveau reçoit ses quatre traductions dans un lot `outils-i18n/traductions-NN-*.js`, puis `node assembler.js`. Changer `?v=` de `chiffres.json` dans `chiffres/index.html` et `data-version` de `i18n.js`.
+8. Écrire le rapport `recherche/veille/rapport_chiffres_AAAA.md` : chiffres ajoutés, chiffres écartés, services sans publication.
+
 ## Règles communes
 
 - Français simple, phrases courtes, pas de jargon ; textes d'interface de dix mots au plus.
