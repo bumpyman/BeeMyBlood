@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeeMyBlood™ · Conformité SoHO de votre établissement</title>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261210a" data-espace="pro"></script>
+<meta name="description" content="Auto-évaluation gratuite de la préparation numérique d’un service de transfusion ou d’une banque de sang hospitalière au règlement (UE) 2024/1938 sur les substances d’origine humaine (SoHO).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261209">
+<script src="../../assets/theme.js?v=20261206"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+a{color:var(--gold-light)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bar);backdrop-filter:blur(12px);z-index:20}
+.brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--logo-my)}
+.brand small{display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text-dim)}
+.hdr-droite{display:flex;align-items:center;gap:16px}
+.bmb-langue{font:inherit;font-size:14px;font-weight:600;border:1.5px solid;border-radius:10px;padding:7px 8px;cursor:pointer;min-height:44px}.bmb-langue:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.hdr-droite .bmb-theme{margin:0;width:44px;height:44px}
+.hdr-stage{font-size:14px;color:var(--text-dim);text-align:right}.hdr-stage b{display:block;font-family:'Playfair Display',serif;font-size:24px;color:var(--gold-light);line-height:1.1}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1.15;margin-bottom:10px}
+h1 em{color:var(--gold);font-style:normal}
+.lead{font-size:17px;color:var(--text-dim);max-width:760px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:12px}
+.card h2 .st{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold-light);text-transform:none;letter-spacing:0;margin-left:8px}
+.card p+p{margin-top:8px}
+.avert{border-left:4px solid var(--gold);background:var(--warn-bg)}
+.avert p{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label.f{display:block;font-size:14px;color:var(--text-dim);margin-bottom:6px}
+select,textarea{width:100%;padding:11px 12px;border-radius:10px;background:var(--field);border:1px solid var(--field-line);color:var(--text);font:inherit;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.ref{font-size:12.5px;font-weight:700;color:var(--gold-light);background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:normal;overflow-wrap:anywhere;display:inline-block}
+.porte{font-size:12.5px;color:var(--text-dim);border:1px solid var(--field-line);border-radius:6px;padding:1px 7px;display:inline-block}
+/* domaines */
+.dom{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:var(--card)}
+.dom h3{margin:0}
+.dom-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;cursor:pointer;border-radius:14px}
+.dom-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dom-btn .ico{font-size:24px;width:34px;text-align:center;flex:none}
+.dom-tt{flex:1;min-width:0}
+.dom-nom{display:block;font-size:18px;font-weight:700;overflow-wrap:anywhere;hyphens:auto}
+.dom-desc{display:block;font-size:14px;color:var(--text-dim);font-weight:400}
+.dom-cpt{display:block;font-size:13px;color:var(--gold-light);font-weight:500;margin-top:2px}
+.chev{transition:transform .2s;color:var(--text-dim);flex:none}.dom-btn[aria-expanded=true] .chev{transform:rotate(90deg)}
+.dom-corps{padding:0 16px 16px}
+.dom-lien{font-size:14px;margin:0 0 10px}
+.q{border:1px solid rgba(var(--text-rgb),.08);border-radius:12px;padding:12px 14px;margin-top:10px;background:rgba(var(--text-rgb),.03)}
+.q legend{font-size:16px;font-weight:700;padding:0;float:left;width:100%}
+.q legend+*{clear:both}
+.q .s{font-size:14px;color:var(--text-dim);margin-top:2px}
+.q .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.choix{display:flex;flex-wrap:wrap;gap:6px}
+.choix label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--field-line);border-radius:999px;font-size:14px;cursor:pointer;min-height:40px}
+.choix input{width:18px;height:18px;accent-color:var(--gold)}
+.choix label:has(input:checked){border-color:var(--gold);background:var(--tint-strong);font-weight:700}
+.choix input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.q.r-oui{border-color:rgba(var(--ok-rgb),.4)}.q.r-partiel{border-color:rgba(var(--warn-rgb),.5)}.q.r-non{border-color:rgba(var(--crit-rgb),.5)}.q.r-so,.q.hors{border-style:dashed;background:none}
+.q details{margin-top:8px}
+.q summary{cursor:pointer;font-size:14px;color:var(--gold-light);min-height:32px;display:inline-flex;align-items:center}
+.q summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.q textarea{margin-top:6px}
+.hors-txt{font-size:13px;color:var(--muted);margin-top:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.btn{padding:12px 20px;border-radius:12px;border:1px solid var(--field-line);background:var(--card);color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.btn.gold{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* résultats */
+.prof{display:flex;flex-direction:column;gap:14px}
+.prof-l{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 14px;align-items:center}
+.prof-n{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.barre{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(var(--text-rgb),.06);border:1px solid var(--field-line)}
+.barre span{display:block;height:100%}
+.b-oui{background:var(--ok)}.b-partiel{background:var(--warn)}.b-non{background:var(--crit)}.b-vide{background:transparent}
+.prof-t{grid-column:2;font-size:13.5px;color:var(--text-dim)}
+.legende{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--text-dim);margin-top:12px}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--field-line)}
+.ecarts{list-style:none;counter-reset:e;display:flex;flex-direction:column;gap:10px}
+.ecarts li{counter-increment:e;padding:12px 14px 12px 48px;border-radius:12px;background:rgba(var(--text-rgb),.03);border:1px solid rgba(var(--text-rgb),.07);position:relative;font-size:15px}
+.ecarts li::before{content:counter(e);position:absolute;left:14px;top:12px;font-family:'Playfair Display',serif;font-weight:800;color:var(--gold-light);font-size:18px}
+.ecarts .e-dom{display:block;font-size:13px;color:var(--text-dim);font-weight:600}
+.ecarts .e-t{display:block;font-weight:700}
+.ecarts .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.statut{font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 7px;display:inline-block}
+.statut.non{color:var(--crit-text);background:var(--crit-bg)}.statut.partiel{color:var(--warn-text);background:var(--warn-bg)}
+.ecarts p{font-size:14px;margin-top:4px}
+.ecarts p b{color:var(--gold-light)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--text-dim);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td.d{white-space:nowrap;font-weight:700}
+.ch h3{font-size:16px;margin:14px 0 6px}
+.ch ul{padding-left:20px}.ch li{margin-bottom:6px;font-size:15px}
+.ch li .ref{margin-left:6px}
+.print-only{display:none}
+.hidden{display:none}
+footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:50;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media(max-width:640px){
+  header{padding:12px 16px}.brand{font-size:19px}.hdr-stage{display:none}
+  main{padding:20px 16px 60px}
+  h1{font-size:26px}.card{padding:16px}
+  .prof-l{grid-template-columns:minmax(0,1fr)}.prof-t{grid-column:1}
+  .dom-desc{display:none}
+  th,td{padding:8px 5px}
+  td.d{white-space:normal}
+}
+@media print{
+  header,.btns,footer,.no-print,#domaines,.toast{display:none!important}
+  body{background:#fff;color:#111}
+  .card{border:1px solid #bbb;background:#fff;break-inside:avoid}
+  .print-only{display:block}
+  #resultats{display:block!important}
+  .ref,.ecarts li::before,.card h2 .st,.ecarts p b{color:#5c3d06}
+  .ecarts li{break-inside:avoid}
+  main{padding:0}
+  a{color:#111}
+}
+</style>
+<link rel="stylesheet" href="../../a11y.css?v=20261206">
+</head>
+<body>
+<header>
+  <a class="brand" href="../../">Bee<span>My</span>Blood™ <small>Conformité SoHO de votre établissement</small></a>
+  <div class="hdr-droite"><div class="hdr-stage">Critères renseignés<b id="hdr-cpt">0</b></div>
+  <select id="bmbLangue" class="bmb-langue" data-no-i18n aria-label="Langue · Language · Sprache · Lingua · Lingua" onchange="bmbI18n.set(this.value)"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option><option value="it">IT · Italiano</option><option value="rm">RM · Rumantsch</option></select></div>
+</header>
+
+<main>
+  <h1>Votre établissement face au <em>règlement SoHO</em></h1>
+  <p class="lead">Le règlement (UE) 2024/1938 sur les substances d’origine humaine s’applique dans l’Union européenne à partir du 7 août 2027. Il couvre le sang et les composants sanguins. Cet outil sert à aider un service de transfusion ou une banque de sang hospitalière à situer sa préparation numérique, exigence par exigence, avec la référence de l’article européen.</p>
+  <p class="lead">Une vingtaine de minutes, aucune inscription. Les réponses restent dans votre navigateur. Rien n’est transmis à BeeMyBlood.</p>
+  <p class="lead"><a href="../maturite/">Cet outil complète l’outil de maturité numérique.</a></p>
+
+  <div class="card avert" role="note">
+    <h2>Outil d’orientation</h2>
+    <p>Cet outil ne remplace ni le texte officiel du règlement ni un avis juridique ou réglementaire. Les résumés des exigences sont les nôtres; seul le texte publié au Journal officiel de l’Union européenne fait foi.</p>
+    <p><a href="https://eur-lex.europa.eu/eli/reg/2024/1938/oj/fra" rel="noopener">Lire le règlement (UE) 2024/1938 sur EUR-Lex</a></p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Votre établissement</h2>
+    <div class="grid">
+      <div><label class="f" for="type">Type d’établissement</label>
+        <select id="type"><option value="regional">Service régional de transfusion</option><option value="hopital">Banque de sang hospitalière</option><option value="collecte">Centre ou site de collecte</option></select></div>
+      <div><label class="f" for="etab">Votre établissement transforme et stocke, libère, importe ou exporte des produits</label>
+        <select id="etab"><option value="?">Je ne sais pas</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+      <div><label class="f" for="critique">Votre établissement fournit des produits critiques qu’aucun autre ne pourrait remplacer</label>
+        <select id="critique"><option value="?">Je ne sais pas</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
+    </div>
+    <p class="note">Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités critiques vous concernent. La qualification revient à l’autorité compétente. Dans le doute, les critères restent affichés.</p>
+  </div>
+
+  <div class="card" id="domaines">
+    <h2>Huit domaines d’exigences</h2>
+    <p class="note" style="margin:0 0 12px">Pour chaque critère, indiquez s’il est en place, en partie, absent ou sans objet. Une note permet de garder une précision ou une preuve.</p>
+    <div id="doms"></div>
+    <div class="btns">
+      <button type="button" class="btn gold" id="b-voir">Voir le profil</button>
+      <button type="button" class="btn" id="b-ouvrir">Tout déplier</button>
+      <button type="button" class="btn" id="b-reinit">Recommencer</button>
+    </div>
+  </div>
+
+  <div id="resultats" class="hidden">
+    <div class="card">
+      <h2 id="res-titre" tabindex="-1">Profil par domaine <span class="st" id="res-date"></span></h2>
+      <p class="print-only" id="res-service"></p>
+      <p class="note" style="margin:0 0 14px">Il n’y a pas de note globale. Une moyenne cacherait un manque sérieux dans un seul domaine.</p>
+      <div class="prof" id="res-prof"></div>
+      <p class="legende" aria-hidden="true"><span><i class="b-oui"></i>En place</span><span><i class="b-partiel"></i>En partie</span><span><i class="b-non"></i>Absent</span><span><i class="b-vide"></i>À renseigner</span></p>
+    </div>
+
+    <div class="card">
+      <h2>Écarts à combler en premier</h2>
+      <p class="note" style="margin:0 0 12px">D’abord les critères absents, puis ceux en partie. À égalité, les critères qui concernent tous les services passent avant ceux des établissements et des entités critiques.</p>
+      <ol class="ecarts" id="res-ecarts"></ol>
+    </div>
+
+    <div class="card print-only">
+      <h2>Réponses détaillées</h2>
+      <table><thead><tr><th>Critère</th><th>Réponse</th><th>Note</th></tr></thead><tbody id="res-detail"></tbody></table>
+    </div>
+
+    <div class="btns">
+      <button type="button" class="btn gold" id="b-imprimer">Imprimer ou enregistrer en PDF</button>
+      <button type="button" class="btn" id="b-export">Enregistrer mes réponses</button>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Reprendre une évaluation</h2>
+    <p style="font-size:15px">Un fichier enregistré par cet outil peut être rechargé ici, sur cet appareil ou sur un autre.</p>
+    <div class="btns" style="margin-bottom:0">
+      <button type="button" class="btn" id="b-import">Charger un fichier de réponses</button>
+      <input type="file" id="f-import" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Calendrier</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Étape</th><th>Référence</th></tr></thead>
+      <tbody>
+        <tr><td class="d">17 juillet 2024</td><td>Publication au Journal officiel</td><td><span class="ref" translate="no">JO L 2024/1938</span></td></tr>
+        <tr><td class="d">6 août 2024</td><td>Entrée en vigueur</td><td><span class="ref" translate="no">art. 87(1)</span></td></tr>
+        <tr><td class="d">7 août 2024</td><td>Date de référence des dispositions transitoires. Les établissements de transfusion déjà autorisés sont réputés enregistrés et autorisés.</td><td><span class="ref" translate="no">art. 81(1), 82(2)</span></td></tr>
+        <tr><td class="d">15 septembre 2026</td><td>Première version de la plateforme SoHO de l’UE</td><td>Commission européenne</td></tr>
+        <tr><td class="d">7 août 2027</td><td>Application du règlement et abrogation des directives 2002/98/CE et 2004/23/CE</td><td><span class="ref" translate="no">art. 85, 87(1)</span></td></tr>
+        <tr><td class="d">Avant le 30 juin, chaque année</td><td>Rapport annuel des données d’activité de l’année précédente</td><td><span class="ref" translate="no">art. 41(4)</span></td></tr>
+        <tr><td class="d">7 août 2028</td><td>Application des sanctions nationales</td><td><span class="ref" translate="no">art. 80, 87(2)</span></td></tr>
+        <tr><td class="d">8 août 2029</td><td>Évaluation du règlement par la Commission</td><td><span class="ref" translate="no">art. 86</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Actes d’exécution publiés au 2 décembre 2026: plateforme SoHO de l’UE (règlement d’exécution 2025/1467) et demande d’autorisation des établissements importateurs (règlement d’exécution 2026/2651). Restent attendus les données minimales de traçabilité, le format du code européen unique et les jeux de données d’activité.</p>
+  </div>
+
+  <div class="card ch">
+    <h2>La Suisse et le règlement SoHO</h2>
+    <h3>Établi</h3>
+    <ul>
+      <li>La Suisse n’est pas membre de l’Union européenne. Le règlement vise les entités établies dans l’Union. <span class="ref" translate="no">art. 3(33)</span></li>
+      <li>Pour l’Union, la Suisse est un pays tiers. Un produit qui entre dans l’Union depuis la Suisse y est importé. <span class="ref" translate="no">art. 3(28) à 3(30)</span></li>
+      <li>En Suisse, le sang relève de la loi sur les produits thérapeutiques et de ses ordonnances. Elles prévoient déjà l’autorisation et l’inspection par Swissmedic, la traçabilité jusqu’au donneur et au receveur, l’archivage pendant 30 ans et la déclaration des effets indésirables. <span class="ref" translate="no">LPTh art. 34 à 40, 59; OAMéd art. 27 à 38; OMéd art. 61 à 65</span></li>
+      <li>Les hôpitaux qui ne font que stocker du sang ont besoin d’une autorisation cantonale. <span class="ref" translate="no">LPTh art. 34, al. 4</span></li>
+      <li>Pour le sang, l’ordonnance suisse renvoie aux bonnes pratiques du guide du Conseil de l’Europe publié par l’EDQM, que cite aussi le règlement SoHO. <span class="ref" translate="no">OAMéd annexe 1, ch. 3; art. 82(2)</span></li>
+      <li>L’accord sur la santé entre la Suisse et l’Union, signé le 2 mars 2026, porte sur la sécurité sanitaire. La page de l’OFSP qui le présente ne mentionne ni le sang ni le règlement SoHO.</li>
+    </ul>
+    <h3>Probable, à confirmer</h3>
+    <ul>
+      <li>Dès le 7 août 2027, un établissement de l’Union qui reçoit des produits d’un service suisse devra détenir une autorisation d’importateur et un accord écrit avec ce fournisseur. Le service suisse sera probablement associé à cet accord et aux contrôles qu’il prévoit. <span class="ref" translate="no">art. 47, 48</span></li>
+      <li>Les patients soignés des deux côtés de la frontière et les alertes de vigilance transfrontalières concernent aussi des services suisses. Aucune source officielle consultée ne dit comment la Suisse se raccordera à la plateforme ou aux alertes SoHO.</li>
+      <li>Le droit suisse s’appuie déjà sur des références européennes. Un rapprochement avec le règlement est plausible, sans annonce officielle à ce jour.</li>
+    </ul>
+    <h3>Non trouvé</h3>
+    <ul>
+      <li>Les pages de Swissmedic, de l’OFSP et de fedlex consultées le 2 décembre 2026 ne mentionnent pas le règlement (UE) 2024/1938.</li>
+    </ul>
+    <p class="note">Pour un service suisse, l’outil sert de préparation volontaire et de langage commun avec les partenaires européens. Les obligations suisses restent celles du droit suisse.</p>
+  </div>
+
+  <div class="card no-print">
+    <h2>Être accompagné</h2>
+    <p style="font-size:15px">L’équipe BeeMyBlood peut aider un service à préparer sa mise en conformité numérique. Nous relisons votre profil avec vous, nous fixons les priorités et nous suivons la mise en place des outils. Cet accompagnement complète l’avis des autorités et des juristes.</p>
+    <p style="margin-top:12px"><a class="btn" href="mailto:contact@beemyblood.ch?subject=Accompagnement%20conformit%C3%A9%20SoHO">Contacter l’équipe</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Méthode</h2>
+    <p style="font-size:15px">Huit domaines et cinquante critères, tirés du règlement (UE) 2024/1938 et de ses deux premiers actes d’exécution, lus le 2 décembre 2026. Chaque critère porte la référence de l’article. Le résumé est le nôtre. Chaque domaine renvoie à la dimension correspondante de l’outil de maturité numérique.</p>
+    <p style="font-size:15px">Les critères des établissements SoHO ou des entités critiques sortent du profil quand vous indiquez que votre établissement n’en fait pas partie. Les capacités numériques proposées pour chaque écart sont des pistes; les modules BeeMyBlood cités sont des versions de test, accessibles sur invitation dans le portail professionnel.</p>
+    <p class="note">Grille version 1.0 du 2 décembre 2026, publiée sous licence CC BY 4.0. Les références « IA1 » renvoient au règlement d’exécution (UE) 2025/1467. Sources et journal de recherche: <a href="https://github.com/bumpyman/BeeMyBlood/blob/main/beemyblood_project/recherche/soho_2026-12.md" rel="noopener" translate="no">soho_2026-12.md</a></p>
+  </div>
+</main>
+
+<footer>
+  <span>BeeMyBlood™ · Convivens Lab · HEG-Genève (HES-SO)</span>
+  <span><a href="../maturite/">Maturité numérique</a> · <a href="../../projet/">Le projet</a> · <a href="../../projet/confidentialite/">Confidentialité</a></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="grille.js?v=20261209"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.SOHO_GRILLE;
+  var CLE = 'bmb_soho_v1';
+  var DIMS = { securite: 'Gouvernance et sécurité', vigilance: 'Vigilance et conformité', donnees: 'Données et raccordement', donneur: 'Parcours donneur', anticipation: 'Anticipation', quotidien: 'Quotidien du centre' };
+  var STATUTS = [['oui', 'En place'], ['partiel', 'En partie'], ['non', 'Absent'], ['so', 'Sans objet']];
+  var PORTE = { toutes: 'Tous les services', etab: 'Établissements SoHO', critique: 'Entités critiques' };
+  var T = function (s) { return window.bmbT ? window.bmbT(s) : s; };
+  var etat = { profil: { type: 'regional', etab: '?', critique: '?' }, rep: {} };
+  try { var lu = JSON.parse(localStorage.getItem(CLE) || 'null'); if (lu && lu.rep) etat = lu; } catch (e) {}
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function idc(d, i) { return d.id + '-' + (i + 1); }
+  function applicable(c) { return c.porte === 'toutes' || etat.profil[c.porte === 'etab' ? 'etab' : 'critique'] !== 'non'; }
+  function rep(id) { return etat.rep[id] || {}; }
+  var TOTAL = 0; G.domaines.forEach(function (d) { TOTAL += d.crit.length; });
+
+  function rendre() {
+    var h = '';
+    G.domaines.forEach(function (d, k) {
+      h += '<section class="dom" id="dom-' + d.id + '" aria-labelledby="dt-' + d.id + '"><h3><button type="button" class="dom-btn" id="dt-' + d.id + '" aria-expanded="false" aria-controls="dc-' + d.id + '"><span class="ico" aria-hidden="true">' + d.ico + '</span><span class="dom-tt"><span class="dom-nom">' + d.nom + '</span><span class="dom-desc">' + d.desc + '</span><span class="dom-cpt" id="cpt-' + d.id + '"></span></span><span class="chev" aria-hidden="true">▶</span></button></h3>';
+      h += '<div class="dom-corps" id="dc-' + d.id + '" hidden><p class="dom-lien"><span>Dimension de maturité</span> <a href="../maturite/#dim-' + d.dim + '">' + DIMS[d.dim] + '</a></p>';
+      d.crit.forEach(function (c, i) {
+        var id = idc(d, i), r = rep(id);
+        h += '<fieldset class="q" id="q-' + id + '"><legend>' + c.t + '</legend><p class="s">' + c.s + '</p><p class="meta"><span class="ref" translate="no">' + c.art + '</span><span class="porte">' + PORTE[c.porte] + '</span></p><div class="choix">';
+        STATUTS.forEach(function (st) { h += '<label><input type="radio" name="r-' + id + '" value="' + st[0] + '"' + (r.s === st[0] ? ' checked' : '') + '><span>' + st[1] + '</span></label>'; });
+        h += '</div><p class="hors-txt" id="h-' + id + '" hidden>D’après votre profil, ce critère ne concerne pas votre établissement. Il sort du profil.</p>';
+        h += '<details' + (r.n ? ' open' : '') + '><summary>Note</summary><textarea id="n-' + id + '" aria-label="Note pour ce critère" data-no-i18n>' + esc(r.n || '') + '</textarea></details></fieldset>';
+      });
+      h += '</div></section>';
+    });
+    document.getElementById('doms').innerHTML = h;
+    G.domaines.forEach(function (d) {
+      document.getElementById('dt-' + d.id).addEventListener('click', function () { basculer(d.id); });
+      d.crit.forEach(function (c, i) {
+        var id = idc(d, i);
+        document.querySelectorAll('input[name="r-' + id + '"]').forEach(function (inp) { inp.addEventListener('change', function () { majRep(id, 's', inp.value); majQ(d, i); majDom(d); }); });
+        document.getElementById('n-' + id).addEventListener('input', function (e) { majRep(id, 'n', e.target.value); });
+        majQ(d, i);
+      });
+      majDom(d);
+    });
+    // premier domaine incomplet déplié
+    for (var k = 0; k < G.domaines.length; k++) { if (compter(G.domaines[k]).vide > 0) { basculer(G.domaines[k].id, true); break; } }
+    majEntete();
+  }
+  function majRep(id, cle, v) { etat.rep[id] = etat.rep[id] || {}; etat.rep[id][cle] = v; sauver(); majEntete(); if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); }
+  function basculer(id, ouvrir) {
+    var b = document.getElementById('dt-' + id), c = document.getElementById('dc-' + id);
+    var o = ouvrir === undefined ? b.getAttribute('aria-expanded') !== 'true' : ouvrir;
+    b.setAttribute('aria-expanded', o ? 'true' : 'false'); c.hidden = !o;
+  }
+  function majQ(d, i) {
+    var id = idc(d, i), c = d.crit[i], q = document.getElementById('q-' + id), s = rep(id).s, ap = applicable(c);
+    q.className = 'q' + (s ? ' r-' + s : '') + (ap ? '' : ' hors');
+    document.getElementById('h-' + id).hidden = ap;
+  }
+  function compter(d) {
+    var n = { oui: 0, partiel: 0, non: 0, so: 0, vide: 0, hors: 0 };
+    d.crit.forEach(function (c, i) { if (!applicable(c)) { n.hors++; return; } var s = rep(idc(d, i)).s; n[s || 'vide']++; });
+    return n;
+  }
+  function ligneCompte(n) { return T('En place {0} · En partie {1} · Absent {2} · À renseigner {3}').replace('{0}', n.oui).replace('{1}', n.partiel).replace('{2}', n.non).replace('{3}', n.vide); }
+  function majDom(d) { document.getElementById('cpt-' + d.id).textContent = ligneCompte(compter(d)); }
+  function majEntete() {
+    var r = 0; G.domaines.forEach(function (d) { d.crit.forEach(function (c, i) { if (rep(idc(d, i)).s) r++; }); });
+    document.getElementById('hdr-cpt').textContent = r + ' / ' + TOTAL;
+  }
+  function majTout() { G.domaines.forEach(function (d) { d.crit.forEach(function (c, i) { majQ(d, i); }); majDom(d); }); majEntete(); }
+
+  // profil du service
+  ['type', 'etab', 'critique'].forEach(function (k) {
+    var el = document.getElementById(k); el.value = etat.profil[k] || el.value;
+    el.addEventListener('change', function () { etat.profil[k] = el.value; sauver(); majTout(); if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); });
+  });
+
+  var MOIS_RM = ['schaner', 'favrer', 'mars', 'avrigl', 'matg', 'zercladur', 'fanadur', 'avust', 'settember', 'october', 'november', 'december'];
+  function dateLongue(d) {
+    if (window.bmbLangue === 'rm') return d.getDate() + ' da ' + MOIS_RM[d.getMonth()] + ' ' + d.getFullYear();
+    return d.toLocaleDateString(window.bmbLocale || 'fr-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function calculer(defiler) {
+    var res = document.getElementById('resultats'); res.classList.remove('hidden');
+    document.getElementById('res-date').textContent = dateLongue(new Date());
+    var typeSel = document.getElementById('type');
+    document.getElementById('res-service').textContent = typeSel.options[typeSel.selectedIndex].text;
+    var p = '';
+    G.domaines.forEach(function (d) {
+      var n = compter(d), tot = n.oui + n.partiel + n.non + n.vide, w = function (x) { return tot ? (x / tot * 100).toFixed(1) : 0; };
+      p += '<div class="prof-l"><span class="prof-n"><span aria-hidden="true">' + d.ico + ' </span>' + d.nom + '</span><span class="barre" aria-hidden="true"><span class="b-oui" style="width:' + w(n.oui) + '%"></span><span class="b-partiel" style="width:' + w(n.partiel) + '%"></span><span class="b-non" style="width:' + w(n.non) + '%"></span><span class="b-vide" style="width:' + w(n.vide) + '%"></span></span><span class="prof-t">' + ligneCompte(n) + '</span>';
+      if (n.so || n.hors) p += '<span class="prof-t">' + T('Sans objet {0} · Hors profil {1}').replace('{0}', n.so).replace('{1}', n.hors) + '</span>';
+      p += '</div>';
+    });
+    document.getElementById('res-prof').innerHTML = p;
+    // écarts
+    var liste = [], rang = { toutes: 0, etab: 1, critique: 2 };
+    G.domaines.forEach(function (d, k) { d.crit.forEach(function (c, i) { var s = rep(idc(d, i)).s; if (applicable(c) && (s === 'non' || s === 'partiel')) liste.push({ d: d, c: c, s: s, k: k, i: i }); }); });
+    liste.sort(function (a, b) { return (a.s === 'non' ? 0 : 1) - (b.s === 'non' ? 0 : 1) || rang[a.c.porte] - rang[b.c.porte] || a.k - b.k || a.i - b.i; });
+    var e = '';
+    liste.forEach(function (x) {
+      e += '<li><span class="e-dom">' + x.d.nom + '</span><span class="e-t">' + x.c.t + '</span><span class="meta"><span class="statut ' + x.s + '">' + (x.s === 'non' ? 'Absent' : 'En partie') + '</span><span class="ref" translate="no">' + x.c.art + '</span><span class="porte">' + PORTE[x.c.porte] + '</span></span>';
+      e += '<p><b>Réponse numérique</b> <span>' + x.c.cap + '</span></p>';
+      if (x.c.bmb) e += '<p><b>Dans BeeMyBlood</b> <span>' + G.bmb[x.c.bmb] + '</span></p>';
+      e += '<p><span>Dimension de maturité</span> <a href="../maturite/#dim-' + x.d.dim + '">' + DIMS[x.d.dim] + '</a></p></li>';
+    });
+    var vides = 0; G.domaines.forEach(function (d) { vides += compter(d).vide; });
+    if (!e) e = '<li>' + (vides ? 'Aucun écart parmi les critères renseignés.' : 'Aucun écart déclaré.') + '</li>';
+    document.getElementById('res-ecarts').innerHTML = e;
+    // détail imprimé
+    var lib = { oui: 'En place', partiel: 'En partie', non: 'Absent', so: 'Sans objet' }, t = '';
+    G.domaines.forEach(function (d) { d.crit.forEach(function (c, i) { var r = rep(idc(d, i)); t += '<tr><td>' + c.t + ' <span class="ref" translate="no">' + c.art + '</span></td><td>' + (applicable(c) ? (r.s ? lib[r.s] : 'À renseigner') : 'Hors profil') + '</td><td data-no-i18n>' + esc(r.n || '') + '</td></tr>'; }); });
+    document.getElementById('res-detail').innerHTML = t;
+    if (defiler) { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('res-titre').focus({ preventScroll: true }); }
+  }
+  window.addEventListener('bmb-lang', function () { G.domaines.forEach(majDom); if (!document.getElementById('resultats').classList.contains('hidden')) calculer(false); });
+
+  function toast(m) { var el = document.getElementById('toast'); el.textContent = m; el.classList.add('show'); setTimeout(function () { el.classList.remove('show'); }, 3000); }
+  function exporter() {
+    var synthese = {}; G.domaines.forEach(function (d) { synthese[d.id] = compter(d); });
+    var data = { outil: 'BeeMyBlood Conformité SoHO', grille: G.version, dateGrille: G.date, date: new Date().toISOString(), profil: etat.profil, reponses: etat.rep, synthese: synthese };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'beemyblood-conformite-soho-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    toast(T('Réponses enregistrées dans un fichier.'));
+  }
+  function importer(f) {
+    var lr = new FileReader();
+    lr.onload = function () {
+      try {
+        var d = JSON.parse(lr.result);
+        if (!d || d.outil !== 'BeeMyBlood Conformité SoHO' || typeof d.reponses !== 'object') throw new Error('format');
+        var propre = {}, ok = {};
+        G.domaines.forEach(function (dm) { dm.crit.forEach(function (c, i) { ok[idc(dm, i)] = 1; }); });
+        Object.keys(d.reponses).forEach(function (k) { var r = d.reponses[k]; if (!ok[k] || !r) return; propre[k] = {}; if (['oui', 'partiel', 'non', 'so'].indexOf(r.s) >= 0) propre[k].s = r.s; if (typeof r.n === 'string') propre[k].n = r.n.slice(0, 4000); });
+        var pf = d.profil || {};
+        etat = { profil: { type: ['regional', 'hopital', 'collecte'].indexOf(pf.type) >= 0 ? pf.type : 'regional', etab: ['?', 'oui', 'non'].indexOf(pf.etab) >= 0 ? pf.etab : '?', critique: ['?', 'oui', 'non'].indexOf(pf.critique) >= 0 ? pf.critique : '?' }, rep: propre };
+        sauver(); ['type', 'etab', 'critique'].forEach(function (k) { document.getElementById(k).value = etat.profil[k]; });
+        rendre(); calculer(false);
+        toast(T(d.grille === G.version ? 'Réponses chargées.' : 'Réponses chargées. Le fichier vient d’une autre version de la grille: vérifiez-les.'));
+      } catch (e) { toast(T('Ce fichier ne vient pas de cet outil.')); }
+    };
+    lr.readAsText(f);
+  }
+  document.getElementById('b-voir').addEventListener('click', function () { calculer(true); });
+  document.getElementById('b-ouvrir').addEventListener('click', function () { G.domaines.forEach(function (d) { basculer(d.id, true); }); });
+  document.getElementById('b-reinit').addEventListener('click', function () { if (!confirm('Effacer toutes les réponses?')) return; etat = { profil: { type: 'regional', etab: '?', critique: '?' }, rep: {} }; try { localStorage.removeItem(CLE); } catch (e) {} ['type', 'etab', 'critique'].forEach(function (k) { document.getElementById(k).value = etat.profil[k]; }); document.getElementById('resultats').classList.add('hidden'); rendre(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('b-imprimer').addEventListener('click', function () { window.print(); });
+  document.getElementById('b-export').addEventListener('click', exporter);
+  document.getElementById('b-import').addEventListener('click', function () { document.getElementById('f-import').click(); });
+  document.getElementById('f-import').addEventListener('change', function (e) { if (e.target.files[0]) importer(e.target.files[0]); e.target.value = ''; });
+  window.addEventListener('beforeprint', function () { calculer(false); });
+  rendre();
+})();
+</script>
+<script src="../../a11y.js?v=20261206" defer></script>
+</body>
+</html>

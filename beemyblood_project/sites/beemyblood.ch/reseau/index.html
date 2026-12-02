@@ -18,10 +18,11 @@
 .relais{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px dashed var(--gold);color:var(--gold-light)}
 .fiche h2 a{color:var(--text);text-decoration:none}.fiche h2 a:hover,.fiche h2 a:focus-visible{color:var(--gold-light);text-decoration:underline}
 .fiche p.role{margin-bottom:0;color:var(--dim)}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.grille .fiche{margin-bottom:0}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}.grille .fiche{margin-bottom:0}
+#plus{display:block;margin:14px auto 0;padding:10px 22px}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261207a"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261210v"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Réseau · BeeMyBlood">
 <meta property="og:description" content="Les organisations de la chaîne du sang en Suisse romande.">
@@ -35,7 +36,7 @@
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/" aria-current="page">Réseau</a><a href="../annonces/">Annonces</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="../recits/">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/" aria-current="page">Réseau</a><a href="../annonces/">Entraide</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a></div>
   </details>
 </nav>
 
@@ -52,12 +53,15 @@
     <select id="canton">
       <option value="">Tous</option>
       <option value="GE">Genève</option><option value="VD">Vaud</option><option value="VS">Valais</option><option value="FR">Fribourg</option><option value="NE">Neuchâtel</option><option value="JU">Jura</option><option value="BE">Berne</option>
-      <option value="CH">Suisse entière</option><option value="INT">International</option>
+      <option value="CH">Suisse entière</option>
+      <option value="FRA">France</option><option value="ITA">Italie</option><option value="DEU">Allemagne</option><option value="AUT LIE">Autriche, Liechtenstein</option>
+      <option value="INT">International</option>
     </select>
   </div>
   <div class="filtres" id="filtres" role="group" aria-label="Type d’organisation"></div>
   <p class="note" id="compte" role="status"></p>
   <div id="liste" class="grille"></div>
+  <button class="btn" type="button" id="plus" hidden>Afficher plus d’organisations</button>
 
   <details class="methode" open>
     <summary>Méthode</summary>
@@ -77,14 +81,16 @@
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
   function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
-  var CATEGORIES = ['Services de transfusion','Autorités et régulateurs','Hôpitaux','Sociétés professionnelles','Organisations de patients','Bénévolat et société civile','Formation','Collectivités et services publics','Sport et événements','Fournisseurs et industrie','Partenaires privés','Organismes internationaux'];
-  var acteurs = [], categorie = '', verifie = '', roles = {};
+  var CATEGORIES = ['Services de transfusion','Autorités et régulateurs','Hôpitaux','Sociétés professionnelles','Organisations de patients','Bénévolat et société civile','Applications pour les donneurs','Formation','Collectivités et services publics','Sport et événements','Fournisseurs et industrie','Partenaires privés','Organismes internationaux'];
+  var PAYS = { FRA:'France', ITA:'Italie Italia Italy', DEU:'Allemagne Deutschland Germany', AUT:'Autriche Österreich Austria', LIE:'Liechtenstein' };
+  var PAS = 60;
+  var acteurs = [], categorie = '', verifie = '', roles = {}, limite = PAS;
 
   function dessiner(){
-    var q = plat($('recherche').value.trim()), c = $('canton').value;
+    var q = plat($('recherche').value.trim()), c = $('canton').value.split(' ').filter(Boolean);
     var base = acteurs.filter(function(a){
-      if(c && a.portee.indexOf(c) < 0) return false;
-      return !q || plat(a.nom + ' ' + a.role + ' ' + (roles[a.nom] || '') + ' ' + a.categorie).indexOf(q) >= 0;
+      if(c.length && !a.portee.some(function(p){ return c.indexOf(p) >= 0; })) return false;
+      return !q || plat(a.nom + ' ' + a.role + ' ' + (roles[a.nom] || '') + ' ' + a.categorie + ' ' + a.portee.map(function(p){ return PAYS[p] || ''; }).join(' ')).indexOf(q) >= 0;
     });
     var rows = base.filter(function(a){ return !categorie || a.categorie === categorie; });
     Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){
@@ -94,7 +100,8 @@
       b.style.opacity = n ? '' : '.45';
     });
     $('compte').textContent = rows.length ? rows.length + (rows.length > 1 ? ' organisations' : ' organisation') : 'Aucune organisation pour cette recherche.';
-    $('liste').innerHTML = rows.map(function(a){
+    $('plus').hidden = rows.length <= limite;
+    $('liste').innerHTML = rows.slice(0, limite).map(function(a){
       return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(a.categorie) + '</span>'
         + a.portee.map(function(p){ return '<span class="portee" data-no-i18n>' + esc(p) + '</span>'; }).join('')
         + (/possible/i.test(a.role) ? '<span class="relais">Relais possible</span>' : '') + '</div>'
@@ -111,18 +118,28 @@
     var j = verifie ? new Date(verifie + 'T12:00:00') : null;
     $('dateVerif').textContent = (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
   }
-  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; categorie = b.dataset.m || ''; dessiner(); });
-  $('recherche').addEventListener('input', dessiner);
-  $('canton').addEventListener('change', dessiner);
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; categorie = b.dataset.m || ''; limite = PAS; dessiner(); });
+  $('recherche').addEventListener('input', function(){ limite = PAS; dessiner(); });
+  $('canton').addEventListener('change', function(){ limite = PAS; dessiner(); });
+  $('plus').addEventListener('click', function(){
+    var premier = limite; limite += PAS; dessiner();
+    var suite = $('liste').children[premier]; var lien = suite && suite.querySelector('a'); if(lien) lien.focus();
+  });
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ roles = {}; dater(); dessiner(); return; }
-    fetch('acteurs.' + l + '.json?v=20261203').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ roles = (d && d.roles) || {}; dater(); dessiner(); }).catch(function(){ roles = {}; dater(); dessiner(); });
+    fetch('acteurs.' + l + '.json?v=20261209').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ roles = (d && d.roles) || {}; dater(); dessiner(); }).catch(function(){ roles = {}; dater(); dessiner(); });
   }
   window.addEventListener('bmb-lang', traduire);
-  fetch('acteurs.json?v=20261203').then(function(r){ return r.json(); }).then(function(d){
-    var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'];
-    function rang(a){ return a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; }) ? 0 : a.portee.indexOf('CH') >= 0 ? 1 : a.portee.indexOf('INT') >= 0 ? 3 : 2; }
+  fetch('acteurs.json?v=20261209').then(function(r){ return r.json(); }).then(function(d){
+    var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'], VOISINS = ['FRA','ITA','DEU','AUT','LIE'];
+    function rang(a){
+      if(a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; })) return 0;
+      if(a.portee.indexOf('CH') >= 0) return 1;
+      if(a.portee.indexOf('INT') >= 0) return 4 + VOISINS.length;
+      var v = VOISINS.indexOf(a.portee[0]);
+      return v >= 0 ? 3 + v : 2;
+    }
     acteurs = (d.acteurs || []).slice().sort(function(x, y){ return CATEGORIES.indexOf(x.categorie) - CATEGORIES.indexOf(y.categorie) || rang(x) - rang(y) || x.nom.localeCompare(y.nom, 'fr'); });
     verifie = d.verifie_le || '';
     try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}

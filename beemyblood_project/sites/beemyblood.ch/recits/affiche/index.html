@@ -9,14 +9,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Affiche et cartons à imprimer · BeeMyBlood™</title>
-<meta name="description" content="Affiche A4 et cartons à code QR pour inviter à raconter son histoire sur la page Récits de BeeMyBlood.">
+<meta name="description" content="Affiche A4 et cartons à code QR pour inviter à raconter son histoire sur la page Témoignages de BeeMyBlood.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/bmb.css?v=20261209">
 <script src="../../assets/theme.js?v=20261206"></script>
 <link rel="stylesheet" href="../../a11y.css?v=20261206">
+<<<<<<< HEAD
 <script src="../../i18n/i18n.js?v=20261209" data-version="20261207a"></script>
+=======
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261210t"></script>
+>>>>>>> origin/main
 <style>
 .outils-impression{max-width:900px;margin:0 auto;padding:0 24px 18px}
 .outils-impression p{color:var(--dim);margin-bottom:12px}
@@ -31,7 +35,7 @@
 .f-marque span{color:#7a5c12}
 .f-rubrique{font-size:2.4cqw;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b3202c;margin-top:5cqw}
 .f-titre{font-family:var(--font-display);font-weight:800;font-size:10.5cqw;line-height:1.02;margin:1.5cqw 0 3cqw;color:#14141f}
-.f-accroche{font-size:4cqw;line-height:1.3;color:#2a2a3a;max-width:70cqw}
+.f-accroche{font-size:4cqw;line-height:1.3;color:#2a2a3a;max-width:78cqw}
 .f-roles{list-style:none;display:flex;flex-wrap:wrap;gap:1.4cqw;margin:5cqw 0 4cqw;padding:0}
 .f-roles li{font-size:2.5cqw;font-weight:600;border:.3cqw solid #7a5c12;border-radius:99px;padding:1cqw 2.4cqw;color:#14141f}
 .f-bas{margin-top:auto;display:flex;gap:5cqw;align-items:flex-end}
@@ -58,6 +62,8 @@
 .carton .f-bas{margin-top:0}
 .carton .f-relu{font-size:1.7cqw}
 @media(max-width:640px){.outils-impression,.feuilles{padding-left:16px;padding-right:16px}}
+/* Lien de retour : peut passer sur deux lignes sur un petit écran (« Zurück zu den Erfahrungsberichten ») */
+@media(max-width:480px){body>nav a.btn.discret{white-space:normal;line-height:1.25;max-width:42vw;text-align:center;font-size:14px;padding:6px 10px}}
 @media print{
   @page{size:A4 portrait;margin:0}
   html,body{background:#fff!important}
@@ -72,7 +78,7 @@
 <body>
 <nav>
   <a class="brand" href="../../">Bee<span style="color:#C8A960">My</span>Blood™</a>
-  <a class="btn discret" href="../">Retour aux récits</a>
+  <a class="btn discret" href="../">Retour aux témoignages</a>
 </nav>
 
 <main id="contenu">
@@ -82,7 +88,7 @@
 </header>
 
 <div class="outils-impression">
-  <p>Le code QR mène directement au dépôt d’un récit. Choisissez la langue en haut de la page avant d’imprimer. L’affiche et le code QR suivent cette langue. Avant d’afficher dans un lieu, demandez l’accord de son ou sa responsable.</p>
+  <p>Le code QR mène directement au dépôt d’un témoignage. Choisissez la langue en haut de la page avant d’imprimer. L’affiche et le code QR suivent cette langue. Avant d’afficher dans un lieu, demandez l’accord de son ou sa responsable.</p>
   <button class="btn plein" type="button" id="impAffiche">Imprimer l’affiche</button>
   <button class="btn" type="button" id="impCartons">Imprimer les cartons</button>
 </div>
@@ -93,9 +99,9 @@
     <div class="feuille">
       <div class="affiche">
         <div class="f-marque">Bee<span>My</span>Blood™</div>
-        <div class="f-rubrique">Récits</div>
+        <div class="f-rubrique">Témoignages</div>
         <p class="f-titre">Racontez votre histoire</p>
-        <p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>
+        <p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</p>
         <ul class="f-roles">
           <li>J’ai reçu du sang</li><li>Un proche a reçu du sang</li><li>Je donne mon sang</li>
           <li>Je ne peux malheureusement pas donner</li><li>Je soigne</li><li>Je suis bénévole</li>
@@ -105,7 +111,7 @@
           <div>
             <ul class="f-promesses"><li>Environ trois minutes.</li><li>Aucun compte à créer.</li><li>Un prénom ou un pseudonyme suffit.</li></ul>
             <p class="f-adresse" data-adresse>beemyblood.ch/raconter</p>
-            <p class="f-relu">Chaque récit est relu et modéré avant publication.</p>
+            <p class="f-relu">Chaque témoignage est relu et modéré avant publication.</p>
           </div>
         </div>
       </div>
@@ -129,9 +135,9 @@
 <script>
 (function(){
   'use strict';
-  var carton = '<div class="carton"><div class="f-marque">Bee<span>My</span>Blood™</div><p class="f-titre">Racontez votre histoire</p><p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande raconte.</p>' +
+  var carton = '<div class="carton"><div class="f-marque">Bee<span>My</span>Blood™</div><p class="f-titre">Racontez votre histoire</p><p class="f-accroche">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</p>' +
     '<ul class="f-promesses"><li>Environ trois minutes.</li><li>Aucun compte à créer.</li><li>Un prénom ou un pseudonyme suffit.</li></ul>' +
-    '<p class="f-adresse" data-adresse>beemyblood.ch/raconter</p><div class="f-bas"><div class="f-qr" data-qr></div><div><p class="f-relu">Chaque récit est relu et modéré avant publication.</p></div></div></div>';
+    '<p class="f-adresse" data-adresse>beemyblood.ch/raconter</p><div class="f-bas"><div class="f-qr" data-qr></div><div><p class="f-relu">Chaque témoignage est relu et modéré avant publication.</p></div></div></div>';
   document.getElementById('cartons').innerHTML = carton + carton + carton + carton;
 
   // Adresse courte de dépôt ; la langue choisie suit dans le code QR
