@@ -1279,11 +1279,12 @@ document.addEventListener('bmb-profil', bmbNotifs);
         an.textContent=(cpt?cpt.textContent.trim()+'. ':'')+etape.textContent.replace(/\s+/g,' ').trim();
       }
     }
+    if(!fenetres._langue){ fenetres._langue=1; window.addEventListener('bmb-lang',function(){ document.querySelectorAll('.modal-overlay').forEach(function(m){ m._bmbEtape=null; }); fenetres(); }); } // l'annonce de l'étape est refaite dans la langue choisie
     var voulue=modale||profil||menu||null;
     if(ouverte&&ouverte.el!==voulue) fermer(!!voulue);
     if(voulue&&!ouverte){
       if(voulue===modale) ouvrir(modale,[],modale.querySelector('.modal-footer .btn-gold'));
-      else if(voulue===profil) ouvrir(profil,[],null); // profil.js place lui-même le focus dans son formulaire
+      else if(voulue===profil) ouvrir(profil,[document.querySelector('body > header')].filter(Boolean),null); // profil.js place lui-même le focus dans son formulaire ; la barre, posée au-dessus du voile (styles.css), reste active pour changer de langue
       else ouvrir(menu,[document.querySelector('header')],null);
     }
   }
@@ -1382,6 +1383,9 @@ document.addEventListener('bmb-profil', bmbNotifs);
     var s2=liste('bmb-langue-mob'); s2.removeAttribute('aria-label');
     bloc.appendChild(lab); bloc.appendChild(s2); mob.insertBefore(bloc,mob.firstChild);
   }
+  // Tutoriel d'accueil : il recouvre la page, il porte donc son propre choix de langue
+  var ob=document.querySelector('#onboard-modal .modal-header');
+  if(ob){ var obl=document.createElement('div'); obl.style.cssText='display:flex;justify-content:flex-end;margin:-8px -4px 0'; obl.appendChild(liste()); ob.insertBefore(obl,ob.firstChild); }
   window.addEventListener('bmb-lang',function(e){ document.querySelectorAll('.bmb-langue').forEach(function(s){ s.value=e.detail; }); });
 })();
 // Textes composés par les scripts de l'espace : refaits dans la langue choisie

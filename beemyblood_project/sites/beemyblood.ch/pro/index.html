@@ -231,8 +231,8 @@ select option{background:var(--card);color:var(--text)}
 .psl-form label{font-size:.75rem;color:var(--slate-400);display:block;margin-bottom:.35rem}
 .psl-form select,.psl-form input{width:100%;background:var(--slate-700);border:1px solid var(--slate-600);border-radius:.5rem;padding:.6rem .75rem;color:var(--text);font-size:.9rem}
 .psl-form select:focus,.psl-form input:focus{border-color:var(--amber-500)}
-.urgency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.urgency-btn{padding:.6rem;border-radius:.5rem;border:1px solid var(--slate-600);text-align:center;transition:all .15s;background:transparent;color:var(--text)}
+.urgency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.urgency-btn{overflow-wrap:anywhere;hyphens:auto;padding:.6rem;border-radius:.5rem;border:1px solid var(--slate-600);text-align:center;transition:all .15s;background:transparent;color:var(--text)}
 .urgency-btn:hover{border-color:var(--slate-500)}
 .urgency-btn.selected{background:rgba(var(--gold-rgb),.12);border-color:var(--amber-500)}
 .urgency-btn .u-label{font-weight:600;font-size:.85rem}
@@ -304,7 +304,7 @@ select option{background:var(--card);color:var(--text)}
 .btn-notify{background:var(--slate-700);color:var(--text)}.btn-notify:hover{background:var(--slate-600)}
 
 /* Planning table */
-.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.plan-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}.plan-header .card-title{min-width:0;overflow-wrap:anywhere}
 .period-btns{display:flex;gap:.35rem}
 .period-btn{padding:.4rem .75rem;border-radius:.5rem;font-size:.85rem;background:var(--slate-700);color:var(--slate-300);transition:all .15s}
 .period-btn:hover{background:var(--slate-600)}
@@ -3216,7 +3216,7 @@ function twinSimuler(){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="cycle.js?v=20261207a"></script>
+<script src="cycle.js?v=20261209"></script>
 <script src="jumeau.js?v=20261206a"></script>
 <script>
 // Nom français de chaque onglet, mémorisé avant toute traduction : le bouton « Menu » du mobile l'affiche, puis le moteur le traduit

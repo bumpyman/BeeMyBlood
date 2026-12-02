@@ -210,6 +210,7 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--dark-border);padding:0 20px;height:56px;display:flex;align-items:center;gap:12px;overflow:visible}
+body:has(.bmbp-ov) header nav{z-index:3300} /* formulaire de profil ouvert : la barre reste au-dessus du voile, pour changer de langue */
 .lien-evitement{position:absolute;left:-9999px;top:0;z-index:10000;padding:10px 16px;background:var(--gold);color:var(--dark);font-weight:600;border-radius:0 0 8px 0;text-decoration:none}
 .lien-evitement:focus{left:0}
 .qh-yn[aria-pressed="true"]::before{content:'✓ ';font-weight:700}
@@ -1066,6 +1067,7 @@ body.light-mode .hero-tagline{color:#1A1A1A}
 @media(max-width:640px){
   .flux-legend-mob{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;padding:10px 12px;background:var(--dark-surface);border-radius:0 0 var(--radius) var(--radius);border:1px solid var(--dark-border);border-top:none;font-size:13px;font-weight:600}
   .flux-legend-mob span{display:flex;align-items:center;gap:5px;color:var(--text-muted);padding:3px 8px;background:rgba(20,20,20,.5);border-radius:6px}
+  body.light-mode .flux-legend-mob span{color:var(--text-dim);background:var(--dark-card)}
   .flux-legend-mob i{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
   .flux-canvas-wrap{border-radius:var(--radius) var(--radius) 0 0!important;height:300px!important}
   .flux-svg-legend{display:none}
