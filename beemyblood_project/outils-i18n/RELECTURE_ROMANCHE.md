@@ -47,4 +47,7 @@ Termes forgés ou calqués, sans vérification dans une source de référence, �
 - Interface : carta d’urgenza, regurdientscha (rappel), fidaivladad (adhésion au traitement, « compliance »), gemel digital, scrinadi (dépistage), patrunadi, padrin/madritscha (parrain, marraine).
 - Formes de politesse : « Vus » et « Voss » avec majuscule, comme dans les autres lots.
 
+## Bascule de thème (lot 47)
+- « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
+
 Contact conseillé pour la relecture : la Lia Rumantscha.
