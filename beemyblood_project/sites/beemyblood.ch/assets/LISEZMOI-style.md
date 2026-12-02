@@ -59,7 +59,7 @@ Le bleu porte les états positifs, l’orange l’alerte, le rouge le critique, 
 
 ## Logo bicolore
 
-Le logo s’écrit `Bee<span style="color:#C8A960">My</span>Blood™` : « Bee » et « Blood™ » prennent la couleur du texte, « My » l’accent. `bmb.css` remplace la couleur fixe de ce `span` par le jeton `--logo-my`, qui passe 4,5:1 dans les deux thèmes (la couleur fixe tombait à 2,05:1 sur le fond clair). L’écran d’accès dessiné par `acces.js` emploie le même jeton.
+Le logo s’écrit `Bee<span style="color:#C8A960">My</span>Blood™` : « Bee » et « Blood™ » prennent la couleur du texte, « My » l’accent. `bmb.css` remplace la couleur fixe de ce `span` par le jeton `--logo-my`, qui passe 4,5:1 dans les deux thèmes (la couleur fixe tombait à 2,05:1 sur le fond clair). L’écran d’accès dessiné par `acces.js` emploie le même jeton ; dans l’espace donneur, `acces.js` applique la même règle au logo de la barre et du pied de page.
 
 ## Composants
 
@@ -122,5 +122,6 @@ Le script lit les jetons des deux thèmes de `bmb.css`, liste chaque couple text
 - Portail professionnel : bleus `#3b82f6` et `#2563eb`, rouge `#c0392b`, violets, verts, l’or `#C8A960` et ses teintes `rgba(200,169,96,…)` écrits dans la page, dans ses attributs `style`, dans `cycle.js` et dans `jumeau.js`. Le thème clair y attend cette passe.
 - Maturité, Flux CTS, Flux donneurs : gris `#26263a` et `#3a3a52`, violet `#c084fc`, teintes blanches translucides propres à ces pages ; le schéma de Flux CTS garde ses couleurs de catégorie, dont un vert `#2ECC71`.
 - Espace receveur : fonds `#0D0D14`, `#161622`, `#1C1C2E`, rouge `#DC2626`, bleu `#3b82f6`, orange `#f59e0b`, violet, turquoise et textes `#E8E6E3` et `#9A9AB0`.
-- Espace donneur : le « My » du logo garde la couleur fixe `#C8A960`, à 2,05:1 en thème clair ; à remplacer par `var(--gold)` dans ses pages.
+- Espace donneur : ses pages écrivent encore le « My » du logo en `#C8A960` (2,05:1 en thème clair). `acces.js`, qu’elles chargent, le recolore à l’accent du thème et met « Bee » et « Blood™ » dans la couleur du texte ; écrire `var(--gold)` dans les pages rendra ce relais inutile.
+- Passerelle provisoire dans `bmb.css` : `#parGroupe>.vide` (Flux donneurs), à retirer quand la page emploiera les jetons.
 - Images de partage des récits (`recits/partage.js`, `recits/recits.js`) et affiche imprimable : couleurs propres, gardées dans les deux thèmes.
