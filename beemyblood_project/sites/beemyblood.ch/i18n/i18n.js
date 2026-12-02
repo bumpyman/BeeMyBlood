@@ -10,6 +10,8 @@
   var SCRIPT = document.currentScript;
   var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/[^\/]*$/, '') : 'i18n/';
   var VERSION = (SCRIPT && SCRIPT.getAttribute('data-version')) || '1';
+  // data-espace="pro" (ou donor, receiver…) : charge aussi le dictionnaire propre à cet espace, i18n/<espace>.<langue>.json
+  var ESPACE = ((SCRIPT && SCRIPT.getAttribute('data-espace')) || '').replace(/[^a-z0-9-]/gi, '');
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var LOCALES = { fr: 'fr-CH', de: 'de-CH', it: 'it-CH', rm: 'rm-CH', en: 'en-GB' };
 
@@ -184,15 +186,19 @@
   function charger(l, fin) {
     if (l === 'fr') { fin({}); return; }
     if (cache[l]) { fin(cache[l]); return; }
-    var req = new XMLHttpRequest();
-    req.open('GET', BASE + l + '.json?v=' + VERSION, true);
-    req.onload = function () {
-      var d = {};
-      try { d = JSON.parse(req.responseText); } catch (e) { d = {}; }
-      cache[l] = d; fin(d);
-    };
-    req.onerror = function () { fin({}); };
-    req.send();
+    var fichiers = [l + '.json'].concat(ESPACE ? [ESPACE + '.' + l + '.json'] : []);
+    var d = {}, reste = fichiers.length;
+    function un() { if (--reste === 0) { cache[l] = d; fin(d); } }
+    fichiers.forEach(function (f) {
+      var req = new XMLHttpRequest();
+      req.open('GET', BASE + f + '?v=' + VERSION, true);
+      req.onload = function () {
+        try { var x = JSON.parse(req.responseText); for (var k in x) if (Object.prototype.hasOwnProperty.call(x, k)) d[k] = x[k]; } catch (e) {}
+        un();
+      };
+      req.onerror = un;
+      req.send();
+    });
   }
 
   function appliquer(l) {

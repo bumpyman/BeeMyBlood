@@ -16,6 +16,7 @@ Les fiches du référentiel et les rôles du réseau sont traduits en rumantsch 
 - Laboratoire et stocks : provetta, satgs testads sin cumpatibilitad, controlla en crusch, tabella d'empustaziun, plasma che sumeglia latg, filtraziun plauna, tratg da cellas falciformas, punct indicatur, identificaziun per radio, inactivaziun dals agents patogens, deleucocitaziun, plasma liofilisà, genotipisaziun, tipisaziun, fenotip D flaivel, anticorps irregulars, reagent, identificatur, mancanza (rupture de stock et pénurie), consegnar (délivrer).
 - Clinique : acid tranexamic, eritropoietin, anticoagulant antivitamin K, soluziun da sal, chanal spinal, spazi peridural, puncziun lumbala, sindrom coronar acut, sindrom mielodisplastic, hemoglobinopatias, tests viscoelastics, reoperaziuns, recuperaziun dal sang, surchargia da la circulaziun, sveltezza d'infusiun, quasi-accident, persuna da referenza per la transfusiun, cumissiun da transfusiun, ospitalisaziun a chasa, ospitals communitars, relaschadas (sorties).
 - Numérique : gamificaziun, chatbot, robot da conversaziun, rait neuronala, datas massivas, datas sinteticas, utilisabladad, monitur tactil, code da stritgs a duas dimensiuns.
+- Récits, participation (lot 18) : sboz (brouillon), prevista (aperçu), maletg da parter (image de partage), telechargiar (télécharger), scrollar (faire défiler), stories (emprunt), lectura da controlla et equipa da controlla (relecture, équipe de relecture), format quadrà et format vertical, placat (affiche), cartas A6 (cartons), code QR, persunal da tgira (soignant·e·s), vischnanca per vischnanca.
 
 ## Termes attestés mais inhabituels ou nouveaux dans ce sens
 repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashboard, sdreglientar et schelentar (décongeler, congeler), enquagl et enquagliada (caillot, coagulation), cella-tschep, magugl, schiliez, gnirunchel, stapun, ensainas (badges), emprender automatic, maschina da retschertga, boxa da sfradar, chadaina da sfradentar, propaganda a bucca, Mesaglina Cotschna, hemoglobin et ferritin au masculin.
@@ -29,5 +30,9 @@ repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashbo
 - Fiches sur les causes de destruction des poches (vocabulaire technique dense : « satg che perda », « satg furà u rut », « plasma hemolisà »).
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».
 - « tscherner cun quità » pour « choisir avec soin ».
+
+## Pages Annonces et Audits (lots 15 et 16, `sites/beemyblood.ch/audits/grille.rm.json`)
+- Termes forgés ou choisis sans attestation vérifiée : grilla (grille d’audit), registraziun (relevé), annunzia et tavla d’annunzias (annonce, tableau d’annonces), intermediaturs (relais locaux), derasaziun (relais d’un appel), spediziun (envoi), datoteca (fichier), navigatur (navigateur), chaschetta (case à cocher), marenda (collation), empermischun da donaziun (promesse de don), parcadi (place de stationnement), temps debels da l’onn (creux saisonniers).
+- Formes inclusives : « voluntari/a », « annunzià/ada », « deconnectà/ada » ; à harmoniser avec les doublets du reste de l’interface.
 
 Contact conseillé pour la relecture : la Lia Rumantscha.
