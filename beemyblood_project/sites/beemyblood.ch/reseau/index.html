@@ -12,7 +12,8 @@
 <meta name="description" content="Les organisations de la chaîne du sang en Suisse romande : services de transfusion, hôpitaux, associations, bénévoles, écoles, communes, fournisseurs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261202">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
+<script src="../assets/theme.js?v=20261205"></script>
 <style>
 .relais{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px dashed var(--gold);color:var(--gold-light)}
 .fiche h2 a{color:var(--text);text-decoration:none}.fiche h2 a:hover,.fiche h2 a:focus-visible{color:var(--gold-light);text-decoration:underline}
@@ -20,7 +21,7 @@
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.grille .fiche{margin-bottom:0}
 </style>
 <link rel="stylesheet" href="../a11y.css">
-<script src="../i18n/i18n.js" data-version="20261203b"></script>
+<script src="../i18n/i18n.js" data-version="20261205c"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Réseau · BeeMyBlood">
 <meta property="og:description" content="Les organisations de la chaîne du sang en Suisse romande.">
@@ -34,7 +35,7 @@
   <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../collectes/">Collectes</a><a href="../reseau/" aria-current="page">Réseau</a><a href="../referentiel/">Référentiel</a><a href="../projet/">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="../recits/">Récits</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/" aria-current="page">Réseau</a><a href="../annonces/">Annonces</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a></div>
   </details>
 </nav>
 
@@ -123,7 +124,9 @@
     var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'];
     function rang(a){ return a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; }) ? 0 : a.portee.indexOf('CH') >= 0 ? 1 : a.portee.indexOf('INT') >= 0 ? 3 : 2; }
     acteurs = (d.acteurs || []).slice().sort(function(x, y){ return CATEGORIES.indexOf(x.categorie) - CATEGORIES.indexOf(y.categorie) || rang(x) - rang(y) || x.nom.localeCompare(y.nom, 'fr'); });
-    verifie = d.verifie_le || ''; filtres(); traduire();
+    verifie = d.verifie_le || '';
+    try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}
+    filtres(); traduire();
   }).catch(function(){ $('compte').textContent = 'Le répertoire n’a pas pu se charger. Rechargez la page.'; });
 })();
 </script>

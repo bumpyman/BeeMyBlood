@@ -7,38 +7,41 @@
 <meta name="description" content="Éditeur, hébergement, licence, sources des données et avertissements du site BeeMyBlood.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/bmb.css?v=20261202">
+<link rel="stylesheet" href="../../assets/bmb.css?v=20261205">
+<script src="../../assets/theme.js?v=20261205"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.7}
 a{color:var(--gold);text-decoration:none}a:hover{color:var(--gold-light)}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,18,.85);border-bottom:1px solid rgba(200,169,96,.08)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(var(--dark-rgb),.85);border-bottom:1px solid rgba(var(--gold-rgb),.08)}
 .nav-brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .nav-links{display:flex;gap:16px}.nav-links a{color:var(--text-dim);font-size:14px;font-weight:500;white-space:nowrap}.nav-links a:hover{color:var(--gold)}
 main{max-width:760px;margin:0 auto;padding:96px 24px 40px}
 h1{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.15;margin-bottom:10px}
 .lead{color:var(--text-dim);font-size:17px;margin-bottom:22px}
-.infos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.infos a{padding:8px 14px;border-radius:99px;border:1px solid rgba(200,169,96,.25);font-size:13.5px;font-weight:600}.infos a.on{background:rgba(200,169,96,.12)}
+.infos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.infos a{padding:8px 14px;border-radius:99px;border:1px solid rgba(var(--gold-rgb),.25);font-size:13.5px;font-weight:600}.infos a.on{background:rgba(var(--gold-rgb),.12);color:var(--gold-light)}
 h2{font-family:'Playfair Display',serif;font-size:22px;margin:30px 0 8px;color:var(--gold-light)}
 p,li{color:var(--text-dim);font-size:15.5px}p{margin-bottom:12px}ul{padding-left:20px;margin-bottom:12px}
 b{color:var(--text)}
-footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);font-size:13px;color:var(--text-muted);line-height:2}
+footer{padding:24px;text-align:center;border-top:1px solid rgba(var(--gold-rgb),.05);font-size:13px;color:var(--text-muted);line-height:2}
 @media(max-width:480px){nav{padding:12px 16px}.nav-links{gap:12px}main{padding:84px 16px 32px}}
 </style>
 <link rel="stylesheet" href="../../a11y.css">
+<script src="../../i18n/i18n.js" data-version="20261205c"></script>
 </head>
 <body>
 <nav>
   <a href="../../" class="nav-brand"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../../recits/">Récits</a><a href="../../collectes/">Collectes</a><a href="../../reseau/">Réseau</a><a href="../../referentiel/">Référentiel</a><a href="../../projet/" aria-current="true">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="../../recits/">Récits</a><a href="../../collectes/">Collectes</a><a href="../../chiffres/">Chiffres</a><a href="../../reseau/">Réseau</a><a href="../../annonces/">Annonces</a><a href="../../referentiel/">Référentiel</a><a href="../../audits/">Audits</a><a href="../../projet/" aria-current="true">Le projet</a></div>
   </details>
   <div class="nav-links"><a href="../../">Accueil</a></div>
 </nav>
 <main>
   <h1>Mentions légales</h1>
   <p class="lead">Version du 9 septembre 2026.</p>
+  <p class="lead foi-fr" hidden>La version française fait foi.</p>
   <div class="infos"><a href="../faq/">❓ FAQ</a><a href="../confidentialite/">🔒 Confidentialité</a><a class="on" href="./" aria-current="page">⚖️ Mentions légales</a></div>
 
   <h2>Éditeur</h2>
@@ -78,6 +81,7 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(200,169,96,.05);
   <p>Le droit suisse s’applique. Le for est à Genève, sous réserve des dispositions impératives.</p>
 </main>
 <footer>© 2026 <b>BeeMyBlood™</b> · <a href="https://www.convivens.ch" target="_blank" rel="noopener">Convivens Lab</a>, <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a></footer>
+<script>window.addEventListener('bmb-lang',function(e){document.querySelectorAll('.foi-fr').forEach(function(p){p.hidden=(e.detail==='fr');});});</script>
 <script src="../../lexique.js" defer></script>
 <script src="../../a11y.js" defer></script>
 </body>

@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=0.7.0f">
+<script src="../../i18n/i18n.js?v=20261204" data-version="20261202g" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -162,17 +163,17 @@
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="padding:14px;background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.12);border-radius:var(--radius-sm)">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:24px">🩸</span><div><span style="font-weight:700;color:var(--red-soft);font-size:15px">Concentrés érythrocytaires</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">(CE — les « globules rouges », aussi appelés « culots »)</span></div></div>
-        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Les globules rouges transportent l'oxygène dans tout le corps. On les transfuse en cas de <strong>chirurgie</strong>, <strong>accident</strong>, <strong>anémie sévère</strong>, <strong>pathologies du globule rouge</strong> (drépanocytose, thalassémie…), <strong>cancers du sang</strong>, ou encore lors de <strong>grossesses à risque</strong> (hémorragies, anémies de la femme enceinte). Durée de conservation : <strong>42 jours</strong>. C'est le produit le plus demandé.</div>
+        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Les globules rouges transportent l'oxygène dans tout le corps. On les transfuse en cas de <strong>chirurgie</strong>, d'<strong>accident</strong>, d'<strong>anémie sévère</strong>, de <strong>maladies du globule rouge</strong> (drépanocytose, thalassémie…), de <strong>cancers du sang</strong> ou d'hémorragie lors d'un accouchement. Conservation : <strong>jusqu'à 42 jours</strong>, entre 2 et 6 °C.</div>
       </div>
 
       <div style="padding:14px;background:rgba(15,149,241,.06);border:1px solid rgba(15,149,241,.12);border-radius:var(--radius-sm)">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:24px">💜</span><div><span style="font-weight:700;color:var(--purple);font-size:15px">Plaquettes</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">(CP — concentrés plaquettaires)</span></div></div>
-        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Les plaquettes aident le sang à coaguler (elles « bouchent les trous »). Essentielles pour les patients en <strong>chimiothérapie</strong>, après une <strong>greffe de moelle</strong>, ou en cas d'<strong>hémorragie</strong>. ⚠️ Durée de conservation : <strong>5 jours seulement</strong> — d'où le besoin constant de dons.</div>
+        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Les plaquettes aident le sang à coaguler (elles « bouchent les trous »). ⚠️ Conservation : <strong>7 jours seulement</strong>, entre 20 et 24 °C sous agitation. D'où le besoin constant de dons.</div>
       </div>
 
       <div style="padding:14px;background:rgba(247,193,103,.06);border:1px solid rgba(247,193,103,.12);border-radius:var(--radius-sm)">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:24px">💛</span><div><span style="font-weight:700;color:var(--stock-yellow);font-size:15px">Plasma</span><span style="font-size:12px;color:var(--text-muted);margin-left:8px">(PFC — plasma frais congelé)</span></div></div>
-        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Le plasma est la partie liquide du sang (jaune pâle). Il contient des protéines vitales pour la <strong>coagulation</strong> et l'<strong>immunité</strong>. Utilisé pour les grands brûlés, les hémorragies massives, et aussi envoyé en <strong>fractionnement industriel</strong> pour fabriquer des médicaments (immunoglobulines, facteurs de coagulation). Conservation : <strong>jusqu'à 3 ans</strong> congelé.</div>
+        <div style="font-size:14px;color:var(--text-dim);line-height:1.6">Le plasma est la partie liquide du sang (jaune pâle). Il contient des protéines vitales pour la <strong>coagulation</strong> et l'<strong>immunité</strong>. Une partie est envoyée en <strong>fractionnement industriel</strong> pour fabriquer des médicaments (albumine, immunoglobulines, facteurs de coagulation). Conservation : <strong>jusqu'à 2 ans</strong>, à −25 °C ou moins.</div>
       </div>
     </div>
   </div>
@@ -185,7 +186,7 @@
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-1">🏥 Que se passe-t-il avec mon sang après le don ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-1">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Ton sang part au <strong>Bât. Laboratoires</strong> (juste à côté du CTS) pour être analysé : groupe sanguin, recherche d'anticorps (RAI), dépistage infectieux. En parallèle, il est <strong>centrifugé</strong> pour séparer globules rouges, plaquettes et plasma. Une fois validé, chaque composant est stocké au CTS (Bât. Morier) puis distribué aux services qui en ont besoin : chirurgie, oncologie, urgences, maternité, etc. <strong>Un seul don peut sauver jusqu'à 3 vies.</strong>
+        Ton sang est analysé au laboratoire : groupe sanguin, dépistage des infections et, si besoin, recherche d'anticorps. Il est séparé en globules rouges, plaquettes et plasma. Une fois validé, chaque produit est stocké puis distribué aux hôpitaux. Chaque poche reste traçable du donneur au patient.
       </div>
     </div>
 
@@ -200,7 +201,7 @@
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-3">🧬 Pourquoi certains groupes sanguins sont-ils « rares » ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-3">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Au-delà du système ABO (A, B, AB, O) et du Rhésus (+/−), il existe des dizaines d'autres systèmes (Kell, Duffy, Kidd…). Certaines combinaisons sont très rares — par exemple, le phénotype <strong>Duffy-négatif Fy(a−b−)</strong>, fréquent chez les personnes d'origine africaine, mais quasi absent chez les Européens. Les patients atteints de <strong>drépanocytose</strong> qui reçoivent des transfusions régulières ont besoin de sang très précisément compatible, ce qui crée une forte demande pour ces groupes rares.
+        Au-delà du système ABO (A, B, AB, O) et du Rhésus (+/−), il existe des dizaines d'autres systèmes (Kell, Duffy, Kidd…). Certaines combinaisons sont rares. Par exemple, le phénotype <strong>Duffy négatif Fy(a−b−)</strong> est fréquent chez les personnes d'origine africaine et rare chez les Européens. Les personnes vivant avec une <strong>drépanocytose</strong>, transfusées régulièrement, ont besoin d'un sang très précisément compatible : ces donneurs sont donc très recherchés. Pour savoir si ton profil est recherché, demande au centre de transfusion.
       </div>
     </div>
 
@@ -208,109 +209,109 @@
     <div style="font-size:13px;font-weight:700;color:var(--green-soft);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🥇 Préparation & Avant le don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep1">🍽️ Comment me préparer avant un don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Dormez bien la veille, mangez normalement (pas de jeûne !), buvez au moins 1.5L d'eau. Apportez une <strong>pièce d'identité</strong>. Évitez l'alcool la veille. Un repas léger 2-3h avant est idéal. Ne venez jamais à jeun.</div></div>
+    <div class="acc-body" id="faq-prep1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Ne venez pas à jeun. Évitez les repas lourds et l'alcool dans les 24 heures avant le don. Buvez au moins 1 litre de plus que d'habitude dans la journée. Apportez une <strong>pièce d'identité</strong>. Abstenez-vous si vous êtes fatigué·e.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep2">⏳ Combien de temps ça prend en tout ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Le prélèvement lui-même dure <strong>10-15 minutes</strong>. Mais comptez 45-60 min pour une première visite complète (accueil, questionnaire, entretien médecin, test hémoglobine, prélèvement, collation). Les visites suivantes sont plus rapides (~30 min). Avec BeeMyBlood™, le pré-remplissage fait gagner ~15 min.</div></div>
+    <div class="acc-body" id="faq-prep2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Le prélèvement lui-même dure <strong>environ 10 minutes</strong>. Aux HUG, comptez environ 1 heure en tout : accueil, questionnaire, vidéo, test d'hémoglobine, entretien, prélèvement, repos.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep3">💉 Est-ce que ça fait mal ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Petite piqûre à l'insertion de l'aiguille (comparable à une prise de sang), puis <strong>indolore</strong>. Avec le casque VR BeeMyBlood™, les études montrent -24% de douleur perçue et -40% d'anxiété. La plupart des donneurs disent que c'est moins douloureux qu'une prise de sang classique.</div></div>
+    <div class="acc-body" id="faq-prep3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Une petite piqûre au moment où l'aiguille entre. Si vous avez peur ou mal, dites-le à l'équipe.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep4">🩸 Quelle quantité est prélevée ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep4"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">450-500 ml, soit environ 8% de votre volume sanguin total. Le corps régénère le volume liquidien en quelques heures et les globules rouges en quelques semaines.</div></div>
+    <div class="acc-body" id="faq-prep4"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">En général 450 ml, soit environ 10 % de votre sang. Le volume est remplacé le jour même ; les globules rouges reviennent à la normale en trois semaines.</div></div>
 
     <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🚗 Après le don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after1">🛋️ Quelles précautions après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Repos 15-20 min + collation offerte. Buvez 1.5-2L dans les 24h. Évitez les efforts intenses pendant 24h. Gardez le pansement 4-5h. En cas de malaise, allongez-vous et appelez le CTS.</div></div>
+    <div class="acc-body" id="faq-after1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Repos et collation offerte, environ 15 min. Buvez en suffisance. Évitez le sport intense ; 48 heures avant la plongée, l'escalade ou une compétition. Gardez le pansement au moins 2 heures. En cas de malaise ou de symptôme dans les 14 jours, appelez le CTS (24h/24).</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after2">🚗 Puis-je conduire après ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui, après <strong>30 minutes de repos</strong>. Pour l'avion : attendre 48h. Conduite de train/bus professionnel : 12h. Plongée sous-marine : 48h.</div></div>
+    <div class="acc-body" id="faq-after2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui, après <strong>30 minutes de repos</strong>, si vous vous sentez bien. Piloter un avion : 48 h. Conduire un train ou un bus : 12 h. Plongée sous-marine : 48 h.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after3">🔄 Quand puis-je redonner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Hommes : tous les <strong>3 mois</strong> (max 4×/an). Femmes : tous les <strong>4 mois</strong> (max 3×/an). En cas de don d'aphérèse (plaquettes), l'intervalle est de 2 semaines.</div></div>
+    <div class="acc-body" id="faq-after3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Au moins <strong>10 semaines</strong> entre deux dons de sang total. En général, 4 dons par an au plus pour un homme et 3 pour une femme. Don de plaquettes programmé : 2 semaines.</div></div>
 
     <div style="font-size:13px;font-weight:700;color:var(--red-soft);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🆕 Nouveautés février 2026</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new1">📢 Quels changements en février 2026 ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7"><strong>Transfusion après 1980</strong> : plus de contre-indication définitive → CIT de 4 mois seulement.<br><strong>Séjour UK 1980-1996</strong> : plus de contre-indication du tout (risque vMCJ jugé extrêmement faible).<br><strong>Neurochirurgie CH sans ouverture dure-mère</strong> : CIT 12 mois au lieu de CID.</div></div>
+    <div class="acc-body" id="faq-new1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7"><strong>Transfusion reçue</strong> : plus d'exclusion définitive, délai de 4 mois.<br><strong>Séjour au Royaume-Uni 1980-1996</strong> : plus d'exclusion.<br><strong>Opération du cerveau ou de la moelle en Suisse, avec ouverture de la dure-mère</strong> : délai de 12 mois.<br><strong>Implants dentaires posés en Suisse après 1993</strong> : acceptés.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new2">🇬🇧 Séjour au Royaume-Uni années 80-90 ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Plus de contre-indication depuis février 2026 ! Le risque de maladie de Creutzfeldt-Jakob variant (vMCJ) est désormais jugé extrêmement faible par les autorités. Vous pouvez donner.</div></div>
+    <div class="acc-body" id="faq-new2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Depuis le 1er février 2026, ce séjour n'est plus une contre-indication. Les autres critères s'appliquent comme pour tout le monde.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new3">💉 J'ai déjà reçu une transfusion, je peux donner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui ! Depuis février 2026, une transfusion reçue après 1980 n'est plus une contre-indication définitive. Il suffit d'attendre <strong>4 mois</strong> après la transfusion (CIT au lieu de CID).</div></div>
+    <div class="acc-body" id="faq-new3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui. Depuis le 1er février 2026, une transfusion n'est plus une contre-indication définitive. Il faut attendre <strong>4 mois</strong> après chaque transfusion, quel que soit le pays.</div></div>
 
 
     <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🍽️ Préparation au don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep1">🥗 Comment me préparer au don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Dormez bien la nuit précédente, mangez normalement et buvez au minimum 1.5L d'eau avant le don. Apportez une <strong style="color:var(--text)">pièce d'identité</strong>. Évitez l'alcool la veille et les efforts intenses le matin du don.</div></div>
+    <div class="acc-body" id="faq-prep1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Ne venez pas à jeun et buvez au moins 1 litre de plus que d'habitude dans la journée. Apportez une <strong style="color:var(--text)">pièce d'identité</strong>. Évitez l'alcool et les repas lourds dans les 24 heures avant, et le sport intense la veille et le jour du don.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep2">🍳 Puis-je donner à jeun ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--red-soft)">Non</strong>, prenez un repas léger 2-3 heures avant le don. Ne venez jamais à jeun — le risque de malaise augmente considérablement.</div></div>
+    <div class="acc-body" id="faq-prep2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--red-soft)">Non</strong>. Ne venez pas à jeun : le centre ne peut pas accepter le don.</div></div>
 
     <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🩹 Après le don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after1">🛋️ Quelles précautions après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Repos 15-20 min + collation offerte. Buvez 1.5-2L dans les 24h. Évitez les efforts intenses pendant 24h. Gardez le pansement compressif 4-5h. En cas de bleu au bras, appliquez du froid.</div></div>
+    <div class="acc-body" id="faq-after1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Repos et collation offerte, environ 15 min. Buvez en suffisance. Évitez le sport intense. Gardez le pansement compressif au moins 2 heures. En cas de bleu ou de symptôme dans les 14 jours, appelez le CTS (24h/24).</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after2">🚗 Puis-je conduire après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Oui, après <strong style="color:var(--text)">30 minutes de repos</strong>. Avion : attendre 48h. Conduite de train/bus professionnel : 12h de délai.</div></div>
+    <div class="acc-body" id="faq-after2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Oui, après <strong style="color:var(--text)">30 minutes de repos</strong>, si vous vous sentez bien. Piloter un avion : 48 h. Conduire un train ou un bus : 12 h.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after3">🔄 Quand puis-je redonner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--blue)">Hommes</strong> : intervalle de 3 mois minimum (max 4 dons/an).<br><strong style="color:var(--purple)">Femmes</strong> : intervalle de 4 mois minimum (max 3 dons/an).</div></div>
+    <div class="acc-body" id="faq-after3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Au moins 10 semaines entre deux dons de sang total.<br><strong style="color:var(--blue)">Hommes</strong> : en général 4 dons par an au plus.<br><strong style="color:var(--purple)">Femmes</strong> : en général 3 dons par an au plus.</div></div>
 
     <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🆕 Nouveautés février 2026</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new1">📢 Quels changements depuis février 2026 ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Assouplissements majeurs :</strong><br>• Transfusion après 1980 : plus de contre-indication définitive (CID), maintenant CIT de 4 mois seulement<br>• Séjour UK 1980-96 : plus aucune contre-indication<br>• Neurochirurgie CH sans ouverture dure-mère : CIT 12 mois<br><br>Ces changements ont été autorisés par Swissmedic en raison d'une réévaluation des risques de vMCJ (maladie de Creutzfeldt-Jakob variant).</div></div>
+    <div class="acc-body" id="faq-new1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Assouplissements majeurs :</strong><br>• Transfusion reçue : plus de contre-indication définitive (CID), CIT de 4 mois<br>• Séjour au Royaume-Uni 1980-1996 : plus de contre-indication<br>• Opération du cerveau ou de la moelle en Suisse, avec ouverture de la dure-mère : CIT 12 mois<br>• Implants dentaires posés en Suisse après 1993 : acceptés<br><br>Transfusion CRS Suisse a demandé ces changements après une réévaluation des risques par un groupe d'experts. Swissmedic les a approuvés le 14 juillet 2025.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new2">🇬🇧 J'ai vécu au Royaume-Uni dans les années 80-90, puis-je donner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui !</strong> Depuis février 2026, le séjour au Royaume-Uni entre 1980 et 1996 n'est plus une contre-indication. Le risque de maladie de Creutzfeldt-Jakob variant (vMCJ) est désormais jugé extrêmement faible.</div></div>
+    <div class="acc-body" id="faq-new2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui !</strong> Depuis le 1er février 2026, un séjour au Royaume-Uni entre 1980 et 1996 n'est plus une contre-indication.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new3">💉 J'ai reçu une transfusion, puis-je donner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui, avec un délai de 4 mois.</strong> Avant février 2026, une transfusion après 1980 était une contre-indication définitive. C'est désormais une CIT de 4 mois seulement.</div></div>
+    <div class="acc-body" id="faq-new3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui, avec un délai de 4 mois.</strong> Avant février 2026, une transfusion était une contre-indication définitive. C'est désormais une CIT de 4 mois après chaque transfusion.</div></div>
     <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🧪 Pour aller plus loin</div>
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-4">🔄 C'est quoi une érythrocytaphérèse ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-4">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        C'est une procédure thérapeutique où l'on <strong>échange</strong> les globules rouges d'un patient contre des globules rouges sains, à l'aide d'une machine d'aphérèse. Le sang du patient circule dans un circuit externe, les globules malades sont retirés et remplacés par des globules de donneurs compatibles, puis le sang est réinjecté. C'est utilisé principalement pour la <strong>drépanocytose</strong> : les globules « en faucille » sont remplacés par des globules normaux. Cela nécessite beaucoup de poches de sang phénotypé (compatible au niveau des antigènes rares).
+        Chez le donneur, l'érythrocytaphérèse prélève <strong>deux concentrés de globules rouges</strong> en une seule séance, avec une machine. Elle demande notamment une hémoglobine d'au moins 140 g/l et un volume sanguin suffisant. Le délai avant le don suivant est d'au moins 6 mois.<br><br>Chez le patient, une machine du même type sert à l'<strong>échange de globules rouges</strong> : les globules malades sont retirés et remplacés par ceux de donneurs compatibles. Ce traitement est utilisé surtout dans la <strong>drépanocytose</strong> et demande beaucoup de poches de sang au phénotype compatible.
       </div>
     </div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-5">⏱️ Combien de temps dure un don ? Est-ce que ça fait mal ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-5">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Le prélèvement lui-même dure <strong>8 à 10 minutes</strong>. Avec l'accueil, le questionnaire médical et la collation, compte environ <strong>45 minutes à 1 heure</strong> au total. La douleur ? La plupart des donneurs décrivent une légère pression, comparable à un pincement rapide. Avec le <strong>casque VR</strong> proposé par BeeMyBlood, beaucoup ne sentent presque rien — tu es immergé dans un environnement apaisant au lieu de voir l'aiguille.
+        Le prélèvement lui-même dure <strong>environ 10 minutes</strong>. Avec l'accueil, le questionnaire, l'entretien et la collation, compte environ <strong>1 heure</strong> au total. La douleur ? Une petite piqûre quand l'aiguille entre. Si tu as peur, dis-le à l'équipe.
       </div>
     </div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-6">🩸 C'est quoi le CTS ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-6">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Le <strong>CTS</strong> (Centre de Transfusion Sanguine) est le lieu où le sang est collecté, analysé, transformé et stocké avant d'être distribué aux hôpitaux. Aux HUG, le CTS se trouve dans le <strong>Bâtiment Morier</strong>, sur le site Cluse-Roseraie. C'est la plaque tournante entre les donneurs et les patients : chaque poche y est tracée de l'entrée à la sortie.
+        Le <strong>CTS</strong> (Centre de Transfusion Sanguine) est le lieu où le sang est collecté, analysé, transformé et stocké avant d'être distribué aux hôpitaux. Aux HUG, le CTS se trouve <strong>rue Gabrielle-Perret-Gentil 6, à Genève</strong>. Chaque poche reste traçable, du donneur au patient.
       </div>
     </div>
 
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-7">📊 Pourquoi O− est-il toujours en alerte ? <span class="acc-arrow">▼</span></button>
+    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-7">📊 Pourquoi le groupe O− est-il si recherché ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-7">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Le groupe <strong>O−</strong> est le « donneur universel » : ses globules rouges sont compatibles avec <strong>tous</strong> les patients, quel que soit leur groupe. C'est donc le sang utilisé en urgence vitale, quand on n'a pas le temps de déterminer le groupe du patient (accident grave, hémorragie). Problème : seulement <strong>~6%</strong> de la population est O−, mais la demande est disproportionnée. D'où les alertes fréquentes.
+        Le groupe <strong>O−</strong> est le « donneur universel » : ses globules rouges sont compatibles avec <strong>tous</strong> les patients, quel que soit leur groupe. On peut donc le donner à tout patient en urgence. Or seulement <strong>6 %</strong> de la population suisse est O−. C'est une ressource rare et précieuse.
       </div>
     </div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-8">🧪 C'est quoi la RAI ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-8">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        <strong>RAI</strong> = Recherche d'Anticorps Irréguliers. C'est un test effectué au laboratoire sur chaque don de sang (et sur chaque patient avant transfusion). Il détecte la présence d'anticorps « inattendus » dans le sang, qui pourraient provoquer une réaction lors d'une transfusion. Si la RAI est négative, tout va bien. Si elle est positive, il faut trouver du sang spécialement compatible.
+        <strong>RAI</strong> = Recherche d'Anticorps Irréguliers. Chez les donneurs, ce test est fait au premier don, après une grossesse et après une transfusion. Il détecte la présence d'anticorps « inattendus » dans le sang, qui pourraient provoquer une réaction lors d'une transfusion. Si la RAI est négative, tout va bien. Si elle est positive, il faut trouver du sang spécialement compatible.
       </div>
     </div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-9">🏭 Pourquoi du plasma part-il vers l'industrie ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-9">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Une partie du plasma collecté est envoyée vers des entreprises comme <strong>Octapharma</strong> ou <strong>CSL Behring</strong> pour le <strong>fractionnement</strong> : un processus industriel qui extrait les protéines thérapeutiques du plasma — immunoglobulines (pour les déficits immunitaires), facteurs de coagulation (pour les hémophiles), albumine (pour les grands brûlés). Ces médicaments ne peuvent pas être fabriqués synthétiquement — ils dépendent entièrement des dons.
+        Une partie du plasma collecté part au <strong>fractionnement</strong> : un procédé industriel qui en extrait des protéines pour fabriquer des médicaments, comme l'albumine, les immunoglobulines et des facteurs de coagulation. Certains facteurs de coagulation sont aussi produits par génie génétique.
       </div>
     </div>
 
@@ -393,7 +394,7 @@
         <div style="font-size:36px;margin-bottom:6px">📍</div>
         <div style="font-size:16px;font-weight:700;margin-bottom:8px">Carte interactive & Collectes</div>
         <div style="font-size:14px;color:var(--text-dim);line-height:1.7;text-align:left">
-          <strong style="color:var(--gold)">18 centres de don</strong> de la Croix-Rouge Suisse (CRS) en Suisse romande, Berne, Zurich, Tessin — avec leurs horaires et le lien de prise de rendez-vous.<br><br>
+          Les centres de don du sang, avec leurs horaires et le lien de prise de rendez-vous.<br><br>
           <div style="margin:6px 0;padding:8px 12px;background:var(--dark-surface);border-radius:8px;font-size:13px;line-height:1.9">
             📡 Géolocalisation automatique<br>
             🔍 Rayon de recherche ajustable (1-20 km)<br>
@@ -552,7 +553,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0e"></script>
+<script src="../assets/app.js?v=0.7.0g"></script>
 <script>
 updateBreadcrumb('faq');
 function filterFAQ(q){
@@ -573,7 +574,7 @@ function filterFAQ(q){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../acces.js" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
-<script src="../../profil.js?v=0.7.0d" data-espace="donneur" defer></script>
+<script src="../../profil.js?v=0.7.0e" data-espace="donneur" defer></script>
 <script src="../../partage.js?v=0.7.0d" defer></script>
 <script src="../../lexique.js" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();

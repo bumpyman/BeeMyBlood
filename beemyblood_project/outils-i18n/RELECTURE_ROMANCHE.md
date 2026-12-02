@@ -16,15 +16,49 @@ Les fiches du référentiel et les rôles du réseau sont traduits en rumantsch 
 - Laboratoire et stocks : provetta, satgs testads sin cumpatibilitad, controlla en crusch, tabella d'empustaziun, plasma che sumeglia latg, filtraziun plauna, tratg da cellas falciformas, punct indicatur, identificaziun per radio, inactivaziun dals agents patogens, deleucocitaziun, plasma liofilisà, genotipisaziun, tipisaziun, fenotip D flaivel, anticorps irregulars, reagent, identificatur, mancanza (rupture de stock et pénurie), consegnar (délivrer).
 - Clinique : acid tranexamic, eritropoietin, anticoagulant antivitamin K, soluziun da sal, chanal spinal, spazi peridural, puncziun lumbala, sindrom coronar acut, sindrom mielodisplastic, hemoglobinopatias, tests viscoelastics, reoperaziuns, recuperaziun dal sang, surchargia da la circulaziun, sveltezza d'infusiun, quasi-accident, persuna da referenza per la transfusiun, cumissiun da transfusiun, ospitalisaziun a chasa, ospitals communitars, relaschadas (sorties).
 - Numérique : gamificaziun, chatbot, robot da conversaziun, rait neuronala, datas massivas, datas sinteticas, utilisabladad, monitur tactil, code da stritgs a duas dimensiuns.
+- Récits, participation (lot 18) : sboz (brouillon), prevista (aperçu), maletg da parter (image de partage), telechargiar (télécharger), scrollar (faire défiler), stories (emprunt), lectura da controlla et equipa da controlla (relecture, équipe de relecture), format quadrà et format vertical, placat (affiche), cartas A6 (cartons), code QR, persunal da tgira (soignant·e·s), vischnanca per vischnanca.
+
+- Accès, connexion et pages juridiques (lots 10 à 14) : cunvegna da confidenzialitad (accord de confidentialité), persuna da test (testeur, « la Persuna da test » dans l'accord), s'annunziar et annunzia (se connecter, connexion), Sortir (se déconnecter), pled-clav (mot de passe), code per in'unica utilisaziun (code à usage unique), e-mails nungiavischads (courriels indésirables), token da sessiun, hoster et hosting (hébergeur, hébergement), Incumbensà federal per la protecziun da datas e per la transparenza (IFPDT, PFPDT), lescha davart ils products terapeutics (loi sur les produits thérapeutiques), Scola auta d'economia da Genevra (HEG), professer assistent HES, lieu da giurisdicziun (for), temp da registraziun (horodatage), editur (éditeur, au sens juridique).
+- Page projet : bischen (ruche), avieul (abeille), pollinaziun, saltada (danse des abeilles), purtader (passeur), sistem d'accumpagnament (système compagnon), post da regulaziun (poste de régulation), motor ad occurrenzas discretas, chelaziun, lacunas che nagin na cumplenescha (vides que personne ne comble), gamificaziun, recumandaziun persunala (parrainage), sistem da fragliuns (système de fratrie).
 
 ## Termes attestés mais inhabituels ou nouveaux dans ce sens
 repersequitabladad (traçabilité), reclom (rappel de produit), triascha, dashboard, sdreglientar et schelentar (décongeler, congeler), enquagl et enquagliada (caillot, coagulation), cella-tschep, magugl, schiliez, gnirunchel, stapun, ensainas (badges), emprender automatic, maschina da retschertga, boxa da sfradar, chadaina da sfradentar, propaganda a bucca, Mesaglina Cotschna, hemoglobin et ferritin au masculin.
+
+## Page Chiffres (lot 17)
+- Termes forgés ou calqués : collecta (prélèvement, rendu comme la collecte), collecta externa, collectas mobilas, cartoteca dals donaturs (Spenderstamm), afaresa (aphérèse), plachettas (plaquettes), sang cumplet, perimeter, enquista per telefon, surestimar.
+- Noms de lieux à confirmer : Jura bernais, Svizra dal nordvest, Svizra centrala, Appenzell Dadora et Appenzell Dadens, Basilea-Citad et Basilea-Champagna, Soloturn, Mesolcina.
+- « Donaturas e donaturs » est abrégé en « donaturs » dans les libellés courts des colonnes.
 
 ## Passages incertains
 - Fiches sur les causes de destruction des poches (vocabulaire technique dense : « satg che perda », « satg furà u rut », « plasma hemolisà »).
 - Fiches de compatibilité : « appariement » rendu par « cumpatibilitad » ; l'acte d'apparier est rendu par « tscherner satgs cumpatibels ».
 - « tscherner cun quità » pour « choisir avec soin ».
 
+## Pages Annonces et Audits (lots 15 et 16, `sites/beemyblood.ch/audits/grille.rm.json`)
+- Termes forgés ou choisis sans attestation vérifiée : grilla (grille d’audit), registraziun (relevé), annunzia et tavla d’annunzias (annonce, tableau d’annonces), intermediaturs (relais locaux), derasaziun (relais d’un appel), spediziun (envoi), datoteca (fichier), navigatur (navigateur), chaschetta (case à cocher), marenda (collation), empermischun da donaziun (promesse de don), parcadi (place de stationnement), temps debels da l’onn (creux saisonniers).
+- Formes inclusives : « voluntari/a », « annunzià/ada », « deconnectà/ada » ; à harmoniser avec les doublets du reste de l’interface.
+## Espace receveur (lots 20 à 22, `sites/beemyblood.ch/i18n/receiver.rm.json`)
+Termes forgés ou calqués, sans vérification dans une source de référence, à relire en priorité parce qu’ils s’adressent à des patientes et patients :
+- Fer et traitement : chelaziun, chelatur dal fier, tractament da chelaziun, surchargia da fier, surchargia dals organs, fier hem et fier betg hem (fer héminique et non héminique), toxicitad per il fö.
+- Compatibilité : fenotip extendì, fenotipisaziun extendida, fenotipisà, alloimmunisaziun, alloimmunisaziun feto-materna, anticorps irregulars, expusiziuns antigenicas, concentrats eritrocitars (CE gardé comme sigle).
+- Maladies et symptômes : drepanocitosa, talassemia major et intermediara, hemoglobinopatias, mancanza da flad (essoufflement), pallidezza (pâleur), sturniment (vertiges), mal il chau (céphalées), sgarschurs (frissons), erupziun (éruption cutanée), dispnea, urticaria.
+- Soins : hemovigilanza, effect nungiavischà, survegliaziun (suivi), bilantsch (bilan sanguin), segns vitals, test sper il letg (test au chevet), cateter, post d’urgenza, tgirunz/a (infirmier·ère), medi da referenza.
+- Assurances : franchisa, quota-part, prestaziuns cumplementaras, subsidis, AI ; les sigles LAMal, LPD, CP et EPDG restent en français ou en allemand comme dans le texte source.
+- Interface : carta d’urgenza, regurdientscha (rappel), fidaivladad (adhésion au traitement, « compliance »), gemel digital, scrinadi (dépistage), patrunadi, padrin/madritscha (parrain, marraine).
+- Formes de politesse : « Vus » et « Voss » avec majuscule, comme dans les autres lots.
+
+## Espace donneur (lots 34 à 45, décembre 2026)
+Fichiers concernés : `outils-i18n/traductions-34-@donor-…js` à `traductions-45-@donor-…js`, assemblés dans `sites/beemyblood.ch/i18n/donor.rm.json`. Le tutoiement du français est rendu par « ti » ; les passages qui vouvoient (test d'éligibilité, questionnaire, contact) par « Vus ».
+- Don et critères : abilitad da donar (aptitude), temp d'spetga (délai d'attente), allontanaziun dal tartar (détartrage), zecca ou zecla (tique, les deux formes coexistent : à trancher), piztgada en il det (piqûre au doigt), tgirunza (infirmière), malsogna sexualmain transmissibla, anonimisaziun, cumbel (pli du coude), punctura, hematom, preemplenida (pré-remplissage), agiunta 7.x (annexe des Prescriptions).
+- Produits et laboratoire : plachettas, Maschaidas (plaquettes « Mélanges »), aferesa, eritrocitaferesa, fracziunament, concentrat d'eritrocits, provettas, transfusiun da barat (échange transfusionnel), fenotipisà, alloimmunisaziuns, satg (poche).
+- Jeu HémoRush et défis : Emprender (mode Apprentissage), Survivenza (Survie), Undas (Vagues), Scad. (péremption), squadra (escouade), sfida (défi), bostg da padrinadi et figliol (parrainage, filleul), Recrutader Rar, Eroi Fragliuns, Retschavider-Testimoni.
+- Services hospitaliers : arsentada greva (brûlure grave), chirurgia da l'anca (hanche), Persunas arsas (service des brûlés), Tgira intensiva, Urgenzas creschids.
+- Divers : casc ou chaschiel (casque VR, deux formes à unifier), egliers VR, sulegl da saira, riva da la mar (plage), stiva (lounge), rampignar (escalade), trav da navigaziun, scursanidas da tastatura, segnalibers, colonia d'avieuls (ruche), vatgas narras (vache folle), farcla (en furma da farcla : falciforme), sideropenia, Explorader da cumpatibilitad, tavla da bord persunala.
+- Emprunts gardés : badge, lounge, highlights, tote bag, Buddy System, Streak, combo, Game Over, tutorial, Wallet, quiz.
+- Formats : dates JJ.MM.AAAA rendues « DD.MM.OOOO » dans les textes d'aide ; heures 7.30–15.00.
+
+## Bascule de thème (lot 47)
+- « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
 ## Portail professionnel (lots `traductions-23` à `32-@pro`, décembre 2026)
 - Produits et clinique : products dal sang labils, concentrat da trombocits, plasma fresc congelà, eritrocitaferesa, reacziun transfusiunala, sbagl da transfusiun, quasi-sbagl, tschertga d’anticorps (RAI), emprova da cumpatibilitad, alloimmunisaziun, refractaritad, iperviscositad, malsogna hemolitica dal nausch-naschì, exclusiun temporara / permanenta (CIT / CID).
 - Logistique et stocks : stock da segirezza, limita critica, limita d’alarm, cuvrida (couverture), empustaziun (commande), satgs magasinads, satgs dal di, deposit, rata d’occupaziun, punctaziun dal basegn, charta da chalur, unitad mobila, bus da collecta.

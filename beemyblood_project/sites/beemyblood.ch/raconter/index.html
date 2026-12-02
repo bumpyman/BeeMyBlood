@@ -1,0 +1,31 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+    Adresse courte imprimée sur l'affiche et les cartons : mène au dépôt d'un récit (recits/?proposer).
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Raconter mon histoire · BeeMyBlood™</title>
+<meta http-equiv="refresh" content="0; url=../recits/?proposer#proposer">
+<script>
+(function(){
+  var l = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+  location.replace('../recits/?proposer' + (l ? '&lang=' + l : '') + '#proposer');
+})();
+</script>
+<link rel="stylesheet" href="../assets/bmb.css?v=20261205">
+<script src="../assets/theme.js?v=20261205"></script>
+<style>body{background:var(--dark);color:var(--text);font-family:system-ui,sans-serif;padding:40px 20px}a{color:var(--gold)}</style>
+</head>
+<body>
+<main>
+  <h1>Raconter mon histoire</h1>
+  <p><a href="../recits/?proposer#proposer">Proposer un récit</a></p>
+</main>
+</body>
+</html>

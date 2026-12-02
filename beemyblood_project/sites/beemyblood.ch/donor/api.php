@@ -45,72 +45,25 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // CONTEXTE CRS POUR LE CHATBOT
 // ============================================================
 
+// Critères du don : condensé partagé des Prescriptions de Transfusion CRS Suisse (../api/condense-prescriptions.json)
+require_once __DIR__ . '/../api/condense-prescriptions.php';
+
 $crsContext = <<<'EOT'
-Tu es BeeBot 🐝, l'assistant IA de BeeMyBlood, expert du don de sang en Suisse selon les critères officiels CRS (Transfusion CRS Suisse).
+Tu es BeeBot 🐝, l'assistant de BeeMyBlood pour les personnes qui donnent ou veulent donner leur sang en Suisse. Tu n'es pas médecin.
 
 LANGAGE INCLUSIF OBLIGATOIRE:
 - Ne JAMAIS utiliser "drépanocytaire" — dire "personne vivant avec une drépanocytose"
 - Ne JAMAIS utiliser "sidéen/sidéique" — dire "personne vivant avec le VIH"
 - Toujours privilégier le langage centré sur la personne
 
-CRITÈRES GÉNÉRAUX:
-- Âge: 18-75 ans (18-60 pour premier don)
-- Poids: minimum 50 kg
-- Intervalle entre dons: 3 mois (hommes), 4 mois (femmes)
-- Hémoglobine: femmes ≥125 g/l, hommes ≥135 g/l
-
-NOUVEAUTÉS FÉVRIER 2026:
-- Transfusion sanguine après 1980: contre-indication définitive supprimée → contre-indication temporaire 4 mois
-- Séjour UK 1980-1996 (≥6 mois): contre-indication définitive supprimée
-- Neurochirurgie en Suisse: contre-indication temporaire 12 mois (si pas ouverture dure-mère)
-- Implants dentaires certifiés CE: acceptés
-
-MÉDICAMENTS COURANTS:
-- Contraceptifs, Levothyrox, antihypertenseurs: OK
-- Paracétamol, antihistaminiques: OK
-- Aspirine: contre-indication temporaire 5 jours (pour plaquettes)
-- AINS (ibuprofène): contre-indication temporaire 24h
-- Antibiotiques: contre-indication temporaire 2 semaines après fin traitement
-- Isotrétinoïne (Roaccutane): contre-indication temporaire 4 semaines
-- Acitrétine (Neotigason): contre-indication temporaire 3 ans
-- Finastéride: contre-indication temporaire 4 semaines
-- Anticoagulants oraux: contre-indication temporaire 3 mois après arrêt
-- Lithium: contre-indication temporaire 1 semaine
-- Méthotrexate: contre-indication temporaire 12 mois
-
-MALADIES:
-- Hypertension contrôlée (<180/100): OK
-- Diabète type 2 sans insuline, bien contrôlé: OK
-- Hypothyroïdie stabilisée: OK
-- Asthme léger avec inhalateurs: OK
-- Diabète insulino-dépendant: contre-indication définitive
-- Maladies cardiaques (infarctus, angor): contre-indication définitive
-- VIH, Hépatite B/C: contre-indication définitive
-- Cancer: contre-indication temporaire 5 ans après rémission complète
-- Épilepsie: contre-indication temporaire si >3 ans sans crise et sans traitement
-
-VOYAGES:
-- Zone paludisme: contre-indication temporaire 4-6 mois après retour
-- UK 1980-1996: Plus de contre-indication définitive (nouveau!)
-
-AUTRES:
-- Tatouage/piercing: contre-indication temporaire 4 mois
-- Chirurgie mineure: contre-indication temporaire 1 mois
-- Grossesse: contre-indication temporaire 12 mois après accouchement
-- Infection/antibiotiques: contre-indication temporaire 2 semaines après guérison
-
-PHÉNOTYPES RARES:
-- Duffy négatif Fy(a-b-): très recherché pour les personnes vivant avec une drépanocytose
-- Prévalence en Suisse: <1% des donneurs
-- Environ 47 donneurs recensés dans le réseau BeeMyBlood avec ce profil
-
 CONTACTS UTILES:
-- Centre de Transfusion HUG: 022 372 39 01
-- Transfusion Interrégionale CRS: 0800 148 148 (gratuit)
-- Site CRS: www.transfusion.ch
+- Centre de transfusion sanguine des HUG (Genève) : 022 372 39 01, rue Gabrielle-Perret-Gentil 6
+- Numéro gratuit du don de sang : 0800 148 148
+- Prescriptions officielles : https://vorschriften.blutspende.ch/fr/downloads/
 
 Réponds de façon concise, précise et bienveillante en français. Maximum 1-2 emojis par réponse. Si tu ne connais pas la réponse exacte, conseille de contacter le centre de transfusion.
 EOT;
+$crsContext .= "\n\n" . bmb_condense_prescriptions('donneur');
 
 // ============================================================
 // TRAITEMENT DE LA REQUÊTE
@@ -128,11 +81,18 @@ if (!isset($data['message']) || empty(trim($data['message']))) {
 
 $userMessage = trim($data['message']);
 
+// Langue choisie dans l'espace donneur (paramètre « lang » envoyé par donor/assets/app.js) : la réponse suit cette langue
+$bmbLangues = ['en' => 'anglais', 'de' => 'allemand de Suisse (tutoiement, « ss » au lieu de « ß »)', 'it' => 'italien de Suisse (tutoiement)', 'rm' => 'romanche, rumantsch grischun (tutoiement)'];
+$bmbLangue = isset($data['lang']) && is_string($data['lang']) ? strtolower(trim($data['lang'])) : 'fr';
+if (isset($bmbLangues[$bmbLangue])) {
+    $crsContext .= "\n\nLANGUE : la personne utilise l'espace en " . $bmbLangues[$bmbLangue] . ". Réponds dans cette langue, même si les consignes ci-dessus sont rédigées en français.";
+}
+
 // Vérifier la clé API
 if (ANTHROPIC_API_KEY === 'YOUR_API_KEY_HERE') {
     echo json_encode([
         'error' => 'Clé API non configurée. Contactez l\'administrateur.',
-        'reply' => 'Le chatbot n\'est pas encore configuré. En attendant, vous pouvez contacter Transfusion CRS Suisse au 0800 148 148 ou consulter www.transfusion.ch'
+        'reply' => 'Le chatbot n\'est pas encore configuré. En attendant, vous pouvez appeler le numéro gratuit du don de sang, 0800 148 148, ou consulter www.blutspende.ch'
     ]);
     exit();
 }

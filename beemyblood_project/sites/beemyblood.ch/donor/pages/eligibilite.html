@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=0.7.0f">
+<script src="../../i18n/i18n.js?v=20261204" data-version="20261202g" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -154,7 +155,7 @@
   <div class="elig-card" id="elig-card"></div>
   <!-- Form generated here -->
   <div id="form-area" style="display:none;margin-top:24px">
-    <div class="sec-header"><div class="sec-label">📄 Formulaire pré-rempli</div><div class="sec-title">Questionnaire médical de pré-don</div><div class="sec-sub">Imprimez-le et apportez-le au centre. Gain de temps : ~15 minutes.</div></div>
+    <div class="sec-header"><div class="sec-label">📄 Formulaire pré-rempli</div><div class="sec-title">Questionnaire médical de pré-don</div><div class="sec-sub">Imprimez-le et apportez-le au centre.</div></div>
     <div class="form-preview" id="form-preview"></div>
     <div style="text-align:center;margin-top:16px">
       <button class="btn btn-gold" onclick="window.print()">🖨️ Imprimer le formulaire</button>
@@ -214,7 +215,7 @@
           <div class="crs-row"><span class="crs-k">Nouveau partenaire</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 mois après le dernier contact</span></div>
           <div class="crs-row"><span class="crs-k">>2 partenaires en 4 mois</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois</span></div>
           <div class="crs-row"><span class="crs-k">Chem-Sex (drogues de synthèse)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois</span></div>
-          <div class="crs-row"><span class="crs-k">Sexwork (rémunération)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois (4 mois si cessation ≥12 mois)</span></div>
+          <div class="crs-row"><span class="crs-k">Travail du sexe, ou rapport avec une personne qui l’exerce</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois (4 mois si cette personne a cessé depuis 12 mois au moins)</span></div>
           <div class="crs-row"><span class="crs-k">Partenaire avec hépatite B/C</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 6 mois après dernier contact</span></div>
           <div class="crs-row"><span class="crs-k">Partenaire VIH+ ou syphilis+</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois après dernier contact</span></div>
           <div class="crs-row"><span class="crs-k">Partenaire de retour de pays à risque (>6 mois)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 mois après retour du partenaire</span></div>
@@ -246,7 +247,7 @@
           <div class="crs-row"><span class="crs-k">Finastéride (Proscar®, Propecia®)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 semaines</span></div>
           <div class="crs-row"><span class="crs-k">Anticoagulants</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 1 à 3 mois selon molécule</span></div>
           <div class="crs-row"><span class="crs-k">Méthotrexate (psoriasis, arthrite)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 6 mois après arrêt</span></div>
-          <div class="crs-row"><span class="crs-k">Lithium, Topamax®, Tegretol®</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 semaines après dernière prise</span></div>
+          <div class="crs-row"><span class="crs-k">Lithium · Topamax®, Tegretol®</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 1 semaine (lithium) · 1 mois (Topamax®, Tegretol®) après dernière prise</span></div>
           <div class="crs-row"><span class="crs-k">Méthylphénidate (Ritaline®)</span><span class="crs-v">Accepté</span></div>
           <div class="crs-row"><span class="crs-k">Cannabis</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> si sous l'emprise</span></div>
         </div>
@@ -255,8 +256,8 @@
       <div class="crs-cat" onclick="this.classList.toggle('open')">
         <div class="crs-cat-head">💉 Vaccins</div>
         <div class="crs-cat-body">
-          <div class="crs-row"><span class="crs-k">Rage, Tétanos</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois</span></div>
-          <div class="crs-row"><span class="crs-k">Autres vaccins (grippe, COVID, etc.)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 semaines en général</span></div>
+          <div class="crs-row"><span class="crs-k">Immunoglobulines après exposition (rage, tétanos)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois</span></div>
+          <div class="crs-row"><span class="crs-k">Vaccins (grippe, COVID, tétanos, rage, ROR…)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 48 heures (inactivés) · 2 semaines (hépatite A ou B) · 4 semaines (vivants)</span></div>
           <div class="crs-row"><span class="crs-k">Prophylaxie paludisme</span><span class="crs-v">Accepté si prise avant le voyage</span></div>
         </div>
       </div>
@@ -282,7 +283,7 @@
       <div class="crs-cat" onclick="this.classList.toggle('open')">
         <div class="crs-cat-head">🏥 Chirurgie & soins dentaires</div>
         <div class="crs-cat-body">
-          <div class="crs-row"><span class="crs-k">Hygiène dentaire</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 14 jours</span></div>
+          <div class="crs-row"><span class="crs-k">Détartrage · extraction simple</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 24 heures · 1 semaine</span></div>
           <div class="crs-row"><span class="crs-k">Chirurgie dentaire / Abcès</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> rétablissement complet + 2 sem. après antibiotiques</span></div>
           <div class="crs-row"><span class="crs-k">Chirurgie générale</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> selon intervention, rétablissement complet requis</span></div>
           <div class="crs-row"><span class="crs-k">Ostéosynthèse</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 3 mois</span></div>
@@ -293,11 +294,11 @@
       <div class="crs-cat" onclick="this.classList.toggle('open')">
         <div class="crs-cat-head">🦠 Maladies & infections</div>
         <div class="crs-cat-body">
-          <div class="crs-row"><span class="crs-k">Cancer</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> ≥12 mois après fin de traitement + rémission · Évaluation médicale</span></div>
+          <div class="crs-row"><span class="crs-k">Cancer</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 5 ans après le dernier traitement, si guérison · Premier don : décision du médecin</span></div>
           <div class="crs-row"><span class="crs-k">Piqûre de tique</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 4 semaines</span></div>
-          <div class="crs-row"><span class="crs-k">Fièvre hémorragique (Lassa, Marburg, Ebola)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois après guérison</span></div>
+          <div class="crs-row"><span class="crs-k">Fièvre hémorragique (Lassa, Marburg, Congo-Crimée · Ebola)</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 12 mois après guérison · <strong style="color:var(--red-soft)">CID</strong> après Ebola</span></div>
           <div class="crs-row"><span class="crs-k">Guillain-Barré</span><span class="crs-v"><strong style="color:var(--orange)">CIT</strong> 2 ans après rétablissement complet sans séquelles</span></div>
-          <div class="crs-row"><span class="crs-k">Syphilis (antécédent)</span><span class="crs-v">Évaluation médicale requise</span></div>
+          <div class="crs-row"><span class="crs-k">Syphilis (antécédent)</span><span class="crs-v"><strong style="color:var(--red-soft)">CID</strong></span></div>
           <div class="crs-row"><span class="crs-k">Maladie de Chagas</span><span class="crs-v"><strong style="color:var(--red-soft)">CID</strong> si infection avérée</span></div>
         </div>
       </div>
@@ -383,7 +384,7 @@
         <div style="font-size:36px;margin-bottom:6px">📍</div>
         <div style="font-size:16px;font-weight:700;margin-bottom:8px">Carte interactive & Collectes</div>
         <div style="font-size:14px;color:var(--text-dim);line-height:1.7;text-align:left">
-          <strong style="color:var(--gold)">18 centres de don</strong> de la Croix-Rouge Suisse (CRS) en Suisse romande, Berne, Zurich, Tessin — avec leurs horaires et le lien de prise de rendez-vous.<br><br>
+          Les centres de don du sang, avec leurs horaires et le lien de prise de rendez-vous.<br><br>
           <div style="margin:6px 0;padding:8px 12px;background:var(--dark-surface);border-radius:8px;font-size:13px;line-height:1.9">
             📡 Géolocalisation automatique<br>
             🔍 Rayon de recherche ajustable (1-20 km)<br>
@@ -542,17 +543,17 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0e"></script>
+<script src="../assets/app.js?v=0.7.0g"></script>
 <script>
 updateBreadcrumb('eligibilite');
 const ELIG_QS=[
-  {q:'Quel âge avez-vous ?',opts:['Moins de 18 ans','18 à 35 ans','36 à 65 ans','Plus de 65 ans'],ok:[1,2],ko:'Il faut avoir entre 18 et 65 ans pour donner son sang en Suisse.'},
+  {q:'Quel âge avez-vous ?',opts:['Moins de 18 ans','18 à 35 ans','36 à 65 ans','Plus de 65 ans'],ok:[1,2],ko:'En règle générale, on donne entre 18 et 65 ans. Après 65 ans, seuls les donneurs réguliers continuent, avec l\'accord du médecin.'},
   {q:'Combien pesez-vous ?',opts:['Moins de 50 kg','50 kg ou plus'],ok:[1],ko:'Le poids minimum requis est de 50 kg.'},
   {q:'Vous sentez-vous en bonne santé aujourd\'hui ?',opts:['Oui, je me sens bien','Non, je suis malade ou fatigué(e)'],ok:[0],ko:'Il est préférable de donner quand vous vous sentez en pleine forme.'},
-  {q:'Avez-vous voyagé hors d\'Europe dans les 4 derniers mois ?',opts:['Non','Oui, dans un pays à risque (paludisme, etc.)','Oui, mais dans un pays sans risque particulier'],ok:[0,2],ko:'Certains voyages imposent un délai d\'attente. Vérifiez avec le médecin du CTS.'},
+  {q:'Avez-vous séjourné hors de Suisse dans les 6 derniers mois ?',opts:['Non','Oui, dans un pays à risque (paludisme, etc.)','Oui, mais dans un pays sans risque particulier'],ok:[0,2],ko:'Certains voyages imposent un délai d\'attente. Vérifiez avec le médecin du CTS.'},
   {q:'Avez-vous pris des médicaments cette semaine (hors contraception) ?',opts:['Non','Oui, des antibiotiques','Oui, autre chose'],ok:[0],ko:'Certains médicaments imposent un délai. Le médecin du CTS vous confirmera.'},
-  {q:'Avez-vous eu une intervention chirurgicale ou un tatouage dans les 4 derniers mois ?',opts:['Non','Oui'],ok:[0],ko:'Un délai de 4 mois est requis après une chirurgie ou un tatouage.'},
-  {q:'Avez-vous déjà donné votre sang ?',opts:['Non, c\'est ma première fois ! 🎉','Oui, il y a plus de 3 mois','Oui, il y a moins de 3 mois'],ok:[0,1],ko:'Il faut attendre au minimum 3 mois (hommes) ou 4 mois (femmes) entre deux dons.'},
+  {q:'Avez-vous eu une intervention chirurgicale ou un tatouage dans les 4 derniers mois ?',opts:['Non','Oui'],ok:[0],ko:'Un tatouage impose 4 mois d\'attente. Après une opération, le délai dépend de l\'intervention.'},
+  {q:'Avez-vous déjà donné votre sang ?',opts:['Non, c\'est ma première fois ! 🎉','Oui, il y a plus de 10 semaines','Oui, il y a moins de 10 semaines'],ok:[0,1],ko:'Il faut au moins 10 semaines entre deux dons de sang total.'},
   {q:'Quel est votre genre biologique ? (pour le calcul de fréquence de don)',opts:['Femme','Homme','Préfère ne pas répondre'],ok:[0,1,2],ko:''},
 ];
 let eligStep=0,eligAnswers=[];
@@ -640,7 +641,7 @@ initElig();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../acces.js" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
-<script src="../../profil.js?v=0.7.0d" data-espace="donneur" defer></script>
+<script src="../../profil.js?v=0.7.0e" data-espace="donneur" defer></script>
 <script src="../../partage.js?v=0.7.0d" defer></script>
 <script src="../../lexique.js" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();
