@@ -274,11 +274,11 @@ module.exports = {
   "Intégration": ["Integration", "Integration", "Integrazione", "Integraziun"],
   "remplacement du système en place": ["replacement of the existing system", "Ersatz des bestehenden Systems", "sostituzione del sistema esistente", "remplazzament dal sistem existent"],
   "système compagnon": ["companion system", "Begleitsystem", "sistema di accompagnamento", "sistem d’accumpagnament"],
-  ": lit d'abord, écrit ensuite, remplace seulement si l'établissement le décide": [
-    "that reads first, writes later and replaces only if the institution decides so",
-    "das zuerst liest, danach schreibt und nur ersetzt, wenn die Einrichtung es beschliesst",
-    "che prima legge, poi scrive e sostituisce solo se l’istituto lo decide",
-    "che legia l’emprim, scriva silsuenter e remplazza mo sche l’instituziun decida uschia"],
+  "s’ajoute au logiciel déjà en place, sans le remplacer": [
+    "works alongside the software already in place, without replacing it",
+    "ergänzt die bestehende Software, ohne sie zu ersetzen",
+    "si aggiunge al software già in uso, senza sostituirlo",
+    "cumplettescha la software existenta, senza la remplazzar"],
   "Porté par un laboratoire de recherche (Convivens Lab,": [
     "Led by a research laboratory (Convivens Lab,",
     "Getragen von einem Forschungslabor (Convivens Lab,",
