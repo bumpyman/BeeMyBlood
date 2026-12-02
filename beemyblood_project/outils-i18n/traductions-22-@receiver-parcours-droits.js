@@ -105,11 +105,11 @@ module.exports = {
   // ---------- Droits ----------
   "⚖️ Mes Droits": ["⚖️ My rights", "⚖️ Meine Rechte", "⚖️ I miei diritti", "⚖️ Mes dretgs"],
   "🔍 Information": ["🔍 Information", "🔍 Information", "🔍 Informazione", "🔍 Infurmaziun"],
-  "Droit d'être informé·e clairement. Art. 10 LS Genève.": ["Right to be clearly informed. Art. 10 LS Geneva.", "Recht auf klare Information. Art. 10 LS Genf.", "Diritto di essere informato/a chiaramente. Art. 10 LS Ginevra.", "Dretg d’esser infurmà cleramain. Art. 10 LS Genevra."],
+  "Droit d'être informé·e clairement. Art. 45 LS Genève.": ["Right to be clearly informed. Art. 45 LS Geneva.", "Recht auf klare Information. Art. 45 LS Genf.", "Diritto di essere informato/a chiaramente. Art. 45 LS Ginevra.", "Dretg d’esser infurmà cleramain. Art. 45 LS Genevra."],
   "✅ Consentement éclairé": ["✅ Informed consent", "✅ Informierte Einwilligung", "✅ Consenso informato", "✅ Consentiment infurmà"],
-  "Pas de transfusion sans accord. Art. 46 LAMal.": ["No transfusion without consent. Art. 46 LAMal.", "Keine Transfusion ohne Einwilligung. Art. 46 KVG.", "Nessuna trasfusione senza consenso. Art. 46 LAMal.", "Nagina transfusiun senza consentiment. Art. 46 LAMal."],
+  "Pas de transfusion sans accord. Art. 46 LS Genève.": ["No transfusion without consent. Art. 46 LS Geneva.", "Keine Transfusion ohne Einwilligung. Art. 46 LS Genf.", "Nessuna trasfusione senza consenso. Art. 46 LS Ginevra.", "Nagina transfusiun senza consentiment. Art. 46 LS Genevra."],
   "📋 Accès au dossier": ["📋 Access to your record", "📋 Einsicht ins Dossier", "📋 Accesso alla cartella", "📋 Access al dossier"],
-  "Consultez votre dossier complet. Art. 8 LPD. Également via CARA.": ["Consult your complete record. Art. 8 LPD. Also via CARA.", "Sehen Sie Ihr vollständiges Dossier ein. Art. 8 DSG. Auch über CARA.", "Consulti la Sua cartella completa. Art. 8 LPD. Anche tramite CARA.", "Consultai Voss dossier cumplet. Art. 8 LPD. Er via CARA."],
+  "Consultez votre dossier complet. Art. 25 LPD. Également via CARA.": ["Consult your complete record. Art. 25 LPD. Also via CARA.", "Sehen Sie Ihr vollständiges Dossier ein. Art. 25 DSG. Auch über CARA.", "Consulti la Sua cartella completa. Art. 25 LPD. Anche tramite CARA.", "Consultai Voss dossier cumplet. Art. 25 LPD. Er via CARA."],
   "🤐 Confidentialité": ["🤐 Confidentiality", "🤐 Vertraulichkeit", "🤐 Riservatezza", "🤐 Confidenzialitad"],
   "Secret médical. Art. 321 CP.": ["Medical confidentiality. Art. 321 SCC.", "Arztgeheimnis. Art. 321 StGB.", "Segreto medico. Art. 321 CP.", "Secret medicinal. Art. 321 CP."],
   "🚫 Refus": ["🚫 Refusal", "🚫 Ablehnung", "🚫 Rifiuto", "🚫 Refus"],
@@ -126,7 +126,7 @@ module.exports = {
   "+ suivi)": ["+ follow-up)", "+ Betreuung)", "+ monitoraggio)", "+ survegliaziun)"],
   "Pris en charge LAMal:": ["Covered by basic health insurance (LAMal):", "Von der Grundversicherung (KVG) übernommen:", "Coperto dalla LAMal:", "Surpiglià da la LAMal:"],
   "100% après franchise et quote-part": ["100% after deductible and co-payment", "100 % nach Franchise und Selbstbehalt", "100% dopo franchigia e aliquota percentuale", "100% suenter franchisa e quota-part"],
-  "Franchise max:": ["Maximum deductible:", "Maximale Franchise:", "Franchigia massima:", "Franchisa maximala:"],
+  "Franchise ordinaire:": ["Ordinary deductible:", "Ordentliche Franchise:", "Franchigia ordinaria:", "Franchisa ordinaria:"],
   "CHF 300 (recommandé pour maladie chronique)": ["CHF 300 (recommended for chronic illness)", "CHF 300 (empfohlen bei chronischer Krankheit)", "CHF 300 (consigliata per malattia cronica)", "CHF 300 (recumandà per malsogna cronica)"],
   "Quote-part plafond:": ["Co-payment cap:", "Selbstbehalt-Höchstbetrag:", "Tetto dell’aliquota percentuale:", "Limita da la quota-part:"],
   "CHF 700/an": ["CHF 700/year", "CHF 700/Jahr", "CHF 700/anno", "CHF 700/onn"],
@@ -218,7 +218,7 @@ module.exports = {
 
   // ---------- Associations et lignes d’aide ----------
   "232 associations, 62 pays.": ["232 associations, 62 countries.", "232 Vereinigungen, 62 Länder.", "232 associazioni, 62 paesi.", "232 associaziuns, 62 pajais."],
-  "Fédération italienne": ["Italian federation for", "Italienischer Dachverband für", "Federazione italiana per la", "Federaziun taliana per la"],
+  "Fédération italienne de la": ["Italian federation for", "Italienischer Dachverband für", "Federazione italiana per la", "Federaziun taliana per la"],
   "Organisation suisse des patients.": ["Swiss patients’ organisation.", "Schweizerische Patientenorganisation.", "Organizzazione svizzera dei pazienti.", "Organisaziun svizra dals pazients."],
   "📞 Lignes d'aide": ["📞 Helplines", "📞 Hilfelinien", "📞 Linee di aiuto", "📞 Lingias d’agid"],
   "Urgences": ["Emergencies", "Notfall", "Urgenze", "Urgenzas"],
