@@ -107,7 +107,8 @@
         var k=key(m[2]); if(!k) continue;
         // « CRS » dans un nom d'organisation (Transfusion CRS Suisse, Transfusion Interrégionale CRS, Transfusion CRS Fribourg…) :
         // le nom reste d'un seul tenant, pour qu'il se traduise en entier
-        if(m[2]==='CRS' && (/[Tt]ransfusion(\s+[Ii]nterr[ée]gionale)?\s+$/.test(txt.slice(0,m.index+m[1].length)) || /^\s+Suisse\b/.test(txt.slice(m.index+m[0].length)))) continue;
+        // (aussi une fois traduit : Trasfusione CRS Svizzera, Transfusiun CRS Svizra)
+        if(m[2]==='CRS' && (/(Transfusion|Transfusiun|Trasfusione)(\s+[Ii]nterr\S*)?\s+$/i.test(txt.slice(0,m.index+m[1].length)) || /^\s+(Suisse|Svizzera|Svizra|Schweiz)(?![\wÀ-ÿ])/.test(txt.slice(m.index+m[0].length)))) continue;
         frag.appendChild(document.createTextNode(txt.slice(last,m.index)+m[1]));
         var ab=document.createElement('abbr'); ab.className='bmb-term'; ab.textContent=m[2]; ab.title=DICT[k]; ab.setAttribute('data-term',k); frag.appendChild(ab);
         last=m.index+m[0].length;

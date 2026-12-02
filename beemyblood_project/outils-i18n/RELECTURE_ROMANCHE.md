@@ -57,6 +57,13 @@ Fichiers concernés : `outils-i18n/traductions-34-@donor-…js` à `traductions-
 - Emprunts gardés : badge, lounge, highlights, tote bag, Buddy System, Streak, combo, Game Over, tutorial, Wallet, quiz.
 - Formats : dates JJ.MM.AAAA rendues « DD.MM.OOOO » dans les textes d'aide ; heures 7.30–15.00.
 
+## Corrections des espaces donneur et receveur (lot 48, décembre 2026)
+Textes corrigés dans les lots 20 à 22 et 34 à 45 et nouveaux textes des lots `traductions-48-…` :
+- Pediatria (pédiatrie), persunas gidadas (personnes aidées), persunas che vivan cun drepanocitosa (langage centré sur la personne), transfusiun da barat (échange transfusionnel), centers da transfusiun al lieu (centres de transfusion sur place), Beta-talassemia major (bêta-thalassémie majeure).
+- Âge du don : « parairi d’in medi » (avis d’un médecin) et « consentiment d’in medi » (accord d’un médecin) ; versiun 4 dals criteris.
+- RAI : tschertga d’anticorps irregulars (le lot 20 disait « retschertga » : une seule forme retenue).
+- Nom de l’organisation : « Transfusiun CRS Svizra », traduit d’un bloc.
+
 ## Bascule de thème (lot 47)
 - « Tema cler » pour « Thème clair » (bouton près du sélecteur de langue) : « tema » au sens d’apparence d’écran et « cler » pour clair sont à confirmer.
 
