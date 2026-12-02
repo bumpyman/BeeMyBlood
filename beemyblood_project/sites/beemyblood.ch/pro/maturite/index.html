@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeeMyBlood™ — Maturité numérique de votre établissement</title>
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261212b" data-espace="pro"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261212c" data-espace="pro"></script>
 <meta name="description" content="Auto-évaluation gratuite de la maturité numérique d’un service de transfusion, d’une banque de sang hospitalière ou d’un centre de collecte, sur une échelle de 0 à 7 et huit dimensions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -233,11 +233,10 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
       <ul class="points">
         <li>8 dimensions, 7 critères chacune.</li>
         <li>Votre stade global est celui de votre dimension la moins avancée.</li>
-        <li>Label BeeMyBlood Ready : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</li>
       </ul>
       <details class="plie">
         <summary>En savoir plus sur la méthode</summary>
-        <p style="font-size:15px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension part d’un stade 0, la situation où aucun critère n’est rempli, puis comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort. Le label BeeMyBlood Ready reprend ces stades : Bronze dès le stade 3, Argent dès le stade 5, Or au stade 7.</p>
+        <p style="font-size:15px">Le modèle de maturité BeeMyBlood décrit la transformation numérique d’un service de transfusion sur une échelle de 0 à 7, inspirée des modèles de maturité hospitaliers, et sur huit dimensions. Chaque dimension part d’un stade 0, la situation où aucun critère n’est rempli, puis comporte sept critères cumulatifs. Le stade global est le stade le plus bas atteint sur les huit dimensions, ce qui met en évidence le point faible plutôt que le point fort.</p>
         <p style="font-size:15px">Les critères sont cumulatifs : le stade d’une dimension est le dernier critère atteint sans interruption.</p>
         <div class="stages">
           <div class="stage"><b>0 à 1</b>Papier et tableurs. Les données existent, mais restent inaccessibles hors du système de production.</div>
@@ -405,7 +404,7 @@ function dessinerDim(d) {
 }
 $('crit').addEventListener('click', function (ev) { var b = ev.target.closest('.det-b'); if (!b) return; var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o ? 'true' : 'false'); $(b.getAttribute('aria-controls')).hidden = !o; });
 
-var PHRASES = ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', 'Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', 'L’établissement publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', 'Base solide, éligible au label Bronze. Le raccordement en lecture et la prévision ouvrent le stade suivant.', 'L’établissement lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', 'Établissement avancé, éligible au label Argent. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', 'Établissement de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', 'Établissement exemplaire, éligible au label Or. La filière a besoin de votre retour d’expérience.'];
+var PHRASES = ['Le numérique reste à construire : les données existent mais ne sortent pas du système de production.', 'Premiers exports en place. Le prochain palier consiste à rendre ces exports réguliers et documentés.', 'L’établissement publie et exporte. Les outils en ligne pour les donneurs et le journal des opérations sont les prochains chantiers.', 'Base solide. Le raccordement en lecture et la prévision ouvrent le stade suivant.', 'L’établissement lit ses données par formats ouverts et anticipe. Consentement électronique, marge d’incertitude et indicateurs suivis mènent au stade 5.', 'Établissement avancé. Scénarios comparés, écritures encadrées et appariement assisté conduisent au stade 6.', 'Établissement de référence. Il reste l’échange validé dans les deux sens, la conformité SoHO démontrée et la publication des indicateurs.', 'Établissement exemplaire. La filière a besoin de votre retour d’expérience.'];
 function fr(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’'); }
 // date du résultat dans la langue choisie ; le navigateur ne connaît pas les mois en romanche
 var MOIS_RM = ['schaner', 'favrer', 'mars', 'avrigl', 'matg', 'zercladur', 'fanadur', 'avust', 'settember', 'october', 'november', 'december'];
