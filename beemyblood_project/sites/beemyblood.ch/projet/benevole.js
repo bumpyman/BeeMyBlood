@@ -12,6 +12,21 @@
   var form = document.getElementById('bvForm');
   if(!form) return;
   function $(id){ return document.getElementById(id); }
+
+  // Le formulaire reste replié tant qu'on ne le demande pas : lien « Devenir bénévole » de l'accueil (projet/#benevole) ou de cette page.
+  var zone = $('benevole');
+  function ouvrir(){
+    zone.hidden = false;
+    var t = $('bvTitre'); t.scrollIntoView({ block:'start' }); t.focus({ preventScroll:true });
+  }
+  if(location.hash === '#benevole') ouvrir();
+  window.addEventListener('hashchange', function(){ if(location.hash === '#benevole') ouvrir(); });
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href$="#benevole"]'); if(!a) return;
+    e.preventDefault(); ouvrir();
+    if(location.hash !== '#benevole' && history.replaceState) history.replaceState(null, '', '#benevole');
+  });
+
   function T(s){ return window.bmbT ? window.bmbT(s) : s; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 

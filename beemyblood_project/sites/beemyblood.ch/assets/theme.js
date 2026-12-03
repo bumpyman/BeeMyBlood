@@ -88,3 +88,35 @@
   function plusTard() { setTimeout(bouton, 0); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', plusTard); else plusTard();
 })();
+
+/* Filtres repliés sur téléphone : details[data-repli-mobile]. Ouverts d'office au-delà de 640 px ;
+   sur téléphone, fermés tant que la personne ne les ouvre pas. Le résumé rappelle les filtres actifs. */
+(function () {
+  function init() {
+    var replis = document.querySelectorAll('details[data-repli-mobile]');
+    if (!replis.length || !window.matchMedia) return;
+    var large = window.matchMedia('(min-width: 641px)');
+    function largeur() {
+      Array.prototype.forEach.call(replis, function (d) { if (large.matches) d.open = true; else if (!d._choisi) d.open = false; });
+    }
+    function etat(d) {
+      var e = d.querySelector('.repli-etat'); if (!e) return;
+      var noms = [];
+      Array.prototype.forEach.call(d.querySelectorAll('button[aria-pressed="true"]'), function (b) {
+        for (var k in b.dataset) { if (b.dataset[k] === '') return; } // « Toutes », « Tous » : aucun filtre
+        var c = b.cloneNode(true), n = c.querySelector('small'); if (n) n.parentNode.removeChild(n);
+        noms.push(c.textContent.trim());
+      });
+      var t = noms.length ? '· ' + noms.join(', ') : '';
+      if (e.textContent !== t) e.textContent = t;
+    }
+    Array.prototype.forEach.call(replis, function (d) {
+      d.querySelector('summary').addEventListener('click', function () { d._choisi = true; });
+      new MutationObserver(function () { etat(d); }).observe(d, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
+      etat(d);
+    });
+    largeur();
+    if (large.addEventListener) large.addEventListener('change', largeur); else if (large.addListener) large.addListener(largeur);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
