@@ -62,4 +62,5 @@ module.exports = {
   "transformation numérique": ["digital transformation", "digitalen Transformation", "trasformazione digitale", "transfurmaziun digitala"],
   "L’or & le noir": ["Gold & black", "Gold & Schwarz", "L’oro & il nero", "L’aur & il nair"],
   "En​": ["In practical", "In der", "In", "En"],
+  "Niveaux de preuves: élevé, modéré, faible ou très faible": ["Levels of evidence: high, moderate, low or very low", "Evidenzgrade: hoch, moderat, niedrig oder sehr niedrig", "Livelli di evidenza: alto, moderato, basso o molto basso", "Nivels da cumprova: aut, moderà, bass u fitg bass"],
 };
