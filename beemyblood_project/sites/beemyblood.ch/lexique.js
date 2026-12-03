@@ -41,6 +41,7 @@
     ['Polytransfusé', 'Personne qui reçoit des transfusions de façon répétée, souvent chaque mois.'],
     ['Chaîne transfusionnelle', 'Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.'],
     ['Hémovigilance', 'Surveillance et déclaration des effets indésirables liés aux transfusions.'],
+    ['Orchestrateur numérique', 'Rôle que BeeMyBlood veut tenir : relier par le numérique les acteurs de la chaîne transfusionnelle et optimiser leurs actions. Le don de sang reste dirigé par Transfusion CRS Suisse et les services régionaux.'],
     ['Swissmedic', 'Autorité suisse des produits thérapeutiques, qui autorise et surveille les services de transfusion.'],
     ['OFSP', 'Office fédéral de la santé publique.'],
     ['HUG', 'Hôpitaux universitaires de Genève.'],
@@ -72,7 +73,7 @@
   ];
   var DICT = {}; TERMES.forEach(function(t){ DICT[t[0]] = t[1]; });
   // Sigles à souligner automatiquement dans le texte (ordre : les plus longs d'abord)
-  var AUTO = ['Chaîne transfusionnelle','chaîne transfusionnelle','Luxe communal','luxe communal','Marge d’incertitude','marge d’incertitude','Mise en régime','mise en régime','Poste de régulation','poste de régulation','Substitution ABO','substitution ABO','Jours de couverture','jours de couverture','Événement simulé','événement simulé','Rare Donor File','HL7 FHIR','Phénotype étendu','phénotype étendu','Jumeau numérique','jumeau numérique','Système compagnon','système compagnon','Primo-donneur','primo-donneur','Collecte mobile','collecte mobile',
+  var AUTO = ['Luxe communal','luxe communal','Marge d’incertitude','marge d’incertitude','Mise en régime','mise en régime','Poste de régulation','poste de régulation','Substitution ABO','substitution ABO','Jours de couverture','jours de couverture','Événement simulé','événement simulé','Rare Donor File','HL7 FHIR','Phénotype étendu','phénotype étendu','Jumeau numérique','jumeau numérique','Système compagnon','système compagnon','Primo-donneur','primo-donneur','Collecte mobile','collecte mobile',
               'Hémovigilance','hémovigilance','Numéro de tirage','numéro de tirage','Situation normale','situation normale','Sites en tension','Valeur la plus probable','valeur la plus probable','Polytransfusé','polytransfusé','Drépanocytose','drépanocytose','Thalassémie','thalassémie','Chélation','chélation','Ferritine','ferritine','Aphérèse','aphérèse','Phénotype','phénotype',
               'Swissmedic','HES-SO','SIMED','UNIGE','AGPL-3.0','BeeOS','nLPD','RGPD','FHIR','SoHO','ISBT','OFSP','CRS','CTS','PSL','PFC','RAI','ABO','EBA','HUG','HEG','TIR','Kell','Duffy','Kidd'];
   var RE = new RegExp('(^|[^\\wÀ-ÿ-])(' + AUTO.map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|') + ')(?![\\wÀ-ÿ-])', 'g');
