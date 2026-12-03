@@ -274,7 +274,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261215p"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261215r"></script>
 </head>
 <body>
 
@@ -403,10 +403,11 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="etat-de-l-art">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">L’état de l’art</h2></summary>
+    <summary><h2 class="stitle">Les défis à relever</h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
-      <p class="ea-chapo">Ce qui freine ou fragilise chaque étape, d’après les rapports officiels et les études publiées, avec le lien vers la source. Pour voir où agir en premier.</p>
+      <p class="ea-chapo">Ce qui freine ou fragilise chaque étape, d’après les rapports officiels et les études publiées, avec le lien vers la source.</p>
+      <p class="ea-chapo" style="margin-top:8px">Cet état des lieux est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi. C’est la démarche de la science de la mise en œuvre.</p>
       <details class="ea-legende">
         <summary>Certitude des preuves: élevée, modérée, faible ou très faible</summary>
         <p><span class="ea-puce elevee">Certitude élevée</span> <span>donnée nationale complète ou texte officiel récent.</span></p>
@@ -777,7 +778,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     });
   }
   function dessiner(){
-    titre.textContent = T('Les défis de la chaîne transfusionnelle en ' + data.faits.length + ' faits documentés.');
+    titre.textContent = T('L’état des lieux en ' + data.faits.length + ' faits documentés.');
     ruche.textContent = '';
     data.etapes.forEach(function(e, i){
       var n = data.faits.filter(function(f){ return f.e === e; }).length;
