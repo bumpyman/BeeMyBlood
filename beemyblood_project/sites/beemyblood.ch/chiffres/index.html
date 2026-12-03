@@ -111,6 +111,23 @@ details.methode li{margin-top:5px}
 .saut{position:absolute;left:-9999px}
 .saut:focus{position:static;display:inline-block;margin-bottom:8px;font-weight:600}
 h2[tabindex="-1"]:focus{outline:0}
+/* Sous-parties repliées dans un bloc : une carte par thème, fermée au départ */
+details.sous{border:1px solid var(--bord);border-radius:12px;background:var(--card);box-shadow:var(--ombre);margin:10px 0}
+details.sous>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;list-style:none;cursor:pointer;border-radius:11px}
+details.sous>summary::-webkit-details-marker{display:none}
+details.sous>summary::after{content:"▾";font-size:18px;color:var(--gold-light);flex:none}
+details.sous[open]>summary::after{content:"▴"}
+details.sous>summary:hover{background:linear-gradient(var(--tint-strong),var(--tint-strong)),var(--card)}
+details.sous:has(>summary:hover){border-color:var(--gold)}
+details.sous[open]>summary{border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
+details.sous>summary h3.sous{margin:0;font-size:18px}
+.sous-corps{padding:6px 16px 14px}
+.sous-corps>.intro:first-child{margin-top:6px}
+/* Régions 2 par 2 : position, puis boutons précédentes et suivantes */
+.pages{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}
+.pages .note{flex-basis:100%;margin:0;color:var(--dim)}
+.pages .btn{min-width:0}
+.pages .btn[disabled]:hover{background:var(--tint);color:var(--gold-light)}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
@@ -177,13 +194,26 @@ h2[tabindex="-1"]:focus{outline:0}
   <details class="bloc" id="regions">
     <summary><h2 class="titre">Par région</h2><span class="bloc-resume">La Suisse et ses dix services régionaux.</span></summary>
     <div class="bloc-corps">
+  <div class="outils">
+    <label for="regChoix">Région</label>
+    <select id="regChoix"><option value="">Toutes, 2 par 2</option></select>
+  </div>
   <ul class="grille" id="services"></ul>
+  <div class="pages" id="regPages">
+    <p class="note" id="regEtat" role="status"></p>
+    <button class="btn" type="button" id="regPrec"><span aria-hidden="true">← </span>Régions précédentes</button>
+    <button class="btn" type="button" id="regSuiv">Régions suivantes<span aria-hidden="true"> →</span></button>
+  </div>
 
-  <h3 class="sous" id="titreDispo">Chiffres publiés par service</h3>
+  <details class="sous">
+    <summary><h3 class="sous" id="titreDispo">Chiffres publiés par service</h3></summary>
+    <div class="sous-corps">
   <div class="defile" tabindex="0" role="region" aria-labelledby="titreDispo">
     <table class="donnees" id="dispo"></table>
   </div>
   <p class="note">« Non trouvé » : aucun chiffre de ce type dans les rapports et les pages consultés le <span class="dateVerif" data-no-i18n></span>.</p>
+    </div>
+  </details>
     </div>
   </details>
 
@@ -209,33 +239,53 @@ h2[tabindex="-1"]:focus{outline:0}
     <div class="bloc-corps">
   <p class="intro">Aucun chiffre national récent par âge ou par sexe n’est publié. Quelques services en donnent pour leur région.</p>
 
-  <h3 class="sous">Femmes et hommes</h3>
+  <details class="sous" id="grpSexe">
+    <summary><h3 class="sous">Femmes et hommes</h3></summary>
+    <div class="sous-corps">
   <figure class="graph">
     <ul class="barres" id="grSexe"></ul>
     <figcaption>Suisse italienne : personnes ayant fait au moins un don de sang dans l’année, dons de plaquettes et de plasma exclus.</figcaption>
     <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Femmes et hommes"><table class="donnees" id="tabSexe"></table></div></details>
   </figure>
+    </div>
+  </details>
 
-  <h3 class="sous">Les plus jeunes et les plus âgés</h3>
+  <details class="sous" id="grpAge">
+    <summary><h3 class="sous">Les plus jeunes et les plus âgés</h3></summary>
+    <div class="sous-corps">
   <figure class="graph">
     <ul class="barres" id="grAge"></ul>
     <figcaption>Fribourg : personnes venues donner au moins une fois dans l’année.</figcaption>
     <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Les plus jeunes et les plus âgés"><table class="donnees" id="tabAge"></table></div></details>
   </figure>
+    </div>
+  </details>
 
-  <h3 class="sous" id="titreAgeMoyen">Âge moyen des personnes qui donnent</h3>
+  <details class="sous" id="grpAgeMoyen">
+    <summary><h3 class="sous" id="titreAgeMoyen">Âge moyen des personnes qui donnent</h3></summary>
+    <div class="sous-corps">
   <div class="defile" tabindex="0" role="region" aria-labelledby="titreAgeMoyen"><table class="donnees" id="tabAgeMoyen"></table></div>
+    </div>
+  </details>
 
-  <h3 class="sous" id="titrePremiers">Premiers dons et nouveaux donneurs</h3>
+  <details class="sous" id="grpPremiers">
+    <summary><h3 class="sous" id="titrePremiers">Premiers dons et nouveaux donneurs</h3></summary>
+    <div class="sous-corps">
   <p class="intro">Chaque service définit ces personnes à sa manière. Le tableau suit l’ordre des régions, sans classement.</p>
   <div class="defile" tabindex="0" role="region" aria-labelledby="titrePremiers"><table class="donnees" id="tabPremiers"></table></div>
+    </div>
+  </details>
 
-  <h3 class="sous">Enquête nationale de 2010</h3>
+  <details class="sous" id="grpEnquete">
+    <summary><h3 class="sous">Enquête nationale de 2010</h3></summary>
+    <div class="sous-corps">
   <figure class="graph">
     <ul class="barres" id="grEnquete"></ul>
     <figcaption>Personnes de 18 à 45 ans qui déclarent avoir donné leur sang au moins une fois dans leur vie. Enquête téléphonique de la ZHAW auprès de 904 personnes, septembre et octobre 2010. Ces réponses surestiment le nombre de donneurs.</figcaption>
     <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Enquête nationale de 2010"><table class="donnees" id="tabEnquete"></table></div></details>
   </figure>
+    </div>
+  </details>
     </div>
   </details>
 
@@ -270,6 +320,7 @@ h2[tabindex="-1"]:focus{outline:0}
   <div class="defile" tabindex="0" role="region" aria-label="Dons par localité">
     <table class="donnees" id="tabLoc"></table>
   </div>
+  <button class="btn suite" type="button" id="locSuite" hidden>Afficher plus</button>
     </div>
   </details>
 
@@ -280,6 +331,10 @@ h2[tabindex="-1"]:focus{outline:0}
   <div class="outils">
     <label for="recherche">Chercher</label>
     <input type="search" id="recherche" autocomplete="off" placeholder="Par ex. premiers dons">
+  </div>
+  <details class="repli-filtres" data-repli-mobile>
+    <summary>Filtres</summary>
+  <div class="outils">
     <label for="fRegion">Région</label>
     <select id="fRegion"><option value="">Toutes</option></select>
     <label for="fTheme">Thème</label>
@@ -287,11 +342,12 @@ h2[tabindex="-1"]:focus{outline:0}
     <label for="fAnnee">Année</label>
     <select id="fAnnee"><option value="">Toutes</option></select>
   </div>
+  </details>
   <p class="note" id="compte" role="status"></p>
   <div class="defile" tabindex="0" role="region" aria-label="Tous les chiffres">
     <table class="donnees" id="tabTous"></table>
   </div>
-  <button class="btn suite" type="button" id="suite" hidden>Afficher la suite</button>
+  <button class="btn suite" type="button" id="suite" hidden>Afficher plus</button>
     </div>
   </details>
 
@@ -388,8 +444,24 @@ h2[tabindex="-1"]:focus{outline:0}
   function ligne(c){ return [esc(c.region), esc(c.groupe), esc(c.indicateur) + '<span class="def" data-no-i18n>' + esc(c.definition) + '</span>', esc(valeur(c)), esc(c.annee), sourceHtml(c)]; }
 
   // ---------- Par région ----------
+  // 2 régions à la fois, dans l’ordre du fichier (aucun classement), ou une seule région choisie dans la liste.
+  var regPage = 0, PAR_PAGE = 2;
+  function cartesRegions(){
+    var choix = $('regChoix').value, n = D.services.length, pages = Math.ceil(n / PAR_PAGE);
+    if(regPage >= pages) regPage = pages - 1;
+    var debut = regPage * PAR_PAGE;
+    var vues = choix ? D.services.filter(function(s){ return s.id === choix; }) : D.services.slice(debut, debut + PAR_PAGE);
+    $('regPages').hidden = !!choix;
+    var fin = Math.min(debut + PAR_PAGE, n);
+    $('regEtat').textContent = fin - debut > 1 ? 'Régions ' + (debut + 1) + ' et ' + fin + ' sur ' + n : 'Région ' + (debut + 1) + ' sur ' + n;
+    var actif = document.activeElement;
+    $('regPrec').disabled = regPage === 0;
+    $('regSuiv').disabled = regPage >= pages - 1;
+    if(actif && actif.disabled) (actif === $('regPrec') ? $('regSuiv') : $('regPrec')).focus();
+    return vues;
+  }
   function regions(){
-    $('services').innerHTML = D.services.map(function(s){
+    $('services').innerHTML = cartesRegions().map(function(s){
       var cles = (CLES[s.id] || []).map(par).filter(Boolean);
       var aDons = s.publie.indexOf('dons') >= 0 && s.id !== 'ge';
       var dr = (DRAPEAUX[s.id] || []).map(function(c){ return '<img src="drapeaux/' + c + '.svg" alt="" width="22" height="22" loading="lazy">'; }).join('');
@@ -466,7 +538,7 @@ h2[tabindex="-1"]:focus{outline:0}
   }
 
   // ---------- Localités ----------
-  var triLoc = { col:'valeur', sens:-1 };
+  var triLoc = { col:'valeur', sens:-1 }, locLimite = 10;
   function localites(){
     var srv = $('locService').value, an = +$('locAnnee').value, q = plat($('locRecherche').value.trim());
     var rows = D.chiffres.filter(function(c){ return c.theme === 'localites' && (!srv || c.service === srv) && c.annee === an && (!q || plat(c.localite).indexOf(q) >= 0); });
@@ -477,12 +549,14 @@ h2[tabindex="-1"]:focus{outline:0}
     function th(col, lib, nb){ var s = triLoc.col === col ? (triLoc.sens > 0 ? 'ascending' : 'descending') : 'none';
       return '<th scope="col"' + (nb ? ' class="nb"' : '') + ' aria-sort="' + s + '"><button class="tri" type="button" data-loc="' + col + '">' + lib + '<span class="sens" aria-hidden="true">' + (s === 'ascending' ? '▲' : s === 'descending' ? '▼' : '↕') + '</span></button></th>'; }
     $('tabLoc').innerHTML = '<thead><tr>' + th('localite', 'Lieu') + th('region', 'Région') + th('valeur', 'Dons', true) + '<th scope="col">Source</th></tr></thead><tbody>'
-      + rows.map(function(c){ return '<tr><th scope="row" data-no-i18n>' + esc(c.localite) + (c.note ? '<span class="def">' + esc(c.note) + '</span>' : '') + '</th><td>' + esc(c.region) + '</td><td class="nb">' + esc(nombre(c.valeur)) + '</td><td>' + sourceHtml(c) + '</td></tr>'; }).join('') + '</tbody>';
-    $('locCompte').textContent = rows.length + (rows.length > 1 ? ' lieux' : ' lieu');
+      + rows.slice(0, locLimite).map(function(c){ return '<tr><th scope="row" data-no-i18n>' + esc(c.localite) + (c.note ? '<span class="def">' + esc(c.note) + '</span>' : '') + '</th><td>' + esc(c.region) + '</td><td class="nb">' + esc(nombre(c.valeur)) + '</td><td>' + sourceHtml(c) + '</td></tr>'; }).join('') + '</tbody>';
+    var n = rows.length;
+    $('locCompte').textContent = n > locLimite ? n + ' lieux, ' + locLimite + ' affichés' : n + (n > 1 ? ' lieux' : ' lieu');
+    $('locSuite').hidden = n <= locLimite;
   }
 
   // ---------- Tableau complet ----------
-  var tri = { col:'region', sens:1 }, limite = 40;
+  var tri = { col:'region', sens:1 }, limite = 10;
   var COLONNES = [['region','Région'],['groupe','Groupe'],['indicateur','Indicateur'],['valeur','Valeur',1],['annee','Année',1],['type','Type'],['source','Source'],['verifie_le','Vérifié le']];
   function filtrees(){
     var q = plat($('recherche').value.trim()), r = $('fRegion').value, th = $('fTheme').value, an = $('fAnnee').value;
@@ -518,11 +592,12 @@ h2[tabindex="-1"]:focus{outline:0}
         + '<td class="nb">' + esc(valeur(c)) + '</td><td class="nb">' + esc(c.annee) + '</td><td>' + typeHtml(c) + '</td><td>' + sourceHtml(c) + '</td><td data-no-i18n>' + esc(jour(c.verifie_le)) + '</td></tr>';
     }).join('') + '</tbody>';
     var n = rows.length;
-    $('compte').textContent = n ? n + (n > 1 ? ' chiffres' : ' chiffre') : 'Aucun chiffre pour cette recherche.';
+    $('compte').textContent = !n ? 'Aucun chiffre pour cette recherche.' : n > limite ? n + ' chiffres, ' + limite + ' affichés' : n + (n > 1 ? ' chiffres' : ' chiffre');
     $('suite').hidden = n <= limite;
   }
 
   function filtresInit(){
+    $('regChoix').insertAdjacentHTML('beforeend', D.services.map(function(s){ return '<option value="' + s.id + '">' + esc(s.nom) + '</option>'; }).join(''));
     $('fRegion').insertAdjacentHTML('beforeend', D.services.map(function(s){ return '<option value="' + s.id + '">' + esc(s.nom) + '</option>'; }).join(''));
     var th = Object.keys(THEMES).filter(function(k){ return D.chiffres.some(function(c){ return c.theme === k; }); });
     $('fTheme').insertAdjacentHTML('beforeend', th.map(function(k){ return '<option value="' + k + '">' + THEMES[k] + '</option>'; }).join(''));
@@ -546,13 +621,17 @@ h2[tabindex="-1"]:focus{outline:0}
   }
 
   $('serie').addEventListener('change', serie);
-  ['locService','locAnnee'].forEach(function(id){ $(id).addEventListener('change', localites); });
-  $('locRecherche').addEventListener('input', localites);
+  $('regChoix').addEventListener('change', regions);
+  $('regPrec').addEventListener('click', function(){ regPage--; regions(); });
+  $('regSuiv').addEventListener('click', function(){ regPage++; regions(); });
+  ['locService','locAnnee'].forEach(function(id){ $(id).addEventListener('change', function(){ locLimite = 10; localites(); }); });
+  $('locRecherche').addEventListener('input', function(){ locLimite = 10; localites(); });
+  $('locSuite').addEventListener('click', function(){ locLimite += 10; localites(); });
   $('tabLoc').addEventListener('click', function(e){ var b = e.target.closest('[data-loc]'); if(!b) return; var c = b.dataset.loc; triLoc = { col:c, sens: triLoc.col === c ? -triLoc.sens : (c === 'valeur' ? -1 : 1) }; localites(); var nb = $('tabLoc').querySelector('[data-loc="' + c + '"]'); if(nb) nb.focus(); });
-  ['recherche'].forEach(function(id){ $(id).addEventListener('input', function(){ limite = 40; tous(); }); });
-  ['fRegion','fTheme','fAnnee'].forEach(function(id){ $(id).addEventListener('change', function(){ limite = 40; tous(); }); });
+  ['recherche'].forEach(function(id){ $(id).addEventListener('input', function(){ limite = 10; tous(); }); });
+  ['fRegion','fTheme','fAnnee'].forEach(function(id){ $(id).addEventListener('change', function(){ limite = 10; tous(); }); });
   $('tabTous').addEventListener('click', function(e){ var b = e.target.closest('[data-col]'); if(!b) return; var c = b.dataset.col; tri = { col:c, sens: tri.col === c ? -tri.sens : (c === 'valeur' ? -1 : 1) }; tous(); var nb = $('tabTous').querySelector('[data-col="' + c + '"]'); if(nb) nb.focus(); });
-  $('suite').addEventListener('click', function(){ limite += 40; tous(); });
+  $('suite').addEventListener('click', function(){ limite += 10; tous(); });
   window.addEventListener('bmb-lang', function(){ if(D) tout(); });
 
   fetch('chiffres.json?v=20261202a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
@@ -565,13 +644,14 @@ h2[tabindex="-1"]:focus{outline:0}
 <script src="../lexique.js?v=20261219" defer></script>
 <script src="../a11y.js?v=20261206" defer></script>
 <script>
-/* Blocs repliés : un lien vers une ancre (#regions, #tous, #limites…) ouvre le bloc qui la contient. */
+/* Blocs repliés : un lien vers une ancre (#regions, #tous, #limites…) ouvre le bloc et la sous-partie qui la contiennent. */
 (function(){
   function viser(){
     var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e) {}
     var el = id && document.getElementById(id); if(!el) return;
-    var b = el.closest('details.bloc'); if(!b) return;
-    b.open = true; el.scrollIntoView({ block:'start' });
+    if(!el.closest('details.bloc')) return;
+    for(var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    el.scrollIntoView({ block:'start' });
   }
   window.addEventListener('hashchange', viser); viser();
 })();
