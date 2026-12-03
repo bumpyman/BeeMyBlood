@@ -31,13 +31,18 @@
   function carte(titre, corps, style){ return '<div class="cd"'+(style?' style="'+style+'"':'')+'><h3>'+titre+'</h3>'+corps+'</div>'; }
   function kpi(ico, val, lib, sous){ return '<div class="kpi">'+(ico?'<div style="font-size:1.25rem" aria-hidden="true">'+ico+'</div>':'')+'<div class="kv">'+val+'</div><div class="kl">'+lib+'</div>'+(sous?'<div class="ks">'+sous+'</div>':'')+'</div>'; }
   function dernier(champ){ return liste('mesures').filter(function(m){ return m[champ] !== undefined && m[champ] !== ''; })[0]; }
-  function champ(id, lib, type, attr){ return '<div class="fg"><label for="'+id+'">'+lib+'</label><input class="fi" id="'+id+'" type="'+type+'" '+(attr||'')+'></div>'; }
+  function champ(id, lib, type, attr){ return '<div class="fg fg-l"><label for="'+id+'">'+lib+'</label><input class="fi" id="'+id+'" type="'+type+'" '+(attr||'')+'></div>'; }
+  // Blocs repliés : l'état ouvert ou fermé choisi par la personne survit au rendu suivant
+  var repli = {}, suites = {};
+  function bloc(id, titre, corps, ouvert){ var o = repli[id] !== undefined ? repli[id] : ouvert; return '<details class="bloc" data-repli="'+id+'"'+(o ? ' open' : '')+'><summary><h3>'+titre+'</h3></summary><div class="bloc-corps">'+corps+'</div></details>'; }
+  // Longues listes : dix éléments, puis « Afficher la suite »
+  function partie(cle, elems){ var tous = elems.length <= 10 || suites[cle]; return { h:(tous ? elems : elems.slice(0, 10)).join(''), suite: tous ? '' : '<div class="suite"><button type="button" class="btn bo bs2" data-rs="suite" data-cle="'+cle+'">Afficher la suite</button></div>' }; }
   var DEMO_BTN = '<button type="button" class="btn bo bs2" data-bmb-demo="on">🎭 Voir la démonstration</button>';
 
   // ---------- Courbe (SVG, sans dépendance) ----------
   function courbe(points, unite, couleur){
     var pts = points.slice().reverse(); // du plus ancien au plus récent
-    if(pts.length < 2) return vide('La courbe apparaît à partir de deux mesures.');
+    if(pts.length < 2) return vide('La courbe apparaît à partir de 2 mesures.');
     var W = 600, H = 210, g = 46, d = 14, h = 16, b = 30, vals = pts.map(function(p){ return +p.v; });
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals); if(min === max){ min -= 1; max += 1; }
     var marge = (max - min) * 0.15; min -= marge; max += marge;
@@ -61,19 +66,21 @@
   function rendreAccueil(c){
     var p = P(), v = V(), hb = dernier('hb'), fe = dernier('fer'), pr = prochaine(p), ntr = liste('transfusions').length, complet = window.BeeProfil.complet();
     var h = '<div class="hero"><h2>'+(p.prenom ? 'Bonjour '+esc(p.prenom)+' 👋' : 'Bienvenue 👋')+'</h2><p>'
-      + (complet ? (p.pathologie ? esc(p.pathologie)+'. ' : '') + 'Cet espace rassemble vos mesures, vos transfusions et votre carte d’urgence.' : 'Cet espace est le vôtre. Commencez par votre profil : groupe sanguin, anticorps, centre de suivi. Votre carte d’urgence se construit à partir de ces informations.')
+      + (complet ? (p.pathologie ? esc(p.pathologie)+'. ' : '') + 'Cet espace rassemble vos mesures, vos transfusions et votre carte d’urgence.' : 'Cet espace rassemble vos mesures, vos transfusions et votre carte d’urgence. Commencez par votre profil.')
       + '</p><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem">'
       + '<button type="button" class="btn bp bs2" data-profil-ouvrir>'+(complet ? '✏️ Modifier mon profil' : '✏️ Compléter mon profil')+'</button>'
-      + '<button type="button" class="btn bo bs2" data-rs="aller" data-v="suivi">＋ Ajouter une mesure</button><button type="button" class="btn bo bs2" data-rs="aller" data-v="profil">🆘 Ma carte d’urgence</button></div></div>';
+      + '<button type="button" class="btn bo bs2" data-rs="aller" data-v="suivi" data-ouvrir="mesure">＋ Ajouter une mesure</button><button type="button" class="btn bo bs2" data-rs="aller" data-v="profil">🆘 Ma carte d’urgence</button></div></div>';
     h += '<div class="g4">'
       + kpi('🩸', hb ? esc(hb.hb)+' g/dL' : '—', 'Hémoglobine', hb ? nt(dateFr(hb.d)) : 'Aucune mesure')
       + kpi('📅', pr ? pr.texte : '—', 'Prochaine transfusion', pr ? nt(pr.date + (p.centre ? ' · '+esc(p.centre) : '')) : 'Date à indiquer dans le profil')
       + kpi('⚗️', fe ? esc(fe.fer)+' µg/L' : '—', 'Ferritine', fe ? nt(dateFr(fe.d)) : 'Aucune mesure')
       + kpi('💉', String(ntr), pl(ntr, 'Transfusion enregistrée', 'Transfusions enregistrées'), ntr ? 'Dernière : '+nt(dateFr(liste('transfusions')[0].d)) : '')
       + '</div>';
-    h += '<div class="g2">' + carte('📊 Mon hémoglobine', serie('hb').length ? courbe(serie('hb'), 'g/dL', '#DC2626') : vide('Vos mesures d’hémoglobine apparaîtront ici. Ajoutez la valeur de votre dernier bilan dans « Suivi ».'))
-      + carte('🧭 Pour commencer', '<ol style="margin:0 0 0 1.1rem;font-size:.9rem;line-height:1.9;color:var(--td)"><li>Complétez votre profil : groupe, phénotype étendu, anticorps, médecin référent.</li><li>Notez vos mesures et vos transfusions après chaque rendez-vous.</li><li>Gardez votre carte d’urgence à portée de main, imprimée ou sur votre téléphone.</li></ol>'
-        + '<div style="margin-top:.75rem;font-size:.84rem;color:var(--tm);line-height:1.5">BeeMyBlood n’est pas encore relié à votre hôpital. Les données affichées sont celles que vous saisissez. Une patiente fictive illustre les fonctions prévues.</div><div style="margin-top:.5rem">'+DEMO_BTN+'</div>') + '</div>';
+    // la courbe n'apparaît qu'avec des mesures ; le mode d'emploi reste ouvert tant que le profil est incomplet
+    var courbeHb = serie('hb').length ? carte('📊 Mon hémoglobine', courbe(serie('hb'), 'g/dL', '#DC2626')) : '';
+    h += '<div class="'+(courbeHb ? 'g2' : '')+'">' + courbeHb
+      + bloc('commencer', '🧭 Pour commencer', '<ol style="margin:0 0 0 1.1rem;font-size:.9rem;line-height:1.9;color:var(--td)"><li>Complétez votre profil : groupe, phénotype étendu, anticorps, médecin référent.</li><li>Notez vos mesures et vos transfusions après chaque rendez-vous.</li><li>Gardez votre carte d’urgence à portée de main, imprimée ou sur votre téléphone.</li></ol>'
+        + '<div style="margin-top:.75rem;font-size:.84rem;color:var(--tm);line-height:1.5">BeeMyBlood n’est pas encore relié à votre hôpital. Les données affichées sont celles que vous saisissez. Une patiente fictive illustre les fonctions prévues.</div><div style="margin-top:.5rem">'+DEMO_BTN+'</div>', !complet) + '</div>';
     c.innerHTML = h;
   }
 
@@ -93,7 +100,7 @@
       + (p.medecin ? 'Médecin référent : '+nt(esc(p.medecin))+'<br>' : '') + (p.centre ? 'Centre de suivi : '+nt(esc(p.centre))+'<br>' : '') + (p.urgence ? 'Personne à prévenir : '+nt(esc(p.urgence)) : '')
       + (!p.groupe && !p.anticorps && !p.medecin ? 'Complétez votre profil pour remplir cette carte.' : '') + '</div>'
       + '<div style="display:flex;gap:.4rem;justify-content:center;margin-top:.75rem;flex-wrap:wrap"><button type="button" class="btn bo bs2" data-rs="imprimer">🖨️ Imprimer ma carte</button></div></div>';
-    c.innerHTML = '<div class="g2">' + carte('🧬 Identité sanguine', identite) + '<div>' + carteU + '</div></div>';
+    c.innerHTML = '<div class="g2"><div>' + carteU + '</div>' + carte('🧬 Identité sanguine', identite) + '</div>'; // la carte d'urgence d'abord
   }
   function imprimerCarte(){
     var el = document.getElementById('rs-carte'); if(!el) return;
@@ -107,14 +114,18 @@
   function rendreSuivi(c){
     var ms = liste('mesures'), ts = liste('transfusions'), hb = dernier('hb'), fe = dernier('fer'), sp = dernier('spo2');
     var h = '<div class="g4">' + kpi('', hb ? esc(hb.hb) : '—', 'Hb (g/dL)', hb ? nt(dateFr(hb.d)) : '') + kpi('', fe ? esc(fe.fer) : '—', 'Ferritine (µg/L)', fe ? nt(dateFr(fe.d)) : '') + kpi('', sp ? esc(sp.spo2)+'%' : '—', 'SpO2', sp ? nt(dateFr(sp.d)) : '') + kpi('', String(ts.length), pl(ts.length, 'Transfusion', 'Transfusions'), ts.length ? 'Dernière : '+nt(dateFr(ts[0].d)) : '') + '</div>';
+    // formulaires cachés jusqu'au clic sur leur titre
     h += '<div class="g2" style="margin-top:.75rem">'
-      + carte('＋ Ajouter une mesure', '<form id="rs-form-mesure">' + champ('rs-m-date', 'Date', 'date', 'required max="'+auj()+'" value="'+auj()+'"') + champ('rs-m-hb', 'Hémoglobine (g/dL)', 'number', 'step="0.1" min="2" max="22" inputmode="decimal" placeholder="9.4"') + champ('rs-m-fer', 'Ferritine (µg/L)', 'number', 'step="1" min="0" max="30000" inputmode="numeric"') + champ('rs-m-spo2', 'SpO2 (%)', 'number', 'step="1" min="50" max="100" inputmode="numeric"')
-        + '<button type="submit" class="btn bp" style="width:100%;justify-content:center">💾 Enregistrer la mesure</button><div style="font-size:.82rem;color:var(--tm);margin-top:.4rem">Reportez les valeurs de votre bilan. Laissez vide ce qui n’a pas été mesuré.</div></form>')
-      + carte('＋ Ajouter une transfusion', '<form id="rs-form-transfusion">' + champ('rs-t-date', 'Date', 'date', 'required max="'+auj()+'" value="'+auj()+'"') + champ('rs-t-lieu', 'Lieu', 'text', 'placeholder="HUG, CHUV…" value="'+esc(P().centre || '')+'"') + champ('rs-t-n', 'Nombre de poches', 'number', 'step="1" min="1" max="8" inputmode="numeric"') + champ('rs-t-hb', 'Hémoglobine avant (g/dL)', 'number', 'step="0.1" min="2" max="22" inputmode="decimal"')
-        + '<button type="submit" class="btn bp" style="width:100%;justify-content:center">💾 Enregistrer la transfusion</button></form>') + '</div>';
-    h += '<div class="g2">' + carte('📈 Hémoglobine', serie('hb').length ? courbe(serie('hb'), 'g/dL', '#DC2626') : vide('Aucune mesure d’hémoglobine pour l’instant.')) + carte('🧲 Ferritine', serie('fer').length ? courbe(serie('fer'), 'µg/L', '#C8A960') : vide('Aucune mesure de ferritine pour l’instant.')) + '</div>';
-    h += carte('🧪 Mes mesures', ms.length ? '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Date</th><th>Hb</th><th>Ferritine</th><th>SpO2</th><th></th></tr></thead><tbody>' + ms.map(function(m, i){ return '<tr><td>'+nt(esc(dateFr(m.d)))+'</td><td>'+(m.hb ? esc(m.hb) : '—')+'</td><td>'+(m.fer ? esc(m.fer) : '—')+'</td><td>'+(m.spo2 ? esc(m.spo2)+'%' : '—')+'</td><td><button type="button" class="btn bo bs2" data-rs="retirer" data-k="mesures" data-i="'+i+'" aria-label="'+esc(F('Retirer la mesure du {0}', dateFr(m.d)))+'">✕</button></td></tr>'; }).join('') + '</tbody></table></div>' : vide('Vos mesures s’affichent ici au fur et à mesure.'));
-    h += carte('📋 Mes transfusions', ts.length ? '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Date</th><th>Lieu</th><th>Poches</th><th>Hb avant</th><th></th></tr></thead><tbody>' + ts.map(function(t, i){ return '<tr><td>'+nt(esc(dateFr(t.d)))+'</td><td>'+(t.l ? nt(esc(t.l)) : '—')+'</td><td>'+(t.n ? esc(t.n) : '—')+'</td><td>'+(t.hb ? esc(t.hb) : '—')+'</td><td><button type="button" class="btn bo bs2" data-rs="retirer" data-k="transfusions" data-i="'+i+'" aria-label="'+esc(F('Retirer la transfusion du {0}', dateFr(t.d)))+'">✕</button></td></tr>'; }).join('') + '</tbody></table></div>' : vide('Aucune transfusion enregistrée. Ajoutez-les après chaque séance pour suivre votre rythme.'));
+      + bloc('mesure', '＋ Ajouter une mesure', '<form id="rs-form-mesure">' + champ('rs-m-date', 'Date', 'date', 'required max="'+auj()+'" value="'+auj()+'"') + champ('rs-m-hb', 'Hémoglobine (g/dL)', 'number', 'step="0.1" min="2" max="22" inputmode="decimal" placeholder="9.4"') + champ('rs-m-fer', 'Ferritine (µg/L)', 'number', 'step="1" min="0" max="30000" inputmode="numeric"') + champ('rs-m-spo2', 'SpO2 (%)', 'number', 'step="1" min="50" max="100" inputmode="numeric"')
+        + '<button type="submit" class="btn bp" style="width:100%;justify-content:center">💾 Enregistrer la mesure</button><div style="font-size:.82rem;color:var(--tm);margin-top:.4rem">Reportez les valeurs de votre bilan. Laissez vide ce qui n’a pas été mesuré.</div></form>', false)
+      + bloc('transfusion', '＋ Ajouter une transfusion', '<form id="rs-form-transfusion">' + champ('rs-t-date', 'Date', 'date', 'required max="'+auj()+'" value="'+auj()+'"') + champ('rs-t-lieu', 'Lieu', 'text', 'placeholder="HUG, CHUV…" value="'+esc(P().centre || '')+'"') + champ('rs-t-n', 'Nombre de poches', 'number', 'step="1" min="1" max="8" inputmode="numeric"') + champ('rs-t-hb', 'Hémoglobine avant (g/dL)', 'number', 'step="0.1" min="2" max="22" inputmode="decimal"')
+        + '<button type="submit" class="btn bp" style="width:100%;justify-content:center">💾 Enregistrer la transfusion</button></form>', false) + '</div>';
+    // courbes affichées dès qu'une des deux séries a une valeur
+    if(serie('hb').length || serie('fer').length) h += '<div class="g2">' + carte('📈 Hémoglobine', serie('hb').length ? courbe(serie('hb'), 'g/dL', '#DC2626') : vide('Aucune mesure d’hémoglobine pour l’instant.')) + carte('🧲 Ferritine', serie('fer').length ? courbe(serie('fer'), 'µg/L', '#C8A960') : vide('Aucune mesure de ferritine pour l’instant.')) + '</div>';
+    var pm = partie('mesures', ms.map(function(m, i){ return '<tr><td>'+nt(esc(dateFr(m.d)))+'</td><td>'+(m.hb ? esc(m.hb) : '—')+'</td><td>'+(m.fer ? esc(m.fer) : '—')+'</td><td>'+(m.spo2 ? esc(m.spo2)+'%' : '—')+'</td><td><button type="button" class="btn bo bs2" data-rs="retirer" data-k="mesures" data-i="'+i+'" aria-label="'+esc(F('Retirer la mesure du {0}', dateFr(m.d)))+'">✕</button></td></tr>'; }));
+    h += ms.length ? bloc('liste-mesures', '🧪 Mes mesures', '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Date</th><th>Hb</th><th>Ferritine</th><th>SpO2</th><th></th></tr></thead><tbody data-liste="mesures">' + pm.h + '</tbody></table></div>' + pm.suite, false) : carte('🧪 Mes mesures', vide('Vos mesures s’affichent ici au fur et à mesure.'));
+    var pt = partie('transfusions', ts.map(function(t, i){ return '<tr><td>'+nt(esc(dateFr(t.d)))+'</td><td>'+(t.l ? nt(esc(t.l)) : '—')+'</td><td>'+(t.n ? esc(t.n) : '—')+'</td><td>'+(t.hb ? esc(t.hb) : '—')+'</td><td><button type="button" class="btn bo bs2" data-rs="retirer" data-k="transfusions" data-i="'+i+'" aria-label="'+esc(F('Retirer la transfusion du {0}', dateFr(t.d)))+'">✕</button></td></tr>'; }));
+    h += ts.length ? bloc('liste-transfusions', '📋 Mes transfusions', '<div style="overflow-x:auto"><table class="dt"><thead><tr><th>Date</th><th>Lieu</th><th>Poches</th><th>Hb avant</th><th></th></tr></thead><tbody data-liste="transfusions">' + pt.h + '</tbody></table></div>' + pt.suite, false) : carte('📋 Mes transfusions', vide('Aucune transfusion enregistrée. Ajoutez-les après chaque séance pour suivre votre rythme.'));
     c.innerHTML = h;
   }
 
@@ -124,7 +135,7 @@
     var prises = (P().prises || []), fait = prises.indexOf(auj()) >= 0, n = serieJours(prises), jours = '';
     for(var i = 6; i >= 0; i--){ var d = new Date(auj()); d.setDate(d.getDate() - i); var iso = d.toISOString().slice(0,10), ok = prises.indexOf(iso) >= 0; jours += '<div class="streak-d'+(ok ? ' streak-ok' : '')+'" title="'+esc(dateFr(iso))+'">'+(ok ? '✓' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', { weekday:'narrow' }))+'</div>'; }
     c.innerHTML = carte('💊 Mon traitement', '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.5rem"><div style="font-size:2.55rem;font-weight:800;font-family:var(--fd);color:var(--grn)">'+n+'</div><div><div style="font-size:.9rem;font-weight:600">'+pl(n, 'jour consécutif', 'jours consécutifs')+'</div><div style="font-size:.82rem;color:var(--td)">'+prises.length+' '+pl(prises.length, 'prise notée', 'prises notées')+' au total</div></div></div>'
-      + '<div style="font-size:.84rem;color:var(--td);margin-bottom:.3rem">Les sept derniers jours</div><div class="streak">'+jours+'</div>'
+      + '<div style="font-size:.84rem;color:var(--td);margin-bottom:.3rem">Les 7 derniers jours</div><div class="streak">'+jours+'</div>'
       + '<button type="button" class="btn '+(fait ? 'bo' : 'bp')+'" style="width:100%;justify-content:center;margin-top:.75rem" data-rs="prise">'+(fait ? '↩️ Annuler la prise d’aujourd’hui' : '✅ Pris aujourd’hui')+'</button>'
       + '<div style="margin-top:.5rem;font-size:.84rem;color:var(--tm);line-height:1.5">Notez ici chaque prise de votre chélateur du fer. La dose et l’horaire sont ceux que votre médecin a prescrits.</div>');
   }
@@ -132,9 +143,13 @@
   // ---------- Symptômes ----------
   function rendreSymptomes(c){
     var l = liste('symptomes');
-    c.innerHTML = carte('📒 Mon journal', l.length ? l.slice(0, 12).map(function(s, i){ return '<div style="padding:.5rem 0;border-bottom:1px solid var(--db);font-size:.88rem;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><strong>'+nt(esc(dateFr(s.d)))+'</strong><button type="button" class="btn bo bs2" data-rs="retirer" data-k="symptomes" data-i="'+i+'" aria-label="'+esc(F('Retirer l’entrée du {0}', dateFr(s.d)))+'">✕</button></div><div style="color:var(--td)">'+nt(esc(F('Fatigue {0}/10 · Essoufflement {1}/10 · Douleurs {2}/10', s.f, s.e, s.p))+(s.spo2 ? ' · SpO2 '+esc(s.spo2)+'%' : '')+(s.signes ? '<br>'+esc(String(s.signes).split(', ').map(T).join(', ')) : '')+(s.n ? '<br>'+guillemets(esc(s.n)) : ''))+'</div></div>'; }).join('') : vide('Votre journal est vide. Enregistrez vos symptômes avec le formulaire : ils s’ajoutent ici, du plus récent au plus ancien.'))
-      + carte('📊 Fatigue', (function(){ var s = l.map(function(x){ return { d:x.d, v:x.f }; }); return s.length ? courbe(s.slice(0, 14), '/10', '#f59e0b') : vide('La courbe apparaît à partir de deux entrées.'); })())
-      + carte('🚨 Quand consulter', '<div style="font-size:.88rem;color:var(--td);line-height:1.6">Une fatigue ou un essoufflement qui s’aggravent, de la fièvre, des urines foncées ou des douleurs inhabituelles justifient un appel à votre service d’hématologie. En cas de malaise ou de détresse respiratoire, appelez le <strong style="color:var(--rs)">144</strong>.<br><span style="color:var(--tm);font-size:.84rem">BeeMyBlood ne transmet pas encore vos symptômes à votre équipe soignante.</span></div>', 'border-color:rgba(220,38,38,.2)');
+    // les signes d'alerte passent en haut de l'écran, au-dessus du formulaire, et ne se replient jamais
+    var alerte = document.getElementById('rs-symptomes-alerte');
+    if(alerte) alerte.innerHTML = carte('🚨 Quand consulter', '<div style="font-size:.88rem;color:var(--td);line-height:1.6">Une fatigue ou un essoufflement qui s’aggravent, de la fièvre, des urines foncées ou des douleurs inhabituelles justifient un appel à votre service d’hématologie. En cas de malaise ou de détresse respiratoire, appelez le <strong style="color:var(--rs)">144</strong>.<br><span style="color:var(--tm);font-size:.84rem">BeeMyBlood ne transmet pas encore vos symptômes à votre équipe soignante.</span></div>', 'border-color:rgba(220,38,38,.2)');
+    var pj = partie('symptomes', l.map(function(s, i){ return '<div style="padding:.5rem 0;border-bottom:1px solid var(--db);font-size:.88rem;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:.5rem;align-items:center"><strong>'+nt(esc(dateFr(s.d)))+'</strong><button type="button" class="btn bo bs2" data-rs="retirer" data-k="symptomes" data-i="'+i+'" aria-label="'+esc(F('Retirer l’entrée du {0}', dateFr(s.d)))+'">✕</button></div><div style="color:var(--td)">'+nt(esc(F('Fatigue {0}/10 · Essoufflement {1}/10 · Douleurs {2}/10', s.f, s.e, s.p))+(s.spo2 ? ' · SpO2 '+esc(s.spo2)+'%' : '')+(s.signes ? '<br>'+esc(String(s.signes).split(', ').map(T).join(', ')) : '')+(s.n ? '<br>'+guillemets(esc(s.n)) : ''))+'</div></div>'; }));
+    // la courbe de fatigue d'abord (dès 2 entrées), puis le journal replié, par dix
+    c.innerHTML = (l.length >= 2 ? carte('📊 Fatigue', courbe(l.map(function(x){ return { d:x.d, v:x.f }; }).slice(0, 14), '/10', '#f59e0b')) : '')
+      + (l.length ? bloc('journal', '📒 Mon journal', '<div data-liste="symptomes">' + pj.h + '</div>' + pj.suite, false) : carte('📒 Mon journal', vide('Votre journal est vide. Enregistrez vos symptômes avec le formulaire : ils s’ajoutent ici, du plus récent au plus ancien.')));
   }
   function enregistrerSymptomes(){
     var vue = document.getElementById('v-symptomes'), g = function(id){ var e = document.getElementById(id); return e ? e.value : ''; };
@@ -154,14 +169,15 @@
     liste('mesures').forEach(function(m){ ev.push({ d:m.d, t:T('🧪 Bilan'), s:[m.hb ? 'Hb '+m.hb+' g/dL' : '', m.fer ? F('Ferritine {0} µg/L', m.fer) : '', m.spo2 ? 'SpO2 '+m.spo2+'%' : ''].filter(Boolean).join(' · ') }); });
     liste('signalements').forEach(function(s){ ev.push({ d:s.d, t:T('⚠️ Effet indésirable noté'), s:[s.type, s.g].filter(Boolean).map(T).join(' · ') }); });
     ev.sort(function(a,b){ return a.d < b.d ? 1 : -1; });
-    c.innerHTML = carte('📜 Mon parcours', ev.length ? ev.map(function(e){ return '<div class="life-event" translate="no"><div class="life-year" style="min-width:92px">'+esc(dateFr(e.d, true))+'<br><span style="font-size:.75em;opacity:.7">'+esc(String(e.d).slice(0,4))+'</span></div><div class="life-content"><h4>'+esc(e.t)+'</h4><p>'+esc(e.s)+'</p></div></div>'; }).join('') : vide('Votre chronologie se construit avec vos transfusions, vos bilans et les effets indésirables que vous notez. Elle est vide pour l’instant.'));
+    var pe = partie('timeline', ev.map(function(e){ return '<div class="life-event" translate="no"><div class="life-year" style="min-width:92px">'+esc(dateFr(e.d, true))+'<br><span style="font-size:.75em;color:var(--td)">'+esc(String(e.d).slice(0,4))+'</span></div><div class="life-content"><h4>'+esc(e.t)+'</h4><p>'+esc(e.s)+'</p></div></div>'; }));
+    c.innerHTML = carte('📜 Mon parcours', ev.length ? '<div data-liste="timeline">' + pe.h + '</div>' + pe.suite : vide('Votre chronologie se construit avec vos transfusions, vos bilans et les effets indésirables que vous notez. Elle est vide pour l’instant.'));
   }
 
   // ---------- Vues en préparation, accompagnant, communauté, paramètres ----------
   function enPreparation(titre, texte){ return carte(titre, vide(texte) + '<div style="margin-top:.6rem">'+DEMO_BTN+'</div>'); }
   function rendreTwin(c){
     var nh = serie('hb').length, ntr = liste('transfusions').length;
-    c.innerHTML = enPreparation('🔮 Prévision de votre hémoglobine', 'Le jumeau numérique estimera la date de votre prochaine transfusion à partir de votre propre historique. Il lui faut au moins six mesures d’hémoglobine et trois transfusions, et une validation médicale avant toute mise en service. Vous avez enregistré '+nh+' '+pl(nh, 'mesure', 'mesures')+' et '+ntr+' '+pl(ntr, 'transfusion', 'transfusions')+'. La démonstration montre le principe avec une patiente fictive.');
+    c.innerHTML = enPreparation('🔮 Prévision de votre hémoglobine', 'Le jumeau numérique estimera la date de votre prochaine transfusion à partir de votre propre historique. Il lui faut au moins 6 mesures d’hémoglobine et 3 transfusions, et une validation médicale avant toute mise en service. Vous avez enregistré '+nh+' '+pl(nh, 'mesure', 'mesures')+' et '+ntr+' '+pl(ntr, 'transfusion', 'transfusions')+'. La démonstration montre le principe avec une patiente fictive.');
   }
   function rendreAccomp(c){
     var p = P(), hb = dernier('hb'), pr = prochaine(p);
@@ -213,7 +229,16 @@
 
   document.addEventListener('click', function(ev){
     var b = ev.target.closest('[data-rs]'); if(!b) return; var a = b.getAttribute('data-rs');
-    if(a === 'aller' && typeof window.go === 'function') window.go(b.getAttribute('data-v'));
+    if(a === 'aller' && typeof window.go === 'function'){
+      var o = b.getAttribute('data-ouvrir'); if(o){ repli[o] = true; tout(); } // ouvre le formulaire visé
+      window.go(b.getAttribute('data-v'));
+      if(o) setTimeout(function(){ var f = document.querySelector('details[data-repli="'+o+'"] input'); if(f) f.focus(); }, 400);
+    }
+    if(a === 'suite'){ // affiche le reste de la liste et place le focus sur le premier élément ajouté
+      var cle = b.getAttribute('data-cle'); suites[cle] = true; tout();
+      var el = document.querySelector('[data-liste="'+cle+'"]'), n = el && el.children[10];
+      if(n){ n.setAttribute('tabindex', '-1'); n.focus(); }
+    }
     if(a === 'retirer' && confirm('Retirer cette entrée ?')) retirer(b.getAttribute('data-k'), +b.getAttribute('data-i'));
     if(a === 'imprimer') imprimerCarte();
     if(a === 'exporter') exporter();
@@ -231,6 +256,7 @@
       ajouter('transfusions', { d:g('rs-t-date'), l:g('rs-t-lieu'), n:g('rs-t-n'), hb:g('rs-t-hb') }); dire('ok', 'Transfusion enregistrée');
     }
   });
+  document.addEventListener('toggle', function(ev){ var d = ev.target; if(d && d.matches && d.matches('details[data-repli]')) repli[d.getAttribute('data-repli')] = d.open; }, true);
   document.addEventListener('bmb-profil', tout);
   window.addEventListener('bmb-lang', tout); // dates et textes composés refaits dans la langue choisie
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(tout, 60); }); else setTimeout(tout, 60);

@@ -58,11 +58,6 @@ module.exports = {
   // ---------- Accueil construit sur les données ----------
   "Bienvenue 👋": ["Welcome 👋", "Willkommen 👋", "Benvenuto/a 👋", "Bainvegni 👋"],
   "Bonjour {0} 👋": ["Hello {0} 👋", "Guten Tag {0} 👋", "Buongiorno {0} 👋", "Bun di {0} 👋"],
-  "Cet espace est le vôtre. Commencez par votre profil: groupe sanguin, anticorps, centre de suivi. Votre carte d’urgence se construit à partir de ces informations.": [
-    "This space is yours. Start with your profile: blood group, antibodies, treatment centre. Your emergency card is built from this information.",
-    "Dieser Bereich gehört Ihnen. Beginnen Sie mit Ihrem Profil: Blutgruppe, Antikörper, betreuendes Zentrum. Ihr Notfallausweis entsteht aus diesen Angaben.",
-    "Questo spazio è il Suo. Cominci dal Suo profilo: gruppo sanguigno, anticorpi, centro di riferimento. La Sua tessera d’emergenza si costruisce a partire da queste informazioni.",
-    "Quest spazi è Voss. Cumenzai cun Voss profil: gruppa da sang, anticorps, center da survegliaziun. Vossa carta d’urgenza sa basa sin questas infurmaziuns."],
   "Cet espace rassemble vos mesures, vos transfusions et votre carte d’urgence.": ["This space brings together your measurements, your transfusions and your emergency card.", "Dieser Bereich versammelt Ihre Messwerte, Ihre Transfusionen und Ihren Notfallausweis.", "Questo spazio riunisce le Sue misurazioni, le Sue trasfusioni e la Sua tessera d’emergenza.", "Quest spazi unescha Vossas mesiraziuns, Vossas transfusiuns e Vossa carta d’urgenza."],
   "Drépanocytose.": ["Sickle cell disease.", "Sichelzellkrankheit.", "Drepanocitosi.", "Drepanocitosa."],
   "Bêta-thalassémie majeure.": ["Beta-thalassaemia major.", "Beta-Thalassämie major.", "Beta-talassemia major.", "Beta-talassemia major."],
@@ -85,11 +80,6 @@ module.exports = {
   "Demain": ["Tomorrow", "Morgen", "Domani", "Damaun"],
   "Dans {0} jours": ["In {0} days", "In {0} Tagen", "Tra {0} giorni", "En {0} dis"],
   "📊 Mon hémoglobine": ["📊 My haemoglobin", "📊 Mein Hämoglobin", "📊 La mia emoglobina", "📊 Mes hemoglobin"],
-  "Vos mesures d’hémoglobine apparaîtront ici. Ajoutez la valeur de votre dernier bilan dans « Suivi ».": [
-    "Your haemoglobin measurements will appear here. Add the value from your latest blood test under “Monitoring”.",
-    "Ihre Hämoglobinwerte erscheinen hier. Tragen Sie den Wert Ihrer letzten Laboruntersuchung unter «Verlauf» ein.",
-    "Le Sue misurazioni dell’emoglobina appariranno qui. Aggiunga il valore dell’ultimo esame in «Monitoraggio».",
-    "Vossas mesiraziuns da l’hemoglobin vegnan a cumparair qua. Agiuntai la valur da Voss ultim bilantsch sut «Survegliaziun»."],
   "🧭 Pour commencer": ["🧭 Getting started", "🧭 Für den Anfang", "🧭 Per cominciare", "🧭 Per cumenzar"],
   "Complétez votre profil: groupe, phénotype étendu, anticorps, médecin référent.": ["Complete your profile: group, extended phenotype, antibodies, referring doctor.", "Ergänzen Sie Ihr Profil: Blutgruppe, erweiterter Phänotyp, Antikörper, zuständige Ärztin oder zuständiger Arzt.", "Completi il Suo profilo: gruppo, fenotipo esteso, anticorpi, medico di riferimento.", "Cumplettai Voss profil: gruppa, fenotip extendì, anticorps, medi da referenza."],
   "Notez vos mesures et vos transfusions après chaque rendez-vous.": ["Record your measurements and your transfusions after each appointment.", "Notieren Sie Ihre Messwerte und Transfusionen nach jedem Termin.", "Annoti le Sue misurazioni e le Sue trasfusioni dopo ogni appuntamento.", "Notai Vossas mesiraziuns e Vossas transfusiuns suenter mintga termin."],
@@ -162,8 +152,6 @@ module.exports = {
   "Aucune transfusion enregistrée. Ajoutez-les après chaque séance pour suivre votre rythme.": ["No transfusion recorded. Add them after each session to follow your rhythm.", "Keine Transfusion erfasst. Tragen Sie sie nach jeder Sitzung ein, um Ihren Rhythmus zu verfolgen.", "Nessuna trasfusione registrata. Le aggiunga dopo ogni seduta per seguire il Suo ritmo.", "Nagina transfusiun registrada. Agiuntai ellas suenter mintga sesida per suandar Voss ritem."],
   "Poches": ["Units", "Beutel", "Sacche", "Satgs"],
   "Hb avant": ["Hb before", "Hb vorher", "Hb prima", "Hb avant"],
-  "La courbe apparaît à partir de deux mesures.": ["The curve appears from two measurements onwards.", "Die Kurve erscheint ab zwei Messwerten.", "La curva appare a partire da due misurazioni.", "La curva cumpara a partir da duas mesiraziuns."],
-  "La courbe apparaît à partir de deux entrées.": ["The curve appears from two entries onwards.", "Die Kurve erscheint ab zwei Einträgen.", "La curva appare a partire da due annotazioni.", "La curva cumpara a partir da duas endataziuns."],
   "{0} mesures, de {1} à {2}, dernière valeur {3} {4}": ["{0} measurements, from {1} to {2}, latest value {3} {4}", "{0} Messwerte, vom {1} bis {2}, letzter Wert {3} {4}", "{0} misurazioni, dal {1} al {2}, ultimo valore {3} {4}", "{0} mesiraziuns, dals {1} fin ils {2}, ultima valur {3} {4}"],
   "Retirer la mesure du {0}": ["Remove the measurement of {0}", "Messwert vom {0} entfernen", "Rimuovere la misurazione del {0}", "Allontanar la mesiraziun dals {0}"],
   "Retirer la transfusion du {0}": ["Remove the transfusion of {0}", "Transfusion vom {0} entfernen", "Rimuovere la trasfusione del {0}", "Allontanar la transfusiun dals {0}"],
@@ -183,7 +171,6 @@ module.exports = {
   "jours consécutifs": ["consecutive days", "Tage in Folge", "giorni consecutivi", "dis consecutivs"],
   "{0} prise notée au total": ["{0} dose recorded in total", "{0} Einnahme insgesamt notiert", "{0} assunzione annotata in totale", "{0} piglientada notada en total"],
   "{0} prises notées au total": ["{0} doses recorded in total", "{0} Einnahmen insgesamt notiert", "{0} assunzioni annotate in totale", "{0} piglientadas notadas en total"],
-  "Les sept derniers jours": ["The last seven days", "Die letzten sieben Tage", "Gli ultimi sette giorni", "Ils ultims set dis"],
   "✅ Pris aujourd’hui": ["✅ Taken today", "✅ Heute eingenommen", "✅ Assunto oggi", "✅ Piglià oz"],
   "↩️ Annuler la prise d’aujourd’hui": ["↩️ Cancel today’s dose", "↩️ Heutige Einnahme rückgängig machen", "↩️ Annullare l’assunzione di oggi", "↩️ Annullar la piglientada dad oz"],
   "Notez ici chaque prise de votre chélateur du fer. La dose et l’horaire sont ceux que votre médecin a prescrits.": [
@@ -238,7 +225,6 @@ module.exports = {
     "HemoSnap è in prototip da retschertga: la stimaziun da l’hemoglobin cun il flash e la camera dal telefon n’è anc ni disponibla ni validada. La demonstraziun mussa il princip."],
   "🔮 Prévision de votre hémoglobine": ["🔮 Forecast of your haemoglobin", "🔮 Prognose Ihres Hämoglobins", "🔮 Previsione della Sua emoglobina", "🔮 Prognosa da Voss hemoglobin"],
   "Le jumeau numérique estimera la date de votre prochaine transfusion à partir de votre propre historique.": ["The digital twin will estimate the date of your next transfusion from your own history.", "Der digitale Zwilling wird das Datum Ihrer nächsten Transfusion aus Ihrem eigenen Verlauf schätzen.", "Il gemello digitale stimerà la data della Sua prossima trasfusione a partire dalla Sua storia personale.", "Il gemel digital vegn a stimar la data da Vossa proxima transfusiun a basa da Voss agen istorial."],
-  "Il lui faut au moins six mesures d’hémoglobine et trois transfusions, et une validation médicale avant toute mise en service.": ["It needs at least six haemoglobin measurements and three transfusions, and medical validation before any use.", "Er braucht mindestens sechs Hämoglobinwerte und drei Transfusionen sowie eine medizinische Validierung vor jedem Einsatz.", "Gli servono almeno sei misurazioni dell’emoglobina e tre trasfusioni, oltre a una convalida medica prima di qualsiasi messa in servizio.", "El dovra almain sis mesiraziuns da l’hemoglobin e trais transfusiuns, ed ina validaziun medicinala avant mintga diever."],
   "Vous avez enregistré {0} mesure et {1} transfusion.": ["You have recorded {0} measurement and {1} transfusion.", "Sie haben {0} Messwert und {1} Transfusion erfasst.", "Ha registrato {0} misurazione e {1} trasfusione.", "Vus avais registrà {0} mesiraziun ed {1} transfusiun."],
   "Vous avez enregistré {0} mesures et {1} transfusion.": ["You have recorded {0} measurements and {1} transfusion.", "Sie haben {0} Messwerte und {1} Transfusion erfasst.", "Ha registrato {0} misurazioni e {1} trasfusione.", "Vus avais registrà {0} mesiraziuns ed {1} transfusiun."],
   "Vous avez enregistré {0} mesure et {1} transfusions.": ["You have recorded {0} measurement and {1} transfusions.", "Sie haben {0} Messwert und {1} Transfusionen erfasst.", "Ha registrato {0} misurazione e {1} trasfusioni.", "Vus avais registrà {0} mesiraziun ed {1} transfusiuns."],
@@ -262,7 +248,6 @@ module.exports = {
 
   // ---------- Accompagnant ----------
   "👨‍👩‍👧 Mode Accompagnant": ["👨‍👩‍👧 Companion mode", "👨‍👩‍👧 Modus für Begleitpersonen", "👨‍👩‍👧 Modalità accompagnatore", "👨‍👩‍👧 Modus per accumpagnaders"],
-  "Vue simplifiée pour les proches aidants et parents d'enfants thalassémiques.": ["Simplified view for family caregivers and parents of children with thalassaemia.", "Vereinfachte Ansicht für betreuende Angehörige und Eltern von Kindern mit Thalassämie.", "Vista semplificata per i familiari curanti e i genitori di bambini talassemici.", "Vista simplifitgada per confamigliars che tgiran e geniturs d’uffants cun talassemia."],
   "📋 Résumé pour la personne qui vous accompagne": ["📋 Summary for the person who accompanies you", "📋 Zusammenfassung für Ihre Begleitperson", "📋 Riepilogo per la persona che La accompagna", "📋 Resumaziun per la persuna che As accumpogna"],
   "Hémoglobine:": ["Haemoglobin:", "Hämoglobin:", "Emoglobina:", "Hemoglobin:"],
   "aucune mesure enregistrée": ["no measurement recorded", "kein Messwert erfasst", "nessuna misurazione registrata", "nagina mesiraziun registrada"],

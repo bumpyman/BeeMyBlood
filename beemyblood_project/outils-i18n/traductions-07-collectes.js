@@ -6,21 +6,11 @@ module.exports = {
     "Die angekündigten Blutspendeaktionen in der Westschweiz, nach Ortschaft und Gemeinde.",
     "Le raccolte di sangue annunciate nella Svizzera romanda, per località e per comune.",
     "Las collectas da sang annunziadas en la Svizra franzosa, tenor lieu e vischnanca."],
-  "Cette page montre les lieux où donner son sang selon le calendrier officiel.": [
-    "This page shows where to give blood according to the official calendar.",
-    "Diese Seite zeigt die Orte, an denen man laut offiziellem Kalender Blut spenden kann.",
-    "Questa pagina mostra i luoghi dove donare il sangue secondo il calendario ufficiale.",
-    "Questa pagina mussa ils lieus nua ch'ins po dar sang tenor il chalender uffizial."],
   "Relevé partiel aujourd’hui. Seules les prochaines dates de chaque canton sont lues.": [
     "Partial record today. Only the next dates of each canton are read.",
     "Heute nur teilweise erfasst. Es werden nur die nächsten Termine jedes Kantons gelesen.",
     "Rilevamento parziale oggi. Sono lette solo le prossime date di ogni cantone.",
     "Registraziun parziala oz. I vegnan legidas mo las proximas datas da mintga chantun."],
-  "Une petite commune accueille naturellement peu de collectes. Genève et Neuchâtel publient peu de dates à l’avance.": [
-    "A small municipality naturally hosts few drives. Geneva and Neuchâtel publish few dates in advance.",
-    "Eine kleine Gemeinde hat naturgemäss wenige Aktionen. Genf und Neuenburg veröffentlichen nur wenige Termine im Voraus.",
-    "Un piccolo comune ospita naturalmente poche raccolte. Ginevra e Neuchâtel pubblicano poche date in anticipo.",
-    "Ina pitschna vischnanca ha natiralmain paucas collectas. Genevra e Neuchâtel publitgeschan paucas datas ordavant."],
   "Canton": ["Canton", "Kanton", "Cantone", "Chantun"],
   "Carte": ["Map", "Karte", "Mappa", "Charta"],
   "Passer la carte": ["Skip the map", "Karte überspringen", "Saltare la mappa", "Siglir la charta"],
@@ -73,12 +63,6 @@ module.exports = {
     "Der heutige Kalender ist nicht verfügbar. Die letzte Erhebung wird angezeigt.",
     "Il calendario di oggi non è disponibile. È mostrato l’ultimo rilevamento.",
     "Il chalender dad oz n'è betg disponibel. L'ultima registraziun vegn mussada."],
-  "Relevé chaque semaine depuis le": ["Recorded every week since", "Wöchentlich erhoben seit dem", "Rilevato ogni settimana dal", "Registrà mintga emna dapi ils"],
-  "Moins d’un an de relevés. La liste reste incomplète.": [
-    "Less than a year of records. The list is still incomplete.",
-    "Weniger als ein Jahr Erhebungen. Die Liste ist noch unvollständig.",
-    "Meno di un anno di rilevamenti. L’elenco resta incompleto.",
-    "Main ch'in onn da registraziuns. La glista resta incumpletta."],
   "Le calendrier n’a pas pu se charger. Rechargez la page.": [
     "The calendar could not be loaded. Reload the page.",
     "Der Kalender konnte nicht geladen werden. Laden Sie die Seite neu.",

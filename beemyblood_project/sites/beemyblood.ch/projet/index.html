@@ -21,7 +21,7 @@
 <meta name="description" content="BeeMyBlood — plateforme numérique pour le don de sang en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261214">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261217">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -55,16 +55,18 @@ section{padding:56px 24px}
 .sdesc{color:var(--text-dim);font-size:17px;max-width:600px;margin-bottom:36px;line-height:1.8}
 /* Parties repliées : un titre, une ligne de résumé, le contenu au clic */
 section.sec-pli{padding-top:8px!important;padding-bottom:8px!important;background:none!important}
-details.pbloc{border:1.5px solid var(--field-line);border-radius:16px;background:var(--dark-card);text-align:left}
-details.pbloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 22px;cursor:pointer;list-style:none;border-radius:15px}
+details.pbloc{border:1.5px solid var(--field-line);border-radius:16px;background:var(--dark);box-shadow:var(--ombre);text-align:left}
+details.pbloc>summary{background:var(--dark-card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 22px;cursor:pointer;list-style:none;border-radius:15px}
 details.pbloc>summary::-webkit-details-marker{display:none}
-details.pbloc>summary::after{content:"▾";grid-column:2;grid-row:1/3;font-size:22px;color:var(--gold)}
+details.pbloc>summary::after{content:"▾";grid-column:2;font-size:22px;color:var(--gold)}
 details.pbloc[open]>summary::after{content:"▴"}
-details.pbloc>summary:hover{background:rgba(var(--gold-rgb),.06)}
+details.pbloc>summary:hover{background:linear-gradient(var(--tint-strong),var(--tint-strong)),var(--dark-card)}
+details.pbloc:has(>summary:hover){border-color:var(--gold)}
 details.pbloc>summary .stitle{margin:0;font-size:clamp(22px,3.2vw,30px);color:var(--text)}
-.pbloc-resume{grid-column:1;color:var(--text-dim);font-size:15px;font-weight:400;line-height:1.5}
 details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);border-radius:15px 15px 0 0}
 .pbloc-corps{padding:20px 22px 24px}
+.pbloc-sous{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.2;margin:0 0 12px}
+.pbloc-sous .gold{color:var(--gold)}
 .pbloc-corps .reveal{opacity:1;transform:none}
 @media(max-width:640px){details.pbloc>summary{padding:14px 16px}.pbloc-corps{padding:16px 14px 18px}}
 
@@ -72,10 +74,15 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.why-item.wide{grid-column:1/-1}
-.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(var(--gold-rgb),.1);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+/* Survol : une carte qui porte un lien se clique entière et change de couleur */
+.why-item{position:relative;transition:border-color .2s,background-color .2s}
+.why-item .wi-lien::after{content:'';position:absolute;inset:0;border-radius:12px}
+.why-item:has(.wi-lien):hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card)}
+.why-item:has(.wi-lien):hover .wi-lien{text-decoration:underline}
+.why-item :is(.bmb-term,a:not(.wi-lien)){position:relative;z-index:1}
 .wi-icon{font-size:22px;line-height:1;margin-top:2px}.why-item>div:last-child{display:flex;flex-direction:column;align-self:stretch;flex:1;min-width:0}.wi-lien{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;align-self:flex-start}@media(min-width:520px){.wi-lien{white-space:nowrap}}.wi-but{font-size:17px;font-weight:800;color:var(--gold);line-height:1.3;margin:2px 0 4px}.wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}.wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
-.feat{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.1);overflow:hidden;transition:border-color .3s,transform .25s}
-.feat:hover{border-color:rgba(var(--gold-rgb),.18);transform:translateY(-2px)}
+.feat{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);overflow:hidden;transition:border-color .3s,transform .25s}
 .feat-num{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:2px;margin-bottom:8px}
 .feat-icon{float:right;font-size:28px;opacity:.45;margin:-4px 0 0 8px}
 .feat h3{font-size:18px;font-weight:700;margin-bottom:6px}
@@ -103,10 +110,10 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 
 
 .eco-grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
-.eco{padding:18px 28px;border-radius:12px;background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.08);font-size:16px;font-weight:600;color:var(--text-dim);transition:all .3s;text-decoration:none}
-.eco:hover{border-color:rgba(var(--gold-rgb),.2);color:var(--text)}
+.eco{padding:18px 28px;border-radius:12px;background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);font-size:16px;font-weight:600;color:var(--text-dim);transition:all .3s;text-decoration:none}
+.eco:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);color:var(--text)}
 .eco span{margin-right:6px}
-.don{max-width:640px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.18);text-align:left}
+.don{max-width:640px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);text-align:left}
 .don-t{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;margin-bottom:8px}
 .don p{font-size:14.5px;color:var(--text-dim);line-height:1.6;margin-bottom:14px}
 .don-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px;line-height:1.6;color:var(--text)}
@@ -116,7 +123,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 @media(max-width:480px){.don{padding:18px 16px}.don-grid{grid-template-columns:1fr}}
 /* Devenir bénévole */
 #benevole,#bvTitre{scroll-margin-top:84px}.bv[hidden]{display:none}
-.bv{max-width:720px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.18);text-align:left}
+.bv{max-width:720px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);text-align:left}
 .bv>p{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:6px}
 .bv .bv-aide,.bv-famille-aide{font-size:14px;color:var(--text-dim);line-height:1.55;margin:2px 0 8px}
 .bv-champ{margin-top:16px}
@@ -131,7 +138,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .bv-roles>legend{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;padding:0}
 .bv-famille{border:1px solid rgba(var(--gold-rgb),.16);border-radius:12px;margin-top:8px;background:var(--dark)}
 .bv-famille>summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;color:var(--text);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.bv-famille>summary{list-style:none}.bv-famille>summary::-webkit-details-marker{display:none}.bv-famille>summary::before{content:'B8';color:var(--gold);font-size:14px;width:12px;flex:none}.bv-famille[open]>summary::before{content:'BE'}
+.bv-famille>summary{list-style:none}.bv-famille>summary::-webkit-details-marker{display:none}.bv-famille>summary::before{content:'▸';color:var(--gold);font-size:14px;width:12px;flex:none}.bv-famille[open]>summary::before{content:'▾'}
 .bv-compte{font-size:12px;font-weight:600;color:var(--gold-light);background:rgba(var(--gold-rgb),.12);border-radius:99px;padding:1px 8px}
 .bv-compte:empty{display:none}
 .bv-famille>fieldset{padding:0 14px 12px}
@@ -204,7 +211,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213f"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213i"></script>
 </head>
 <body>
 
@@ -212,7 +219,7 @@ footer a{color:var(--gold)}
   <a href="../" class="nav-brand"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></a>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="../recits/">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres</a><a href="../reseau/">Réseau</a><a href="../annonces/">Entraide</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/" aria-current="page">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="../recits/">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres clés</a><a href="../reseau/">Réseau</a><a href="../annonces/">Entraide</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/" aria-current="page">Le projet</a><a href="../projet/faq/">FAQ</a></div>
   </details>
   <div class="nav-links">
     <a href="faq/">FAQ</a>
@@ -237,18 +244,22 @@ footer a{color:var(--gold)}
 </section>
 
 <!-- NOTRE RÔLE : bloc repris mot pour mot de la page d’accueil -->
-<section id="role" style="padding-top:24px">
+<section id="role" class="sec-pli" style="padding-top:24px">
   <div class="container">
-    <p class="block-kicker">Notre rôle</p>
-    <h2 class="stitle">L’orchestrateur numérique<br><span class="gold">de la chaîne du sang.</span></h2>
+    <details class="pbloc">
+    <summary><h2 class="stitle">Notre rôle</h2></summary>
+    <div class="pbloc-corps">
+    <p class="pbloc-sous">L’orchestrateur numérique<br><span class="gold">de la chaîne du sang.</span></p>
     <p class="sdesc" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang.<br>BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
   <div class="why-grid">
     <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble.</div><a class="wi-lien" href="../reseau/">Voir le réseau →</a></div></div>
-    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="../recits/">Lire les témoignages →</a> ·</div><a class="wi-lien" href="../collectes/">Voir la carte des collectes →</a></div></div>
+    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines.</div><a class="wi-lien" href="../collectes/">Voir la carte des collectes →</a></div></div>
     <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine.</div><a class="wi-lien" href="../referentiel/">Voir les fiches →</a></div></div>
     <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi.</div><a class="wi-lien" href="https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability" target="_blank" rel="noopener" hreflang="fr" data-oms>Voir le site de l’OMS →</a></div></div>
     <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-but">Mettre fin aux pénuries de sang d’ici 2033.</div><div class="wi-desc">Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s.</div><a class="wi-lien" href="https://europeanbloodalliance.eu/" target="_blank" rel="noopener" hreflang="en">Voir le site de l’European Blood Alliance →</a></div></div>
   </div>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -256,7 +267,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="nom" style="padding-top:24px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2><span class="pbloc-resume">Le nom, l’abeille et ce qu’ils disent du don.</span></summary>
+    <summary><h2 class="stitle">Pourquoi le nom <span class="marque" translate="no" data-no-i18n>Bee<span class="gold">My</span>Blood</span> ?</h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
     <div class="feat-grid">
@@ -276,7 +287,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">En <span class="gold">pratique</span></h2><span class="pbloc-resume">Trois espaces et quinze fonctionnalités.</span></summary>
+    <summary><h2 class="stitle">En <span class="gold">pratique</span></h2></summary>
     <div class="pbloc-corps">
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.</div>
 
@@ -315,7 +326,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="distinction">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle" id="distinction-titre">Notre <span class="gold">différence</span></h2><span class="pbloc-resume">Comparaison avec les applications de rendez-vous et les logiciels de centre.</span></summary>
+    <summary><h2 class="stitle" id="distinction-titre">Notre <span class="gold">différence</span></h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">La filière sang manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.</p>
     <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">
