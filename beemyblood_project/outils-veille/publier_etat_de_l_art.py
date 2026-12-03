@@ -14,6 +14,10 @@ import sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 SOURCE = os.path.join(ICI, '..', 'recherche', 'etat_de_l_art_2026-12.json')
 SORTIE = os.path.join(ICI, '..', 'sites', 'beemyblood.ch', 'projet', 'etat-de-l-art.json')
+# Traductions des constats : { id: { fr: texte traduit, en, de, it, rm } }. Une traduction n'est publiée
+# que si son champ fr est identique au constat actuel ; sinon elle est périmée et le fait reste en français.
+TRADUCTIONS = os.path.join(ICI, '..', 'recherche', 'etat_de_l_art_2026-12.traductions.json')
+LANGUES = ('en', 'de', 'it', 'rm')
 CERTITUDES = ['élevée', 'modérée', 'faible', 'très faible']
 # Noms courts des thèmes transversaux
 COURT = {'Données et interopérabilité': 'Données', 'Équité d’accès': 'Équité', 'Réglementation': 'Réglementation'}
@@ -29,7 +33,11 @@ OUTIL = {
 def main():
     with open(SOURCE, encoding='utf-8') as h:
         d = json.load(h)
-    faits, etapes, ecartes = [], [], []
+    traductions = {}
+    if os.path.exists(TRADUCTIONS):
+        with open(TRADUCTIONS, encoding='utf-8') as h:
+            traductions = json.load(h)
+    faits, etapes, ecartes, sans_traduction = [], [], [], []
     for c in d['constats']:
         v = c.get('verification') or {}
         if not v.get('publiable') or v.get('statut') not in ('confirmé', 'corrigé') or c.get('certitude') not in CERTITUDES:
@@ -49,6 +57,14 @@ def main():
         faits.append({'id': c['id'], 'e': e, 'c': c['constat'], 'p': 'ch' if c['portee'] == 'Suisse' else 'int', 'cert': c['certitude'],
                       's': {'t': s.get('titre', ''), 'ed': s.get('editeur', ''), 'a': s.get('annee', ''), 'u': s['url']},
                       'o': OUTIL.get(c['id'])})
+        tr = traductions.get(c['id']) or {}
+        t = {l: tr[l] for l in LANGUES if tr.get(l)}
+        if tr.get('fr') == c['constat'] and t:
+            faits[-1]['t'] = t
+        else:
+            sans_traduction.append(c['id'] + (' (traduction périmée)' if tr else ' (pas de traduction)'))
+    if sans_traduction:
+        print('affichés en français faute de traduction à jour : %s' % ', '.join(sans_traduction))
     with open(SORTIE, 'w', encoding='utf-8', newline='\n') as h:
         json.dump({'verifie_le': d.get('verifie_le'), 'etapes': etapes, 'faits': faits}, h, ensure_ascii=False, separators=(',', ':'))
     print('écrit : %s (%d faits, %d étapes ; écartés : %s)' % (os.path.normpath(SORTIE), len(faits), len(etapes), ', '.join(ecartes) or 'aucun'))

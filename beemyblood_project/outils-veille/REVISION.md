@@ -46,6 +46,14 @@ Page : `sites/beemyblood.ch/chiffres/`, données `chiffres/chiffres.json`. Les r
 7. Un libellé d'indicateur, de groupe, de région ou d'unité nouveau reçoit ses quatre traductions dans un lot `outils-i18n/traductions-NN-*.js`, puis `node assembler.js`. Changer `?v=` de `chiffres.json` dans `chiffres/index.html` et `data-version` de `i18n.js`.
 8. Écrire le rapport `recherche/veille/rapport_chiffres_AAAA.md` : chiffres ajoutés, chiffres écartés, services sans publication.
 
+## 5. Défis de la page projet (à chaque modification d'un constat)
+
+Les défis affichés sur la page projet viennent du champ `constat` de `recherche/etat_de_l_art_2026-12.json`. Leurs traductions sont dans `recherche/etat_de_l_art_2026-12.traductions.json` (anglais, allemand, italien, romanche), avec le texte français traduit dans le champ `fr`.
+
+1. Toute modification d'un `constat`, par exemple après la veille hebdomadaire d'hémovigilance ou des prescriptions, demande de mettre à jour son entrée dans le fichier de traductions : les quatre traductions, et le champ `fr` recopié à l'identique du nouveau constat. Un constat ajouté reçoit une nouvelle entrée.
+2. Relancer `python publier_etat_de_l_art.py`. Une traduction dont le champ `fr` ne correspond plus au constat n'est pas publiée : ce défi s'affiche en français dans toutes les langues, et le script le signale dans sa sortie (« affichés en français faute de traduction à jour »).
+3. Changer `?v=` de `etat-de-l-art.json` dans `sites/beemyblood.ch/projet/index.html`.
+
 ## Règles communes
 
 - Français simple, phrases courtes, pas de jargon ; textes d'interface de dix mots au plus.

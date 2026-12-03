@@ -735,7 +735,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 </script>
 <script>
 /* L'état de l'art : faits vérifiés dans des sources publiques (projet/etat-de-l-art.json, écrit par outils-veille/publier_etat_de_l_art.py).
-   Les faits sont rédigés en français ; les libellés suivent la langue de la page. */
+   Les faits sont rédigés en français et traduits dans f.t quand la traduction est à jour ; les libellés suivent la langue de la page. */
 (function(){
   var ruche = document.getElementById('eaRuche'), zone = document.getElementById('eaFaits'), titre = document.getElementById('eaTitre');
   if(!ruche || !zone) return;
@@ -759,10 +759,13 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     [].forEach.call(ruche.children, function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     zone.textContent = '';
     zone.appendChild(el('h3', null, T(e)));
-    if((window.bmbLangue || 'fr') !== 'fr') zone.appendChild(el('p', 'ea-note', T('Ces défis sont affichés en français.')));
-    data.faits.filter(function(f){ return f.e === e; }).forEach(function(f){
-      var a = el('article', 'ea-fait');
-      var t = el('p', 'ea-texte', f.c); t.lang = 'fr'; a.appendChild(t);
+    // texte du défi dans la langue choisie (f.t, écrit par le générateur), sinon en français
+    var langue = window.bmbLangue || 'fr', faits = data.faits.filter(function(f){ return f.e === e; });
+    function traduit(f){ return langue !== 'fr' && f.t && f.t[langue] ? f.t[langue] : null; }
+    if(langue !== 'fr' && faits.some(function(f){ return !traduit(f); })) zone.appendChild(el('p', 'ea-note', T('Ces défis sont affichés en français.')));
+    faits.forEach(function(f){
+      var a = el('article', 'ea-fait'), tr = traduit(f);
+      var t = el('p', 'ea-texte', tr || f.c); t.lang = tr ? langue : 'fr'; a.appendChild(t);
       var p = el('div', 'ea-puces'), c = CERT[f.cert] || [f.cert, 'faible'];
       p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
       p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
@@ -794,7 +797,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     if(courant >= 0) montrer(courant, true);
   }
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('etat-de-l-art.json?v=20261217b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261218a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }
