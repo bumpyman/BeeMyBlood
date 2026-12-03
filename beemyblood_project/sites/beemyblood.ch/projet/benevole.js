@@ -23,7 +23,10 @@
   window.addEventListener('hashchange', function(){ if(location.hash === '#benevole') ouvrir(); });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href$="#benevole"]'); if(!a) return;
-    e.preventDefault(); ouvrir();
+    e.preventDefault();
+    // un second clic sur le bouton de cette page replie le formulaire (ce qui a été saisi reste en place)
+    if(!zone.hidden && a.getAttribute('aria-controls') === 'benevole'){ zone.hidden = true; a.setAttribute('aria-expanded', 'false'); if(history.replaceState) history.replaceState(null, '', location.pathname + location.search); return; }
+    ouvrir(); if(a.getAttribute('aria-controls') === 'benevole') a.setAttribute('aria-expanded', 'true');
     if(location.hash !== '#benevole' && history.replaceState) history.replaceState(null, '', '#benevole');
   });
 
