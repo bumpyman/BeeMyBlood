@@ -60,9 +60,9 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
     </div>
     <form id="f" novalidate>
       <label for="nom">Prénom et nom</label>
-      <input id="nom" autocomplete="name" required placeholder="Ex. Marie Dupont">
+      <input id="nom" autocomplete="name" required aria-required="true" placeholder="Ex. Marie Dupont">
       <label for="email">Adresse courriel (celle avec laquelle vous vous connecterez)</label>
-      <input id="email" type="email" autocomplete="email" inputmode="email" required placeholder="prenom.nom@exemple.ch">
+      <input id="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" placeholder="prenom.nom@exemple.ch">
       <label for="org">Organisation (facultatif)</label>
       <input id="org" autocomplete="organization" placeholder="Ex. CTS HUG, association, entreprise, particulier">
       <label id="rolesLbl">Espaces souhaités (un ou plusieurs)</label>
@@ -92,9 +92,16 @@ document.getElementById('f').addEventListener('submit', function(e){
   var err=document.getElementById('err'), btn=document.getElementById('btn');
   var nom=document.getElementById('nom').value.trim(), email=document.getElementById('email').value.trim().toLowerCase();
   var roles=[].slice.call(document.querySelectorAll('input[name=role]:checked')).map(function(i){return i.value;});
-  if(nom.length<2){ err.textContent='Indiquez votre prénom et votre nom.'; return; }
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent='Adresse courriel invalide.'; return; }
-  if(!roles.length){ err.textContent='Cochez au moins un espace.'; return; }
+  // la faute est annoncée (role="alert"), reliée au champ concerné et le focus y est placé
+  function faute(sel, msg){
+    [].forEach.call(document.querySelectorAll('[aria-invalid]'), function(x){ x.removeAttribute('aria-invalid'); });
+    err.textContent = msg;
+    var c = document.querySelector(sel); if(c){ c.setAttribute('aria-invalid','true'); c.setAttribute('aria-describedby','err'); c.focus(); }
+  }
+  if(nom.length<2){ faute('#nom','Indiquez votre prénom et votre nom.'); return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ faute('#email','Adresse courriel invalide.'); return; }
+  if(!roles.length){ faute('.role input','Cochez au moins un espace.'); return; }
+  [].forEach.call(document.querySelectorAll('[aria-invalid]'), function(x){ x.removeAttribute('aria-invalid'); });
   if(!sb){ err.textContent='Le service de demande est indisponible. Écrivez à contact@beemyblood.ch.'; return; }
   err.textContent=''; btn.disabled=true; btn.textContent='Envoi…';
   sb.rpc('demander_acces', { p:{ nom:nom, email:email, organisation:document.getElementById('org').value.trim(), roles:roles, role:roles[0], motif:document.getElementById('motif').value.trim() } })
@@ -115,6 +122,6 @@ document.getElementById('f').addEventListener('submit', function(e){
 </script>
 <script>(function(){ var t=document.getElementById('motif'), fr=t.getAttribute('placeholder'); window.addEventListener('bmb-lang', function(){ t.setAttribute('placeholder', window.bmbT ? window.bmbT(fr) : fr); }); })();</script>
 <script src="../lexique.js?v=20261223" defer></script>
-<script src="../a11y.js?v=20261206" defer></script>
+<script src="../a11y.js?v=20261224" defer></script>
 </body>
 </html>
