@@ -18,4 +18,7 @@ module.exports = {
   "Le bouton 📅 ajoute une collecte à ton agenda.": ["The 📅 button adds a blood drive to your calendar.", "Der Button 📅 fügt eine Blutspende­aktion zu deinem Kalender hinzu.", "Il pulsante 📅 aggiunge una raccolta alla tua agenda.", "Il buttun 📅 agiunta ina collecta a tia agenda."],
   "BeeMyBlood ne prend pas encore de réservation: pour donner au centre de transfusion des": ["BeeMyBlood does not take bookings yet: to donate at the transfusion centre of the", "BeeMyBlood nimmt noch keine Reservationen entgegen: Für eine Spende im Transfusions­zentrum der", "BeeMyBlood non accetta ancora prenotazioni: per donare al centro trasfusionale degli", "BeeMyBlood n'accepta anc naginas reservaziuns: per donar al center da transfusiun dals"],
   ", le rendez-vous se prend sur OneDoc.": [", appointments are booked on OneDoc.", ", wird der Termin über OneDoc vereinbart.", ", l'appuntamento si prende su OneDoc.", ", fixeschas ti il termin sin OneDoc."],
+  "Aperçu fictif": ["Fictitious preview", "Fiktive Vorschau", "Anteprima fittizia", "Prevista fictiva"],
+  "Aperçu fictif.": ["Fictitious preview.", "Fiktive Vorschau.", "Anteprima fittizia.", "Prevista fictiva."],
+  "Ces fonctions n’existent pas encore.": ["These features do not exist yet.", "Diese Funktionen gibt es noch nicht.", "Queste funzioni non esistono ancora.", "Questas funcziuns n’existan anc betg."],
 };

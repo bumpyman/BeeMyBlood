@@ -56,4 +56,5 @@ module.exports = {
     "Ausgelöst, wenn der digitale Zwilling weniger als 5 Tage Reichweite ankündigt. Heute: {0}.",
     "Attivato quando il gemello digitale prevede meno di 5 giorni di copertura. Oggi: {0}.",
     "Activà cura ch’il gemel digital annunzia main che 5 dis da cuvrida. Oz: {0}."],
+  "Démo · en développement": ["Demo · in development", "Demo · in Entwicklung", "Demo · in sviluppo", "Demo · en svilup"],
 };
