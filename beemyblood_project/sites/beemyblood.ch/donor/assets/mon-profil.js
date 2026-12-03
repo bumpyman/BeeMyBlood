@@ -42,7 +42,7 @@
       + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center">'
       + (incomplet ? '<button type="button" class="btn btn-gold btn-sm" data-profil-ouvrir>✏️ Compléter mon profil</button>' : '<a href="'+ONEDOC+'" target="_blank" rel="noopener" aria-describedby="ext-link-notice" class="btn btn-gold btn-sm">📅 Prendre rendez-vous au centre (OneDoc)</a>')
       + '<button type="button" class="btn btn-outline btn-sm" data-bmb="don">🩸 J’ai donné</button>'
-      + '<a class="btn btn-outline btn-sm" href="'+page('eligibilite.html')+'">✅ Puis-je donner ?</a>'
+      + '<a class="btn btn-outline btn-sm" href="'+page('eligibilite.html')+'">✅ Vérifier mon éligibilité</a>'
       + (incomplet ? '' : '<button type="button" class="btn btn-outline btn-sm" data-profil-ouvrir>✏️ Modifier mon profil</button>')
       + '</div></div>'
       + (+v.nbDons > 0 ? '<div style="display:flex;gap:18px;justify-content:center;margin-top:6px">'
@@ -171,7 +171,7 @@
         + '<div style="font-size:14px;color:var(--text-dim);line-height:1.6">Chaque don est séparé en trois produits, globules rouges, plasma et plaquettes, qui peuvent aider jusqu’à trois personnes. Le suivi de tes poches jusqu’au patient sera disponible quand le centre sera raccordé à BeeMyBlood.</div>'
         + (l.length ? '<div style="margin-top:12px;font-size:14px"><strong>Dernier don enregistré :</strong> '+esc(dateFr(l[0].d))+(l[0].l?', '+esc(l[0].l):'')+'</div>' : '')
       : vide('Ton impact apparaîtra ici après ton premier don. Un don prend environ 45 minutes et peut aider jusqu’à trois personnes.')
-        + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="eligibilite.html">✅ Puis-je donner ?</a><a class="btn btn-outline btn-sm" href="tableau-de-bord.html">Enregistrer un don</a></div>');
+        + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-gold btn-sm" href="eligibilite.html">✅ Vérifier mon éligibilité</a><a class="btn btn-outline btn-sm" href="tableau-de-bord.html">Enregistrer un don</a></div>');
   }
   function rendreDefis(c){
     var v = V();

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="assets/styles.css?v=20261203r">
+<link rel="stylesheet" href="assets/styles.css?v=20261203s">
 <script src="../i18n/i18n.js?v=20261209" data-version="20261217g" data-espace="donor"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · Puis-je donner mon sang ?">
@@ -68,6 +68,7 @@
     <a class="nav-tab" href="pages/eligibilite.html">Éligibilité</a>
     <a class="nav-tab" href="pages/hemorush.html">HémoRush™</a>
     <a class="nav-tab" href="pages/centres.html">Collectes</a>
+    <a class="nav-tab nav-rdv" href="pages/centres.html#collectes-hug">📅 Prendre rendez-vous</a>
     <div class="nav-group" data-menu="nav-group-menu-espace">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'espace')">Mon espace ▾</button>
     </div>
@@ -94,22 +95,22 @@
         <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="pages/profil.html" onclick="bmbGuard(event,'pages/profil.html')"><span class="ni-icon">🧬</span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Ton phénotype Duffy négatif te place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
       </div>
       </div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px">Notifs</span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Notifs</span>
     </div>
     <a class="mob-settings-btn" style="display:none;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="pages/parametres.html" onclick="bmbGuard(event,'pages/parametres.html')">
       <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px">⚙️</div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px">Param.</span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Param.</span>
     </a>
     <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="pages/profil.html" onclick="bmbGuard(event,'pages/profil.html')">
       <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only">👤</span></div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
     </a>
   </div>
 </nav>
 </header>
 <div class="nav-overflow-menu" id="nav-overflow-menu"></div>
 <div class="nav-group-menu" id="nav-group-menu-espace">
-  <a class="nav-tab bmb-reserve" href="pages/tableau-de-bord.html" onclick="bmbGuard(event,'pages/tableau-de-bord.html')">📊 Dashboard</a>
+  <a class="nav-tab bmb-reserve" href="pages/tableau-de-bord.html" onclick="bmbGuard(event,'pages/tableau-de-bord.html')">🪪 Mon profil</a>
   <a class="nav-tab bmb-reserve" href="pages/impact.html" onclick="bmbGuard(event,'pages/impact.html')">💛 Impact</a>
   <a class="nav-tab bmb-reserve" href="pages/defis.html" onclick="bmbGuard(event,'pages/defis.html')">⚔️ Défis</a>
   <a class="nav-tab bmb-reserve" href="pages/flux.html" onclick="bmbGuard(event,'pages/flux.html')">📺 Flux CTS</a>
@@ -132,10 +133,11 @@
     <a class="mob-item" href="pages/eligibilite.html"><div class="mob-item-icon">✅</div><div class="mob-item-label">Éligibilité</div></a>
     <a class="mob-item" href="pages/hemorush.html"><div class="mob-item-icon">🎮</div><div class="mob-item-label">HémoRush™</div></a>
     <a class="mob-item" href="pages/centres.html"><div class="mob-item-icon">📍</div><div class="mob-item-label">Collectes</div></a>
+    <a class="mob-item" href="pages/centres.html#collectes-hug"><div class="mob-item-icon">📅</div><div class="mob-item-label">Prendre rendez-vous</div></a>
   </div>
   <div class="mob-section-label">Mon espace</div>
   <div class="mob-menu-grid">
-    <a class="mob-item bmb-reserve" href="pages/tableau-de-bord.html" onclick="bmbGuard(event,'pages/tableau-de-bord.html')"><div class="mob-item-icon">📊</div><div class="mob-item-label">Dashboard</div></a>
+    <a class="mob-item bmb-reserve" href="pages/tableau-de-bord.html" onclick="bmbGuard(event,'pages/tableau-de-bord.html')"><div class="mob-item-icon">🪪</div><div class="mob-item-label">Mon profil</div></a>
     <a class="mob-item bmb-reserve" href="pages/impact.html" onclick="bmbGuard(event,'pages/impact.html')"><div class="mob-item-icon">💛</div><div class="mob-item-label">Impact</div></a>
     <a class="mob-item bmb-reserve" href="pages/defis.html" onclick="bmbGuard(event,'pages/defis.html')"><div class="mob-item-icon">⚔️</div><div class="mob-item-label">Défis</div></a>
     <a class="mob-item bmb-reserve" href="pages/flux.html" onclick="bmbGuard(event,'pages/flux.html')"><div class="mob-item-icon">📺</div><div class="mob-item-label">Flux CTS</div></a>
@@ -166,7 +168,8 @@
   <div style="font-size:20px;font-weight:600;margin:0 auto 12px;text-align:center;animation:slideUp .5s ease .3s both;opacity:0;line-height:1.6" class="hero-tagline">Chaque donneur est un héros,<br class="mob-br"> <span style="color:var(--gold)">pas un numéro.</span></div>
 
   <div class="hero-actions">
-    <a class="btn btn-outline" href="pages/eligibilite.html">✅ Puis-je donner ?</a>
+    <a class="btn btn-gold" href="pages/centres.html#collectes-hug">📅 Prendre rendez-vous</a>
+    <a class="btn btn-outline" href="pages/eligibilite.html">✅ Vérifier mon éligibilité</a>
     <a class="btn btn-outline" href="pages/centres.html">📍 Trouver un centre</a>
     <a class="btn btn-outline" href="pages/hemorush.html">🎮 Jouer à HémoRush™</a>
   </div>
@@ -199,7 +202,7 @@
         <!-- SLIDE 2: Critères assouplis -->
         <div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(179,38,30,.2);border-radius:var(--radius)">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-            <span class="badge badge-red" style="font-size:11px">🔴 Fév. 2026</span>
+            <span class="badge badge-red" style="font-size:12px">🔴 Fév. 2026</span>
             <span style="font-size:14px;font-weight:700;color:var(--text)">Critères de dons assouplis</span>
           </div>
           <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Transfusion CRS Suisse élargit les critères d'éligibilité avec l'autorisation de Swissmedic. Les personnes ayant reçu une transfusion ou séjourné au Royaume-Uni dans les années 80-90 pourront de nouveau donner.</div>
@@ -209,7 +212,7 @@
         <!-- SLIDE 3: Baisse des dons -->
         <div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(242,169,59,.15);border-radius:var(--radius)">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-            <span class="badge badge-gold" style="font-size:11px">📊 2024</span>
+            <span class="badge badge-gold" style="font-size:12px">📊 2024</span>
             <span style="font-size:14px;font-weight:700;color:var(--text)">260'349 dons en Suisse (−1.3%)</span>
           </div>
           <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Tendance baissière pour la 3ᵉ année consécutive. Depuis le 1ᵉʳ janvier 2025, la gratuité du don et l'interdiction de discrimination sont inscrites dans la loi (LPTh).</div>
@@ -243,7 +246,7 @@
         <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--dark-border)">
           <div id="stock-canton-extra"></div>
         </div>
-        <div id="stock-source" style="margin-top:8px;font-size:11px;color:var(--text-muted);text-align:center"></div>
+        <div id="stock-source" style="margin-top:8px;font-size:12px;color:var(--text-muted);text-align:center"></div>
         <div style="margin-top:12px;text-align:center"><button type="button" class="btn btn-gold btn-sm" onclick="bmbPartagerStocks()">📣 Partager l’état des stocks</button><div style="font-size:12px;color:var(--text-muted);margin-top:6px">Un message et une image prêts pour tes réseaux, pour appeler au don.</div></div>
         <div data-demo class="alpha-only" style="margin-top:8px;text-align:center"><a href="pages/flux.html" onclick="bmbGuard(event,'pages/flux.html')" style="color:var(--gold);font-size:12px;font-weight:600;text-decoration:underline">📊 Flux CTS complet →</a></div>
       </div>
@@ -310,7 +313,7 @@
         <div style="font-size:36px;margin-bottom:6px">✅</div>
         <div style="font-size:16px;font-weight:700;margin-bottom:8px">Test d'éligibilité + Questionnaire médical</div>
         <div style="font-size:14px;color:var(--text-dim);line-height:1.7;text-align:left">
-          <strong style="color:var(--green)">Pré-éligibilité rapide</strong> — 8 questions simples (âge, poids, santé, voyages…) pour savoir si tu peux donner aujourd'hui.<br><br>
+          <strong style="color:var(--green)">Test d’éligibilité rapide</strong> — 8 questions simples (âge, poids, santé, voyages…) pour savoir si tu es éligible aujourd’hui.<br><br>
           <strong style="color:var(--gold)">Questionnaire médical HUG</strong> — Le vrai formulaire du Centre de Transfusion Sanguine (CTS), que tu peux pré-remplir chez toi et <strong>générer en PDF</strong> à imprimer. Gain de temps : ~15 min au CTS.<br><br>
           <span style="color:var(--text-muted)">💡 Si le test dit « éligible », un bouton te dirige directement vers le questionnaire.</span>
         </div>
@@ -430,7 +433,7 @@
 <!-- KEYBOARD SHORTCUTS HINT -->
 <div class="kbd-hint" id="kbd-hint">
   <div style="font-weight:600;margin-bottom:4px;color:var(--gold)">⌨️ Raccourcis clavier</div>
-  <kbd class="kbd">D</kbd> Dashboard · <kbd class="kbd">G</kbd> Guide · <kbd class="kbd">H</kbd> HémoRush™ · <kbd class="kbd">E</kbd> Éligibilité<br>
+  <kbd class="kbd">D</kbd> Mon profil · <kbd class="kbd">G</kbd> Guide · <kbd class="kbd">H</kbd> HémoRush™ · <kbd class="kbd">E</kbd> Éligibilité<br>
   <kbd class="kbd">C</kbd> Collectes · <kbd class="kbd">B</kbd> Chatbot · <kbd class="kbd">V</kbd> VR · <kbd class="kbd">P</kbd> Profil<br>
   <kbd class="kbd">F</kbd> Flux CTS · <kbd class="kbd">M</kbd> Vidéos · <kbd class="kbd">I</kbd> Impact · <kbd class="kbd">?</kbd> Aide
 </div>
@@ -458,7 +461,7 @@
 <div class="beebot-panel" id="beebot-panel">
   <div class="beebot-header">
     <span style="font-size:22px">🤖</span>
-    <div style="flex:1"><div style="font-weight:700;font-size:14px;color:var(--gold)">BeeBot™</div><div style="font-size:11px;color:var(--text-muted)">Ton conseiller sanguin IA</div></div>
+    <div style="flex:1"><div style="font-weight:700;font-size:14px;color:var(--gold)">BeeBot™</div><div style="font-size:12px;color:var(--text-muted)">Ton conseiller sanguin IA</div></div>
     <span style="cursor:pointer;font-size:18px;color:var(--text-muted)" onclick="toggleBeeBot()">✕</span>
   </div>
   <div class="beebot-msgs" id="beebot-msgs">
@@ -475,14 +478,14 @@
     <button onclick="sendBeeBot()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer </span>➤</button>
   </div>
   <div style="padding:4px 10px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--dark-border)">
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Suis-je éligible après un voyage en Afrique ?')">✈️ Voyage</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Prochain créneau ?')">📅 Créneau</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('C\'est quoi mon phénotype rare ?')">🧬 Phénotype</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Suis-je éligible après un voyage en Afrique ?')">✈️ Voyage</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Prochain créneau ?')">📅 Créneau</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('C\'est quoi mon phénotype rare ?')">🧬 Phénotype</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
   </div>
 </div>
 
-<script src="assets/app.js?v=0.7.0j"></script>
+<script src="assets/app.js?v=0.7.0k"></script>
 <script>
 updateBreadcrumb('hero');
 // ===== ACCORDION AUTO-CLOSE ON MOBILE/ZFOLD (actus & stocks) =====
