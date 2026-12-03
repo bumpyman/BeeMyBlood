@@ -6,7 +6,7 @@
 
 ```html
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261215">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261216">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>/* mise en page propre à la page */</style>
 <link rel="stylesheet" href="../a11y.css">
@@ -100,7 +100,7 @@ Les liens prennent l’accent. `a11y.css` souligne ceux qui sont placés dans un
 </details>
 ```
 
-Le bloc se place dans la barre, après le nom du site. Sur un écran large, les liens s’affichent à plat. Sous 1400 px, ils se rangent derrière le bouton « Menu », qui s’ouvre avec Entrée ou Espace et se ferme avec Échap (`a11y.js`). Le lien de la page courante porte `aria-current="page"` ; sur une sous-page, le lien de sa rubrique porte `aria-current="true"`. Un bouton d’action de la page (« Proposer un récit », « Soutenir le projet ») se place en dernier dans `.bmb-menu-liens` : il garde son style et suit le menu quand il se replie.
+Le bloc se place dans la barre, après le nom du site. Sur un écran large, les liens s’affichent à plat. Sous 1640 px, ils se rangent derrière le bouton « Menu », qui s’ouvre avec Entrée ou Espace et se ferme avec Échap (`a11y.js`). Le lien de la page courante porte `aria-current="page"` ; sur une sous-page, le lien de sa rubrique porte `aria-current="true"`. Un bouton d’action de la page (« Proposer un récit », « Soutenir le projet ») se place en dernier dans `.bmb-menu-liens` : il garde son style et suit le menu quand il se replie.
 
 Le sélecteur de langue de `i18n/i18n.js` vient se ranger à droite du menu, suivi de la bascule de thème. `bmb.css` lui donne les couleurs de la charte. « Le projet » et « Menu » sont traduits dans `outils-i18n/traductions-08-menu.js`. Une nouvelle rubrique s’ajoute au menu de chaque page qui le porte.
 
