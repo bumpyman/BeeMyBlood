@@ -19,9 +19,9 @@ FICHIER = os.path.join(ICI, '..', 'sites', 'beemyblood.ch', 'chiffres', 'chiffre
 CHAMPS = ['id', 'service', 'region', 'theme', 'groupe', 'indicateur', 'valeur', 'unite', 'annee',
           'perimetre', 'definition', 'type', 'source', 'verifie_le']
 CHAMPS_SOURCE = ['titre', 'editeur', 'url', 'page']
-THEMES = {'dons', 'donneurs', 'nouveaux', 'age', 'age_sexe', 'lieux', 'localites', 'part', 'population'}
+THEMES = {'dons', 'donneurs', 'nouveaux', 'age', 'age_sexe', 'lieux', 'localites', 'part', 'population', 'besoins'}
 TYPES = {'publié', 'calcul BeeMyBlood', 'enquête'}
-UNITES = {'dons', 'personnes', '%', 'ans', 'lieux', 'localités', 'collectes', 'communes', 'dons pour 1000 habitants'}
+UNITES = {'dons', 'personnes', '%', 'ans', 'lieux', 'localités', 'collectes', 'communes', 'dons pour 1000 habitants', 'poches'}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 
