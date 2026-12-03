@@ -105,11 +105,11 @@ module.exports = {
   // ---------------------------------------------------------------- en pratique
   "En": ["In", "In der", "In", "En"],
   "pratique": ["terms", "Praxis", "pratica", "pratica"],
-  "BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.": [
-    "BeeMyBlood offers three complementary spaces — one for donors, one for transfusion professionals and one for recipients of blood products — built around concrete features.",
-    "BeeMyBlood bietet drei sich ergänzende Bereiche — einen für Spender:innen, einen für Fachpersonen der Transfusion und einen für Empfänger:innen von Blutprodukten — rund um konkrete Funktionen.",
-    "BeeMyBlood propone tre spazi complementari — uno per chi dona, uno per i professionisti della trasfusione e uno per chi riceve prodotti sanguigni — articolati attorno a funzionalità concrete.",
-    "BeeMyBlood porscha trais spazis cumplementars — in per donaturas e donaturs, in per las persunas dal fatg da la transfusiun ed in per retschavidras e retschaviders da products da sang — organisads enturn funcziuns concretas."],
+  "BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités innovantes.": [
+    "BeeMyBlood offers three complementary spaces — one for donors, one for transfusion professionals and one for recipients of blood products — built around innovative features.",
+    "BeeMyBlood bietet drei sich ergänzende Bereiche — einen für Spender:innen, einen für Fachpersonen der Transfusion und einen für Empfänger:innen von Blutprodukten — rund um innovative Funktionen.",
+    "BeeMyBlood propone tre spazi complementari — uno per chi dona, uno per i professionisti della trasfusione e uno per chi riceve prodotti sanguigni — articolati attorno a funzionalità innovative.",
+    "BeeMyBlood porscha trais spazis cumplementars — in per donaturas e donaturs, in per las persunas dal fatg da la transfusiun ed in per retschavidras e retschaviders da products da sang — organisads enturn funcziuns innovativas."],
   "Parcours donneur simplifié": ["A simpler donor journey", "Vereinfachter Weg für Spender:innen", "Percorso del donatore semplificato", "Percurs simplifitgà per donaturas e donaturs"],
   "Préparer son don avant d'arriver au centre: questionnaire d'éligibilité, prise de rendez-vous, informations personnalisées.": [
     "Prepare your donation before arriving at the centre: eligibility questionnaire, appointment booking, personalised information.",
