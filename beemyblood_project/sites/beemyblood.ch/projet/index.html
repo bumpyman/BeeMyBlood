@@ -53,6 +53,20 @@ section{padding:56px 24px}
 .stitle{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:16px}
 .stitle .gold{color:var(--gold)}
 .sdesc{color:var(--text-dim);font-size:17px;max-width:600px;margin-bottom:36px;line-height:1.8}
+/* Parties repliées : un titre, une ligne de résumé, le contenu au clic */
+section.sec-pli{padding-top:8px!important;padding-bottom:8px!important;background:none!important}
+details.pbloc{border:1.5px solid var(--field-line);border-radius:16px;background:var(--dark-card);text-align:left}
+details.pbloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 22px;cursor:pointer;list-style:none;border-radius:15px}
+details.pbloc>summary::-webkit-details-marker{display:none}
+details.pbloc>summary::after{content:"▾";grid-column:2;grid-row:1/3;font-size:22px;color:var(--gold)}
+details.pbloc[open]>summary::after{content:"▴"}
+details.pbloc>summary:hover{background:rgba(var(--gold-rgb),.06)}
+details.pbloc>summary .stitle{margin:0;font-size:clamp(22px,3.2vw,30px);color:var(--text)}
+.pbloc-resume{grid-column:1;color:var(--text-dim);font-size:15px;font-weight:400;line-height:1.5}
+details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);border-radius:15px 15px 0 0}
+.pbloc-corps{padding:20px 22px 24px}
+.pbloc-corps .reveal{opacity:1;transform:none}
+@media(max-width:640px){details.pbloc>summary{padding:14px 16px}.pbloc-corps{padding:16px 14px 18px}}
 
 /* FEATURES — 6 main + expandable others */
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -190,7 +204,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213e"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213f"></script>
 </head>
 <body>
 
@@ -239,9 +253,11 @@ footer a{color:var(--gold)}
 </section>
 
 <!-- POURQUOI CE NOM -->
-<section id="nom" style="padding-top:24px">
+<section class="sec-pli" id="nom" style="padding-top:24px">
   <div class="container">
-    <h2 class="stitle reveal">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2>
+    <details class="pbloc">
+    <summary><h2 class="stitle">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2><span class="pbloc-resume">Le nom, l’abeille et ce qu’ils disent du don.</span></summary>
+    <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
     <div class="feat-grid">
       <div class="feat reveal reveal-d1"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
@@ -251,13 +267,17 @@ footer a{color:var(--gold)}
       <div class="feat reveal reveal-d1"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’elles baissent.</p></div>
       <div class="feat reveal reveal-d2"><div class="feat-icon">✨</div><h3>L’or et le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, qui mérite l’accueil réservé aux gestes rares.</p></div>
     </div>
+    </div>
+    </details>
   </div>
 </section>
 
 <!-- FONCTIONNALITÉS -->
-<section style="background:var(--dark-surface);padding-top:40px">
+<section class="sec-pli" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
-    <h2 class="stitle reveal">En <span class="gold">pratique</span></h2>
+    <details class="pbloc">
+    <summary><h2 class="stitle">En <span class="gold">pratique</span></h2><span class="pbloc-resume">Trois espaces et quinze fonctionnalités.</span></summary>
+    <div class="pbloc-corps">
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.</div>
 
     <div class="feat-grid">
@@ -287,12 +307,16 @@ footer a{color:var(--gold)}
         <div class="feat"><div class="feat-num">15</div><div class="feat-icon">❓</div><h3>FAQ intelligente</h3><p>Questions fréquentes avec recherche instantanée. De « Puis-je donner si j'ai un tatouage ? » à « Comment se passe le don de plaquettes ? ».</p></div>
       </div>
     </div>
+    </div>
+    </details>
   </div>
 </section>
 
-<section id="distinction">
+<section class="sec-pli" id="distinction">
   <div class="container">
-    <h2 class="stitle reveal" id="distinction-titre">Notre <span class="gold">différence</span></h2>
+    <details class="pbloc">
+    <summary><h2 class="stitle" id="distinction-titre">Notre <span class="gold">différence</span></h2><span class="pbloc-resume">Comparaison avec les applications de rendez-vous et les logiciels de centre.</span></summary>
+    <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">La filière sang manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.</p>
     <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">
       <table class="cmp">
@@ -310,6 +334,8 @@ footer a{color:var(--gold)}
       </table>
     </div>
     <p class="sdesc reveal reveal-d3" style="margin:24px 0 0">Porté par un laboratoire de recherche (Convivens Lab, HES-SO) avec les acteurs de terrain (CTS des HUG, SIMED, Transfusion CRS), BeeMyBlood est conçu comme une infrastructure publique de santé numérique.</p>
+    </div>
+    </details>
   </div>
 </section>
 
@@ -564,6 +590,18 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
+</script>
+<script>
+/* Parties repliées : un lien vers #nom ou #distinction ouvre la partie visée. */
+(function(){
+  function viser(){
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e) {}
+    var el = id && document.getElementById(id); if(!el) return;
+    var d = el.querySelector('details.pbloc') || el.closest('details.pbloc'); if(!d || d.open) return;
+    d.open = true; el.scrollIntoView({ block:'start' });
+  }
+  window.addEventListener('hashchange', viser); viser();
+})();
 </script>
 </body>
 </html>
