@@ -21,6 +21,7 @@
 .theme:hover,.theme[aria-pressed="true"]{color:var(--gold-light);border-color:var(--gold);border-style:solid}
 .fiche .revisions{font-size:14px;color:var(--dim);margin:0 0 0 18px}
 .fiche .clair{font-size:17px}
+.fiche .clair .cle{font-weight:700;font-style:italic;color:var(--text)}
 .fiche h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:12px 0 6px}
 .fiche ol{margin:0 0 6px 22px;font-size:16px}.fiche ol li{margin-bottom:5px}
 .fiche .meta{font-size:13px;color:var(--muted);margin-top:8px}
@@ -93,6 +94,14 @@
   var VERDICTS = { 'Efficace':['est-ok','✓'], 'Probablement efficace':['est-probable','↗'], 'Preuves mitigées':['est-alerte','≈'], 'Sans effet démontré':['est-critique','✕'], 'Peu étudié':['est-neutre','?'] };
   var PAS = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 10 : 30; // fiches affichées à la fois
   var pratiques = [], maillon = '', verifie = '', limite = PAS, trad = {}, tradLangue = 'fr', theme = '';
+  // phrase de conclusion de la fiche (champ « cle », numéro de phrase à partir de 0) en gras et en italique ;
+  // une traduction qui ne se découpe pas en autant de phrases que le français n'a rien de mis en évidence
+  function phrases(s){ return String(s || '').trim().split(/(?<=[.!?])\s+/); }
+  function clair(p, texte){
+    var ph = phrases(texte), k = (typeof p.cle === 'number') ? p.cle : 0;
+    if(ph.length !== phrases(p.en_clair).length || k >= ph.length) k = -1;
+    return ph.map(function(x, i){ return i === k ? '<strong class="cle">' + esc(x) + '</strong>' : esc(x); }).join(' ');
+  }
   function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
 
   function dessiner(){
@@ -116,7 +125,7 @@
     $('liste').innerHTML = rows.slice(0, limite).map(function(p){
       var vd = VERDICTS[p.verdict] || ['est-neutre', '?'], t = tr(p);
       return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(p.maillon) + '</span><span class="verdict ' + vd[0] + '"><span aria-hidden="true">' + vd[1] + '</span><span>' + esc(p.verdict) + '</span></span></div>'
-        + '<h2 data-no-i18n>' + esc(t.titre) + '</h2><p class="clair" data-no-i18n>' + esc(t.en_clair) + '</p>'
+        + '<h2 data-no-i18n>' + esc(t.titre) + '</h2><p class="clair" data-no-i18n>' + clair(p, t.en_clair) + '</p>'
         + '<details class="pratique"><summary>En pratique</summary><ol data-no-i18n>' + (t.en_pratique || []).map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></details>'
         + '<details><summary>Preuves et sources</summary>'
         + (t.pourquoi ? '<h3>Enjeu</h3><p data-no-i18n>' + esc(t.pourquoi) + '</p>' : '')
@@ -150,14 +159,14 @@
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); return; }
-    fetch('pratiques.' + l + '.json?v=20261203d').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    fetch('pratiques.' + l + '.json?v=20261216a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if(d && d.fiches){ trad = d.fiches; tradLangue = l; } else { trad = {}; tradLangue = 'fr'; }
       dater(); dessiner();
     }).catch(function(){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); });
   }
   window.addEventListener('bmb-lang', traduire);
 
-  fetch('pratiques.json?v=20261203d').then(function(r){ return r.json(); }).then(function(d){
+  fetch('pratiques.json?v=20261216a').then(function(r){ return r.json(); }).then(function(d){
     pratiques = d.pratiques || []; verifie = d.verifie_le || '';
     var m = /[?&]maillon=([^&]+)/.exec(location.search); if(m){ var v = decodeURIComponent(m[1]); if(MAILLONS.indexOf(v) >= 0) maillon = v; }
     try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}

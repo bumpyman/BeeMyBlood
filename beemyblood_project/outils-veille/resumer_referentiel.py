@@ -18,13 +18,8 @@ MAILLONS = ['Recrutement', 'Fidélisation des donneurs', 'Sécurité des donneur
             'Compatibilité', 'Usage clinique', 'Vigilance et qualité', 'Outils numériques']
 VERDICTS = ['Efficace', 'Probablement efficace', 'Preuves mitigées', 'Sans effet démontré', 'Peu étudié']
 LANGUES = ['en', 'de', 'it', 'rm']
-# Phrase de conclusion de la fiche d'exemple (numéro de la phrase dans « en_clair », à partir de 0) : celle qui donne le résultat,
-# mise en évidence sur la page d'accueil. Une fiche absente de cette table prend sa première phrase.
-CONCLUSION = {
-    'Rappels et relances par téléphone ou courrier': 1,
-    'Plasma de donneurs masculins contre le TRALI': 1,
-    'Outils de don sur les réseaux sociaux': 1,
-}
+# La phrase de conclusion de la fiche d'exemple, mise en évidence sur la page d'accueil, est donnée par le champ « cle »
+# de la fiche (numéro de la phrase dans « en_clair », à partir de 0 ; 0 si le champ manque).
 
 
 def lire(nom):
@@ -67,7 +62,7 @@ def main():
             tt = trad[l].get(ex['titre'], {}).get('titre')
             if tt:
                 titres[l] = tt
-        etapes.append({'nom': m, 'v': compte, 'exemple': {'titre': ex['titre'], 'titres': titres, 'verdict': ex['verdict'], 'en_clair': en_clair, 'cle': CONCLUSION.get(ex['titre'], 0)}})
+        etapes.append({'nom': m, 'v': compte, 'exemple': {'titre': ex['titre'], 'titres': titres, 'verdict': ex['verdict'], 'en_clair': en_clair, 'cle': ex.get('cle', 0)}})
     resume = {'verifie_le': d.get('verifie_le'), 'edition': d.get('edition'), 'total': len(fiches), 'verdicts': VERDICTS, 'etapes': etapes}
     sortie = os.path.join(REF, 'resume.json')
     with open(sortie, 'w', encoding='utf-8', newline='\n') as h:
