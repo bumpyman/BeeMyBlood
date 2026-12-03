@@ -40,11 +40,11 @@ module.exports = {
     'Le Sue risposte restano su questo dispositivo.',
     'Vossas respostas restan sin quest apparat.'],
   'Décrivez votre établissement': ['Describe your institution', 'Beschreiben Sie Ihre Einrichtung', 'Descriva la Sua struttura', 'Descrivai Vossa instituziun'],
-  'Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités critiques vous concernent.': [
-    'These two answers show whether the criteria specific to SoHO establishments or critical entities apply to you.',
-    'Diese beiden Antworten zeigen, ob die Kriterien für SoHO-Einrichtungen oder kritische Einrichtungen Sie betreffen.',
-    'Queste due risposte indicano se i criteri propri degli istituti SoHO o delle entità critiche La riguardano.',
-    'Questas duas respostas mussan sch’ils criteris specifics per instituziuns SoHO u per entitads criticas As pertutgan.'],
+  'Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités SoHO critiques vous concernent.': [
+    'These two answers show whether the criteria specific to SoHO establishments or critical SoHO entities apply to you.',
+    'Diese beiden Antworten zeigen, ob die Kriterien für SoHO-Betriebsstätten oder kritische SoHO-Einrichtungen Sie betreffen.',
+    'Queste due risposte indicano se i criteri propri degli istituti SoHO o degli enti SoHO di importanza critica La riguardano.',
+    'Questas duas respostas mussan sch’ils criteris specifics per instituziuns SoHO u per entitads SoHO criticas As pertutgan.'],
   'Pour chaque critère, indiquez s’il est en place, en partie, absent ou sans objet.': [
     'For each criterion, indicate whether it is in place, partly in place, absent or not applicable.',
     'Geben Sie für jedes Kriterium an, ob es umgesetzt, teilweise umgesetzt, nicht vorhanden oder nicht zutreffend ist.',

@@ -1402,3 +1402,24 @@ body:has(#onboard-modal.show) nav,body:has(.bmbp-ov) nav{z-index:3300}
 @media(max-width:360px){nav{padding:0 6px!important;gap:6px!important}.nav-brand{font-size:13px!important}}
 @media(max-width:340px){.hamburger-label{display:none}.nav-home-btn{width:28px!important;height:28px!important}}
 #collectes-hug,#hr-compat-titre{scroll-margin-top:72px}
+/* Menu « ⋯ Plus » : le nom du groupe (« Mon espace », « Découvrir ») au-dessus de ses entrées */
+.nav-overflow-menu{max-height:calc(100vh - 72px);overflow-y:auto}
+.nav-overflow-label{padding:8px 14px 2px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted)}
+/* Barre d’ordinateur jusqu’à 1365 px : entrées resserrées pour garder visibles les accès principaux */
+@media(min-width:641px) and (max-width:1365px){.nav-tab,.nav-group-btn{padding:7px 8px}.nav-tabs{gap:1px}nav{gap:8px}.nav-right{gap:6px}.nav-brand .bee{display:none}}
+@media(min-width:641px) and (max-width:1100px){.nav-tab,.nav-group-btn{font-size:13px}}
+/* Allemand sur très petit écran : « Anmelden » tient dans la barre (11 px pour ce libellé seulement, espaces resserrés) */
+@media(max-width:360px){html[lang="de"] .nav-right>a:last-child>span:last-child .public-only{font-size:11px;letter-spacing:-.2px}html[lang="de"] nav{gap:4px!important}html[lang="de"] .nav-right{gap:3px!important}}
+/* Accueil : chemin court pour qui a déjà donné */
+.parcours-court{margin:0 auto 6px;text-align:center}
+.parcours-court[hidden],.hero-actions[hidden]{display:none!important}
+.pc-titre{font-size:18px;font-weight:700;margin:0 0 6px;color:var(--text)}
+.pc-date{font-size:15px;color:var(--text-dim);margin:0 0 10px}
+.pc-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:700;margin-right:4px}
+/* Lien rassurant : peur de l’aiguille ou d’un malaise */
+.lien-rassurant{max-width:560px;margin:12px auto;padding:12px 14px;border:1px solid rgba(242,169,59,.55);border-radius:var(--radius-sm);background:rgba(242,169,59,.06);text-align:left;font-size:14px;line-height:1.55;color:var(--text-dim)}
+.lien-rassurant p{margin:0}
+.lien-rassurant strong{color:var(--text)}
+.lien-rassurant .lr-liens{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.lr-liens a{color:var(--gold);font-weight:600;text-decoration:underline}
+.lr-liens a:hover{color:var(--text)}

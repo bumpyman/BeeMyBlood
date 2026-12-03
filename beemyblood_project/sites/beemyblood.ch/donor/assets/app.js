@@ -203,45 +203,57 @@ function updateNavOverflow(){
   // If nav-tabs is hidden (very small screen), skip
   if(getComputedStyle(container).display==='none')return;
   // Show all top-level items first to measure (leaf tabs and group dropdowns alike)
-  const tabs=container.querySelectorAll(':scope > .nav-tab, :scope > .nav-group');
+  const tabs=[...container.querySelectorAll(':scope > .nav-tab, :scope > .nav-group')];
   tabs.forEach(t=>t.style.display='');
   overflowBtn.style.display='none';
-  // Get available width (container width minus padding and overflow btn width)
-  const containerRect=container.getBoundingClientRect();
-  const btnW=70; // reserve space for "⋯ Plus" button
-  const maxRight=containerRect.right-btnW;
+  // Les entrées passent dans « ⋯ Plus » par priorité croissante (data-prio) : les paramètres, puis « Découvrir »,
+  // « Mon espace », « Accueil ». Les entrées visibles gardent leur ordre. Rien ne doit dépasser la barre.
+  const deborde=()=>{
+    const limite=container.getBoundingClientRect().right-3;
+    return [...tabs,overflowBtn].some(t=>t.style.display!=='none'&&getComputedStyle(t).display!=='none'&&t.getBoundingClientRect().right>limite+0.5);
+  };
+  const parPriorite=tabs.slice().sort((a,b)=>(+a.dataset.prio||0)-(+b.dataset.prio||0));
+  for(const t of parPriorite){
+    if(!deborde())break;
+    t.style.display='none';
+    overflowBtn.style.display='block';
+  }
   let hiddenTabs=[];
-  let anyHidden=false;
+  const entree=(el,groupe)=>({label:el.textContent.trim()+(el.getAttribute('aria-label')?' '+el.getAttribute('aria-label'):''),view:el.dataset.v,href:el.getAttribute('href'),garde:el.getAttribute('onclick'),isActive:el.classList.contains('active'),groupe:groupe||''});
   tabs.forEach(t=>{
-    const r=t.getBoundingClientRect();
-    if(r.right>maxRight&&!anyHidden){anyHidden=true;}
-    if(anyHidden){
-      t.style.display='none';
-      if(t.classList.contains('nav-group')){
-        // Flatten the group's items (rendered elsewhere as a fixed dropdown) into the overflow list
-        const menu=document.getElementById(t.dataset.menu);
-        if(menu)menu.querySelectorAll('.nav-tab').forEach(inner=>{
-          hiddenTabs.push({label:inner.textContent,view:inner.dataset.v,href:inner.getAttribute('href'),garde:inner.getAttribute('onclick'),isActive:inner.classList.contains('active')});
-        });
-      }else{
-        hiddenTabs.push({label:t.textContent,view:t.dataset.v,href:t.getAttribute('href'),garde:t.getAttribute('onclick'),isActive:t.classList.contains('active')});
-      }
+    if(t.style.display!=='none')return;
+    if(t.classList.contains('nav-group')){
+      // Flatten the group's items (rendered elsewhere as a fixed dropdown) into the overflow list, under the group's name
+      const menu=document.getElementById(t.dataset.menu);
+      const nomGroupe=(t.querySelector('.nav-group-btn')||t).textContent.replace('▾','').trim();
+      if(menu)menu.querySelectorAll('.nav-tab').forEach(inner=>{ hiddenTabs.push(entree(inner,nomGroupe)); });
+    }else{
+      hiddenTabs.push(entree(t));
     }
   });
   // Build overflow menu
   if(hiddenTabs.length>0){
     overflowBtn.style.display='block';
-    overflowMenu.innerHTML=hiddenTabs.map(t=>
-      t.href
-        ? '<a class="nav-tab'+(t.isActive?' active':'')+'" href="'+t.href+'"'+(t.garde?' onclick="'+String(t.garde).replace(/"/g,'&quot;')+'"':'')+'>'+t.label+'</a>'
-        : '<button class="nav-tab'+(t.isActive?' active':'')+'" data-v="'+(t.view||'')+'" onclick="go(\''+(t.view||'')+'\');closeOverflowMenu()">'+t.label+'</button>'
-    ).join('');
+    let groupeCourant='';
+    overflowMenu.innerHTML=hiddenTabs.map(t=>{
+      let titre='';
+      if(t.groupe&&t.groupe!==groupeCourant){ titre='<div class="nav-overflow-label">'+t.groupe+'</div>'; }
+      groupeCourant=t.groupe;
+      return titre+(t.href
+        ? '<a class="nav-tab'+(t.isActive?' active':'')+'" href="'+t.href+'"'+(t.isActive?' aria-current="page"':'')+(t.garde?' onclick="'+String(t.garde).replace(/"/g,'&quot;')+'"':'')+'>'+t.label+'</a>'
+        : '<button class="nav-tab'+(t.isActive?' active':'')+'" data-v="'+(t.view||'')+'" onclick="go(\''+(t.view||'')+'\');closeOverflowMenu()">'+t.label+'</button>');
+    }).join('');
   }else{
     overflowBtn.style.display='none';
     overflowMenu.innerHTML='';
   }
   overflowMenu.classList.remove('open');
+  overflowMenu.setAttribute('data-no-i18n',''); // copies de libellés déjà traduits : le menu est reconstruit à chaque changement de langue
 }
+window.addEventListener('bmb-lang',function(){ setTimeout(updateNavOverflow,30); });
+// les libellés changent de taille après le chargement des polices et la fin des transitions : nouvelle mesure
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ updateNavOverflow(); });
+var _bmbNavMesure; window.addEventListener('resize',function(){ clearTimeout(_bmbNavMesure); _bmbNavMesure=setTimeout(updateNavOverflow,400); });
 
 function toggleOverflowMenu(e){
   e.stopPropagation();
@@ -583,6 +595,8 @@ function getLocalFallback(t){
 function delay(ms){return new Promise(r=>setTimeout(r,ms));}
 
 function toggleBeeBot(){var p=document.getElementById('beebot-panel');p.classList.toggle('open');var o=p.classList.contains('open');document.body.classList.toggle('bmb-panel-open',o);if(o){var m=document.getElementById('beebot-msgs');if(m)m.scrollTop=m.scrollHeight;}}
+// Page vouvoyée (le test d'éligibilité porte data-vouvoiement) ; le reste de l'espace tutoie
+function bmbVous(){ return !!(document.body&&document.body.hasAttribute('data-vouvoiement')); }
 async function sendBeeBot(){
   var inp=document.getElementById('beebot-in');var q=inp.value.trim();if(!q)return;inp.value='';
   var msgs=document.getElementById('beebot-msgs');
@@ -599,7 +613,7 @@ async function sendBeeBot(){
     var resp=await fetch('/donor/api.php',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:q,history:[{role:'user',content:q}],lang:window.bmbLangue||'fr'})
+      body:JSON.stringify({message:q,history:[{role:'user',content:q}],lang:window.bmbLangue||'fr',vous:bmbVous()})
     });
     if(!resp.ok) throw new Error('HTTP '+resp.status);
     var data=JSON.parse((await resp.text()).replace(/^[\s\S]*?(?=\{)/,''));
@@ -622,6 +636,8 @@ async function sendBeeBot(){
   }
   if(!apiOk){
     var answer=match?match.r:getLocalFallback(q);
+    // page vouvoyée : les réponses locales sont écrites en « tu », on renvoie donc vers le numéro gratuit
+    if(bmbVous()) answer='BeeBot ne répond pas pour le moment. Vous pouvez appeler le numéro gratuit du don de sang, 0800 148 148, ou consulter www.blutspende.ch.';
     if(window.bmbT) answer=bmbT(answer); // réponse locale dans la langue choisie (lot traductions-42-@donor-beebot)
     msgs.innerHTML+='<div class="beebot-msg bot">'+answer+'</div>';
     msgs.scrollTop=msgs.scrollHeight;
@@ -701,6 +717,10 @@ function updateOb(){
   if(next)next.textContent=obStep>=maxStep?'C\'est parti ! 🐝':'Suivant →';
   if(prev)prev.style.display=obStep<=0?'none':'';
 }
+// Personne qui a déjà donné, d'après son profil (« As-tu déjà donné ton sang ? » ou un don enregistré). Rien d'autre n'est lu.
+function bmbDonneurConnu(){
+  try{ var P=window.BeeProfil; if(!P||!P.lire) return false; var p=P.lire()||{}; return p.dejaDonne==='oui'||!!(p.dons&&p.dons.length); }catch(e){ return false; }
+}
 // Auto-show onboarding after gate is removed (or 2s if no gate) — une seule fois par compte,
 // pas à chaque page depuis que l'espace donneur est découpé en pages distinctes.
 (function(){
@@ -710,6 +730,9 @@ function updateOb(){
   function ecranAccesVisible(){ var g=document.getElementById('gate-overlay'); if(g&&g.offsetParent!==null) return true; return !!document.querySelector('.bmba-wrap'); }
   function tryShow(n){
     if(ecranAccesVisible()){ if(n>0) setTimeout(function(){ tryShow(n-1); },500); return; }
+    if(!document.getElementById('onboard-modal')) return; // page sans tutoriel (test d'éligibilité) : il attendra une autre page
+    if(/[?&]tour=1/.test(location.search)){ showOnboard(); try{ localStorage.setItem(cle(),'1'); }catch(e){} return; } // « Tour guidé » demandé depuis une page sans tutoriel
+    if(bmbDonneurConnu()){ try{ localStorage.setItem(cle(),'1'); }catch(e){} return; } // a déjà donné : pas de tour de découverte, l'accueil propose le chemin court
     if(vu()){ // tutoriel déjà vu : on propose seulement le profil sur la page « Mon profil »
       if(window.BeeProfil&&document.body.hasAttribute('data-profil-demander')) window.BeeProfil.proposer();
       return;
@@ -732,7 +755,10 @@ var tourSteps=[
   {target:'[data-v="settings"]',title:'⚙️ Paramètres',desc:'Intégrations (Concerto HUG, Google Agenda, compte Transfusion Croix-Rouge Suisse), apparence, notifications et confidentialité.'}
 ];
 var tourIdx=-1;
-function startTour(){showOnboard();}
+function startTour(){
+  if(!document.getElementById('onboard-modal')){ var u=bmbUrlVue('hero'); if(u){ location.href=u+'?tour=1'; return; } }
+  showOnboard();
+}
 function endTour(){tourIdx=-1;var ov=document.getElementById('tour-ov');if(ov)ov.remove();var tt=document.getElementById('tour-tt');if(tt)tt.remove();}
 function showTourStep(){
   if(tourIdx<0||tourIdx>=tourSteps.length){endTour();return;}
@@ -782,6 +808,11 @@ function normaliserNavigationProfil(){
   });
 }
 normaliserNavigationProfil();
+// Le bouton d'un groupe (« Mon espace », « Découvrir ») se colore quand la page affichée en fait partie.
+document.querySelectorAll('#nav-tabs .nav-group').forEach(function(g){
+  var m=document.getElementById(g.dataset.menu), b=g.querySelector('.nav-group-btn');
+  if(m&&b&&m.querySelector('.nav-tab.active')) b.classList.add('active');
+});
 function updateBreadcrumb(id){
   var bar=document.getElementById('breadcrumb-bar');
   var cur=document.getElementById('bc-current');
@@ -826,7 +857,7 @@ const TOASTS=_isWE?[
   ['✅','RAI négatif confirmé — lot CE #4472 libéré pour distribution'],
   ['🏆','L\'escouade « Sang-froid 🧊 » dépasse les 50 dons !'],
   ['🩸','Convocation urgente O- envoyée à 12 donneurs'],
-  ['💚','Amine, ton don du 14 janv. a été transfusé avec succès'],
+  ['💚','Amine, ton don du 14 janv. a été transfusé avec succès','Amine, votre don du 14 janv. a été transfusé avec succès'],
 ];
 let toastIdx=0;
 function showLiveToast(){
@@ -836,7 +867,7 @@ function showLiveToast(){
   if(el.getAttribute('data-persistant')==='1'&&el.classList.contains('show'))return; // l'alerte officielle reste affichée
   el.classList.add('show'); // affichée avant de recevoir son texte : masquée, elle ne serait pas annoncée
   document.getElementById('lt-icon').textContent=t[0];
-  document.getElementById('lt-text').textContent=t[1];
+  document.getElementById('lt-text').textContent=(bmbVous()&&t[2])||t[1];
   setTimeout(()=>el.classList.remove('show'),8000);
 }
 // First toast after 8s, then every 25-40s
@@ -1101,22 +1132,22 @@ function bmbRenderCentres(d){
 function bmbNotifs(){
   var box=document.getElementById('notif-reel'), dot=document.getElementById('notif-dot'); if(!box) return;
   if(bmbDemo()){ if(dot) dot.style.display=''; return; }
-  var d=BMB_DONNEES||{}, P=window.BeeProfil, p=P?P.lire():{}, v=P?P.valeurs():{}, items=[];
+  var d=BMB_DONNEES||{}, P=window.BeeProfil, p=P?P.lire():{}, v=P?P.valeurs():{}, items=[], vous=bmbVous();
   var dansPages=/\/pages\//.test(location.pathname), pg=function(f){ return dansPages?f:'pages/'+f; };
   var r=(d.stocks||[]).filter(function(s){ return s.code===(p.region||'geneve'); })[0]||(d.stocks||[])[0];
   if(r){
     var lieu=r.court||r.label, quand=r.date?' du '+r.date:'';
     var mien=p.groupe&&p.alerteGroupe&&(r.groupes||[]).filter(function(g){ return g.groupe===p.groupe; })[0];
-    if(mien&&(mien.niveau==='critique'||mien.niveau==='bas')) items.push({i:'🩸',t:'Ton groupe '+p.groupe+' est au niveau '+String(mien.libelle||mien.niveau).toLowerCase()+' ('+lieu+')',s:'Baromètre officiel'+quand+'. Ton don est particulièrement utile en ce moment.',u:pg('centres.html')});
+    if(mien&&(mien.niveau==='critique'||mien.niveau==='bas')) items.push({i:'🩸',t:(vous?'Votre groupe ':'Ton groupe ')+p.groupe+' est au niveau '+String(mien.libelle||mien.niveau).toLowerCase()+' ('+lieu+')',s:'Baromètre officiel'+quand+(vous?'. Votre don est particulièrement utile en ce moment.':'. Ton don est particulièrement utile en ce moment.'),u:pg('centres.html')});
     var crit=(r.groupes||[]).filter(function(g){ return g.niveau==='critique'&&!(mien&&g.groupe===p.groupe); }).map(function(g){ return g.groupe; });
     if(crit.length) items.push({i:'⚠️',t:'Niveau critique, '+lieu+' : '+crit.join(', '),s:'Baromètre officiel de Transfusion CRS Suisse'+quand+'.',u:dansPages?'../index.html':'index.html'});
   }
-  if(v.prochainDon&&+v.prochainDonJours<=14) items.push({i:'📅',t:+v.prochainDonJours<=0?'Tu peux de nouveau donner':'Tu pourras redonner dès le '+v.prochainDon,s:'Dernier don le '+v.dernierDonTexte+'.',u:pg('centres.html')});
+  if(v.prochainDon&&+v.prochainDonJours<=14) items.push({i:'📅',t:+v.prochainDonJours<=0?(vous?'Vous pouvez de nouveau donner':'Tu peux de nouveau donner'):(vous?'Vous pourrez redonner dès le ':'Tu pourras redonner dès le ')+v.prochainDon,s:'Dernier don le '+v.dernierDonTexte+'.',u:pg('centres.html')});
   var c=((d.collectes&&d.collectes.geneve)||[])[0];
   if(c) items.push({i:'🚌',t:'Prochaine collecte : '+c.titre,s:[c.date,(c.debut?c.debut+(c.fin?'–'+c.fin:''):'')].filter(Boolean).join(' · ')+' · calendrier officiel des HUG',u:pg('centres.html')});
   var a=bmbVieCentres(d)[0];
   if(a) items.push({i:a.type==='evenement'?'🎉':'📣',t:a.titre,s:(a.date?a.date+' · ':'')+a.source,u:pg('actualites.html')});
-  if(P&&!P.complet()) items.push({i:'✏️',t:'Complète ton profil',s:'Il sert à calculer ta prochaine date de don et à t’avertir quand ton groupe est recherché.',profil:1});
+  if(P&&!P.complet()) items.push(vous?{i:'✏️',t:'Complétez votre profil',s:'Il sert à calculer votre prochaine date de don et à vous avertir quand votre groupe est recherché.',profil:1}:{i:'✏️',t:'Complète ton profil',s:'Il sert à calculer ta prochaine date de don et à t’avertir quand ton groupe est recherché.',profil:1});
   var sig=items.map(function(x){ return x.t; }).join('|'), lu=''; try{ lu=localStorage.getItem('bmb-notifs-lues')||''; }catch(e){}
   window._bmbNotifSig=sig;
   var nonLu=items.length>0&&lu!==sig;

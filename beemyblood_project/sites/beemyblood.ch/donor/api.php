@@ -87,6 +87,10 @@ $bmbLangue = isset($data['lang']) && is_string($data['lang']) ? strtolower(trim(
 if (isset($bmbLangues[$bmbLangue])) {
     $crsContext .= "\n\nLANGUE : la personne utilise l'espace en " . $bmbLangues[$bmbLangue] . ". Réponds dans cette langue, même si les consignes ci-dessus sont rédigées en français.";
 }
+// Page du test d'éligibilité : on y vouvoie la personne (paramètre « vous » envoyé par donor/assets/app.js)
+if (!empty($data['vous'])) {
+    $crsContext .= "\n\nFORME D'ADRESSE : vouvoie la personne, quelle que soit la langue (« vous » en français, « Sie » en allemand, « Lei » en italien, « Vus » en romanche). Cette consigne remplace le tutoiement indiqué plus haut.";
+}
 
 // Vérifier la clé API
 if (ANTHROPIC_API_KEY === 'YOUR_API_KEY_HERE') {
