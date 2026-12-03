@@ -27,7 +27,7 @@
 #plus{display:block;margin:14px auto 0;padding:10px 22px}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213e"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213f"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Référentiel · BeeMyBlood">
 <meta property="og:description" content="Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.">
@@ -91,7 +91,8 @@
   function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
   var MAILLONS = ['Recrutement','Fidélisation et sécurité des donneurs','Collecte','Stocks et logistique','Compatibilité','Usage clinique','Vigilance et qualité','Outils numériques'];
   var VERDICTS = { 'Efficace':['est-ok','✓'], 'Probablement efficace':['est-probable','↗'], 'Preuves mitigées':['est-alerte','≈'], 'Sans effet démontré':['est-critique','✕'], 'Peu étudié':['est-neutre','?'] };
-  var pratiques = [], maillon = '', verifie = '', limite = 30, trad = {}, tradLangue = 'fr', theme = '';
+  var PAS = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 10 : 30; // fiches affichées à la fois
+  var pratiques = [], maillon = '', verifie = '', limite = PAS, trad = {}, tradLangue = 'fr', theme = '';
   function jour(d){ var j = d ? new Date(d + 'T12:00:00') : null; return (j && !isNaN(j)) ? j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : ''; }
 
   function dessiner(){
@@ -116,7 +117,7 @@
       var vd = VERDICTS[p.verdict] || ['est-neutre', '?'], t = tr(p);
       return '<article class="fiche"><div class="fiche-tete"><span class="maillon">' + esc(p.maillon) + '</span><span class="verdict ' + vd[0] + '"><span aria-hidden="true">' + vd[1] + '</span><span>' + esc(p.verdict) + '</span></span></div>'
         + '<h2 data-no-i18n>' + esc(t.titre) + '</h2><p class="clair" data-no-i18n>' + esc(t.en_clair) + '</p>'
-        + '<h3>En pratique</h3><ol data-no-i18n>' + (t.en_pratique || []).map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>'
+        + '<details class="pratique"><summary>En pratique</summary><ol data-no-i18n>' + (t.en_pratique || []).map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></details>'
         + '<details><summary>Preuves et sources</summary>'
         + (t.pourquoi ? '<h3>Enjeu</h3><p data-no-i18n>' + esc(t.pourquoi) + '</p>' : '')
         + '<h3>Preuves</h3><p data-no-i18n>' + esc(t.resume) + '</p>'
@@ -139,13 +140,13 @@
     $('noteLangue').hidden = (window.bmbLangue || 'fr') === 'fr' || tradLangue === (window.bmbLangue || 'fr');
   }
 
-  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; maillon = b.dataset.m || ''; limite = 30; dessiner(); });
-  $('recherche').addEventListener('input', function(){ theme = ''; limite = 30; dessiner(); });
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; maillon = b.dataset.m || ''; limite = PAS; dessiner(); });
+  $('recherche').addEventListener('input', function(){ theme = ''; limite = PAS; dessiner(); });
   var THEMES = [['Premier don','premier don'],['Remerciement','remerci'],['Don utilisé','utilisation du don'],['Groupe sanguin','groupe sanguin'],['Rappels','rappel'],['Jeunes','jeunes'],['Réseaux sociaux','reseaux sociaux'],['Pénurie','penurie'],['Fer','ferritine'],['Malaises','malaise'],['Péremption','peremption'],['Plaquettes','plaquettes'],['Sang rare','sang rare'],['Drépanocytose','drepanocyt'],['Seuils','seuil'],['Hémovigilance','hemovigilance'],['Communes','commune'],['Études suisses','suisse']];
   $('themes').insertAdjacentHTML('beforeend', THEMES.map(function(t){ return '<button class="theme" type="button" data-q="' + t[1] + '">' + t[0] + '</button>'; }).join(''));
-  $('themes').addEventListener('click', function(e){ var b = e.target.closest('.theme'); if(!b) return; theme = (theme === b.dataset.q) ? '' : b.dataset.q; $('recherche').value = ''; maillon = ''; limite = 30; dessiner(); });
-  $('verdict').addEventListener('change', function(){ limite = 30; dessiner(); });
-  $('plus').addEventListener('click', function(){ limite += 30; dessiner(); });
+  $('themes').addEventListener('click', function(e){ var b = e.target.closest('.theme'); if(!b) return; theme = (theme === b.dataset.q) ? '' : b.dataset.q; $('recherche').value = ''; maillon = ''; limite = PAS; dessiner(); });
+  $('verdict').addEventListener('change', function(){ limite = PAS; dessiner(); });
+  $('plus').addEventListener('click', function(){ limite += PAS; dessiner(); });
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); return; }
