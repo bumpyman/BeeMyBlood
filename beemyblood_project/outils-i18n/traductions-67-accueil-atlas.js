@@ -41,4 +41,19 @@ module.exports = {
   "Recherche de produits sanguins": ["Blood product search", "Suche nach Blutprodukten", "Ricerca di prodotti sanguigni", "Tschertga da products da sang"],
   "Journal d’audit": ["Audit log", "Audit-Protokoll", "Registro di audit", "Protocol d’audit"],
   "Test d’éligibilité": ["Eligibility test", "Spendetauglichkeitstest", "Test di idoneità", "Test d’idoneitad"],
+  "Explorez comment améliorer le fonctionnement de la chaîne transfusionnelle.": ["Explore how to improve the way the blood supply chain works.", "Entdecken Sie, wie sich die Transfusionskette verbessern lässt.", "Esplori come migliorare il funzionamento della catena trasfusionale.", "Explorai co ch’ins po meglierar il funcziunament da la chadaina da transfusiun."],
+  "Il s’agit d’une bibliothèque de": ["It is a library of", "Sie ist eine Bibliothek von", "È una biblioteca di", "Quai è ina biblioteca da"],
+  "fiches d’information": ["information sheets", "Merkblättern", "schede informative", "fitgas d’infurmaziun"],
+  "permettant d’améliorer la chaîne transfusionnelle. Par exemple, pour fidéliser les donneurs, la fiche « Rappeler les donneurs par téléphone » résume ce que disent les études publiées à ce sujet et donne un verdict sur l’efficacité de cette méthode.": [
+    "for improving the blood supply chain. For example, to retain donors, the sheet “Reminding donors by phone” summarises what published studies say on the subject and gives a verdict on how effective this method is.",
+    "zur Verbesserung der Transfusionskette. Ein Beispiel: Um Spender:innen zu binden, fasst das Merkblatt «Spender:innen telefonisch erinnern» zusammen, was die veröffentlichten Studien dazu sagen, und gibt ein Urteil über die Wirksamkeit dieser Methode ab.",
+    "per migliorare la catena trasfusionale. Ad esempio, per fidelizzare i donatori, la scheda «Richiamare i donatori per telefono» riassume ciò che dicono gli studi pubblicati sull’argomento e dà un verdetto sull’efficacia di questo metodo.",
+    "per meglierar la chadaina da transfusiun. Per exempel, per fidelisar las donaturas ed ils donaturs, resumescha la fitga «Regurdar las donaturas ed ils donaturs per telefon» quai che dian ils studis publitgads en chaussa e dat in verdict davart l’efficacitad da questa metoda."],
+  "Des fiches d’information": ["Information sheets", "Merkblätter", "Schede informative", "Fitgas d’infurmaziun"],
+  "pour améliorer chaque étape de la chaîne transfusionnelle.": ["to improve every step of the blood supply chain.", "zur Verbesserung jedes Schritts der Transfusionskette.", "per migliorare ogni tappa della catena trasfusionale.", "per meglierar mintga etappa da la chadaina da transfusiun."],
+  "Par exemple, pour fidéliser les donneurs, la fiche « Rappeler les donneurs par téléphone » résume ce que disent les études publiées à ce sujet et donne un verdict sur l’efficacité de cette méthode.": [
+    "For example, to retain donors, the sheet “Reminding donors by phone” summarises what published studies say on the subject and gives a verdict on how effective this method is.",
+    "Ein Beispiel: Um Spender:innen zu binden, fasst das Merkblatt «Spender:innen telefonisch erinnern» zusammen, was die veröffentlichten Studien dazu sagen, und gibt ein Urteil über die Wirksamkeit dieser Methode ab.",
+    "Ad esempio, per fidelizzare i donatori, la scheda «Richiamare i donatori per telefono» riassume ciò che dicono gli studi pubblicati sull’argomento e dà un verdetto sull’efficacia di questo metodo.",
+    "Per exempel, per fidelisar las donaturas ed ils donaturs, resumescha la fitga «Regurdar las donaturas ed ils donaturs per telefon» quai che dian ils studis publitgads en chaussa e dat in verdict davart l’efficacitad da questa metoda."],
 };
