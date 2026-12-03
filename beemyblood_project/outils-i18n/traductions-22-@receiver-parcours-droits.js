@@ -4,7 +4,6 @@
 // Ordre : [anglais, allemand de Suisse, italien de Suisse, romanche grison].
 module.exports = {
   // ---------- Alimentation et fer ----------
-  "🍽️ Journal alimentaire — Interactions fer": ["🍽️ Food diary — Iron interactions", "🍽️ Ernährungstagebuch — Wechselwirkungen mit Eisen", "🍽️ Diario alimentare — Interazioni con il ferro", "🍽️ Diari d’alimentaziun — Interacziuns cun il fier"],
   "Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments interagissent avec la": [
     "Iron absorbed from food worsens the overload. Some foods interact with",
     "Mit der Nahrung aufgenommenes Eisen verstärkt die Überladung. Manche Lebensmittel haben Wechselwirkungen mit der",
@@ -43,7 +42,6 @@ module.exports = {
   "15 min surveillance, puis 1h30–3h/poche.": ["15 min monitoring, then 1.5–3 h per unit.", "15 Min. Überwachung, dann 1.5–3 h pro Beutel.", "15 min di sorveglianza, poi 1h30–3h per sacca.", "15 min survegliaziun, lura 1h30–3h per satg."],
   "6. Surveillance post": ["6. Post-transfusion monitoring", "6. Überwachung danach", "6. Sorveglianza post-trasfusionale", "6. Survegliaziun suenter"],
   "Constantes + bilan 24–48h.": ["Vital signs + tests at 24–48 h.", "Vitalzeichen + Kontrolle nach 24–48 h.", "Parametri vitali + esami a 24–48 h.", "Segns vitals + bilantsch suenter 24–48 h."],
-  "🎒 Checklist": ["🎒 Checklist", "🎒 Checkliste", "🎒 Lista di controllo", "🎒 Glista da controlla"],
   "Carte de groupe / pièce d'identité": ["Blood group card / ID", "Blutgruppenausweis / Ausweis", "Tessera del gruppo / documento d’identità", "Carta da la gruppa / document d’identitad"],
   "Ordonnance": ["Prescription", "Verordnung", "Ricetta", "Recept"],
   "Liste médicaments": ["List of medicines", "Medikamentenliste", "Elenco dei medicamenti", "Glista da medicaments"],
@@ -64,7 +62,6 @@ module.exports = {
 
   // ---------- Espace zen ----------
   "🧘 Espace Zen": ["🧘 Zen space", "🧘 Zen-Bereich", "🧘 Spazio Zen", "🧘 Spazi Zen"],
-  "Pose de cathéter, échange transfusionnel — on vous accompagne.": ["Catheter placement, exchange transfusion — we are with you.", "Katheterlegung, Austauschtransfusion — wir begleiten Sie.", "Posa del catetere, scambio trasfusionale — La accompagniamo.", "Plazzament dal cateter, transfusiun da barat — nus As accumpagnain."],
   "🫁 Respiration guidée": ["🫁 Guided breathing", "🫁 Geführte Atmung", "🫁 Respirazione guidata", "🫁 Respiraziun guidada"],
   "Prêt": ["Ready", "Bereit", "Pronto", "Pront"],
   "Inspirez": ["Breathe in", "Einatmen", "Inspiri", "Respirai en"],
@@ -120,7 +117,6 @@ module.exports = {
   "Art. 8 Constitution fédérale.": ["Art. 8 Federal Constitution.", "Art. 8 Bundesverfassung.", "Art. 8 Costituzione federale.", "Art. 8 Constituziun federala."],
   "👤 Protection données": ["👤 Data protection", "👤 Datenschutz", "👤 Protezione dei dati", "👤 Protecziun da datas"],
   "nLPD (2023). Hébergement Suisse. CARA conforme EPDG.": ["nFADP (2023). Hosting in Switzerland. CARA compliant with the EPRA.", "nDSG (2023). Hosting in der Schweiz. CARA EPDG-konform.", "nLPD (2023). Hosting in Svizzera. CARA conforme alla LCIP.", "nLPD (2023). Allogiament en Svizra. CARA confurm a l’EPDG."],
-  "💰 Calculateur de coûts / Droits sociaux": ["💰 Cost calculator / Social rights", "💰 Kostenrechner / Sozialrechte", "💰 Calcolatore dei costi / Diritti sociali", "💰 Quintader dals custs / Dretgs socials"],
   "Coût annuel estimé:": ["Estimated annual cost:", "Geschätzte jährliche Kosten:", "Costo annuo stimato:", "Custs annuals stimads:"],
   "CHF 85'000 (transfusions +": ["CHF 85,000 (transfusions +", "CHF 85'000 (Transfusionen +", "CHF 85'000 (trasfusioni +", "CHF 85'000 (transfusiuns +"],
   "+ suivi)": ["+ follow-up)", "+ Betreuung)", "+ monitoraggio)", "+ survegliaziun)"],
