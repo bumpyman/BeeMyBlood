@@ -67,7 +67,7 @@ module.exports = {
     "Der Honig ist das Werk des ganzen Bienenstocks. Jede Biene bringt einen Tropfen, und alle leben davon. Das ist der Sinn des",
     "Il miele è opera di tutto l’alveare. Ogni ape ne porta una goccia e tutte ne vivono. È il senso del",
     "Il mel è l’ovra da l’entir bischen. Mintga avieul porta ina gutta e tuts vivan da quai. Quai è il senn dal"],
-  ", un bien précieux qui existe seulement partagé.": [
+  ", un bien précieux qui existe seulement lorsque partagé.": [
     ", a precious good that exists only when shared.",
     ", eines kostbaren Guts, das nur geteilt existiert.",
     ", un bene prezioso che esiste solo se condiviso.",
