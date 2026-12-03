@@ -48,8 +48,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:fl
 .hero-p{font-size:clamp(17px,2vw,19px);color:var(--text-dim);max-width:620px;margin:0 auto;animation:fadeUp .6s .12s ease both;line-height:1.9}
 /* Ouverture en histoire : une phrase à la fois, barres de progression, commandes. Sans script, les cinq phrases s'affichent à la suite. */
 .histoire{max-width:700px;margin:0 auto}
-.hi-barres,.hi-commandes,.hi-tout{display:none}
-.histoire.hi-pret .hi-tout{display:block;margin:12px auto 0;padding:6px 10px;background:none;border:0;color:var(--gold);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.hi-barres,.hi-commandes{display:none}
 .histoire.hi-on .hi-barres{display:flex;gap:6px;max-width:440px;margin:0 auto 16px}
 .hi-barres span{flex:1;height:5px;border-radius:3px;background:rgba(var(--text-rgb),.2);position:relative;overflow:hidden}
 .hi-barres span::after{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left center}
@@ -241,7 +240,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213x"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213z"></script>
 </head>
 <body>
 
@@ -277,7 +276,6 @@ footer a{color:var(--gold)}
       <span class="hi-compte" id="hiCompte" data-no-i18n>1 / 5</span>
       <button type="button" class="hi-btn" id="hiSuiv" aria-label="Suivant"><span aria-hidden="true">›</span></button>
     </div>
-    <button type="button" class="hi-tout" id="hiTout">Tout lire</button>
   </div>
 </section>
 
@@ -654,12 +652,12 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 </script>
 <script>
 /* Ouverture en histoire : une phrase à la fois. Défilement automatique une seule fois (jamais en boucle), qui s'arrête dès que la personne
-   prend la main ou met en pause ; sans animation si le système demande moins de mouvement ; « Tout lire » rend le texte entier. */
+   prend la main ou met en pause ; sans animation si le système demande moins de mouvement. Sans script, les cinq phrases s'affichent à la suite. */
 (function(){
   var h = document.getElementById('histoire'); if(!h) return;
   var d = [].slice.call(h.querySelectorAll('.hi-diapo')), b = [].slice.call(h.querySelectorAll('.hi-barres span'));
   var scene = document.getElementById('hiScene'), prec = document.getElementById('hiPrec'), suiv = document.getElementById('hiSuiv');
-  var bPause = document.getElementById('hiPause'), ico = document.getElementById('hiPauseIco'), compte = document.getElementById('hiCompte'), tout = document.getElementById('hiTout');
+  var bPause = document.getElementById('hiPause'), ico = document.getElementById('hiPauseIco'), compte = document.getElementById('hiCompte');
   var DUREE = 6500, i = 0, minuterie = null;
   var calme = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var auto = !calme;
@@ -667,7 +665,6 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   h.style.setProperty('--hi-duree', DUREE + 'ms');
   function libelles(){
     bPause.setAttribute('aria-label', T(auto ? 'Pause' : 'Lecture')); ico.textContent = auto ? '❚❚' : '▶';
-    tout.textContent = T(h.classList.contains('hi-on') ? 'Tout lire' : 'Revoir pas à pas');
   }
   function montrer(n){
     i = Math.max(0, Math.min(d.length - 1, n));
@@ -690,7 +687,6 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   var x0 = null;
   scene.addEventListener('touchstart', function(e){ x0 = e.changedTouches[0].clientX; }, { passive:true });
   scene.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ aller(dx < 0 ? i + 1 : i - 1); e.preventDefault(); } });
-  tout.addEventListener('click', function(){ var on = h.classList.toggle('hi-on'); if(on) aller(0); else arreter(); libelles(); });
   document.addEventListener('visibilitychange', function(){ if(document.hidden && auto) arreter(); });
   window.addEventListener('bmb-lang', libelles);
   h.classList.add('hi-pret', 'hi-on');
