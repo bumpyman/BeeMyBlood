@@ -2,8 +2,6 @@
 module.exports = {
   "Voir le site de l’European Blood Alliance →": ["See the European Blood Alliance website →", "Zur Website der European Blood Alliance →", "Vedere il sito della European Blood Alliance →", "Guardar la pagina da la European Blood Alliance →"],
   "Mettre fin aux pénuries de sang d’ici 2033.": ["Ending blood shortages by 2033.", "Blutengpässe bis 2033 beenden.", "Porre fine alle carenze di sangue entro il 2033.", "Far fin a las mancanzas da sang fin il 2033."],
-  "Pour les établissements:": ["For establishments:", "Für Einrichtungen:", "Per le strutture:", "Per ils stabiliments:"],
-  "évaluer son niveau de maturité numérique": ["assess your level of digital maturity", "den eigenen digitalen Reifegrad einschätzen", "valutare il proprio livello di maturità digitale", "valitar l’agen nivel da madirezza digitala"],
   "Guide de préparation au règlement SoHO": ["Guide to preparing for the SoHO Regulation", "Leitfaden zur Vorbereitung auf die SoHO-Verordnung", "Guida alla preparazione al regolamento SoHO", "Guid per la preparaziun al reglament SoHO"],
   "Guide de préparation au règlement SoHO →": ["Guide to preparing for the SoHO Regulation →", "Leitfaden zur Vorbereitung auf die SoHO-Verordnung →", "Guida alla preparazione al regolamento SoHO →", "Guid per la preparaziun al reglament SoHO →"],
   "📋 Conformité SoHO de votre établissement": ["📋 SoHO compliance of your establishment", "📋 SoHO-Konformität Ihrer Einrichtung", "📋 Conformità SoHO della Sua struttura", "📋 Conformitad SoHO da Voss stabiliment"],
