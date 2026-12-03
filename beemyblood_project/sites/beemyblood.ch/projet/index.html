@@ -94,6 +94,40 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .pbloc-corps .reveal{opacity:1;transform:none}
 @media(max-width:640px){details.pbloc>summary{padding:14px 16px}.pbloc-corps{padding:16px 14px 18px}}
 
+/* L'état de l'art : un hexagone par étape, puis les faits de l'étape choisie */
+.ea-chapo{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch}
+.ea-legende{margin-top:14px;font-size:14px;color:var(--text-dim);max-width:70ch}
+.ea-legende summary{cursor:pointer;color:var(--gold);font-weight:700}
+.ea-legende p{margin-top:6px}
+.ea-ruche{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px 8px;margin-top:24px}
+.alveole{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;align-content:start;gap:8px;min-width:0}
+.alveole .hexa{width:100%;max-width:88px;aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--bord);display:grid;place-items:center;transition:background .2s}
+.alveole .hexa b{width:calc(100% - 5px);aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--dark-card);display:grid;place-items:center;align-content:center;font-family:'Playfair Display',serif;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text);transition:background .2s,color .2s}
+.alveole .hexa b small{font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;color:var(--text-dim);margin-top:3px}
+.alveole:hover .hexa,.alveole[aria-pressed="true"] .hexa{background:var(--gold)}
+.alveole[aria-pressed="true"] .hexa b{background:var(--gold);color:var(--on-gold)}
+.alveole[aria-pressed="true"] .hexa b small{color:var(--on-gold)}
+.alveole .nom{font-size:12.5px;line-height:1.25;color:var(--text-dim);text-align:center;hyphens:auto}
+.alveole[aria-pressed="true"] .nom{color:var(--text);font-weight:700}
+.alveole:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:8px}
+.ea-faits{margin-top:22px;display:grid;gap:12px}
+.ea-faits>h3{font-family:'Playfair Display',serif;font-size:24px;line-height:1.2;color:var(--text)}
+.ea-note{font-size:13.5px;color:var(--text-dim)}
+.ea-fait{background:var(--dark-card);border:1px solid var(--bord);border-radius:16px;box-shadow:var(--ombre);padding:18px 20px}
+.ea-texte{font-size:17px;font-weight:500;line-height:1.55;color:var(--text)}
+.ea-puces{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ea-puce{font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;border:1.5px solid var(--bord);color:var(--text-dim);white-space:nowrap}
+.ea-puce.elevee{border-color:var(--ok);color:var(--ok-text)}
+.ea-puce.moderee{border-color:var(--warn);color:var(--warn-text)}
+.ea-puce.faible{border-style:dashed;border-color:var(--neutral)}
+.ea-outil{margin-top:10px;font-size:14.5px;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.ea-outil a{font-weight:600}
+.ea-etat{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;border:1.5px solid;white-space:nowrap}
+.ea-etat.ligne{color:var(--ok-text);border-color:var(--ok)}
+.ea-etat.test{color:var(--warn-text);border-color:var(--warn)}
+.ea-etat.proto{color:var(--text-dim);border-color:var(--neutral);border-style:dashed}
+.ea-source{margin-top:6px;font-size:13.5px;color:var(--text-dim);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.alveole .hexa,.alveole .hexa b{transition:none}}
 /* FEATURES — 6 main + expandable others */
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
@@ -240,7 +274,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213z"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261214c"></script>
 </head>
 <body>
 
@@ -381,6 +415,27 @@ footer a{color:var(--gold)}
       </table>
     </div>
     <p class="sdesc reveal reveal-d3" style="margin:24px 0 0">Porté par un laboratoire de recherche (Convivens Lab, HES-SO) avec les acteurs de terrain (CTS des HUG, SIMED, Transfusion CRS), BeeMyBlood est conçu comme une infrastructure publique de santé numérique.</p>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec-pli" id="etat-de-l-art">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">L’état de l’art</h2></summary>
+    <div class="pbloc-corps">
+      <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
+      <p class="ea-chapo">Chaque fait vient d’un rapport officiel ou d’une étude publiée, avec le lien. Ensemble, ils montrent où en est la Suisse à chaque étape et où agir en premier.</p>
+      <details class="ea-legende">
+        <summary>Certitude des preuves: élevée, modérée, faible ou très faible</summary>
+        <p>Élevée: donnée nationale complète ou texte officiel récent.</p>
+        <p>Modérée: donnée officielle partielle, ou fait non chiffré.</p>
+        <p>Faible: une seule étude, une seule région ou des données de plus de 10 ans.</p>
+        <p>Très faible: échantillon non représentatif, projection ancienne ou absence de données publiques.</p>
+      </details>
+      <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
+      <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
     </div>
     </details>
   </div>
@@ -691,6 +746,72 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   window.addEventListener('bmb-lang', libelles);
   h.classList.add('hi-pret', 'hi-on');
   montrer(0);
+})();
+</script>
+<script>
+/* L'état de l'art : faits vérifiés dans des sources publiques (projet/etat-de-l-art.json, écrit par outils-veille/publier_etat_de_l_art.py).
+   Les faits sont rédigés en français ; les libellés suivent la langue de la page. */
+(function(){
+  var ruche = document.getElementById('eaRuche'), zone = document.getElementById('eaFaits'), titre = document.getElementById('eaTitre');
+  if(!ruche || !zone) return;
+  // Outils de BeeMyBlood : nom, adresse, état (ligne, test, proto)
+  var OUTILS = {
+    chiffres:['Chiffres clés','../chiffres/','ligne'], collectes:['Carte des collectes','../collectes/','ligne'], stocks:['Baromètre des stocks','../','ligne'],
+    eligibilite:['Test d’éligibilité','../donor/pages/eligibilite.html','ligne'], maturite:['Maturité numérique de votre établissement','../pro/maturite/','ligne'],
+    soho:['Guide de préparation au règlement SoHO','../pro/soho/','ligne'], receveur:['Espace receveur·se','../receiver/','test'],
+    pro:['Portail professionnel','../pro/','proto'], jumeau:['Jumeau numérique','../pro/','proto'], recherche:['Recherche de produits sanguins','../pro/','proto']
+  };
+  var ETATS = { ligne:'En ligne', test:'Test sur invitation', proto:'Prototype' };
+  var CERT = { 'élevée':['Certitude élevée','elevee'], 'modérée':['Certitude modérée','moderee'], 'faible':['Certitude faible','faible'], 'très faible':['Certitude très faible','faible'] };
+  var data = null, courant = 0;
+  function T(t){ return (window.bmbT || String)(t); }
+  function el(balise, classe, texte){ var x = document.createElement(balise); if(classe) x.className = classe; if(texte != null) x.textContent = texte; return x; }
+  function montrer(i){
+    courant = i;
+    var e = data.etapes[i];
+    [].forEach.call(ruche.children, function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    zone.textContent = '';
+    zone.appendChild(el('h3', null, T(e)));
+    if((window.bmbLangue || 'fr') !== 'fr') zone.appendChild(el('p', 'ea-note', T('Ces faits sont affichés en français.')));
+    data.faits.filter(function(f){ return f.e === e; }).forEach(function(f){
+      var a = el('article', 'ea-fait');
+      var t = el('p', 'ea-texte', f.c); t.lang = 'fr'; a.appendChild(t);
+      var p = el('div', 'ea-puces'), c = CERT[f.cert] || [f.cert, 'faible'];
+      p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
+      p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
+      a.appendChild(p);
+      var o = el('p', 'ea-outil'), outil = OUTILS[f.o];
+      o.appendChild(el('span', null, T('Outil de BeeMyBlood:')));
+      if(outil){ var l = el('a', null, T(outil[0])); l.href = outil[1]; o.appendChild(l); o.appendChild(el('span', 'ea-etat ' + outil[2], T(ETATS[outil[2]]))); }
+      else o.appendChild(el('span', null, T('pas encore d’outil')));
+      a.appendChild(o);
+      var s = el('p', 'ea-source');
+      s.appendChild(document.createTextNode(T('Source:') + ' '));
+      var lien = el('a', null, f.s.ed + (f.s.a ? ', ' + f.s.a : '')); lien.href = f.s.u; lien.target = '_blank'; lien.rel = 'noopener'; s.appendChild(lien);
+      s.appendChild(document.createTextNode('. ' + f.s.t));
+      a.appendChild(s);
+      zone.appendChild(a);
+    });
+  }
+  function dessiner(){
+    titre.textContent = T(data.faits.length + ' faits documentés sur la chaîne transfusionnelle.');
+    ruche.textContent = '';
+    data.etapes.forEach(function(e, i){
+      var n = data.faits.filter(function(f){ return f.e === e; }).length;
+      var b = el('button', 'alveole'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      var h = el('span', 'hexa'), nb = el('b', null, String(n)); nb.appendChild(el('small', null, T('faits'))); h.appendChild(nb);
+      b.appendChild(h); b.appendChild(el('span', 'nom', T(e)));
+      b.addEventListener('click', function(){ montrer(i); });
+      ruche.appendChild(b);
+    });
+    montrer(courant);
+  }
+  window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
+  fetch('etat-de-l-art.json?v=20261203a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
+    data = d; dessiner();
+    if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }
+  }).catch(function(){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; });
 })();
 </script>
 </body>
