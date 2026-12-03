@@ -100,3 +100,4 @@ Contact conseillé pour la relecture : la Lia Rumantscha.
 - entitad SoHO, instituziun SoHO, SoHO criticas, entitads criticas, plan d’urgenza naziunal, alarm SoHO.
 - Concentrats eritrocitars, plasma frestg congelà, aferesa, fenotip extendì, collecta mobila, emprima donaziun.
 - Termes d’hémovigilance des défis de la page projet (transfusion erronée, TACO, exigences particulières non respectées, presque-accident) : sbagls da transfusiun, pretensiuns spezialas betg resguardadas ; non vérifiés dans aucune langue (pages Swissmedic illisibles automatiquement).
+- HémoRush, bouton de pause : « Pausa » ; reprise : « Cuntinuar » (lot 78, à faire confirmer).
