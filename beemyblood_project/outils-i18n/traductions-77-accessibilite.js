@@ -200,4 +200,6 @@ module.exports = {
   "Tests encore à faire et écarts": ["Tests still to be done and gaps", "Ausstehende Tests und Abweichungen", "Test ancora da fare e scostamenti", "Tests anc da far e differenzas"],
   "Références": ["References", "Referenzen", "Riferimenti", "Referenzas"],
   "Normes, loi et outil cités": ["Standards, law and tool cited", "Zitierte Normen, Gesetz und Werkzeug", "Norme, legge e strumento citati", "Normas, lescha ed utensil citads"],
+  // Sous-titres ajoutés aux vidéos
+  "Les 2 vidéos ont des sous-titres en 5 langues et une description écrite.": ["The 2 videos have subtitles in 5 languages and a written description.", "Die 2 Videos haben Untertitel in 5 Sprachen und eine schriftliche Beschreibung.", "I 2 video hanno sottotitoli in 5 lingue e una descrizione scritta.", "Ils 2 videos han suttitels en 5 linguas ed ina descripziun en scrit."],
 };
