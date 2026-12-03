@@ -104,7 +104,7 @@ module.exports = {
 
   // ---------------------------------------------------------------- en pratique
   "En": ["In", "In der", "In", "En"],
-  "pratique": ["practical terms", "Praxis", "pratica", "pratica"],
+  "pratique": ["terms", "Praxis", "pratica", "pratica"],
   "BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.": [
     "BeeMyBlood offers three complementary spaces — one for donors, one for transfusion professionals and one for recipients of blood products — built around concrete features.",
     "BeeMyBlood bietet drei sich ergänzende Bereiche — einen für Spender:innen, einen für Fachpersonen der Transfusion und einen für Empfänger:innen von Blutprodukten — rund um konkrete Funktionen.",
