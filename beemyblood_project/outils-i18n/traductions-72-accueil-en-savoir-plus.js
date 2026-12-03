@@ -70,4 +70,9 @@ module.exports = {
   "du don à la transfusion.": ["from donation to transfusion.", "von der Spende bis zur Transfusion.", "dalla donazione alla trasfusione.", "da la donaziun fin a la transfusiun."],
   "qui résument les meilleures pratiques": ["that summarise blood supply chain management", "die die besten Praktiken zusammenfassen", "che riassumono le migliori pratiche", "che resumeschan las meglras praticas"],
   "en matière de gestion de la chaîne transfusionnelle.": ["best practices.", "für das Management der Transfusionskette.", "nella gestione della catena trasfusionale.", "en la gestiun da la chadaina da transfusiun."],
+  // Ligne du Référentiel raccourcie ; le mot « fiches » de la consigne porte l’explication (\u200b : espace de largeur nulle)
+  "Les meilleures pratiques​": ["Blood supply chain management", "Die besten Praktiken", "Le migliori pratiche", "Las meglras praticas"],
+  "de gestion de la chaîne transfusionnelle.": ["best practices.", "für das Management der Transfusionskette.", "nella gestione della catena trasfusionale.", "en la gestiun da la chadaina da transfusiun."],
+  "Choisissez une étape pour explorer ses": ["Choose a step to explore its", "Wählen Sie einen Schritt, um seine", "Scelga una tappa per esplorarne le", "Tscherni ina etappa per explorar sias"],
+  ".​": [".", " zu erkunden.", ".", "."],
 };
