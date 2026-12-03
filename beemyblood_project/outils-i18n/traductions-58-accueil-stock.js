@@ -8,9 +8,8 @@ module.exports = {
   "Stock de sang en Suisse centrale aujourd’hui": ["Blood stock in Central Switzerland today", "Blutvorrat in der Zentralschweiz heute", "Scorte di sangue nella Svizzera centrale oggi", "Reserva da sang en la Svizra centrala oz"],
   "Stock de sang aux Grisons aujourd’hui": ["Blood stock in Graubünden today", "Blutvorrat in Graubünden heute", "Scorte di sangue nei Grigioni oggi", "Reserva da sang en il Grischun oz"],
   "Nos outils": ["Our tools", "Unsere Werkzeuge", "I nostri strumenti", "Noss utensils"],
-  "Pour améliorer la chaîne transfusionnelle étape par étape,": ["To improve the transfusion chain step by step,", "Um die Transfusionskette Schritt für Schritt zu verbessern,", "Per migliorare la catena trasfusionale tappa dopo tappa,", "Per meglierar la chadaina da transfusiun pass per pass,"],
-  "du donneur au receveur": ["from donor to recipient", "von der spendenden bis zur empfangenden Person", "dal donatore al ricevente", "dal donatur fin al retschavider"],
-  ", en passant par les bénévoles, les transporteurs et les soignants.": [", by way of volunteers, carriers and caregivers.", ", über Freiwillige, Transporteure und Pflegende.", ", passando per i volontari, i trasportatori e il personale curante.", ", sur ils voluntaris, ils transportaders ed il persunal da tgira."],
+  "Pour optimiser la chaîne transfusionnelle, étape par étape,": ["To optimise the transfusion chain, step by step,", "Um die Transfusionskette Schritt für Schritt zu optimieren,", "Per ottimizzare la catena trasfusionale, tappa dopo tappa,", "Per optimar la chadaina da transfusiun, pass per pass,"],
+  "du donneur au receveur.": ["from donor to recipient.", "von der spendenden bis zur empfangenden Person.", "dal donatore al ricevente.", "dal donatur fin al retschavider."],
   "Chaîne transfusionnelle": ["Transfusion chain", "Transfusionskette", "Catena trasfusionale", "Chadaina da transfusiun"],
   "Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.": [
     "All the steps that link the person who gives blood to the person who receives it, from collection to follow-up after the transfusion.",
