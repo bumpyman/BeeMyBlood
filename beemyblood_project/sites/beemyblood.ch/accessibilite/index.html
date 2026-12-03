@@ -33,7 +33,7 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(var(--gold-rgb),
 @media(max-width:480px){nav{padding:12px 16px}.nav-links{gap:12px}main{padding:84px 16px 32px}summary{font-size:15px}details ul{padding-left:32px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261218c"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261220c"></script>
 </head>
 <body>
 <nav>
@@ -44,13 +44,13 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(var(--gold-rgb),
   </details>
   <div class="nav-links"><a href="../">Accueil</a></div>
 </nav>
-<main>
+<main data-sans-lexique>
   <h1>Accessibilité</h1>
   <p class="lead">Le site doit pouvoir servir à tout le monde, au clavier, avec un lecteur d’écran ou avec un texte agrandi. Cette page dit où il en est.</p>
 
   <div class="etat">
     <p><b>Niveau visé</b><br>Le niveau AA des règles internationales d’accessibilité du web (WCAG 2.2).</p>
-    <p><b>État actuel</b><br><strong>Partiellement conforme.</strong> Une partie du site respecte ce niveau. Les écarts connus sont listés plus bas.</p>
+    <p><b>État actuel</b><br><strong>Partiellement conforme.</strong> Les contrôles faits ne relèvent aucune erreur. Certaines parties n’ont pas encore été testées par des personnes concernées: elles sont listées plus bas.</p>
     <p><b>Date du contrôle</b><br>3 décembre 2026.</p>
   </div>
 
@@ -58,50 +58,62 @@ footer{padding:24px;text-align:center;border-top:1px solid rgba(var(--gold-rgb),
   <details>
     <summary>Pages et outils</summary>
     <ul>
-      <li>10 pages publiques contrôlées. Accueil, Le projet, Chiffres clés, Référentiel, Collectes, Réseau, Entraide, Témoignages, accueil de l’espace donneur·se et test d’éligibilité.</li>
+      <li>32 pages contrôlées à l’écran: toutes les pages publiques, le guide SoHO, l’évaluation de maturité numérique et les pages ouvertes de l’espace donneur·se.</li>
       <li>Contrôle automatique avec l’outil axe-core 4.10.2, sur les règles A et AA, dans le thème sombre et le thème clair.</li>
-      <li>Parcours de chaque page avec la seule touche Tab.</li>
+      <li>Parcours des pages au clavier.</li>
       <li>Affichage sur un écran de 320 pixels de large et avec un zoom à 200 %.</li>
-      <li>Calcul des contrastes de toutes les couleurs du site par un script publié avec le code source.</li>
-      <li>En septembre 2026, un travail de Bachelor de la HEG-Genève a audité l’espace donneur·se et l’a testé avec 6 personnes, dont 2 personnes daltoniennes.</li>
+      <li>Calcul des contrastes par un script publié avec le code source. Les textes posés sur un dégradé ont été mesurés à la main.</li>
+      <li>Test de l’espace donneur·se avec 6 personnes, dont 2 personnes daltoniennes.</li>
     </ul>
   </details>
 
   <h2>Points vérifiés</h2>
   <details>
-    <summary>Résultats sur les 10 pages contrôlées</summary>
+    <summary>Résultats sur les pages contrôlées</summary>
     <ul>
       <li>L’outil axe-core ne relève aucune erreur, dans les 2 thèmes.</li>
       <li>Les liens, boutons et champs s’atteignent avec la touche Tab, dans un ordre logique. Le focus est visible et le clavier n’est jamais bloqué.</li>
       <li>Un lien « Aller au contenu » permet de sauter le menu.</li>
       <li>Les couleurs du texte et des boutons atteignent le contraste minimal demandé, dans les 2 thèmes.</li>
       <li>Un bouton permet de choisir un thème clair ou sombre.</li>
+      <li>Le réglage « contraste renforcé » de l’appareil est pris en compte.</li>
       <li>Les pages ne défilent pas sur le côté à 320 pixels ni à 200 %.</li>
       <li>Le site existe en 5 langues. Chaque page indique sa langue aux lecteurs d’écran.</li>
       <li>Les animations sont réduites quand l’appareil le demande.</li>
       <li>Les liens qui ouvrent une nouvelle fenêtre le signalent aux lecteurs d’écran.</li>
-      <li>Sur la page Collectes, un lien permet de passer la carte. Les collectes sont aussi données en liste.</li>
+      <li>La carte des collectes est un seul arrêt du clavier. Les flèches passent d’un lieu à l’autre, et les collectes sont aussi données en liste.</li>
+      <li>Le questionnaire médical se remplit en entier au clavier, sans passer par le document PDF.</li>
+      <li>Le jeu HémoRush™ se joue au clavier et se met en pause.</li>
+      <li>Les 2 vidéos ont une description écrite.</li>
     </ul>
   </details>
 
   <h2>Limites connues</h2>
   <details>
-    <summary>Écarts et parties non contrôlées</summary>
+    <summary>Tests encore à faire et écarts</summary>
     <ul>
-      <li>Les 2 vidéos de l’espace donneur·se n’ont ni sous-titres ni transcription.</li>
-      <li>Sur la carte de la page Collectes, chaque lieu est un arrêt du clavier, soit plus de 250 arrêts. Le lien « Passer la carte » permet de les éviter.</li>
-      <li>Le questionnaire médical officiel des HUG s’affiche comme un document PDF. Son accessibilité n’a pas été contrôlée.</li>
+      <li>Aucun test n’a encore été fait avec un lecteur d’écran, ni avec des personnes vivant avec un handicap autre que le daltonisme.</li>
+      <li>12 pages réservées aux personnes connectées ont été contrôlées dans leur code, pas à l’écran. Ce sont les espaces professionnel et receveur·se et les pages personnelles de l’espace donneur·se.</li>
+      <li>Les 2 vidéos de 8 secondes n’ont pas de sous-titres.</li>
+      <li>Une fois rempli, le formulaire officiel des Hôpitaux universitaires de Genève s’affiche comme une image du document. Les réponses n’y sont pas reprises en texte.</li>
+      <li>Deux modes du jeu HémoRush™ sont chronométrés. Le mode Apprentissage se joue sans limite de temps.</li>
       <li>Les traductions sont faites avec une intelligence artificielle. Elles n’ont pas encore été relues par des personnes de langue maternelle, en particulier le romanche.</li>
-      <li>Le menu de l’espace donneur·se emploie le mot anglais « Dashboard ». Lors des tests, des personnes ne l’ont pas compris.</li>
-      <li>Le réglage « contraste renforcé » de l’appareil n’est pas pris en compte.</li>
-      <li>Quelques textes posés sur un dégradé ou une image n’ont pas pu être mesurés par l’outil. Ils n’ont pas encore été revus à la main.</li>
-      <li>Aucun test n’a encore été fait avec un lecteur d’écran, ni avec des personnes vivant avec un autre handicap que le daltonisme.</li>
-      <li>Les autres pages n’ont pas été contrôlées. C’est le cas du jeu HémoRush™, des vidéos, des espaces réservés et de leurs contenus de démonstration.</li>
+    </ul>
+  </details>
+
+  <h2>Références</h2>
+  <details>
+    <summary>Normes, loi et outil cités</summary>
+    <ul>
+      <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2</a>, recommandation du W3C du 12 décembre 2024.</li>
+      <li><a href="https://www.ech.ch/fr/ech/ech-0059/3.0" target="_blank" rel="noopener">eCH-0059, Accessibility Standard, version 3.0</a>, norme suisse du 25 juin 2020 pour les sites des collectivités, fondée sur les WCAG 2.1.</li>
+      <li><a href="https://www.fedlex.admin.ch/eli/cc/2003/667/fr" target="_blank" rel="noopener">Loi fédérale sur l’égalité pour les handicapés (LHand, RS 151.3)</a>, article 14 sur les prestations offertes sur Internet.</li>
+      <li><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">axe-core 4.10.2</a>, outil libre de contrôle automatique publié par Deque Systems.</li>
     </ul>
   </details>
 
   <h2>Signaler un problème</h2>
-  <p>Une page vous bloque ou un contenu vous est inaccessible? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> en indiquant la page et ce qui ne fonctionne pas.</p>
+  <p>Une page vous bloque ou un contenu vous est inaccessible? Écrivez à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> en indiquant la page et ce qui ne fonctionne pas. Nous répondons dans les 30 jours.</p>
 
   <p>Déclaration établie le 3 décembre 2026.</p>
 </main>
