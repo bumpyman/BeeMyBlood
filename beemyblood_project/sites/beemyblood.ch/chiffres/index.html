@@ -131,7 +131,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261215h" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261215i" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres clés · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -184,9 +184,9 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
     <div class="pl-trio">
       <div><b>1037 <small>sur environ 4100</small></b><span>localités ont accueilli une collecte</span><div class="pl-jauge" aria-hidden="true"><i style="width:25.3%"></i></div></div>
       <div><b>59,8</b><span>dons par collecte mobile, en moyenne</span></div>
-      <div><b>616</b><span>collectes annoncées en Suisse romande, relevé du 02.12.2026</span></div>
+      <div><b id="plCollectes" data-no-i18n>616</b><span>collectes en Suisse romande</span></div>
     </div>
-    <p class="pl-source">Sources: Transfusion CRS Suisse, rapport annuel 2025; nombre de localités d’après le répertoire officiel des localités de swisstopo (Suisse et Liechtenstein); calendrier officiel des collectes, relevé par BeeMyBlood.</p>
+    <p class="pl-source">Sources: Transfusion CRS Suisse, rapport annuel 2025; nombre de localités d’après le répertoire officiel des localités de swisstopo (Suisse et Liechtenstein); calendrier officiel des collectes, relevé par BeeMyBlood le <span id="plCollectesDate" data-no-i18n>02.12.2026</span>.</p>
   </section>
   <p class="note" id="noteLangue" hidden>Les définitions et les références restent en français, comme dans les rapports cités.</p>
   <p class="note" id="etat" role="status">Chargement…</p>
@@ -617,7 +617,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
     Array.prototype.forEach.call(document.querySelectorAll('.dateVerif'), function(e){ e.textContent = jour(D.verifie_le); });
     $('noteLangue').hidden = (window.bmbLangue || 'fr') === 'fr';
     regions(); population(); groupes(); optionsSeries(); serie(); localites(); tous();
-    $('etat').textContent = D.chiffres.length + ' chiffres publics, vérifiés le ' + jour(D.verifie_le) + '.';
+    $('etat').textContent = 'Chiffres publics, vérifiés le ' + jour(D.verifie_le) + '.';
   }
 
   $('serie').addEventListener('change', serie);
@@ -654,6 +654,24 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
     el.scrollIntoView({ block:'start' });
   }
   window.addEventListener('hashchange', viser); viser();
+})();
+</script>
+<script>
+/* Nombre de collectes annoncées : compté à chaque visite dans le calendrier officiel (api/collectes.php), avec la règle de la carte des collectes
+   (collectes mobiles des 7 cantons ; une collecte genevoise publiée par les HUG et par Transfusion CRS Suisse compte une fois).
+   Si le relevé est indisponible ou incomplet, le dernier nombre vérifié reste affiché avec sa date. */
+(function(){
+  var b = document.getElementById('plCollectes'), d = document.getElementById('plCollectesDate'); if(!b) return;
+  fetch('../api/collectes.php').then(function(r){ return r.ok ? r.json() : null; }).then(function(x){
+    if(!x || !x.collectes || x.complet === false) return;
+    var C = ['GE','VD','VS','FR','NE','JU','BE'], n = 0, crs = {}, cantons = x.collectes.cantons || {};
+    function npa(t){ var m = /\b(\d{4})\b/.exec(t || ''); return m ? m[1] : ''; }
+    C.forEach(function(k){ ((cantons[k] || {}).items || []).forEach(function(it){ if(!it.mobile || !it.date_iso || !it.localite) return; n++; if(k === 'GE') crs[it.date_iso + '|' + npa(it.localite)] = 1; }); });
+    (x.collectes.geneve || []).forEach(function(it){ if(it.date_iso && !crs[it.date_iso + '|' + (it.npa || '')]) n++; });
+    if(n < 50) return;
+    b.textContent = n;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(x.maj || ''); if(m && d) d.textContent = m[3] + '.' + m[2] + '.' + m[1];
+  }).catch(function(){});
 })();
 </script>
 </body>
