@@ -7,6 +7,9 @@ module.exports = {
   "Stock de sang à Bâle aujourd’hui": ["Blood stock in Basel today", "Blutvorrat in Basel heute", "Scorte di sangue a Basilea oggi", "Reserva da sang a Basilea oz"],
   "Stock de sang en Suisse centrale aujourd’hui": ["Blood stock in Central Switzerland today", "Blutvorrat in der Zentralschweiz heute", "Scorte di sangue nella Svizzera centrale oggi", "Reserva da sang en la Svizra centrala oz"],
   "Stock de sang aux Grisons aujourd’hui": ["Blood stock in Graubünden today", "Blutvorrat in Graubünden heute", "Scorte di sangue nei Grigioni oggi", "Reserva da sang en il Grischun oz"],
+  "Nos outils": ["Our tools", "Unsere Werkzeuge", "I nostri strumenti", "Noss utensils"],
+  "Bien plus que la prise de rendez-vous:": ["Much more than appointment booking:", "Viel mehr als Terminbuchung:", "Molto più della prenotazione:", "Bler dapli che la reservaziun da termins:"],
+  "toute la chaîne du sang, du donneur au patient.": ["the whole blood chain, from donor to patient.", "die ganze Blutkette, von der spendenden bis zur empfangenden Person.", "tutta la catena del sangue, dal donatore al paziente.", "l’entira chadaina dal sang, dal donatur fin al pazient."],
   "Où donner →": ["Where to give →", "Wo spenden →", "Dove donare →", "Nua dar sang →"],
   "Tout le monde ne peut pas donner. Si vous le pouvez, votre geste compte d’autant plus.": [
     "Not everyone can give. If you can, your gesture counts all the more.",
