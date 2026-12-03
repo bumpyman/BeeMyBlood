@@ -21,7 +21,6 @@ module.exports = {
     "Eine kleine Gemeinde hat naturgemäss wenige Aktionen. Genf und Neuenburg veröffentlichen nur wenige Termine im Voraus.",
     "Un piccolo comune ospita naturalmente poche raccolte. Ginevra e Neuchâtel pubblicano poche date in anticipo.",
     "Ina pitschna vischnanca ha natiralmain paucas collectas. Genevra e Neuchâtel publitgeschan paucas datas ordavant."],
-  "Commune, localité ou code postal": ["Municipality, locality or postcode", "Gemeinde, Ortschaft oder Postleitzahl", "Comune, località o codice postale", "Vischnanca, lieu u numer postal"],
   "Canton": ["Canton", "Kanton", "Cantone", "Chantun"],
   "Carte": ["Map", "Karte", "Mappa", "Charta"],
   "Passer la carte": ["Skip the map", "Karte überspringen", "Saltare la mappa", "Siglir la charta"],

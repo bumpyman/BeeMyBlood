@@ -34,11 +34,6 @@ module.exports = {
 
   // ---- Par région ----
   "Par région": ["By region", "Nach Region", "Per regione", "Tenor regiun"],
-  "Onze périmètres : la Suisse entière et les dix services régionaux de transfusion. Les chiffres clés viennent de la dernière année publiée.": [
-    "Eleven areas: Switzerland as a whole and the ten regional blood services. Key figures come from the latest published year.",
-    "Elf Gebiete: die ganze Schweiz und die zehn regionalen Blutspendedienste. Die Kennzahlen stammen aus dem zuletzt veröffentlichten Jahr.",
-    "Undici perimetri: la Svizzera intera e i dieci servizi trasfusionali regionali. Le cifre chiave provengono dall’ultimo anno pubblicato.",
-    "Indesch perimeters: l’entira Svizra ed ils diesch servetschs regiunals da transfusiun. Las cifras centralas derivan da l’ultim onn publitgà."],
   "Aucun nombre annuel de dons publié en ligne.": ["No annual number of donations published online.", "Keine jährliche Spendenzahl online veröffentlicht.", "Nessun numero annuo di donazioni pubblicato online.", "Nagin dumber annual da donaziuns publitgà online."],
   "Chiffres publiés par service": ["Figures published by service", "Veröffentlichte Zahlen nach Dienst", "Cifre pubblicate per servizio", "Cifras publitgadas tenor servetsch"],
   "Publié": ["Published", "Veröffentlicht", "Pubblicato", "Publitgà"],
