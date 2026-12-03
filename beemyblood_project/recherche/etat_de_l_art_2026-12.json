@@ -2,7 +2,7 @@
  "titre": "État des lieux de la chaîne transfusionnelle en Suisse : difficultés documentées et marges d’amélioration",
  "verifie_le": "2026-12-03",
  "statut": "Vérifié source par source le 3 décembre 2026 (voir etat_de_l_art_verification_2026-12.md). Publié sans relecture médicale.",
- "methode": "Chaque constat repose sur une source ouverte et lue le 3 décembre 2026. Seuls les faits publiés sont repris. Aucun manque n’est attribué à une institution nommée, sauf quand la source est cette institution elle-même. Le journal de recherche est dans etat_de_l_art_2026-12.md.",
+ "methode": "Chaque constat repose sur une source ouverte et lue le 3 décembre 2026, sauf les défis marqués « origine : terrain », tirés d’entretiens avec des médecins transfusionnistes, publiés sans nom avec leur accord et sans niveau de certitude ; leurs chiffres ne sont publiés que s’ils viennent d’une source publique (champ appui_public). Seuls les faits publiés sont repris. Aucun manque n’est attribué à une institution nommée, sauf quand la source est cette institution elle-même. Le journal de recherche est dans etat_de_l_art_2026-12.md.",
  "valeurs_beemyblood": {
   "en ligne": "fonction publique qui marche avec des données réelles",
   "démonstration": "module présent, alimenté par des données fictives ou non raccordé",
@@ -567,6 +567,97 @@
    "verification": {"statut": "corrigé", "lu_dans": "PDF des Prescriptions, texte intégral extrait et lu directement (WebFetch ne lisait pas ce PDF) (Article 6, version 1) ; EUR-Lex, texte HTML lu dans le navigateur intégré (art. 62 à 64)", "extrait": "« Les entités SoHO critiques lancent dans les meilleurs délais une alerte approvisionnement »", "verifie_le": "2026-12-03", "publiable": true, "motif": "L’article 64 confie les alertes de pénurie aux établissements (« entités SoHO critiques »), pas aux États membres ; l’absence de publication est reformulée en « pas trouvé ».", "avant": "Le règlement européen demande aux États membres des plans d’urgence nationaux et des alertes de pénurie ; en Suisse, les Prescriptions renvoient à un concept de crise et à un stock stratégique de matériel, dont le contenu n’est pas public."},
    "certitude": "modérée",
    "certitude_motif": "Textes officiels lus directement ; l’absence de détail public repose sur une recherche limitée."
+  },
+  {
+   "id": "1-terrain-a",
+   "etape": "1. Recrutement et fidélisation des donneurs",
+   "origine": "terrain",
+   "constat": "Près de la moitié des personnes qui donnent pour la première fois ne reviennent pas. À Genève, 45,5 % des nouveaux donneurs de 2019-2020 n’avaient pas redonné 5 à 22 mois plus tard.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "appui_public": {"titre": "How to increase first-time donors’ returns? The postdonation letter’s content can make a difference (Moussaoui LS et al., Transfusion 2022;62(7):1377-1387, PMID 35676888)", "editeur": "Transfusion", "annee": 2022, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543148/", "page": "Results : 1 219 personnes ayant donné pour la première fois au centre de transfusion des HUG entre septembre 2019 et septembre 2020, suivies 5 à 22 mois", "lu_le": "2026-12-03", "extrait": "« 54.5% of the sample returned, while 45.5% did not come back »"},
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction publique ne suit le retour des nouveaux donneurs ; les rappels du portail professionnel sont en démonstration (pro/cycle.js)."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "2-terrain-a",
+   "etape": "2. Collecte",
+   "origine": "terrain",
+   "constat": "Les lieux des collectes mobiles sont souvent choisis de manière opportuniste. Le nombre de dons varie beaucoup d’une commune à l’autre, et ces écarts ne sont pas analysés sur une carte.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel : carte et planification des collectes (pro/)", "justification": "La planification des collectes du portail professionnel fonctionne avec des données de démonstration."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "5-terrain-a",
+   "etape": "5. Stocks, distribution et transport",
+   "origine": "terrain",
+   "constat": "Les régions ne partagent pas une vue de leurs stocks. Hors des centres de Berne, de Vaud et du Valais, qui utilisent un même système, il faut téléphoner ou écrire un courriel pour obtenir des poches d’une autre région.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, recherche de produits sanguins (pro/)", "justification": "La recherche de produits sanguins en Suisse du portail professionnel est un prototype, sans raccordement aux stocks réels."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "5-terrain-b",
+   "etape": "5. Stocks, distribution et transport",
+   "origine": "terrain",
+   "constat": "Les stocks sont planifiés à partir de l’historique et de tableurs, sans modèle de prévision.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Jumeau numérique du portail professionnel (pro/jumeau.js)", "justification": "Le jumeau numérique compare des scénarios avec des données de démonstration ; il n’est pas raccordé aux stocks réels."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "5-terrain-c",
+   "etape": "5. Stocks, distribution et transport",
+   "origine": "terrain",
+   "constat": "Les poches détruites sans avoir servi sont surtout des plaquettes périmées, des produits bloqués après une information donnée par le donneur après son don, et des commandes de précaution lors d’hémorragies massives.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction ne suit les poches détruites sans avoir servi ni leurs causes."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "6-terrain-a",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "origine": "terrain",
+   "constat": "Pour une personne très immunisée, chercher des donneurs compatibles prend beaucoup de temps. Les appeler ensuite un à un est un travail à plein temps.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, recherche de produits sanguins et registre des donneurs rares (pro/)", "justification": "La recherche de produits sanguins et le score de rareté du portail professionnel sont un prototype."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "8-terrain-a",
+   "etape": "8. Hémovigilance et suivi des personnes transfusées",
+   "origine": "terrain",
+   "constat": "Un anticorps découvert dans un centre peut rester inconnu lors d’une transfusion suivante dans un autre centre. Après une transfusion, la recherche d’anticorps est peu suivie : la lettre envoyée au médecin traitant se perd souvent.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Espace receveur·se (receiver/)", "justification": "L’espace receveur·se, en test sur invitation, permet à la personne de garder la trace de ses transfusions ; il n’est relié à aucun centre."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "T-donnees-terrain-a",
+   "etape": "Données et interopérabilité",
+   "origine": "terrain",
+   "constat": "Les données du logiciel de transfusion ne sortent pas d’elles-mêmes : chaque extraction demande une intervention humaine, et toute évolution du logiciel est lente et coûteuse.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne se raccorde encore à aucun logiciel de transfusion."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
+  },
+  {
+   "id": "T-equite-terrain-a",
+   "etape": "Équité d’accès",
+   "origine": "terrain",
+   "constat": "Pour certaines personnes qui ont besoin d’un sang très rare, seuls quelques donneurs compatibles existent dans la région. Si l’un d’eux est renvoyé temporairement ou part en vacances, un traitement programmé doit parfois être repoussé.",
+   "portee": "Suisse",
+   "source": {"titre": "Entretiens avec des médecins transfusionnistes", "editeur": "", "annee": 2026},
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, recherche de produits sanguins en Suisse et en Europe (pro/)", "justification": "La recherche de produits sanguins en Suisse puis dans le réseau européen est un prototype."},
+   "verification": {"statut": "confirmé", "lu_dans": "Entretiens menés en 2025 et 2026 dans le cadre de travaux d’étudiants ; constat confirmé par le responsable du projet", "verifie_le": "2026-12-03", "publiable": true, "motif": "Publié sans aucun nom, avec l’accord des médecins interrogés. Les chiffres donnés seulement en entretien ne sont pas publiés."}
   }
  ]
 }

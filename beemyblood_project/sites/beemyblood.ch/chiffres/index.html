@@ -409,9 +409,9 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   function locale(){ var l = window.bmbLocale || 'fr-CH'; return l === 'rm-CH' ? 'de-CH' : l; }
 
   var D = null, svc = {}, ordre = [];
-  var THEMES = { dons:'Dons', donneurs:'Donneurs', nouveaux:'Premiers dons et nouveaux donneurs', age:'Âge', age_sexe:'Âge et sexe', lieux:'Lieux de collecte', localites:'Par localité', part:'Part de la population', population:'Rapporté à la population' };
+  var THEMES = { dons:'Dons', donneurs:'Donneurs', nouveaux:'Premiers dons et nouveaux donneurs', age:'Âge', age_sexe:'Âge et sexe', lieux:'Lieux de collecte', localites:'Par localité', part:'Part de la population', population:'Rapporté à la population', besoins:'Besoins' };
   var CLES = { ch:['ch-dons-2025','ch-regulier-2025','ch-mobile-2025'], zh:['zh-dons-2025','zh-mobile-2025','zh-horscanton-2025'], tir:['tir-sc-2025','tir-reguliers-2025','tir-nouveaux-2025'],
-    fr:['fr-dons-2025','fr-actifs-2025','fr-premiers-2025'], nej:['nej-sc-2025','nej-actifs-2025','nej-nouveaux-2025'], ge:['ge-var-2024','ge-hug-2026'],
+    fr:['fr-dons-2025','fr-actifs-2025','fr-premiers-2025'], nej:['nej-sc-2025','nej-actifs-2025','nej-nouveaux-2025'], ge:['ge-var-2024','ge-hug-2026','ge-besoin-sang-2026','ge-besoin-nouveaux-2025'],
     gr:['gr-dons-2025','gr-actifs-2025','gr-sc-equipes-2025'], sg:['sg-prel-2025','sg-donneurs-2025','sg-premiers-2025'], zs:['zs-sc-2025','zs-actifs-2025','zs-premiers-2025'],
     ti:['ti-dons-2025','ti-actifs-2025','ti-nouveaux-2025'], nw:['nw-pop','nw-lieux'] };
 
@@ -637,7 +637,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   $('suite').addEventListener('click', function(){ limite += 10; tous(); });
   window.addEventListener('bmb-lang', function(){ if(D) tout(); });
 
-  fetch('chiffres.json?v=20261202a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  fetch('chiffres.json?v=20261219a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     D = d; ordre = D.services.map(function(s){ return s.id; });
     D.services.forEach(function(s){ svc[s.id] = s; });
     preparerSeries(); filtresInit(); tout();

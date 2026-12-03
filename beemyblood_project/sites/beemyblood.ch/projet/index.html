@@ -121,6 +121,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .ea-puce.elevee{border-color:var(--ok);color:var(--ok-text)}
 .ea-puce.moderee{border-color:var(--warn);color:var(--warn-text)}
 .ea-puce.faible{border-style:dashed;border-color:var(--neutral)}
+.ea-puce.terrain{border-color:var(--gold);color:var(--gold)}
 .ea-outil{margin-top:10px;font-size:14.5px;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .ea-outil a{font-weight:600}
 .ea-etat{font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px;border:1.5px solid;white-space:nowrap}
@@ -397,6 +398,7 @@ footer a{color:var(--gold)}
         <tr><td>Intégration</td><td>remplacement du système en place</td><td class="us">s’ajoute au logiciel déjà en place, sans le remplacer</td></tr>
       </table>
     </div>
+    <p class="sdesc reveal reveal-d2" data-sans-lexique style="margin:14px 0 0;font-size:15px">Parmi les applications pour donneurs figurent « Don de sang » de l’Établissement français du sang, NHS Give Blood en Angleterre et Blutspende des services de transfusion de la Croix-Rouge allemande. Elles servent à trouver une collecte et à prendre rendez-vous. Parmi les logiciels des centres figurent ePROGESA, EdgeBlood d’Inlog et la traçabilité par puces RFID de Biolog-id. Le tableau décrit ces deux catégories dans leur ensemble.</p>
     <p class="sdesc reveal reveal-d3" style="margin:24px 0 0">Porté par un laboratoire de recherche (Convivens Lab, HES-SO) avec les acteurs de terrain (CTS des HUG, SIMED, Transfusion CRS), BeeMyBlood est conçu comme une infrastructure publique de santé numérique.</p>
     </div>
     </details>
@@ -416,6 +418,7 @@ footer a{color:var(--gold)}
         <p><span class="ea-puce moderee">Certitude modérée</span> <span>donnée officielle partielle, ou fait non chiffré.</span></p>
         <p><span class="ea-puce faible">Certitude faible</span> <span>une seule étude, une seule région ou des données de plus de 10 ans.</span></p>
         <p><span class="ea-puce faible">Certitude très faible</span> <span>échantillon non représentatif, projection ancienne ou absence de données publiques.</span></p>
+        <p><span class="ea-puce terrain">Rapporté par le terrain</span> <span>difficulté décrite par des médecins transfusionnistes lors d’entretiens.</span></p>
       </details>
       <p class="ea-note" style="margin-top:18px">Choisissez une étape pour voir ses défis.</p>
       <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
@@ -767,8 +770,12 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
       var a = el('article', 'ea-fait'), tr = traduit(f);
       var t = el('p', 'ea-texte', tr || f.c); t.lang = tr ? langue : 'fr'; a.appendChild(t);
       var p = el('div', 'ea-puces'), c = CERT[f.cert] || [f.cert, 'faible'];
-      p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
-      p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
+      // défi rapporté par le terrain : une seule pastille, sans niveau de certitude
+      if(f.or === 'terrain') p.appendChild(el('span', 'ea-puce terrain', T('Rapporté par le terrain')));
+      else {
+        p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
+        p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
+      }
       a.appendChild(p);
       var o = el('p', 'ea-outil'), outil = OUTILS[f.o];
       o.appendChild(el('span', null, T('Outil de BeeMyBlood:')));
@@ -777,8 +784,15 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
       a.appendChild(o);
       var s = el('p', 'ea-source');
       s.appendChild(document.createTextNode(T('Source:') + ' '));
-      var lien = el('a', null, f.s.ed + (f.s.a ? ', ' + f.s.a : '')); lien.href = f.s.u; lien.target = '_blank'; lien.rel = 'noopener'; s.appendChild(lien);
-      s.appendChild(document.createTextNode('. ' + f.s.t));
+      function lienSource(x){ var l = el('a', null, x.ed + (x.a ? ', ' + x.a : '')); l.href = x.u; l.target = '_blank'; l.rel = 'noopener'; return l; }
+      if(f.or === 'terrain'){
+        // entretiens sans nom ni lien ; un chiffre éventuel renvoie à sa source publique (f.sp)
+        s.appendChild(document.createTextNode(T(f.s.t) + (f.s.a ? ', ' + f.s.a : '') + '.'));
+        if(f.sp){ s.appendChild(document.createTextNode(' ' + T('Chiffre:') + ' ')); s.appendChild(lienSource(f.sp)); s.appendChild(document.createTextNode('. ' + f.sp.t)); }
+      } else {
+        s.appendChild(lienSource(f.s));
+        s.appendChild(document.createTextNode('. ' + f.s.t));
+      }
       a.appendChild(s);
       zone.appendChild(a);
     });
@@ -797,7 +811,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     if(courant >= 0) montrer(courant, true);
   }
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('etat-de-l-art.json?v=20261218b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261219a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }
