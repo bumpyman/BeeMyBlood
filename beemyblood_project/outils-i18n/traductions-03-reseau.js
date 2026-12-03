@@ -2,7 +2,7 @@
 module.exports = {
   "Réseau": ["Network", "Netzwerk", "Rete", "Rait"],
   "Les organisations de la chaîne transfusionnelle, en Suisse romande et autour d’elle.": [
-    "The organisations of the transfusion chain, in French-speaking Switzerland and around it.",
+    "The organisations of the blood supply chain, in French-speaking Switzerland and around it.",
     "Die Organisationen der Transfusionskette, in der Westschweiz und um sie herum.",
     "Le organizzazioni della catena trasfusionale, nella Svizzera romanda e attorno ad essa.",
     "Las organisaziuns da la chadaina da transfusiun, en la Svizra franzosa ed enturn ella."],
