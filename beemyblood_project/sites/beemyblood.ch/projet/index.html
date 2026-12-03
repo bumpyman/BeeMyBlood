@@ -58,11 +58,10 @@ section.sec-pli{padding-top:8px!important;padding-bottom:8px!important;backgroun
 details.pbloc{border:1.5px solid var(--field-line);border-radius:16px;background:var(--dark-card);text-align:left}
 details.pbloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 22px;cursor:pointer;list-style:none;border-radius:15px}
 details.pbloc>summary::-webkit-details-marker{display:none}
-details.pbloc>summary::after{content:"▾";grid-column:2;grid-row:1/3;font-size:22px;color:var(--gold)}
+details.pbloc>summary::after{content:"▾";grid-column:2;font-size:22px;color:var(--gold)}
 details.pbloc[open]>summary::after{content:"▴"}
 details.pbloc>summary:hover{background:rgba(var(--gold-rgb),.06)}
 details.pbloc>summary .stitle{margin:0;font-size:clamp(22px,3.2vw,30px);color:var(--text)}
-.pbloc-resume{grid-column:1;color:var(--text-dim);font-size:15px;font-weight:400;line-height:1.5}
 details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);border-radius:15px 15px 0 0}
 .pbloc-corps{padding:20px 22px 24px}
 .pbloc-corps .reveal{opacity:1;transform:none}
@@ -204,7 +203,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213f"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213g"></script>
 </head>
 <body>
 
@@ -256,7 +255,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="nom" style="padding-top:24px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2><span class="pbloc-resume">Le nom, l’abeille et ce qu’ils disent du don.</span></summary>
+    <summary><h2 class="stitle">Pourquoi <span class="gold">BeeMyBlood</span> ?</h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
     <div class="feat-grid">
@@ -276,7 +275,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">En <span class="gold">pratique</span></h2><span class="pbloc-resume">Trois espaces et quinze fonctionnalités.</span></summary>
+    <summary><h2 class="stitle">En <span class="gold">pratique</span></h2></summary>
     <div class="pbloc-corps">
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.</div>
 
@@ -315,7 +314,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="distinction">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle" id="distinction-titre">Notre <span class="gold">différence</span></h2><span class="pbloc-resume">Comparaison avec les applications de rendez-vous et les logiciels de centre.</span></summary>
+    <summary><h2 class="stitle" id="distinction-titre">Notre <span class="gold">différence</span></h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">La filière sang manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.</p>
     <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">

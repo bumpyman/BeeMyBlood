@@ -3,7 +3,6 @@
 header.tete{padding-bottom:20px}
 .tete-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px!important}
 .tete-actions .btn{font-size:16px;padding:12px 22px}
-.tete-note{font-size:15px;color:var(--dim)}
 .zone{max-width:var(--col);margin:0 auto;padding:0 24px 40px}
 
 /* Lecture : parcours par thème et mode */
@@ -77,9 +76,6 @@ form{display:block}
 .champ label{font-size:15px}
 textarea{min-height:190px;resize:vertical}
 .compte{font-size:13px;color:var(--muted);text-align:right}
-.promesses{list-style:none;display:grid;gap:8px;margin:4px 0 18px}
-.promesses li{padding-left:28px;position:relative;font-size:16px}
-.promesses li::before{content:'';position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
 .public-prive{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .public-prive>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
 .public-prive p{font-size:14px;color:var(--dim)}
