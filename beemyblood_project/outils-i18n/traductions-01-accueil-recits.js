@@ -51,11 +51,11 @@ module.exports = {
     "Una sola donazione può aiutare fino a tre persone.",
     "Ina suletta donaziun po gidar fin a trais persunas."],
   "Juste héroïque!": ["Simply heroic!", "Einfach heldenhaft!", "Semplicemente eroico!", "Simplamain eroic!"],
-  "Un acte que personne ne peut accomplir à votre place, et quelques minutes qui sauvent des vies. Le sang humain reste impossible à fabriquer.": [
-    "An act nobody can carry out in your place, and a few minutes that save lives. Human blood still cannot be manufactured.",
-    "Eine Tat, die niemand an Ihrer Stelle vollbringen kann, und ein paar Minuten, die Leben retten. Menschliches Blut lässt sich bis heute nicht herstellen.",
-    "Un atto che nessuno può compiere al posto Suo, e pochi minuti che salvano vite. Il sangue umano resta impossibile da fabbricare.",
-    "In act che nagin na po far en Voss lieu, ed in pèr minutas che salvan vitas. Sang uman na pon ins anc adina betg fabritgar."],
+  "Quelques minutes qui sauvent des vies. Le sang ne se fabrique pas.": [
+    "A few minutes that save lives. Blood cannot be manufactured.",
+    "Ein paar Minuten, die Leben retten. Blut lässt sich nicht herstellen.",
+    "Pochi minuti che salvano vite. Il sangue non si può fabbricare.",
+    "In pèr minutas che salvan vitas. Sang na pon ins betg fabritgar."],
   "Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.": ["Giving blood, receiving it, waiting for it. French-speaking Switzerland speaks out.", "Blut spenden, Blut erhalten, auf Blut warten. Die Westschweiz berichtet.", "Donare il sangue, riceverlo, aspettarlo. La Svizzera romanda testimonia.", "Dar sang, retschaiver sang, spetgar sin sang. La Svizra franzosa dat perditga."],
   "Lire les témoignages →": ["Read the testimonials →", "Erfahrungsberichte lesen →", "Leggere le testimonianze →", "Leger las perditgas →"],
   "Pourquoi BeeMyBlood": ["Why BeeMyBlood", "Warum BeeMyBlood", "Perché BeeMyBlood", "Pertge BeeMyBlood"],
