@@ -1423,3 +1423,70 @@ body:has(#onboard-modal.show) nav,body:has(.bmbp-ov) nav{z-index:3300}
 .lien-rassurant .lr-liens{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
 .lr-liens a{color:var(--gold);font-weight:600;text-decoration:underline}
 .lr-liens a:hover{color:var(--text)}
+/* ===== Contraste renforcé (réglage « contraste plus élevé » de l'appareil) =====
+   Redéfinit les jetons de couleur des deux thèmes : texte courant et secondaire à 7:1 au moins, contours à 4,5:1 au moins.
+   Les dégradés sous du texte deviennent des aplats, les liens sont soulignés, le focus est épaissi. « My » du logo garde l'or de la marque.
+   Les couleurs sont les mêmes que dans a11y.css (pages hors espace donneur). Vérifié par donor/tools/check-contrast.js. */
+@media (prefers-contrast: more) {
+  :root{
+    --gold:#FFC857;--gold-light:#FFD98A;--gold-glow:#FFC857;--gold-deep:#FFC857;--orange:#FFC857;--orange-light:#FFD98A;
+    --dark:#000;--dark-card:#0D0D0D;--dark-surface:#171717;--dark-border:#B9B5AF;
+    --red:#8F1912;--red-bright:#8F1912;--red-soft:#FF9C96;--red-light:#FFAAA5;
+    --green:#6CC4FF;--green-soft:#8DD0FF;--green-light:#8DD0FF;--blue:#6CC4FF;--purple:#6CC4FF;--teal:#8DD0FF;--mint-light:#8DD0FF;
+    --text:#FFF;--text-dim:#EAE7E2;--text-muted:#D6D3CD;--game-text-on-gold:#000;
+  }
+  body.light-mode{
+    --gold:#6B4000;--gold-light:#5C3600;--gold-glow:#6B4000;--gold-deep:#6B4000;--orange:#6B4000;--orange-light:#5C3600;
+    --dark:#FFF;--dark-card:#FFF;--dark-surface:#F0F0F0;--dark-border:#55524E;
+    --red:#8F1912;--red-bright:#8F1912;--red-soft:#8F1912;--red-light:#8F1912;
+    --green:#004C80;--green-soft:#004C80;--green-light:#004C80;--blue:#004C80;--purple:#004C80;--teal:#004C80;--mint-light:#004C80;
+    --text:#000;--text-dim:#2A2825;--text-muted:#3A3733;--stock-yellow:#6B4000;
+  }
+  /* Blocs qui restent sombres dans le thème clair : jetons sombres renforcés */
+  body.light-mode :is(.wrapped-card,.donor-card,#wrapped-vid,#theme-dark-btn){
+    --dark:#000;--dark-card:#0D0D0D;--dark-surface:#171717;--dark-border:#B9B5AF;--text:#FFF;--text-dim:#EAE7E2;--text-muted:#D6D3CD;
+    --gold:#FFC857;--gold-light:#FFD98A;--gold-glow:#FFC857;--red-soft:#FF9C96;--green:#6CC4FF;--green-soft:#8DD0FF;--orange:#FFC857;--blue:#6CC4FF;--purple:#6CC4FF;--teal:#8DD0FF;--stock-yellow:#FFD98A;
+  }
+  body{color:var(--text)}
+  nav{background:var(--dark)}
+  body.light-mode nav{background:var(--dark)}
+  /* Dégradés : aplats */
+  .hero::before,.impact-hero::before,.celebration-card::before,.donor-card::before{display:none!important}
+  .btn-gold,.nav-avatar,.level-orb,.chat-av,.msg.user,.beebot-fab,.beebot-header,.convo-av,.btn-red,#gate-overlay button[onclick="checkGate()"]{background:var(--gold)!important;color:var(--dark)!important}
+  .btn-red{background:var(--red)!important;color:#FFF!important}
+  .hero h1 .glow,.blood-big,.impact-counter{background:none!important;-webkit-text-fill-color:currentColor!important}
+  .hero h1 .glow,.impact-counter{color:var(--gold)}
+  .blood-big{color:var(--red-soft)}
+  .daily-fact,.flip-card-back,.dash-welcome,.impact-hero,.celebration-card,.fratrie-card,.micro-learn,.vr-box,.modal-header{background:var(--dark-card)!important}
+  /* Contours nets */
+  .nav-home-btn,.live-toast,.hero-badge,.flip-card-back,.dash-welcome,.celebration-card,.fratrie-card,.badge-item.earned,.canton-btn,.ticker-wrap,.lien-rassurant,.compat-cell,.hero-feat,.card:hover,.crs-cat:hover{border-color:var(--dark-border)!important}
+  .canton-btn.active{border-color:var(--gold)!important}
+  .acc-toggle:hover,.acc-toggle.open{border-color:var(--dark-border)!important;border-left-color:var(--gold)!important}
+  /* Contours écrits en ligne dans les pages (teintes rouge ou or à faible opacité) */
+  [style*="border"][style*="rgba(179,38,30"],[style*="border"][style*="rgba(242,169,59"]{border-color:var(--dark-border)!important}
+  .hud-timer,.pat.urgent,.flux-feed-item.feed-out,.quiz-opt.wrong{border-color:var(--red-soft)}
+  .bmba-wrap .bmba-box{border-color:var(--a-trait)}
+  body.light-mode #gate-overlay div[style*="color:var(--gold)"]{color:#6B4000!important}
+  /* Couleurs écrites en dur pour le thème clair : valeurs renforcées */
+  body.light-mode :is(.hero-sub,.game-start-overlay div[style*="color:var(--text-dim)"],#map-radius-ctrl,.leaflet-popup-content *){color:#2A2825!important}
+  body.light-mode :is(.tour-tooltip p,.sec-header .sec-sub){color:#2A2825}
+  body.light-mode :is(#gate-overlay input::placeholder,.game-start-overlay div[style*="color:var(--text-muted)"]){color:#3A3733!important}
+  body.light-mode .card-header .badge:not(.badge-red):not(.badge-green):not(.badge-blue):not(.badge-purple):not(.badge-orange):not(.badge-gold){color:#6B4000}
+  body.light-mode #flux-map :is(text[fill*="rgba(242,169,59"],text[fill*="rgba(247,193,103"],text[fill="#F2A93B"]){fill:#6B4000!important}
+  body.light-mode #gate-overlay div[style*="color:var(--text-muted)"]{color:#3A3733!important}
+  body.light-mode #gate-overlay input{border-color:#55524E!important}
+  body.light-mode #gate-overlay button[onclick="checkGate()"]{color:#FFF!important;background:#6B4000!important}
+  /* Liens soulignés, focus épaissi */
+  a[href]{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+  :focus-visible{outline-width:4px!important;outline-offset:3px}
+}
+/* ===== Couleurs forcées de Windows ===== */
+@media (forced-colors: active) {
+  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+  button,summary,select,input,textarea,.btn,.nav-tab,.card,.acc-toggle,.canton-btn,.beebot-fab,.nav-home-btn,.badge-item,.compat-cell{outline:1px solid transparent;outline-offset:-1px}
+  button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+  .hero h1 .glow,.blood-big,.impact-counter{background:none!important;-webkit-text-fill-color:currentColor!important}
+  .hero::before,.impact-hero::before,.celebration-card::before{display:none}
+  [aria-pressed="true"],[aria-current="page"],[aria-selected="true"],.nav-tab.active,.canton-btn.active,.acc-toggle.open{outline:2px solid Highlight;outline-offset:-2px}
+  a[href]{text-decoration:underline}
+}
