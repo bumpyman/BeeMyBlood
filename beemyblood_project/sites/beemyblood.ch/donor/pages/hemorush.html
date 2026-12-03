@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261209">
+<link rel="stylesheet" href="../assets/styles.css?v=20261203r">
 <script src="../../i18n/i18n.js?v=20261209" data-version="20261213f" data-espace="donor"></script>
 </head>
 <body>
@@ -154,19 +154,6 @@
 <div class="view active" id="v-hemorush">
   <div class="sec-header"><div class="sec-label">🎮 Jeu éducatif</div><h1 class="sec-title" id="hr-title">HémoRush™</h1><div class="sec-sub" id="hr-sub">Apprends les compatibilités sanguines en jouant — 5 modes</div></div>
 
-  <div id="hr-extras-acc">
-  <!-- HUG CAMPAIGN BANNER -->
-  <div style="background:linear-gradient(135deg,rgba(242,169,59,.08),rgba(179,38,30,.06));border:1px solid rgba(242,169,59,.2);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-    <div style="font-size:36px;flex-shrink:0">🎮</div>
-    <div style="flex:1;min-width:200px">
-      <div style="font-size:16px;font-weight:700;color:var(--gold);margin-bottom:4px;line-height:1.4">« Toi aussi, joue le jeu : donne ton sang et offre une vie »</div>
-      <div style="font-size:14px;color:var(--text-dim);line-height:1.5">Campagne gaming des HUG ciblant les 18-30 ans. 53% des Suisses jouent aux jeux vid&eacute;o, 86% des 15-19 ans.<br><strong style="color:var(--text)">Chaque don = un bonus de vie.</strong></div>
-    </div>
-    <a href="https://www.hug.ch/don-du-sang" target="_blank" aria-describedby="ext-link-notice" class="btn btn-outline btn-sm" style="flex-shrink:0;text-decoration:none">🏥 En savoir plus</a>
-  </div>
-
-  </div><!-- /hr-extras -->
-
   <div id="hr-game-acc" style="margin-top:16px">
   <!-- GAME AREA -->
   <div class="game-wrap" id="game-wrap">
@@ -251,9 +238,10 @@
   </div>
 
   <!-- COMPAT TABLE -->
-  <div id="hr-compat-acc" style="margin-top:16px">
+  <button class="acc-toggle" id="hr-compat-titre" onclick="toggleAcc(this)" data-target="hr-compat-acc" style="margin-top:16px">📚 Tableau de compatibilité <span class="acc-arrow" aria-hidden="true">▼</span></button>
+  <div class="acc-body" id="hr-compat-acc">
   <div class="card" style="margin-top:6px">
-    <div class="card-header"><div class="card-title" id="hr-compat-titre">📚 Tableau de compatibilité</div><div style="font-size:15px;color:var(--text-dim)">Poche → peut donner au patient ↓</div></div>
+    <div class="card-header"><div style="font-size:15px;color:var(--text-dim)">Poche → peut donner au patient ↓</div></div>
     <div style="overflow-x:auto" tabindex="0" role="group" aria-labelledby="hr-compat-titre">
       <table style="width:100%;font-size:14px;border-collapse:collapse">
         <thead><tr style="color:var(--text-dim)"><th style="text-align:left;padding:8px;border-bottom:1px solid var(--dark-border)">Poche →</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">O-</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">O+</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">A-</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">A+</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">B-</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">B+</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">AB-</th><th style="padding:8px;border-bottom:1px solid var(--dark-border)">AB+</th></tr></thead>
@@ -264,6 +252,18 @@
   </div>
   </div><!-- /hr-compat -->
   </div><!-- /hr-game-acc -->
+
+  <!-- HUG CAMPAIGN BANNER (replié, sous le jeu) -->
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="hr-extras-acc">🎮 Campagne des HUG <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="hr-extras-acc">
+  <div style="background:linear-gradient(135deg,rgba(242,169,59,.08),rgba(179,38,30,.06));border:1px solid rgba(242,169,59,.2);border-radius:var(--radius);padding:12px 14px;margin:4px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px">
+      <div style="font-size:16px;font-weight:700;color:var(--gold);margin-bottom:4px;line-height:1.4">« Toi aussi, joue le jeu : donne ton sang et offre une vie »</div>
+      <div style="font-size:14px;color:var(--text-dim);line-height:1.5">Campagne gaming des HUG ciblant les 18-30 ans. 53% des Suisses jouent aux jeux vid&eacute;o, 86% des 15-19 ans.<br><strong style="color:var(--text)">Chaque don = un bonus de vie.</strong></div>
+    </div>
+    <a href="https://www.hug.ch/don-du-sang" target="_blank" aria-describedby="ext-link-notice" class="btn btn-outline btn-sm" style="flex-shrink:0;text-decoration:none">🏥 En savoir plus</a>
+  </div>
+  </div><!-- /hr-extras -->
 </div>
 </main>
 
@@ -577,7 +577,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0i"></script>
+<script src="../assets/app.js?v=0.7.0j"></script>
 <script>
 updateBreadcrumb('hemorush');
 

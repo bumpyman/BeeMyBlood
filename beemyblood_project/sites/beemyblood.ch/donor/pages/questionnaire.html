@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261209">
+<link rel="stylesheet" href="../assets/styles.css?v=20261203r">
 <script src="../../i18n/i18n.js?v=20261209" data-version="20261213f" data-espace="donor"></script>
 <style>
 .qh-page{position:relative;background:#fff;aspect-ratio:595.22/842;width:100%;max-width:900px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
@@ -238,7 +238,7 @@
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;line-height:1.6">Répondez avec sincérité pour votre sécurité et celle des patients. <a href="https://www.hug.ch/sites/interhug/files/structures/don_du_sang/cts-questionnairedondusangv01fev26.pdf" target="_blank" aria-describedby="ext-link-notice" style="color:var(--blue)">📄 Voir le questionnaire officiel HUG (PDF)</a></div>
 
       <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">👤 Informations personnelles</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="qh-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div><label for="qh-nom" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:2px">Nom *</label><input id="qh-nom" required style="width:100%;padding:8px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:6px;color:var(--text);font-size:14px;box-sizing:border-box"></div>
         <div><label for="qh-prenom" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:2px">Prénom(s) *</label><input id="qh-prenom" required style="width:100%;padding:8px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:6px;color:var(--text);font-size:14px;box-sizing:border-box"></div>
         <div><label for="qh-ddn" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:2px">Date de naissance *</label><input id="qh-ddn" required type="date" style="width:100%;padding:8px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:6px;color:var(--text);font-size:14px;box-sizing:border-box"></div>
@@ -507,7 +507,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0i"></script>
+<script src="../assets/app.js?v=0.7.0j"></script>
 <script src="../assets/questionnaire-hug.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('questionnaire');

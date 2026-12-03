@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261209">
+<link rel="stylesheet" href="../assets/styles.css?v=20261203r">
 <script src="../../i18n/i18n.js?v=20261209" data-version="20261213f" data-espace="donor"></script>
 </head>
 <body>
@@ -163,9 +163,11 @@
     <div style="margin-top:10px;font-size:12px;color:var(--text-muted)">Source : <a href="https://www.rts.ch/info/suisse/2026/article/les-criteres-pour-le-don-de-sang-seront-assouplis-a-partir-du-1er-fevrier-29116617.html" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">RTS, 13 janv. 2026</a> · Transfusion CRS Suisse</div>
   </div>
 
+  <!-- Parties repliées : chronologie, chiffres, santé, éditorial, international, sources -->
   <!-- TIMELINE LÉGISLATIVE -->
-  <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title">🏛️ Chronologie législative suisse</div></div>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-chrono">🏛️ Chronologie législative suisse <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-chrono">
+  <div class="card" style="margin:4px 0 8px">
     <div style="display:flex;flex-direction:column;gap:12px">
       <div style="display:flex;gap:12px;align-items:flex-start">
         <div style="min-width:72px;font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700;padding-top:2px">Fév. 2026</div>
@@ -200,10 +202,13 @@
       </div>
     </div>
   </div>
+  </div>
 
   <!-- CHIFFRES CLÉS -->
-  <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title">📊 Chiffres clés — Suisse 2024</div><span class="badge badge-gold">Transfusion CRS</span></div>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-chiffres">📊 Chiffres clés — Suisse 2024 <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-chiffres">
+  <div class="card" style="margin:4px 0 8px">
+    <div style="margin-bottom:12px"><span class="badge badge-gold">Transfusion CRS</span></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:14px">
       <div style="text-align:center;padding:14px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--red-soft)">260'349</div>
@@ -226,10 +231,12 @@
       ⚠️ <strong>Tendance préoccupante</strong> — les dons baissent pour la 3ᵉ année consécutive. Le télétravail réduit les dons en entreprise. Les collectes en hautes écoles reculent à cause des cours en visioconférence. Le nombre moyen de dons par collecte mobile est passé de 66.7 (2021) à 60.5 (2023).
     </div>
   </div>
+  </div>
 
   <!-- SANTÉ DU DONNEUR -->
-  <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title">⚕️ Santé du donneur — ce que dit la science</div></div>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-sante">⚕️ Santé du donneur — ce que dit la science <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-sante">
+  <div class="card" style="margin:4px 0 8px">
     <div style="font-size:14px;color:var(--text-dim);line-height:1.7">
       <strong style="color:var(--green)">Bonne nouvelle :</strong> aucune étude fiable n'a pu montrer à ce jour que donner régulièrement son sang a une influence néfaste sur la santé du donneur.
     </div>
@@ -238,10 +245,13 @@
       Des dons trop fréquents d'érythrocytes peuvent entraîner une <strong style="color:var(--text)">carence en fer (carence martiale)</strong>, surtout chez les femmes. C'est pourquoi le CTS surveille la ferritine et respecte les intervalles réglementaires : <strong>4 dons/an max</strong> pour les hommes, <strong>3 pour les femmes</strong>, avec au moins 10 semaines entre deux dons.
     </div>
   </div>
+  </div>
 
   <!-- ÉDITORIAL BEEMYBLOOD -->
-  <div class="card" style="margin-bottom:16px;border:1px solid rgba(242,169,59,.2)">
-    <div class="card-header"><div class="card-title">🐝 Éditorial — La vocation de BeeMyBlood</div><span class="badge badge-gold">Tribune</span></div>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-edito">🐝 Éditorial — La vocation de BeeMyBlood <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-edito">
+  <div class="card" style="margin:4px 0 8px">
+    <div style="margin-bottom:12px"><span class="badge badge-gold">Tribune</span></div>
     <div style="font-size:14px;color:var(--text-dim);line-height:1.8">
       <strong style="color:var(--gold);font-size:16px">La Suisse n'a pas d'association de donneurs de sang.</strong>
       <br><br>
@@ -254,10 +264,12 @@
       Une abeille seule ne fait pas de miel. Mais une ruche, si. 🐝
     </div>
   </div>
+  </div>
 
   <!-- INTERNATIONAL -->
-  <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title">🌍 Contexte international</div></div>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-monde">🌍 Contexte international <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-monde">
+  <div class="card" style="margin:4px 0 8px">
     <div style="display:flex;flex-direction:column;gap:10px">
       <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:22px">🇫🇷</span>
@@ -273,16 +285,19 @@
       </div>
     </div>
   </div>
+  </div>
 
   <!-- SOURCES -->
-  <div style="padding:14px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:12px;color:var(--text-muted);line-height:1.8">
-    <strong style="color:var(--text-dim)">📚 Sources & références</strong><br>
-    · <a href="https://www.fedlex.admin.ch/eli/fga/2022/2348/fr" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">FF 2022 2348</a> — Rapport CSSS-N sur l'approvisionnement en sang<br>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="actu-sources">📚 Sources & références <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="actu-sources">
+  <div style="margin-top:4px;padding:14px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:12px;color:var(--text-muted);line-height:1.8">
+    ·<a href="https://www.fedlex.admin.ch/eli/fga/2022/2348/fr" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">FF 2022 2348</a> — Rapport CSSS-N sur l'approvisionnement en sang<br>
     · <a href="https://rapportannuel2023.transfusion.ch" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">Rapport annuel 2023 Transfusion CRS</a><br>
     · <a href="https://www.rts.ch/info/suisse/2026/article/les-criteres-pour-le-don-de-sang-seront-assouplis-a-partir-du-1er-fevrier-29116617.html" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">RTS — Assouplissement critères fév. 2026</a><br>
     · <a href="https://www.lematin.ch/story/conseil-federal-tout-le-monde-pourra-legalement-donner-son-sang-des-le-1-janvier-103192535" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">Le Matin — Gratuité et non-discrimination 2025</a><br>
     · <a href="https://www.parlament.ch/press-releases/Pages/mm-sgk-n-2022-02-24.aspx" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">Parlement.ch — CSSS-N consultation 2022</a><br>
     · <a href="https://dondesang.efs.sante.fr/ffdsb" target="_blank" aria-describedby="ext-link-notice" style="color:var(--gold)">FFDSB — Fédération Française pour le Don de Sang Bénévole</a>
+  </div>
   </div>
 </div><!-- /v-actualites -->
 </main>
@@ -516,7 +531,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0i"></script>
+<script src="../assets/app.js?v=0.7.0j"></script>
 <script>
 updateBreadcrumb('actualites');
 

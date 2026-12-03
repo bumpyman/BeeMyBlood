@@ -22,6 +22,8 @@
   function page(f){ return dansPages() ? f : 'pages/' + f; }
   function dateFr(iso){ var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }); }
   function carte(titre, corps, extra){ return '<div class="card" style="margin-bottom:14px"><div class="card-header"><div class="card-title">'+titre+'</div>'+(extra||'')+'</div>'+corps+'</div>'; }
+  // Bloc replié (même accordéon que le reste de l'espace) : titre visible, contenu au clic
+  function repli(id, titre, corps){ return '<button type="button" class="acc-toggle" onclick="toggleAcc(this)" data-target="'+id+'" style="margin:0 0 14px">'+titre+' <span class="acc-arrow">▼</span></button><div class="acc-body" id="'+id+'"><div class="card" style="margin:-8px 0 14px">'+corps+'</div></div>'; }
   function vide(t){ return '<div style="font-size:14px;color:var(--text-dim);line-height:1.6;padding:4px 0">'+t+'</div>'; }
 
   // ---------- Dons enregistrés ----------
@@ -128,8 +130,8 @@
     return carte('📒 Mes dons', corps, '<button type="button" class="btn btn-outline btn-sm" data-bmb="don">+ Ajouter un don</button>');
   }
 
-  function blocStocks(){
-    return carte('🩸 Stocks officiels du jour', '<div id="bmb-stocks-region" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><div id="bmb-stocks-rows">'+vide('Chargement du baromètre officiel…')+'</div><div id="bmb-stocks-src" style="font-size:12px;color:var(--text-muted);margin-top:8px"></div>'
+  function blocStocks(replie){
+    return (replie ? repli.bind(null, 'bmb-repli-stocks') : carte)('🩸 Stocks officiels du jour', '<div id="bmb-stocks-region" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><div id="bmb-stocks-rows">'+vide('Chargement du baromètre officiel…')+'</div><div id="bmb-stocks-src" style="font-size:12px;color:var(--text-muted);margin-top:8px"></div>'
       + '<div style="margin-top:12px"><button type="button" class="btn btn-outline btn-sm" data-bmb="partager">📣 Partager l’état des stocks</button></div>');
   }
   function majStocks(){
@@ -142,7 +144,7 @@
     document.getElementById('bmb-stocks-src').textContent = 'Source : baromètre officiel de Transfusion CRS Suisse'+(r.date ? ', '+r.date : '')+'. Quatre niveaux : élevé, normal, bas, critique.';
   }
 
-  function blocCollectes(){ return carte('🚌 Prochaines collectes', '<div id="bmb-coll-liste">'+vide('Chargement du calendrier officiel…')+'</div><div style="margin-top:10px"><a class="btn btn-outline btn-sm" href="'+page('centres.html')+'">Toutes les collectes et les centres</a></div>'); }
+  function blocCollectes(){ return repli('bmb-repli-collectes', '🚌 Prochaines collectes','<div id="bmb-coll-liste">'+vide('Chargement du calendrier officiel…')+'</div><div style="margin-top:10px"><a class="btn btn-outline btn-sm" href="'+page('centres.html')+'">Toutes les collectes et les centres</a></div>'); }
   function majCollectes(){
     var el = document.getElementById('bmb-coll-liste'), d = donnees(); if(!el || !d) return;
     var cs = ((d.collectes && d.collectes.geneve) || []).slice(0, 3);
@@ -153,7 +155,7 @@
   // ---------- Pages ----------
   function rendreProfil(c){
     var v = V(), p = P();
-    c.innerHTML = blocAccueil(v, p) + blocProchain(v, p) + blocGroupe(v, p) + blocParcours(v) + blocDons(v, p) + blocStocks() + blocCollectes();
+    c.innerHTML = blocAccueil(v, p) + blocProchain(v, p) + blocGroupe(v, p) + blocParcours(v) + blocDons(v, p) + blocStocks(true) + blocCollectes();
     // contenus pédagogiques de l'ancienne page, valables pour tout le monde
     var repris = document.getElementById('bmb-repris');
     if(repris && !repris.firstChild){
