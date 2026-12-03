@@ -202,4 +202,7 @@ module.exports = {
   "Normes, loi et outil cités": ["Standards, law and tool cited", "Zitierte Normen, Gesetz und Werkzeug", "Norme, legge e strumento citati", "Normas, lescha ed utensil citads"],
   // Sous-titres ajoutés aux vidéos
   "Les 2 vidéos ont des sous-titres en 5 langues et une description écrite.": ["The 2 videos have subtitles in 5 languages and a written description.", "Die 2 Videos haben Untertitel in 5 Sprachen und eine schriftliche Beschreibung.", "I 2 video hanno sottotitoli in 5 lingue e una descrizione scritta.", "Ils 2 videos han suttitels en 5 linguas ed ina descripziun en scrit."],
+  // « effectués » à la place de « faits »
+  "Les contrôles effectués ne relèvent aucune erreur. Certaines parties n’ont pas encore été testées par des personnes concernées: elles sont listées plus bas.": ["The checks carried out find no errors. Some parts have not yet been tested by the people concerned: they are listed below.", "Die durchgeführten Prüfungen zeigen keine Fehler. Einige Teile wurden noch nicht von betroffenen Personen getestet: Sie sind weiter unten aufgeführt.", "Le verifiche effettuate non rilevano errori. Alcune parti non sono ancora state testate dalle persone interessate: sono elencate più in basso.", "Las controllas fatgas na mussan nagins sbagls. Tschertas parts n’èn anc betg vegnidas testadas da persunas pertutgadas: ellas èn enumeradas sutvart."],
+  "Contrôles effectués": ["Checks carried out", "Durchgeführte Prüfungen", "Verifiche effettuate", "Controllas fatgas"],
 };

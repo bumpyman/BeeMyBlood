@@ -150,6 +150,8 @@ main{margin-top:56px;max-width:1200px;margin-left:auto;margin-right:auto;padding
 .playlist-item{display:flex;align-items:center;gap:.75rem;padding:.5rem;background:var(--dk3);border-radius:8px;margin-bottom:.4rem;cursor:pointer;transition:var(--tr)}.playlist-item:hover{background:var(--db)}.playlist-item .eq{display:flex;gap:2px;align-items:flex-end;height:16px}.playlist-item .eq span{width:3px;background:var(--grn);border-radius:1px;animation:eq .8s ease-in-out infinite alternate}@keyframes eq{from{height:4px}to{height:16px}}.playlist-item .eq span:nth-child(2){animation-delay:.2s}.playlist-item .eq span:nth-child(3){animation-delay:.4s}
 /* Bottom nav */
 .bnav{display:none}.bm{display:none}
+/* le bouton flottant du lexique passe au-dessus de la barre du bas (affichée jusqu’à 768 px) */
+@media(max-width:768px){.bmb-pill{bottom:76px!important}}
 @media(max-width:768px){.nt{display:none!important}.nt-plus{display:none!important}nav{height:48px;padding:0 12px}.nb{font-size:15px}.nb small{display:none}main{padding:.85rem;padding-bottom:78px;margin-top:48px}.hero{padding:1.1rem}.hero h2{font-size:1.1rem}.g2,.g3,.g4{grid-template-columns:1fr}.cg{font-size:.78rem}
 .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:1000;background:var(--bar);backdrop-filter:blur(20px);border-top:1px solid var(--db);padding:3px 0;padding-bottom:env(safe-area-inset-bottom,3px)}.bb{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;background:none;color:var(--tm);font-size:12.5px;font-weight:500}.bb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bb.on{color:var(--rs)}
 .bm{position:fixed;bottom:60px;right:8px;z-index:1001;background:var(--dk2);border:1px solid var(--db);border-radius:var(--rs2);padding:5px;box-shadow:0 -8px 32px rgba(0,0,0,.5);flex-direction:column;gap:1px;min-width:170px;max-height:70vh;overflow-y:auto}.bm.op{display:flex}.bmi{padding:9px 12px;background:none;color:var(--txt);font-size:12.5px;font-weight:500;text-align:left;border-radius:7px;width:100%}.bmi:active{background:rgba(var(--gold-rgb),.1)}}
@@ -186,7 +188,7 @@ details.bloc>summary h3{font-size:1rem;font-weight:600;margin:0}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261221a" data-espace="receiver"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261221c" data-espace="receiver"></script>
 </head><body>
 <!-- ==================== GATE PAGE ==================== -->
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:var(--dk);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem">
