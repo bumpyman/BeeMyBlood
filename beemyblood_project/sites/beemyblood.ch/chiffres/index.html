@@ -19,6 +19,25 @@
 .cadre p+p{margin-top:6px}
 h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
 /* Blocs repliés : un titre, une ligne de résumé, le contenu au clic */
+/* Planches d'ouverture : un chiffre en très grand, puis trois repères */
+.planche{margin:8px 0 34px}
+.pl-sur{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.pl-geant{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.pl-nombre{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(64px,13vw,120px);line-height:.95;color:var(--gold);font-variant-numeric:lining-nums}
+.pl-nombre small{font-size:.42em}
+.pl-phrase{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(22px,3.4vw,32px);line-height:1.2;color:var(--text);max-width:22ch;margin:0}
+.pl-partage{display:flex;height:56px;border-radius:14px;overflow:hidden;border:1px solid var(--bord);margin-top:18px}
+.pl-partage .mobile{width:49.7%;background:var(--gold);color:var(--on-gold);display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;min-width:0}
+.pl-partage .reste{flex:1;background:var(--field);color:var(--dim);display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-size:15px;min-width:0;text-align:right}
+.pl-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.pl-trio>div{background:var(--card);border:1px solid var(--bord);border-radius:16px;box-shadow:var(--ombre);padding:18px}
+.pl-trio b{display:block;font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,40px);line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
+.pl-trio b small{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap}
+.pl-trio span{display:block;color:var(--dim);font-size:14.5px;margin-top:8px;line-height:1.45}
+.pl-jauge{height:10px;border-radius:5px;background:var(--field);border:1px solid var(--bord);margin-top:12px;overflow:hidden}
+.pl-jauge i{display:block;height:100%;background:var(--gold)}
+.pl-source{font-size:13px;color:var(--dim);margin-top:12px;text-wrap:pretty}
+@media(max-width:700px){.pl-trio{grid-template-columns:1fr}.pl-partage .mobile,.pl-partage .reste{font-size:13px;padding:0 10px}}
 details.bloc{border:1.5px solid var(--field-line);border-radius:14px;background:var(--card);margin:12px 0}
 details.bloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 18px;list-style:none;border-radius:13px}
 details.bloc>summary::-webkit-details-marker{display:none}
@@ -90,7 +109,7 @@ h2[tabindex="-1"]:focus{outline:0}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261214a" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261214e" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres clés · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -114,6 +133,30 @@ h2[tabindex="-1"]:focus{outline:0}
 </header>
 
 <main class="page" id="contenu" data-sans-lexique>
+  <section class="planche" aria-labelledby="pl1">
+    <p class="pl-sur">La chaîne transfusionnelle en Suisse</p>
+    <div class="pl-geant"><div class="pl-nombre">700</div><h2 class="pl-phrase" id="pl1">dons de sang sont nécessaires chaque jour en Suisse.</h2></div>
+    <div class="pl-trio">
+      <div><b>252 703</b><span>dons de sang prélevés en 2025</span></div>
+      <div><b>27,7</b><span>dons pour 1000 habitants en 2025</span></div>
+      <div><b><span style="display:inline;margin:0;font-size:inherit;color:inherit">2,5</span> %</b><span>de la population donne régulièrement son sang en Suisse.</span></div>
+    </div>
+    <p class="pl-source">Source: Transfusion CRS Suisse, rapport annuel 2025. Dons pour 1000 habitants: calcul BeeMyBlood avec la population de l’OFS.</p>
+  </section>
+  <section class="planche" aria-labelledby="pl2">
+    <p class="pl-sur">La géographie du don de sang</p>
+    <div class="pl-geant"><div class="pl-nombre"><span>49,7</span><small> %</small></div><h2 class="pl-phrase" id="pl2">La moitié des dons se font lors d’une collecte mobile.</h2></div>
+    <div class="pl-partage" role="img" aria-label="49,7 % des dons viennent des collectes mobiles, 50,3 % des autres lieux de don">
+      <div class="mobile">Collectes mobiles</div>
+      <div class="reste">Autres lieux de don</div>
+    </div>
+    <div class="pl-trio">
+      <div><b>1037 <small>sur environ 4100</small></b><span>localités ont accueilli une collecte mobile en 2025</span><div class="pl-jauge" aria-hidden="true"><i style="width:25.3%"></i></div></div>
+      <div><b>59,8</b><span>dons par collecte mobile, en moyenne</span></div>
+      <div><b>616</b><span>collectes annoncées en Suisse romande, relevé du 02.12.2026</span></div>
+    </div>
+    <p class="pl-source">Sources: Transfusion CRS Suisse, rapport annuel 2025; nombre de localités d’après le répertoire officiel des localités de swisstopo (Suisse et Liechtenstein); calendrier officiel des collectes, relevé par BeeMyBlood.</p>
+  </section>
   <details class="lire-plus">
     <summary>En savoir plus</summary>
     <div class="cadre">
