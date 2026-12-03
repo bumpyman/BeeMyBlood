@@ -12,6 +12,10 @@ Usage : python integrer_v3.py [--essai] [--sans-pubmed] [--appliquer-verdicts] [
 Un fichier peut aussi porter une clé « reecritures » : [{titre_fiche, champs: {en_clair, en_pratique, resume, limites},
 note_revision}] pour corriger le texte d'une fiche existante, avec une note de révision datée. « champs » peut aussi porter
 « verdict », pour un changement de verdict décidé par le responsable du projet.
+
+Chaque fiche porte « cle » : le numéro (à partir de 0) de la phrase de « en_clair » qui donne le résultat (sa conclusion),
+affichée en gras et en italique sur le site. Une nouvelle fiche, ou un « en_clair » réécrit, sans « cle » valide reçoit 0,
+et le cas est signalé dans la sortie : relire alors la fiche et corriger le numéro.
 """
 import glob
 import json
@@ -46,6 +50,23 @@ def plat(s):
     return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').strip()
 
 
+def phrases(s):
+    # même découpe que les pages du site : coupure après « . », « ! » ou « ? » suivi d'un espace
+    return re.split(r'(?<=[.!?])\s+', (s or '').strip())
+
+
+def conclusion(f, nom, pb):
+    """Numéro (à partir de 0) de la phrase de conclusion de « en_clair », mise en gras et en italique sur le site.
+    0 si le champ manque ou ne désigne pas une phrase du texte ; le cas est signalé."""
+    n = len(phrases(f.get('en_clair')))
+    c = f.get('cle')
+    if isinstance(c, int) and not isinstance(c, bool) and 0 <= c < n:
+        return c
+    pb.append('%s : « cle » %s, 0 par défaut (phrase de conclusion à vérifier) « %s »' % (
+        nom, 'absent' if c is None else 'invalide (%r)' % (c,), f.get('titre') or f.get('titre_fiche')))
+    return 0
+
+
 def cle_ref(r):
     return str(r.get('pmid')) if r.get('pmid') else (r.get('url') or r.get('citation'))
 
@@ -78,7 +99,7 @@ def main():
                 continue
             nf = {
                 'titre': t, 'maillon': f['maillon'], 'verdict': f['verdict'], 'niveau': f['niveau'],
-                'en_clair': f['en_clair'], 'pourquoi': f.get('pourquoi', ''), 'en_pratique': f['en_pratique'],
+                'en_clair': f['en_clair'], 'cle': conclusion(f, nom, pb), 'pourquoi': f.get('pourquoi', ''), 'en_pratique': f['en_pratique'],
                 'resume': f['resume'], 'limites': f['limites'],
                 'references': [{k: r.get(k) for k in ('citation', 'pmid', 'doi', 'url', 'type')} for r in f['references']],
                 'verifie': f.get('verifie', jour), 'revise_le': f.get('verifie', jour), 'ajoutee_le': jour, 'revisions': [],
@@ -120,10 +141,13 @@ def main():
             f = par_titre.get(plat(c.get('titre_fiche', '')))
             note = (c.get('note_revision') or '').strip()
             champs = c.get('champs') or {}
-            if not f or not note or not champs or any(k not in ('en_clair', 'en_pratique', 'resume', 'limites', 'pourquoi', 'verdict') for k in champs) or champs.get('verdict', f['verdict']) not in VERDICTS:
+            if not f or not note or not champs or any(k not in ('en_clair', 'cle', 'en_pratique', 'resume', 'limites', 'pourquoi', 'verdict') for k in champs) or champs.get('verdict', f['verdict']) not in VERDICTS:
                 pb.append('%s : réécriture écartée « %s »' % (nom, c.get('titre_fiche')))
                 continue
             f.update(champs)
+            if 'en_clair' in champs or 'cle' in champs:
+                # un « en_clair » réécrit doit venir avec sa phrase de conclusion « cle »
+                f['cle'] = conclusion({'titre': f['titre'], 'en_clair': f['en_clair'], 'cle': champs.get('cle')}, nom, pb)
             f.setdefault('revisions', []).append({'date': jour, 'note': note})
             f['revise_le'] = jour
             reecrites += 1

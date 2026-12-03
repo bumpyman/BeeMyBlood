@@ -111,7 +111,7 @@ fieldset{border:0;min-width:0}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261215t"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261216a"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Audit d’une commune · BeeMyBlood">
 <meta property="og:description" content="Une visite à une commune qui accueille des collectes de sang, pour noter avec elle ce qu’elle fait pour que ses habitants viennent donner.">
@@ -579,7 +579,7 @@ fieldset{border:0;min-width:0}
   remplirChamps();
   fetch('grille.json?v=20261211a').then(function(r){ if(!r.ok) throw new Error('grille'); return r.json(); }).then(function(g){
     grille = g; traduire(); afficher();
-    return fetch('../referentiel/pratiques.json?v=20261203d').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    return fetch('../referentiel/pratiques.json?v=20261216a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       ((d && d.pratiques) || []).forEach(function(p){ verdicts[p.titre] = p.verdict; });
       afficher(false);
     }, function(){});

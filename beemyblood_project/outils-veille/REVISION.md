@@ -25,7 +25,8 @@ Source : https://vorschriften.blutspende.ch/fr/downloads/ (articles, annexes, d�
 4. Mettre à jour les fiches dans `sites/beemyblood.ch/referentiel/pratiques.json` :
    - `revise_le` : date du jour pour chaque fiche relue, même sans changement ;
    - `revisions` : ajouter `{ "date": "AAAA-MM-JJ", "note": "…" }` quand le contenu change (référence ajoutée, verdict modifié, geste corrigé) ;
-   - le verdict ne change que si une revue systématique, un essai ou une recommandation officielle le justifie.
+   - le verdict ne change que si une revue systématique, un essai ou une recommandation officielle le justifie ;
+   - `cle` : numéro (à partir de 0) de la phrase de `en_clair` qui donne le résultat utile (ce qui marche, ce que ça change), affichée en gras et en italique sur le Référentiel et sur l'accueil ; les phrases se coupent après `.`, `!` ou `?` suivi d'une espace ; à revoir à chaque réécriture de `en_clair` (`integrer_v3.py` met 0 et le signale s'il manque), puis relancer `python resumer_referentiel.py`.
 5. Mettre à jour `derniere_revue` dans `recherche/requetes_veille.json`, ajouter les nouvelles requêtes utiles, et écrire le rapport `recherche/veille/rapport_referentiel_AAAA-MM.md` : articles examinés, fiches modifiées, fiches à créer, points à trancher.
 
 ## 3. Réseau d'acteurs (chaque trimestre)
