@@ -35,6 +35,7 @@ h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
 .pl-trio b small{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--dim);white-space:nowrap}
 .pl-trio span{display:block;color:var(--dim);font-size:14.5px;margin-top:8px;line-height:1.45}
 .pl-trio.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-trio.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pl-luxe b{color:var(--gold)}
 .pl-luxe strong{display:block;font-size:15px;font-weight:700;color:var(--text);margin-top:10px}
 .pl-luxe span{margin-top:4px}
@@ -42,7 +43,8 @@ h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
 .pl-jauge i{display:block;height:100%;background:var(--gold)}
 .pl-note{font-size:15px;color:var(--text);margin-top:14px;line-height:1.5}
 .pl-source{font-size:13px;color:var(--dim);margin-top:12px;text-wrap:pretty}
-@media(max-width:700px){.pl-trio,.pl-trio.deux{grid-template-columns:1fr}.pl-partage .mobile,.pl-partage .reste{font-size:13px;padding:0 10px}}
+@media(max-width:900px){.pl-trio.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pl-trio,.pl-trio.deux,.pl-trio.quatre{grid-template-columns:1fr}.pl-partage .mobile,.pl-partage .reste{font-size:13px;padding:0 10px}}
 details.bloc{border:1.5px solid var(--field-line);border-radius:14px;background:var(--card);margin:12px 0}
 details.bloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 18px;list-style:none;border-radius:13px}
 details.bloc>summary::-webkit-details-marker{display:none}
@@ -131,7 +133,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261215n" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261215o" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres clés · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -165,13 +167,14 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   </section>
   <section class="planche" aria-labelledby="pl1">
     <p class="pl-sur">La chaîne transfusionnelle en Suisse</p>
-    <div class="pl-geant"><div class="pl-nombre">700</div><h2 class="pl-phrase" id="pl1">dons de sang sont nécessaires chaque jour en Suisse.</h2></div>
-    <div class="pl-trio">
+    <div class="pl-geant"><div class="pl-nombre">21</div><h2 class="pl-phrase" id="pl1">dons de plus par jour ramèneraient la Suisse au niveau de 2024.</h2></div>
+    <div class="pl-trio quatre">
       <div><b>692</b><span>dons prélevés par jour en moyenne</span></div>
+      <div><b>700</b><span>dons nécessaires chaque jour, selon Transfusion CRS Suisse</span></div>
       <div><b>252 703</b><span>dons de sang prélevés</span></div>
       <div><b>27,7</b><span>dons pour 1000 habitants</span></div>
     </div>
-    <p class="pl-note">Le nombre de dons a baissé de 2,9 % en 1 an. Pour retrouver le niveau de 2024, il faudrait 21 dons de plus par jour en Suisse. Genève ne couvre pas ses propres besoins, qui atteignent 60 poches par jour, et a perdu environ 100 dons par mois depuis le début de 2024, selon les HUG.</p>
+    <p class="pl-note">Le nombre de dons a baissé de 2,9 % en 1 an. Genève ne couvre pas ses propres besoins, qui atteignent 60 poches par jour, et a perdu environ 100 dons par mois depuis le début de 2024, selon les HUG.</p>
     <p class="pl-source">Sources: Transfusion CRS Suisse, rapport annuel 2025; Hôpitaux universitaires de Genève, communiqué du 2 décembre 2024. Moyenne par jour, dons de plus par jour et dons pour 1000 habitants: calculs BeeMyBlood, avec la population de l’OFS.</p>
   </section>
   <section class="planche" aria-labelledby="pl2">
