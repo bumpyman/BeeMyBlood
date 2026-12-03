@@ -85,6 +85,8 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
 var sb = window.supabase && window.supabase.createClient('https://uyrpozgbfklqfltnduvv.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV5cnBvemdiZmtscWZsdG5kdXZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg4NjEwNDMsImV4cCI6MjEwNDQzNzA0M30.pKHaT9sBOvWgnNTISgfJ4Gc5N-yiiEmShGl-acPZgVE');
 document.querySelectorAll('.role input').forEach(function(i){ i.addEventListener('change', function(){ i.closest('.role').classList.toggle('on', i.checked); }); });
 (function(){ var q=/[?&]espace=(donneur|receveur|pro)\b/.exec(location.search); var i=q && document.querySelector('.role input[value="'+q[1]+'"]'); if(i){ i.checked=true; i.closest('.role').classList.add('on'); } })();
+// préremplissage avec ce que la personne a déjà saisi sur ce navigateur (profil de l'espace, adresse tapée à l'écran de connexion)
+(function(){ try{ var q=/[?&]espace=(donneur|receveur)\b/.exec(location.search), n=document.getElementById('nom'), m=document.getElementById('email'); var p=q && JSON.parse(localStorage.getItem('bmb-profil:'+q[1]+':local')||'null'); if(p && !n.value) n.value=[p.prenom,p.nom].filter(Boolean).join(' '); var e=localStorage.getItem('bmba_email'); if(e && !m.value) m.value=e; }catch(x){} })();
 document.getElementById('f').addEventListener('submit', function(e){
   e.preventDefault();
   var err=document.getElementById('err'), btn=document.getElementById('btn');

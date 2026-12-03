@@ -2,6 +2,8 @@
  * BeeMyBlood — Profil de la personne (espaces donneur et receveur)
  * L’espace affiche les données que la personne saisit elle-même, juste après le tutoriel d’accueil.
  * Les données restent dans le navigateur. Une personne connectée les retrouve sur ses autres appareils (fonctions Supabase profil_lire / profil_enregistrer).
+ * Après « Enregistrer » : un message dit où le profil est enregistré ; sans compte, une fenêtre propose de demander un accès (préremplie, refusable pour la visite).
+ * À la connexion, le profil saisi sans compte est repris dans le compte s’il est plus récent que celui du compte.
  * Inclure après acces.js : <script src="profil.js" data-espace="donneur" defer></script>
  * Affichage : tout élément portant data-profil="champ" reçoit la valeur correspondante ; data-profil-vide="texte" fixe le texte affiché quand le champ est vide.
  * Mode démonstration : les blocs fictifs portent data-demo et restent masqués tant que la personne ne l’active pas
@@ -78,12 +80,17 @@
   function cle(qui){ return 'bmb-profil:' + ESPACE + ':' + (qui || 'local'); }
   function lireCle(k){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
   function lire(){ var e = courriel(), p = (e && lireCle(cle(e))) || lireCle(cle()) || {}; if(p.pathologie === 'Thalassémie β majeure') p.pathologie = 'Bêta-thalassémie majeure'; return p; } // ancienne graphie des profils déjà enregistrés
-  function ecrire(p){
+  // La copie « local » du navigateur retient à quel compte elle appartient : '' = saisie sans être connecté, à reprendre dans le compte à la connexion.
+  // null = copie enregistrée avant cette règle.
+  function proprio(){ try{ return localStorage.getItem(cle() + ':compte'); }catch(e){ return null; } }
+  function stocker(p, e){ try{ localStorage.setItem(cle(), JSON.stringify(p)); localStorage.setItem(cle() + ':compte', e || ''); if(e) localStorage.setItem(cle(e), JSON.stringify(p)); }catch(x){} }
+  // enregistre dans ce navigateur, puis dans le compte si la personne est connectée ; envoi : promesse du résultat côté compte (null en cas d’échec ou sans compte)
+  function sauver(p){
     p.maj = new Date().toISOString();
-    try{ localStorage.setItem(cle(), JSON.stringify(p)); var e = courriel(); if(e) localStorage.setItem(cle(e), JSON.stringify(p)); }catch(x){}
-    serveur('profil_enregistrer', { p_espace:ESPACE, p_donnees:p });
-    return p;
+    var e = courriel(); stocker(p, e);
+    return { p:p, compte:!!e, envoi: serveur('profil_enregistrer', { p_espace:ESPACE, p_donnees:p }) };
   }
+  function ecrire(p){ return sauver(p).p; }
   function serveur(fn, args){
     try{
       var sb = window.BeeAcces && window.BeeAcces.client && window.BeeAcces.client();
@@ -192,6 +199,8 @@
     document.querySelectorAll('[data-profil-reel]').forEach(function(el){ el.hidden = false; });
     document.querySelectorAll('[data-profil-si]').forEach(function(el){ el.hidden = !v[el.getAttribute('data-profil-si')]; });
     document.querySelectorAll('[data-profil-sans]').forEach(function(el){ el.hidden = !!v[el.getAttribute('data-profil-sans')]; });
+    // salutations (« Salut Marie ! ») : aussi sans être connecté, dès que le prénom est connu
+    if(v.prenom) document.querySelectorAll('.bmb-prenom').forEach(function(el){ el.textContent = ' ' + v.prenom; });
     document.body.classList.toggle('bmb-profil-ok', rempli);
   }
   function identite(){ if(demo.actif()) return null; var v = valeurs(); return v.prenom ? { nom: v.nomComplet, prenom: v.prenom, initiales: v.initiales || v.prenom.charAt(0).toUpperCase(), pseudo: v.affichage } : null; }
@@ -211,7 +220,13 @@
     +'.bmbp-b button{min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--field-line,var(--dark-border,#716D68));background:var(--dark-surface,#282828);color:var(--text,#F2F0EC);font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
     +'.bmbp-b .or{background:var(--gold,#F2A93B);border-color:var(--gold,#F2A93B);color:var(--on-gold,var(--dark,#1A1A1A))}.bmbp :focus-visible{outline:3px solid var(--focus,var(--gold,#F2A93B));outline-offset:2px}'
     +'.bmbp-n{grid-column:1/-1;font-size:13px;color:var(--text-dim,#AEACA7);line-height:1.45}.bmbp-e{grid-column:1/-1;color:var(--crit-text,var(--red-soft,#E66E67));font-size:14px;font-weight:600;min-height:18px}'
-    +'.bmbp [hidden]{display:none!important}body:has(.bmbp-ov) .bmb-pill,body:has(.bmbp-ov) .beebot-fab{display:none!important}body:has(.bmbp-ov)>nav{z-index:3300}';
+    +'.bmbp [hidden]{display:none!important}body:has(.bmbp-ov) .bmb-pill,body:has(.bmbp-ov) .beebot-fab{display:none!important}body:has(.bmbp-ov)>nav{z-index:3300}'
+    // fenêtre de demande d’accès (après l’enregistrement sans compte) et message de confirmation
+    +'.bmbp.acces{max-width:480px}.bmbp.acces form{grid-template-columns:1fr}.bmbp.acces input[type=email]{min-height:46px;padding:10px 12px;border-radius:11px;border:1px solid var(--field-line,var(--dark-border,#716D68));background:var(--dark-surface,#282828);color:var(--text,#F2F0EC);font:inherit;font-size:16px;width:100%}'
+    +'.bmbp-ok{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:11px;border:1px solid var(--blue,#0F95F1);background:rgba(15,149,241,.1);color:var(--text,#F2F0EC);font-size:15px;font-weight:600;line-height:1.4}.bmbp-h .bmbp-ok{color:var(--text,#F2F0EC)}'
+    +'.bmbp-n a,.bmbp-lien{color:var(--gold,#F2A93B);text-decoration:underline;text-underline-offset:2px}.bmbp-lien{background:none;border:0;padding:6px 2px;min-height:32px;font:inherit;font-weight:700;cursor:pointer}'
+    +'.bmbp.acces .bmbp-b{justify-content:stretch}.bmbp.acces .bmbp-b button{flex:1 1 160px}'
+    +'.bmbp-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:3400;max-width:min(440px,calc(100vw - 32px));width:max-content;padding:12px 16px;border-radius:12px;border:1px solid var(--blue,#0F95F1);background:var(--dark-card,#212121);color:var(--text,#F2F0EC);font:600 15px/1.45 "DM Sans",system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}.bmbp-toast:empty{display:none}';
   function style(){ if(document.getElementById('bmbp-css')) return; var s = document.createElement('style'); s.id = 'bmbp-css'; s.textContent = CSS; document.head.appendChild(s); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
   function champPheno(c, val){
@@ -245,7 +260,7 @@
       else h += '<input type="'+c.t+'"'+attr+' value="'+esc(val)+'"'+(c.min!=null?' min="'+c.min+'"':'')+(c.max!=null?' max="'+Math.min(c.max, c.id==='premierAn'?new Date().getFullYear():c.max)+'"':'')+(c.t==='number'?' inputmode="numeric"':'')+'>';
       h += aide + '</div>';
     });
-    h += '<p class="bmbp-n">'+(courriel() ? 'Enregistré dans ce navigateur et dans ton compte BeeMyBlood, hébergé en Suisse.'.replace('ton', TU?'ton':'votre') : 'Enregistré uniquement dans ce navigateur. Rien n’est transmis tant que '+(TU?'tu n’es pas connecté':'vous n’êtes pas connecté')+'.')+' Les champs marqués d’un astérisque sont nécessaires.</p>'
+    h += '<p class="bmbp-n">'+(courriel() ? 'Enregistré dans ce navigateur et dans ton compte BeeMyBlood, hébergé en Suisse.'.replace('ton', TU?'ton':'votre') : (TU ? 'Enregistré dans ce navigateur. Avec un compte, tu le retrouves sur tes autres appareils.' : 'Enregistré dans ce navigateur. Avec un compte, vous le retrouvez sur vos autres appareils.'))+' Les champs marqués d’un astérisque sont nécessaires.</p>'
       + '<div class="bmbp-e" role="alert"></div><div class="bmbp-b">'+(opts.accueil?'<button type="button" data-a="plus-tard">Plus tard</button>':'<button type="button" data-a="effacer">Effacer mes données</button><button type="button" data-a="fermer">Annuler</button>')+'<button type="submit" class="or">Enregistrer</button></div></form></div>';
     var ov = document.createElement('div'); ov.className = 'bmbp-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','bmbp-t'); ov.innerHTML = h; document.body.appendChild(ov);
     var form = ov.querySelector('form'), err = ov.querySelector('.bmbp-e');
@@ -253,7 +268,7 @@
     conditions(); form.addEventListener('change', conditions);
     form.addEventListener('input', function(ev){ if(ev.target.getAttribute('data-masque') === 'date') masqueDate(ev.target, ev); });
     function fermer(){ ouvert = false; ov.remove(); document.removeEventListener('keydown', clavier); if(prev && prev.focus) prev.focus(); if(opts.apres) opts.apres(); }
-    function clavier(ev){ if(ev.key === 'Escape') fermer(); }
+    function clavier(ev){ if(ev.key === 'Escape') fermer(); else piege(ov, ev); }
     document.addEventListener('keydown', clavier);
     ov.addEventListener('click', function(ev){
       var b = ev.target.closest('[data-a]'); if(!b) return; var a = b.getAttribute('data-a');
@@ -279,17 +294,118 @@
         var val = c.t === 'check' ? el.checked : String(el.value).trim(); if(c.req && val === '' && !manque) manque = c; if(c.si && form.elements[c.si].value !== 'oui') return; if(val !== '' && val !== false) n[c.id] = val; });
       if(invalide && !manque){ err.textContent = 'La date de naissance s’écrit JJ.MM.AAAA, par exemple 07.03.1998.'; form.elements[invalide.id].focus(); return; }
       if(manque){ err.textContent = 'Il manque : ' + manque.l.toLowerCase().replace(/ \?$/,'') + '.'; form.elements[manque.id].focus(); return; }
-      ecrire(n); appliquer(); try{ if(window.BeeAcces && window.BeeAcces.personnaliser && window.BeeAcces.etat()) window.BeeAcces.personnaliser(window.BeeAcces.etat()); }catch(x){}
+      var s = sauver(n); appliquer(); try{ if(window.BeeAcces && window.BeeAcces.personnaliser && window.BeeAcces.etat()) window.BeeAcces.personnaliser(window.BeeAcces.etat()); }catch(x){}
       document.dispatchEvent(new CustomEvent('bmb-profil', { detail:n })); fermer();
+      confirmer(s, n);
     });
     setTimeout(function(){ var f = form.querySelector('input,select'); if(f) f.focus(); }, 60);
   }
 
+  // ---------- Après l’enregistrement : confirmation et, sans compte, demande d’accès ----------
+  // garde le focus clavier dans la fenêtre ouverte
+  function piege(ov, ev){
+    if(ev.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(ov.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary'), function(el){ return el.offsetParent !== null; });
+    if(!f.length) return;
+    var premier = f[0], dernier = f[f.length - 1], ici = document.activeElement;
+    if(ev.shiftKey && (ici === premier || !ov.contains(ici))){ ev.preventDefault(); dernier.focus(); }
+    else if(!ev.shiftKey && (ici === dernier || !ov.contains(ici))){ ev.preventDefault(); premier.focus(); }
+  }
+  var minuterie = null;
+  function annoncer(texte){ // message court en bas de l’écran, lu par les lecteurs d’écran
+    style(); var t = document.querySelector('.bmbp-toast');
+    if(!t){ t = document.createElement('div'); t.className = 'bmbp-toast'; t.setAttribute('role','status'); t.setAttribute('aria-live','polite'); document.body.appendChild(t); }
+    t.textContent = ''; clearTimeout(minuterie);
+    setTimeout(function(){ t.textContent = texte; minuterie = setTimeout(function(){ t.textContent = ''; }, 7000); }, 150);
+  }
+  var CLE_NON = 'bmb-profil-acces-non', CLE_DEMANDE = 'bmb-acces-demande';
+  function drapeau(stock, k, v){ try{ if(v) stock.setItem(k, '1'); return stock.getItem(k) === '1'; }catch(e){ return false; } }
+  function racine(){ var s = document.querySelector('script[src*="acces.js"]'); return (s && s.getAttribute('data-racine')) || '../'; }
+  function confirmer(s, p){
+    if(s.compte){
+      s.envoi.then(function(r){ annoncer(r ? (TU ? 'Profil enregistré dans ton compte.' : 'Profil enregistré dans votre compte.') : 'Profil enregistré dans ce navigateur. ' + (TU ? 'Ton compte n’a pas pu être mis à jour.' : 'Votre compte n’a pas pu être mis à jour.')); });
+      return;
+    }
+    var sb = window.BeeAcces && window.BeeAcces.client && window.BeeAcces.client();
+    // la fenêtre ne revient pas si la personne l’a refusée pendant cette visite, ou si sa demande est déjà partie
+    if(sb && !drapeau(sessionStorage, CLE_NON) && !drapeau(localStorage, CLE_DEMANDE)) ouvrirAcces(p, sb);
+    else annoncer('Profil enregistré dans ce navigateur.');
+  }
+  var accesOuvert = false;
+  function ouvrirAcces(p, sb){
+    if(accesOuvert || document.querySelector('.bmbp-ov')) return; accesOuvert = true; style();
+    var prev = document.activeElement, mail = ''; try{ mail = localStorage.getItem('bmba_email') || ''; }catch(x){}
+    var ov = document.createElement('div'); ov.className = 'bmbp-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','bmbp-at'); ov.setAttribute('aria-describedby','bmbp-ad');
+    ov.innerHTML = '<div class="bmbp acces"><div class="bmbp-h"><p class="bmbp-ok" id="bmbp-ad"><span aria-hidden="true">✓</span><span>Profil enregistré dans ce navigateur.</span></p>'
+      + '<h2 id="bmbp-at" tabindex="-1">'+(TU ? 'Garde ton profil sur tous tes appareils' : 'Gardez votre profil sur tous vos appareils')+'</h2>'
+      + '<p>'+(TU ? 'Pour le retrouver sur un autre appareil, il te faut un compte. Les comptes s’ouvrent sur invitation pendant la phase de test.' : 'Pour le retrouver sur un autre appareil, il vous faut un compte. Les comptes s’ouvrent sur invitation pendant la phase de test.')+'</p></div>'
+      + '<form novalidate><div class="c"><label for="bmbp-a-nom">Prénom et nom</label><input type="text" id="bmbp-a-nom" name="nom" autocomplete="name" required aria-required="true" value="'+esc([p.prenom, p.nom].filter(Boolean).join(' '))+'"></div>'
+      + '<div class="c"><label for="bmbp-a-email">Adresse courriel</label><input type="email" id="bmbp-a-email" name="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="bmbp-a-email-a" placeholder="prenom.nom@exemple.ch" value="'+esc(mail)+'"><small id="bmbp-a-email-a">'+(TU ? 'Celle avec laquelle tu te connecteras.' : 'Celle avec laquelle vous vous connecterez.')+'</small></div>'
+      + '<p class="bmbp-n">'+(TU ? 'Ton nom et ton courriel servent uniquement à gérer ton accès.' : 'Votre nom et votre courriel servent uniquement à gérer votre accès.')+' <a href="'+racine()+'projet/confidentialite/">Protection des données</a></p>'
+      + '<div class="bmbp-e" role="alert"></div><div class="bmbp-b"><button type="button" data-a="plus-tard">Plus tard</button><button type="submit" class="or">Demander un accès</button></div>'
+      + '<p class="bmbp-n">Déjà invité·e? <button type="button" class="bmbp-lien" data-a="connexion">Se connecter</button></p></form></div>';
+    document.body.appendChild(ov);
+    var form = ov.querySelector('form'), err = ov.querySelector('.bmbp-e');
+    function fermer(non){ accesOuvert = false; if(non) drapeau(sessionStorage, CLE_NON, true); ov.remove(); document.removeEventListener('keydown', clavier, true); if(prev && prev.focus && document.contains(prev)) prev.focus(); }
+    function clavier(ev){ if(ev.key === 'Escape'){ ev.stopPropagation(); fermer(true); } else piege(ov, ev); }
+    document.addEventListener('keydown', clavier, true);
+    ov.addEventListener('click', function(ev){
+      var b = ev.target.closest('[data-a]'); if(!b) return; var a = b.getAttribute('data-a');
+      if(a === 'plus-tard') fermer(true);
+      else if(a === 'fermer') fermer(false);
+      else if(a === 'connexion'){ fermer(true); if(window.BeeAcces && window.BeeAcces.exiger) window.BeeAcces.exiger(function(){}); }
+    });
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var nom = form.elements.nom.value.trim(), email = form.elements.email.value.trim().toLowerCase(), btn = form.querySelector('button[type=submit]');
+      if(nom.length < 2){ err.textContent = TU ? 'Indique ton prénom et ton nom.' : 'Indiquez votre prénom et votre nom.'; form.elements.nom.focus(); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'Adresse courriel invalide.'; form.elements.email.focus(); return; }
+      err.textContent = ''; btn.disabled = true; btn.textContent = 'Envoi…';
+      sb.rpc('demander_acces', { p:{ nom:nom, email:email, organisation:'', roles:[ESPACE], role:ESPACE, motif:'Profil commencé dans l’espace '+ESPACE } }).then(function(r){
+        if(r.error) throw r.error;
+        drapeau(localStorage, CLE_DEMANDE, true); try{ localStorage.setItem('bmba_email', email); }catch(x){} // l’écran de connexion reprendra cette adresse
+        var deja = r.data && r.data.deja;
+        ov.querySelector('.bmbp').innerHTML = '<div class="bmbp-h"><h2 id="bmbp-at" tabindex="-1">'+(deja ? 'Demande déjà enregistrée' : 'Demande envoyée')+'</h2><p></p></div>'
+          + '<div class="bmbp-b" style="padding:14px 22px 20px">'+(deja ? '<button type="button" data-a="connexion">Se connecter</button>' : '')+'<button type="button" class="or" data-a="fermer">Fermer</button></div>';
+        ov.querySelector('.bmbp-h p').textContent = deja
+          ? (TU ? 'Une demande existe déjà pour '+email+'. Une fois approuvée, connecte-toi avec cette adresse et ton profil passera dans ton compte.' : 'Une demande existe déjà pour '+email+'. Une fois approuvée, connectez-vous avec cette adresse et votre profil passera dans votre compte.')
+          : (TU ? 'Tu recevras un courriel à '+email+' dès qu’elle sera approuvée. À ta première connexion, ton profil passera dans ton compte.' : 'Vous recevrez un courriel à '+email+' dès qu’elle sera approuvée. À votre première connexion, votre profil passera dans votre compte.');
+        ov.removeAttribute('aria-describedby'); ov.querySelector('#bmbp-at').focus();
+      }).catch(function(x){
+        btn.disabled = false; btn.textContent = 'Demander un accès';
+        err.textContent = /courriel_invalide/.test(String((x && x.message) || '')) ? 'Adresse courriel invalide.' : (TU ? 'Envoi impossible pour le moment. Réessaie plus tard ou écris à contact@beemyblood.ch.' : 'Envoi impossible pour le moment. Réessayez plus tard ou écrivez à contact@beemyblood.ch.');
+      });
+    });
+    setTimeout(function(){ var n = form.elements.nom, m = form.elements.email; (!n.value ? n : !m.value ? m : form.querySelector('button[type=submit]')).focus(); }, 60);
+  }
+
   // ---------- Synchronisation et premier passage ----------
+  function maj(p){ return (p && p.maj) || ''; }
+  function plein(p){ return !!(p && typeof p === 'object' && Object.keys(p).length); }
+  // À la connexion : la copie la plus récente gagne, entre le compte, la copie du compte dans ce navigateur et le profil saisi ici sans être connecté.
+  // Une copie locale plus récente que le compte y est reprise ; un compte plus récent n’est jamais écrasé.
   function synchroniser(){
-    return serveur('profil_lire', { p_espace:ESPACE }).then(function(d){
-      if(d && typeof d === 'object' && Object.keys(d).length){ var loc = lire(); if(!loc.maj || (d.maj && d.maj > loc.maj)){ try{ localStorage.setItem(cle(), JSON.stringify(d)); var e = courriel(); if(e) localStorage.setItem(cle(e), JSON.stringify(d)); }catch(x){} appliquer(); document.dispatchEvent(new CustomEvent('bmb-profil', { detail:d })); } }
-      else { var l = lire(); if(Object.keys(l).length) serveur('profil_enregistrer', { p_espace:ESPACE, p_donnees:l }); }
+    var e = courriel(), sb = null; try{ sb = window.BeeAcces.client(); }catch(x){}
+    if(!e || !sb) return Promise.resolve();
+    // en cas d’erreur de lecture, rien n’est envoyé : le compte pourrait contenir un profil plus récent
+    return sb.rpc('profil_lire', { p_espace:ESPACE }).then(function(r){ return r && !r.error ? { d:r.data } : null; }, function(){ return null; }).then(function(lu){
+      if(!lu) return;
+      var d = lu.d, srv = plein(d) ? d : null, compte = lireCle(cle(e)), pr = proprio();
+      var ici = (pr === null || pr === '') ? lireCle(cle()) : null; // la copie d’un autre compte n’est jamais reprise
+      var meilleur = srv;
+      [compte, ici].forEach(function(c){ if(plein(c) && (!meilleur || maj(c) > maj(meilleur))) meilleur = c; });
+      if(!meilleur) return;
+      if(meilleur === srv){
+        var change = !compte || maj(srv) !== maj(compte);
+        stocker(srv, e); // la copie de ce navigateur appartient désormais à ce compte
+        if(change){ appliquer(); document.dispatchEvent(new CustomEvent('bmb-profil', { detail:srv })); }
+        return;
+      }
+      var reprise = meilleur === ici && pr === '';
+      stocker(meilleur, e); appliquer(); document.dispatchEvent(new CustomEvent('bmb-profil', { detail:meilleur }));
+      return serveur('profil_enregistrer', { p_espace:ESPACE, p_donnees:meilleur }).then(function(r){
+        if(r && reprise) annoncer(TU ? 'Le profil saisi avant ta connexion est maintenant dans ton compte.' : 'Le profil saisi avant votre connexion est maintenant dans votre compte.');
+      });
     });
   }
   function proposer(){ // première visite : le profil suit le tutoriel
