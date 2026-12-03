@@ -48,4 +48,5 @@ module.exports = {
   "Essayer BeeBot →": ["Try BeeBot →", "BeeBot ausprobieren →", "Provare BeeBot →", "Empruvar BeeBot →"],
   "Mettre fin": ["Ending", "Ein Ende", "Porre fine", "Far fin"],
   "aux pénuries de sang d’ici 2033.": ["blood shortages by 2033.", "der Blutengpässe bis 2033.", "alle carenze di sangue entro il 2033.", "a las mancanzas da sang fin il 2033."],
+  "pour mieux recruter des donneurs, collecter, stocker et transfuser le sang.": ["to better recruit donors and collect, store and transfuse blood.", "um Spender:innen besser zu gewinnen und Blut besser zu entnehmen, zu lagern und zu transfundieren.", "per reclutare meglio i donatori e raccogliere, conservare e trasfondere meglio il sangue.", "per recrutar meglier donaturas e donaturs e rimnar, conservar e transfunder meglier il sang."],
 };
