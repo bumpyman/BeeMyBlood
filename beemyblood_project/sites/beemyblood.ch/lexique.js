@@ -41,7 +41,7 @@
     ['Polytransfusé', 'Personne qui reçoit des transfusions de façon répétée, souvent chaque mois.'],
     ['Chaîne transfusionnelle', 'Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.'],
     ['Hémovigilance', 'Surveillance et déclaration des effets indésirables liés aux transfusions.'],
-    ['Orchestrateur numérique', 'Rôle que BeeMyBlood veut tenir : relier par le numérique les acteurs de la chaîne transfusionnelle et optimiser leurs actions. Le don de sang reste dirigé par Transfusion CRS Suisse et les services régionaux.'],
+    ['Orchestrateur numérique', 'Il s’agit d’une plateforme logicielle qui coordonne chaque étape critique, relie les acteurs de la chaîne transfusionnelle et optimise leurs actions. Le don de sang reste dirigé par Transfusion CRS Suisse et les services régionaux.'],
     ['Swissmedic', 'Autorité suisse des produits thérapeutiques, qui autorise et surveille les services de transfusion.'],
     ['OFSP', 'Office fédéral de la santé publique.'],
     ['HUG', 'Hôpitaux universitaires de Genève.'],
