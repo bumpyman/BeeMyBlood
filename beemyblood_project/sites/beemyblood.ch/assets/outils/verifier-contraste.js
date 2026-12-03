@@ -214,6 +214,32 @@ console.log('\nAccord avec a11y.css\n');
   console.log('[' + (ok ? 'OK  ' : 'FAIL') + '] ' + (lib + ' : a11y.css ' + (m ? 'var(--' + m[1] + ',' + m[2] + ')' : 'introuvable') + ', attendu var(--' + jeton + ',' + attendu + ')'));
 });
 
+// ---------- Contraste renforcé : bloc @media (prefers-contrast: more) de a11y.css ----------
+// Mêmes couples que ci-dessus, redéfinis par le bloc : texte à 7:1 (niveau AAA), contours et focus à 4,5:1.
+console.log('\nContraste renforcé (@media (prefers-contrast: more) dans a11y.css)');
+(function () {
+  const m = A11Y.match(/@media \(prefers-contrast: more\)\s*\{\s*:root\{([\s\S]*?)\}\s*:root\.light-mode\{([\s\S]*?)\}/);
+  if (!m) { echec = true; console.log('[FAIL] bloc prefers-contrast: more introuvable dans a11y.css'); return; }
+  const lire = (txt) => {
+    const o = {};
+    txt.replace(/\/\*[\s\S]*?\*\//g, '').split(';').forEach((d) => { const x = d.match(/^\s*--([a-z0-9-]+)\s*:\s*([\s\S]+?)\s*$/); if (x) o[x[1]] = x[2]; });
+    return o;
+  };
+  [['THÈME SOMBRE, contraste renforcé', Object.assign({}, SOMBRE, lire(m[1]))], ['THÈME CLAIR, contraste renforcé', Object.assign({}, CLAIR, lire(m[2]))]].forEach(([nom, jetons]) => {
+    bruts = jetons;
+    console.log('\n========== ' + nom + ' ==========');
+    verifier('Textes (seuil 7:1)', TEXTE, 7);
+    verifier('Contours de champ, de carte, de bouton et focus (seuil 4,5:1)', INTERFACE, 4.5);
+    console.log('\nTexte blanc sur aplat rouge (seuil 7:1)\n');
+    BLANC_SUR.forEach(([lib, jeton]) => {
+      const f = couleur(jeton), b = { r: 255, g: 255, b: 255, a: 1 }, r = rapport(b, f), ok = r >= 7;
+      if (!ok) echec = true;
+      ligne(ok ? 'OK  ' : 'FAIL', lib, b, f, r, 7);
+    });
+  });
+  bruts = SOMBRE;
+})();
+
 // ---------- Couleurs de catégorie des portails, hors charte (une valeur par thème) ----------
 // Schéma de Flux CTS (pro/flux/index.html) : libellés en couleur pleine sur le fond du schéma (--field), seuil 4,5:1.
 // Groupes sanguins du jumeau numérique (pro/jumeau.js, COUL) : courbes et points sur le fond d'une carte (--card), seuil 3:1.
