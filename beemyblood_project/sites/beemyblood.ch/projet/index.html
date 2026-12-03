@@ -46,6 +46,31 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:fl
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,62px);font-weight:800;line-height:1.1;margin-bottom:28px;animation:fadeUp .6s ease both}
 .hero h1 .gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-p{font-size:clamp(17px,2vw,19px);color:var(--text-dim);max-width:620px;margin:0 auto;animation:fadeUp .6s .12s ease both;line-height:1.9}
+/* Ouverture en histoire : une phrase à la fois, barres de progression, commandes. Sans script, les cinq phrases s'affichent à la suite. */
+.histoire{max-width:700px;margin:0 auto}
+.hi-barres,.hi-commandes,.hi-tout{display:none}
+.histoire.hi-pret .hi-tout{display:block;margin:12px auto 0;padding:6px 10px;background:none;border:0;color:var(--gold);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.histoire.hi-on .hi-barres{display:flex;gap:6px;max-width:440px;margin:0 auto 16px}
+.hi-barres span{flex:1;height:5px;border-radius:3px;background:rgba(var(--text-rgb),.2);position:relative;overflow:hidden}
+.hi-barres span::after{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left center}
+.hi-barres span.fait::after{transform:scaleX(1)}
+.hi-barres span.cours::after{animation:hiBarre var(--hi-duree,6500ms) linear forwards}
+@keyframes hiBarre{to{transform:scaleX(1)}}
+.histoire.hi-on .hi-scene{display:grid;align-items:center;min-height:8.5em;padding:26px 24px;border:1.5px solid var(--bord);border-radius:22px;background:var(--dark-card);box-shadow:var(--ombre);cursor:pointer;transition:border-color .2s}
+.histoire.hi-on .hi-scene:hover{border-color:var(--gold)}
+.histoire.hi-on .hi-diapo{grid-area:1/1;max-width:none;margin:0!important;font-size:clamp(19px,2.7vw,27px);line-height:1.55;color:var(--text);animation:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s}
+.histoire.hi-on .hi-diapo.actif{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .1s,transform .45s ease .1s}
+.histoire.hi-on .hi-diapo strong{background:linear-gradient(currentColor,currentColor) left bottom/0 2px no-repeat;padding-bottom:2px}
+.histoire.hi-on .hi-diapo.actif strong{animation:hiMot .7s ease .55s forwards}
+@keyframes hiMot{to{background-size:100% 2px}}
+.histoire.hi-on .hi-commandes{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px}
+.hi-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--field-line);background:var(--dark-card);color:var(--text);font:inherit;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s}
+.hi-btn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.hi-btn:disabled{opacity:.4;cursor:default}
+#hiPauseIco{font-size:12px;letter-spacing:1px}
+.hi-compte{min-width:52px;font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums}
+@media(max-width:480px){.histoire.hi-on .hi-scene{padding:20px 16px;min-height:11em}}
+@media(prefers-reduced-motion:reduce){.histoire.hi-on .hi-diapo,.histoire.hi-on .hi-diapo.actif{transition:none;transform:none}.histoire.hi-on .hi-diapo.actif strong{animation:none;background-size:100% 2px}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
 section{padding:56px 24px}
@@ -211,7 +236,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213u"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213v"></script>
 </head>
 <body>
 
@@ -232,15 +257,23 @@ footer a{color:var(--gold)}
 <section class="hero">
   <h1>Le projet <span class="gold">BeeMyBlood</span></h1>
 
-  <p class="hero-p">Chaque jour en Suisse, <strong style="color:var(--text)">des centaines de patient·e·s</strong> ont besoin de produits sanguins.</p>
-
-  <p class="hero-p" style="margin-top:24px;animation-delay:.18s">Pourtant, seuls <strong style="color:var(--gold)">2,5&nbsp;%</strong> de la population donne son sang. Les réserves passent régulièrement sous le <strong style="color:var(--red-soft)">seuil d'alerte</strong>.</p>
-
-  <p class="hero-p" style="margin-top:24px;animation-delay:.26s">Certaines personnes nécessitant des produits spécifiques attendent des <strong style="color:var(--text)">semaines</strong>, des <strong style="color:var(--text)">mois</strong> — et leur état <strong style="color:var(--red-soft)">se dégrade</strong>, se complique.</p>
-
-  <p class="hero-p" style="margin-top:24px;animation-delay:.34s">Entre les donneur·se·s prêt·e·s à aider et les patient·e·s qui attendent, il y a des <strong style="color:var(--text)">vides que personne ne comble</strong>.</p>
-
-  <p class="hero-p" style="margin-top:24px;animation-delay:.42s">BeeMyBlood veut les combler : <strong style="color:var(--text)">faciliter le don</strong>, <strong style="color:var(--text)">outiller les professionnel·le·s</strong>, et faire en sorte que chaque patient·e reçoive ce dont il ou elle a besoin, <strong style="color:var(--gold)">à temps</strong>.</p>
+  <div class="histoire" id="histoire" role="group" aria-roledescription="carrousel" aria-label="Le projet en cinq phrases">
+    <div class="hi-barres" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hi-scene" id="hiScene">
+    <p class="hero-p hi-diapo">Chaque jour en Suisse, <strong style="color:var(--text)">des centaines de patient·e·s</strong> ont besoin de produits sanguins.</p>
+    <p class="hero-p hi-diapo" style="margin-top:24px;animation-delay:.18s">Pourtant, seuls <strong style="color:var(--gold)">2,5&nbsp;%</strong> de la population donne son sang. Les réserves passent régulièrement sous le <strong style="color:var(--red-soft)">seuil d'alerte</strong>.</p>
+    <p class="hero-p hi-diapo" style="margin-top:24px;animation-delay:.26s">Certaines personnes nécessitant des produits spécifiques attendent des <strong style="color:var(--text)">semaines</strong>, des <strong style="color:var(--text)">mois</strong> — et leur état <strong style="color:var(--red-soft)">se dégrade</strong>, se complique.</p>
+    <p class="hero-p hi-diapo" style="margin-top:24px;animation-delay:.34s">Entre les donneur·se·s prêt·e·s à aider et les patient·e·s qui attendent, il y a des <strong style="color:var(--text)">vides que personne ne comble</strong>.</p>
+    <p class="hero-p hi-diapo" style="margin-top:24px;animation-delay:.42s">BeeMyBlood veut les combler : <strong style="color:var(--text)">faciliter le don</strong>, <strong style="color:var(--text)">outiller les professionnel·le·s</strong>, et faire en sorte que chaque patient·e reçoive ce dont il ou elle a besoin, <strong style="color:var(--gold)">à temps</strong>.</p>
+    </div>
+    <div class="hi-commandes">
+      <button type="button" class="hi-btn" id="hiPrec" aria-label="Précédent"><span aria-hidden="true">‹</span></button>
+      <button type="button" class="hi-btn" id="hiPause" aria-label="Pause"><span aria-hidden="true" id="hiPauseIco">❚❚</span></button>
+      <span class="hi-compte" id="hiCompte" data-no-i18n>1 / 5</span>
+      <button type="button" class="hi-btn" id="hiSuiv" aria-label="Suivant"><span aria-hidden="true">›</span></button>
+    </div>
+    <button type="button" class="hi-tout" id="hiTout">Tout lire</button>
+  </div>
 </section>
 
 <!-- NOTRE RÔLE : bloc repris mot pour mot de la page d’accueil -->
@@ -612,6 +645,51 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     d.open = true; el.scrollIntoView({ block:'start' });
   }
   window.addEventListener('hashchange', viser); viser();
+})();
+</script>
+<script>
+/* Ouverture en histoire : une phrase à la fois. Défilement automatique une seule fois (jamais en boucle), qui s'arrête dès que la personne
+   prend la main ou met en pause ; sans animation si le système demande moins de mouvement ; « Tout lire » rend le texte entier. */
+(function(){
+  var h = document.getElementById('histoire'); if(!h) return;
+  var d = [].slice.call(h.querySelectorAll('.hi-diapo')), b = [].slice.call(h.querySelectorAll('.hi-barres span'));
+  var scene = document.getElementById('hiScene'), prec = document.getElementById('hiPrec'), suiv = document.getElementById('hiSuiv');
+  var bPause = document.getElementById('hiPause'), ico = document.getElementById('hiPauseIco'), compte = document.getElementById('hiCompte'), tout = document.getElementById('hiTout');
+  var DUREE = 6500, i = 0, minuterie = null;
+  var calme = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var auto = !calme;
+  function T(t){ return (window.bmbT || String)(t); }
+  h.style.setProperty('--hi-duree', DUREE + 'ms');
+  function libelles(){
+    bPause.setAttribute('aria-label', T(auto ? 'Pause' : 'Lecture')); ico.textContent = auto ? '❚❚' : '▶';
+    tout.textContent = T(h.classList.contains('hi-on') ? 'Tout lire' : 'Revoir pas à pas');
+  }
+  function montrer(n){
+    i = Math.max(0, Math.min(d.length - 1, n));
+    d.forEach(function(p, k){ p.classList.toggle('actif', k === i); });
+    b.forEach(function(s, k){ s.className = ''; void s.offsetWidth; s.className = k < i ? 'fait' : (k === i ? (auto ? 'cours' : 'fait') : ''); });
+    compte.textContent = (i + 1) + ' / ' + d.length;
+    prec.disabled = i === 0; suiv.disabled = i === d.length - 1;
+    scene.setAttribute('aria-live', auto ? 'off' : 'polite');
+    clearTimeout(minuterie);
+    if(auto) minuterie = setTimeout(function(){ if(i < d.length - 1) montrer(i + 1); else arreter(); }, DUREE);
+    libelles();
+  }
+  function arreter(){ auto = false; clearTimeout(minuterie); b.forEach(function(s, k){ s.className = k <= i ? 'fait' : ''; }); scene.setAttribute('aria-live', 'polite'); libelles(); }
+  function aller(n){ arreter(); montrer(n); }
+  prec.addEventListener('click', function(){ aller(i - 1); });
+  suiv.addEventListener('click', function(){ aller(i + 1); });
+  bPause.addEventListener('click', function(){ if(auto) arreter(); else { auto = true; montrer(i === d.length - 1 ? 0 : i); } });
+  scene.addEventListener('click', function(e){ if(e.target.closest('a,.bmb-term')) return; aller(i === d.length - 1 ? 0 : i + 1); });
+  h.addEventListener('keydown', function(e){ if(!h.classList.contains('hi-on')) return; if(e.key === 'ArrowRight'){ aller(i + 1); e.preventDefault(); } else if(e.key === 'ArrowLeft'){ aller(i - 1); e.preventDefault(); } });
+  var x0 = null;
+  scene.addEventListener('touchstart', function(e){ x0 = e.changedTouches[0].clientX; }, { passive:true });
+  scene.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if(Math.abs(dx) > 40){ aller(dx < 0 ? i + 1 : i - 1); e.preventDefault(); } });
+  tout.addEventListener('click', function(){ var on = h.classList.toggle('hi-on'); if(on) aller(0); else arreter(); libelles(); });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && auto) arreter(); });
+  window.addEventListener('bmb-lang', libelles);
+  h.classList.add('hi-pret', 'hi-on');
+  montrer(0);
 })();
 </script>
 </body>
