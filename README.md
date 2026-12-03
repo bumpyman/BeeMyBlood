@@ -136,3 +136,5 @@ Every release is archived on Zenodo. The concept DOI [10.5281/zenodo.22667009](h
 ## License
 
 GNU Affero General Public License v3.0, see [LICENSE](LICENSE). You may use, modify and distribute this software, provided that modified versions made available over a network also share their source under the same license.
+
+Content licence: the sheets of the Evidence-based library (`referentiel/pratiques*.json`) and the digital maturity grid (`pro/maturite/`) are published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) since 4 December 2026. You may reuse, translate and adapt them if you credit BeeMyBlood (Convivens Lab, HEG Genève) and keep the same licence. Version 1.1 of the maturity grid was first published under CC BY 4.0; copies obtained under that licence keep it. The BeeMyBlood name and logo are not covered by these licences.
