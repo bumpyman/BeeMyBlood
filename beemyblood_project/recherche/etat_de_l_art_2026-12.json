@@ -1,0 +1,461 @@
+{
+ "titre": "État des lieux de la chaîne transfusionnelle en Suisse : difficultés documentées et marges d’amélioration",
+ "verifie_le": "2026-12-03",
+ "statut": "Brouillon à faire relire par une médecin transfusionniste avant toute publication.",
+ "methode": "Chaque constat repose sur une source ouverte et lue le 3 décembre 2026. Seuls les faits publiés sont repris. Aucun manque n’est attribué à une institution nommée, sauf quand la source est cette institution elle-même. Le journal de recherche est dans etat_de_l_art_2026-12.md.",
+ "valeurs_beemyblood": {
+  "en ligne": "fonction publique qui marche avec des données réelles",
+  "démonstration": "module présent, alimenté par des données fictives ou non raccordé",
+  "rien": "aucune fonction de BeeMyBlood ne répond aujourd’hui à ce constat"
+ },
+ "etapes": [
+  "1. Recrutement et fidélisation des donneurs",
+  "2. Collecte",
+  "3. Analyses et qualification des dons",
+  "4. Préparation des produits sanguins",
+  "5. Stocks, distribution et transport",
+  "6. Prescription, compatibilité et délivrance",
+  "7. Transfusion au lit du patient",
+  "8. Hémovigilance et suivi des personnes transfusées",
+  "Données et interopérabilité",
+  "Équité d’accès",
+  "Réglementation"
+ ],
+ "constats": [
+  {
+   "id": "1-a",
+   "etape": "1. Recrutement et fidélisation des donneurs",
+   "constat": "Seules 2,5 % des personnes vivant en Suisse donnent régulièrement leur sang, et le nombre de dons a baissé de 2,9 % en un an.",
+   "chiffre": {"valeur": 252703, "unite": "dons de sang prélevés", "annee": 2025, "definition": "Dons de sang prélevés en Suisse pendant l’année, tous services réunis ; 260 349 en 2024. La part de 2,5 % est celle de la population qui donne régulièrement, sans autre définition publiée."},
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Bloc « Nombre de dons et taux de perte » ; section « Journée mondiale du don de sang 2025 » ; baisse de 2,9 % indiquée sur la page d’accueil du rapport", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Rappels et relances par téléphone ou courrier", "Statistiques de donneurs par région et population", "Relance des donneurs inactifs"],
+   "beemyblood": {"etat": "en ligne", "module": "Chiffres publics (chiffres/) et baromètre des stocks de la page d’accueil", "justification": "chiffres/chiffres.json publie 291 chiffres officiels par région et par groupe de population, avec leur source ; la page d’accueil lit le baromètre officiel par api/donnees.php. BeeMyBlood montre la situation ; il ne recrute pas de donneurs lui-même."},
+   "confiance": "élevée",
+   "remarque": "La définition de « donner régulièrement » n’est pas publiée sur la page. Le chiffre ne dit rien de la répartition par région ou par âge."
+  },
+  {
+   "id": "1-b",
+   "etape": "1. Recrutement et fidélisation des donneurs",
+   "constat": "La population des donneurs reste assez stable, mais chaque personne donne moins souvent, et recueillir du sang demande toujours plus de travail d’organisation.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Texte d’introduction de la page ; causes citées : changement de comportement des donneurs, moins de dons par collecte, recul du bénévolat", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Contact actif après le premier don", "Prochain rendez-vous pris sur place", "SMS et courriels automatiques aux donneurs"],
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, onglets « Opérer » : Agenda, Rappels (pro/cycle.js)", "justification": "pro/cycle.js sème un jeu de démonstration à la première ouverture et fonctionne sans rien enregistrer quand le serveur n’est pas joignable ; le portail porte la mention « Démo · en développement »."},
+   "confiance": "élevée",
+   "remarque": "Le rapport ne publie ni le nombre de donneurs actifs ni le nombre moyen de dons par personne : l’ampleur de la baisse n’est pas chiffrée."
+  },
+  {
+   "id": "1-c",
+   "etape": "1. Recrutement et fidélisation des donneurs",
+   "constat": "Dans la région de Bâle, environ un tiers des nouveaux donneurs ne revenaient pas dans les deux ans, et le risque d’arrêter était plus élevé chez les jeunes, les femmes et les citadins.",
+   "chiffre": {"valeur": "65,4 à 73,6", "unite": "% de nouveaux donneurs ayant redonné au moins une fois dans les 24 mois", "annee": "1996-2008", "definition": "Deux cohortes de premiers donneurs (1996-2002 et 2003-2008) d’un service régional ; 65,4 % chez les femmes et 67,5 % chez les hommes pour la cohorte la plus récente."},
+   "portee": "Suisse",
+   "source": {"titre": "Blood donor to inactive donor transition in the Basel region between 1996 and 2011: a retrospective cohort study (Volken T et al., Vox Sang 2015;109(2):155-62, PMID 25900049)", "editeur": "Vox Sanguinis (International Society of Blood Transfusion)", "annee": 2015, "url": "https://pubmed.ncbi.nlm.nih.gov/25900049/", "page": "Résumé, Results", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Prévention de l’abandon du don", "Contact actif après le premier don", "Lettre personnalisée après le premier don"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction publique ne suit le retour des nouveaux donneurs ; les rappels du portail professionnel sont en démonstration (pro/cycle.js)."},
+   "confiance": "moyenne",
+   "remarque": "Données anciennes (jusqu’en 2011) et d’une seule région. Aucune donnée nationale récente sur le retour des nouveaux donneurs n’a été trouvée : non publié pour la Suisse."
+  },
+  {
+   "id": "1-d",
+   "etape": "1. Recrutement et fidélisation des donneurs",
+   "constat": "Les femmes de 18 à 32 ans étaient le groupe qui avait le moins souvent donné son sang dans une enquête représentative de 2010.",
+   "chiffre": {"valeur": 25.5, "unite": "% ayant déjà donné au moins une fois", "annee": 2010, "definition": "Enquête téléphonique auprès de 904 personnes de 18 à 45 ans, représentative de la population résidante ; 44,6 % pour l’ensemble, 67,9 % chez les hommes de 33 à 45 ans."},
+   "portee": "Suisse",
+   "source": {"titre": "Faktoren der Blutspende und Blutstammzellenspende (projet de recherche)", "editeur": "Haute école zurichoise des sciences appliquées (ZHAW), Institut für Public Health", "annee": 2011, "url": "https://www.zhaw.ch/de/forschung/projekt/70186", "page": "Rubrique « Beschreibung »", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Recrutement des jeunes donneurs", "Carence en fer des jeunes donneurs", "Canaux de communication selon l’âge"],
+   "beemyblood": {"etat": "en ligne", "module": "Chiffres publics (chiffres/)", "justification": "Ces trois chiffres figurent déjà dans chiffres/chiffres.json (identifiants zhaw-tous, zhaw-h3345, zhaw-f1832), avec leur source."},
+   "confiance": "moyenne",
+   "remarque": "Enquête de 2010 : la situation a pu changer. L’écart peut tenir en partie aux ajournements pour fer ou hémoglobine bas, plus fréquents chez les femmes jeunes ; à faire confirmer."
+  },
+  {
+   "id": "2-a",
+   "etape": "2. Collecte",
+   "constat": "La moitié des dons est recueillie lors de collectes mobiles, et chaque collecte rapporte un peu moins de dons qu’avant.",
+   "chiffre": {"valeur": 59.8, "unite": "dons par collecte mobile, en moyenne", "annee": 2025, "definition": "2119 collectes mobiles dans 1037 localités ; 60,4 dons par collecte en 2024 ; les collectes mobiles fournissent 49,7 % des dons."},
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Bloc « Actions de collecte de sang (mobiles) » ; texte sur le recul du bénévolat", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Sites fixes et collectes mobiles", "Bénévoles à la collecte", "Organisation d’une collecte dans sa commune", "Estimation du nombre de donneurs attendus"],
+   "beemyblood": {"etat": "en ligne", "module": "Carte des collectes (collectes/)", "justification": "collectes/ lit chaque jour les dates publiées par Transfusion CRS Suisse et les HUG (api/collectes.php, collectes/LISEZMOI.md). Elle couvre seulement sept cantons (GE, VD, VS, FR, NE, JU, BE). L’estimation des dons d’une collecte du portail professionnel est une démonstration."},
+   "confiance": "élevée",
+   "remarque": "Le rapport cite le recul du bénévolat sans le chiffrer."
+  },
+  {
+   "id": "2-b",
+   "etape": "2. Collecte",
+   "constat": "Un ajournement pour hémoglobine trop basse fait moins revenir les donneurs, surtout quand il se répète.",
+   "chiffre": {"valeur": 13.53, "unite": "points de pourcentage en moins de tentative de don dans les 18 mois", "annee": "2009-2014", "definition": "Effet d’un ajournement répété pour hémoglobine basse chez les donneuses ; 80 060 donneurs invités aux collectes du canton de Zurich ; quasi-expérience autour du seuil."},
+   "portee": "Suisse",
+   "source": {"titre": "The Sting of Rejection: Deferring Blood Donors due to Low Hemoglobin Values Reduces Future Returns (Bruhin A et al., Transfus Med Hemother 2020;47(2):119-128, PMID 32355471)", "editeur": "Transfusion Medicine and Hemotherapy (Karger)", "annee": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/32355471/", "page": "Résumé, Results", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Réduction des ajournements temporaires évitables", "Choix de la méthode de mesure de l’hémoglobine", "Don de plaquettes en cas de fer bas", "Rappel et explications à la fin de l’ajournement"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction n’accompagne une personne ajournée. Le test de pré-éligibilité de l’espace donneur (donor/pages/eligibilite.html, accès sur invitation) informe avant le don ; il ne suit pas les ajournements."},
+   "confiance": "moyenne",
+   "remarque": "Une seule région et des données de 2009 à 2014. Les seuils d’hémoglobine cités sont ceux de l’étude ; vérifier les seuils actuels des Prescriptions."
+  },
+  {
+   "id": "2-c",
+   "etape": "2. Collecte",
+   "constat": "Environ 12 dons sur 1000 s’accompagnent d’un effet secondaire, le plus souvent modéré ; chez les donneurs de 65 ans et plus, l’aphérèse donne un peu plus d’incidents.",
+   "chiffre": {"valeur": 12.3, "unite": "effets secondaires déclarés pour 1000 prélèvements", "annee": 2025, "definition": "3061 cas déclarés (3207 en 2024) ; 89 % de réactions modérées."},
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Sécurité des patients et des donneurs", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/securite-des-patients-et-des-donneurs", "page": "Blocs « Effets secondaires des dons » et « Don de sang et don par aphérèse de la part de donneuses et donneurs dès 65 ans »", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Repérage des donneurs à risque de malaise", "Hydratation avant le don", "Vigilance des donneurs", "Donneurs réguliers plus âgés"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood ne porte sur la prévention ou le suivi des effets secondaires du don."},
+   "confiance": "élevée",
+   "remarque": "Le rapport précise que les taux chez les 65 ans et plus varient selon le service régional ; il ne publie pas le taux de cette tranche d’âge."
+  },
+  {
+   "id": "2-d",
+   "etape": "2. Collecte",
+   "constat": "Dans une enquête suisse, ne pas savoir où ni quand donner figurait parmi les deux premiers freins au don.",
+   "portee": "Suisse",
+   "source": {"titre": "Giving blood and enrolling on the stem cell donor registry: ranking of obstacles and motives in Switzerland (Bart T et al., Transfus Med Hemother 2014;41(4):264-72, PMID 25254022)", "editeur": "Transfusion Medicine and Hemotherapy (Karger)", "annee": 2014, "url": "https://pubmed.ncbi.nlm.nih.gov/25254022/", "page": "Résumé, Results", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Annonce locale des dates de collecte", "Réponses aux freins des donneurs potentiels", "Proximité du lieu de don"],
+   "beemyblood": {"etat": "en ligne", "module": "Carte des collectes (collectes/)", "justification": "La carte montre les collectes annoncées par localité et par commune à partir des sources officielles ; couverture limitée à sept cantons."},
+   "confiance": "faible",
+   "remarque": "Échantillon non aléatoire de 3153 personnes (2012-2013), recruté en ligne. L’autre premier frein cité est l’ajournement ou l’exclusion du don."
+  },
+  {
+   "id": "3-a",
+   "etape": "3. Analyses et qualification des dons",
+   "constat": "Le parvovirus B19 n’est pas un test exigé pour libérer les produits à transfuser ; en 2024, 7 produits positifs ont été transfusés avant le résultat et une transmission a été jugée certaine.",
+   "chiffre": {"valeur": 15.1, "unite": "dons positifs pour 10 000 dons testés", "annee": "2023-2024", "definition": "Épidémie de l’hiver et du printemps 2023-2024, dons de six régions suisses testés par un même laboratoire ; environ dix fois plus que lors des vagues de 2013 et 2017."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024 (Analyse des déclarations d’hémovigilance 2024)", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 6.2.2 « Mesures de protection : parvovirus B19 », p. 53-54", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Surveillance of blood donors detects an exceptional Parvovirus B19 outbreak in Switzerland in 2023/2024 (Serricchio M et al., Blood Transfus 2025;23(6):515-522, PMID 40681464)", "editeur": "Blood Transfusion", "annee": 2025, "url": "https://pubmed.ncbi.nlm.nih.gov/40681464/", "page": "Résumé", "lu_le": "2026-12-03"},
+    {"titre": "Prescriptions pour le don de sang, Article 8 Laboratoire : qualification biologique du don, marqueurs infectieux et immunohématologie (version 5, en vigueur dès le 01.02.2027)", "editeur": "Transfusion CRS Suisse", "annee": 2026, "url": "https://vorschriften.blutspende.ch/fr/downloads/", "page": "8.1.4.1, tableaux des analyses : parvovirus B19 parmi les analyses non significatives pour la libération des produits destinés à la transfusion", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Dons de sang, sentinelles des épidémies", "Tests réactifs et rappels après le don", "Dépistage du parvovirus B19 avant la transfusion (fiche proposée, v4)"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood ne touche aux analyses de laboratoire."},
+   "confiance": "élevée",
+   "remarque": "Swissmedic précise que tous les dons sont testés, que les plaquettes doivent parfois être distribuées avant le résultat à cause de leur courte conservation, que les tests ont été rendus plus fréquents en 2024 et que des produits déjà testés peuvent être commandés pour les patients vulnérables. Le chiffre de 2024 est 6 concentrés plaquettaires et 1 concentré érythrocytaire ; trois suspicions, causalité certaine, probable et improbable. À relire par un spécialiste avant publication."
+  },
+  {
+   "id": "3-b",
+   "etape": "3. Analyses et qualification des dons",
+   "constat": "Les virus transmis par les moustiques sont devenus un sujet de surveillance : un premier cas autochtone a été déclaré en Suisse, et des ajournements temporaires touchent des voyageurs revenant de régions d’Italie, de France et d’Allemagne.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Sécurité des patients et des donneurs", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/securite-des-patients-et-des-donneurs", "page": "Bloc « Agents pathogènes tropicaux » (surveillance de la dengue, du chikungunya et du virus du Nil occidental de juin à novembre)", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Prescriptions pour le don de sang, Annexe Art. 8.4 Analyses sélectives (version 5, en vigueur dès le 01.02.2027)", "editeur": "Transfusion CRS Suisse", "annee": 2026, "url": "https://vorschriften.blutspende.ch/fr/downloads/", "page": "Point 4 « WNV, Dengue, Chikungunya, Zika » : test saisonnier possible pour les voyageurs ; test systématique à partir d’un nombre de cas autochtones fixé par des plans de mesures", "lu_le": "2026-12-03"},
+    {"titre": "An international study on emerging arboviral infections and blood safety (Rajendra P et al., Transfusion 2026;66(9):1786-1799, PMID 42313434)", "editeur": "Transfusion (AABB)", "annee": 2026, "url": "https://pubmed.ncbi.nlm.nih.gov/42313434/", "page": "Résumé : 23 réponses de 21 pays ; mesures limitées et inégales", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Tests ciblés après un séjour en zone tropicale", "Dépistage saisonnier des arbovirus chez les donneurs (fiche proposée, v4)"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Le test de pré-éligibilité de l’espace donneur renvoie au Travelcheck de blutspende.ch pour les voyages ; il ne fait aucun suivi des virus saisonniers."},
+   "confiance": "élevée",
+   "remarque": "Le rapport ne précise ni le virus ni le canton du cas autochtone. L’enquête internationale conclut que l’ajournement seul pourrait ne pas suffire lors de grandes épidémies : constat international."
+  },
+  {
+   "id": "3-c",
+   "etape": "3. Analyses et qualification des dons",
+   "constat": "Une étude zurichoise a trouvé 7 porteurs d’une hépatite B cachée parmi 11 432 donneurs négatifs aux tests habituels, et proposait de revoir l’algorithme de dépistage.",
+   "chiffre": {"valeur": 7, "unite": "donneurs porteurs d’ADN du virus de l’hépatite B", "annee": "2017-2018", "definition": "Donneurs négatifs à l’AgHBs et au test génomique unitaire, repérés par les anticorps anti-HBc puis par un test génomique sur échantillon concentré."},
+   "portee": "Suisse",
+   "source": {"titre": "Prevalence of Occult Hepatitis B Virus Infection in Blood Donors with Negative ID-NAT in Switzerland (Zbinden A et al., Transfus Med Hemother 2022;49(6):338-345, PMID 36654973)", "editeur": "Transfusion Medicine and Hemotherapy (Karger)", "annee": 2022, "url": "https://pubmed.ncbi.nlm.nih.gov/36654973/", "page": "Résumé, Results et Conclusion", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Dépistage de l’hépatite B chez les donneurs"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood ne touche aux analyses de laboratoire."},
+   "confiance": "moyenne",
+   "remarque": "En 2022, les auteurs écrivaient que la recherche d’anti-HBc ne faisait pas partie du dépistage de routine. Nous n’avons pas pu établir dans les Prescriptions lues si cela a changé depuis : point à vérifier en priorité par la relecture médicale avant toute publication."
+  },
+  {
+   "id": "4-a",
+   "etape": "4. Préparation des produits sanguins",
+   "constat": "Les plaquettes se conservent 7 jours seulement, alors que leur demande a augmenté de 3,9 % en 2025.",
+   "chiffre": {"valeur": 39542, "unite": "concentrés plaquettaires demandés", "annee": 2025, "definition": "Demandes de concentrés plaquettaires en Suisse ; 37 992 en 2024. Conservation : 7 jours pour les plaquettes, 42 à 49 jours pour les globules rouges, jusqu’à 2 ans pour le plasma congelé."},
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Blocs sur la demande de produits et la durée de conservation", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Clinical impact of amotosalen-ultraviolet A pathogen-inactivated platelets stored for up to 7 days (Infanti L et al., Transfusion 2019;59(11):3350-3361, PMID 31574181)", "editeur": "Transfusion (AABB)", "annee": 2019, "url": "https://pubmed.ncbi.nlm.nih.gov/31574181/", "page": "Résumé : inactivation des pathogènes de toutes les plaquettes et conservation de 7 jours en Suisse depuis 2011", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Gestion active du stock de plaquettes", "Allongement de la conservation des plaquettes", "Prévision de la demande en plaquettes", "Inactivation des agents pathogènes des plaquettes"],
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, onglet Stocks (pro/index.html)", "justification": "renderStocks() lit des niveaux et des péremptions écrits en dur dans l’objet regions ; aucune donnée réelle de plaquettes n’est raccordée."},
+   "confiance": "élevée",
+   "remarque": "Swissmedic note que l’inactivation des pathogènes est moins efficace quand la charge en parvovirus B19 est élevée (rapport 2024, chap. 6.2.2)."
+  },
+  {
+   "id": "4-b",
+   "etape": "4. Préparation des produits sanguins",
+   "constat": "Le nombre de poches écartées pendant la préparation et leurs causes ne sont pas publiés pour la Suisse ; seul un taux de perte global des globules rouges l’est, sans définition.",
+   "chiffre": {"valeur": 1.19, "unite": "% (taux de perte des concentrés érythrocytaires)", "annee": 2025, "definition": "Définition non publiée sur la page ; 1,31 % en 2024."},
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Bloc « Nombre de dons et taux de perte »", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Moins de poches écartées à la préparation", "Classer chaque poche détruite par cause", "Indicateurs de stock et de destruction"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction ne suit les poches écartées ; chiffres/ ne contient pas d’indicateur de ce type."},
+   "confiance": "moyenne",
+   "remarque": "Constat d’absence : il dit ce que nous n’avons pas trouvé dans les sources publiques lues. Le taux de 1,19 % ne doit pas être présenté comme un taux de poches détruites sans avoir servi tant que sa définition n’est pas connue."
+  },
+  {
+   "id": "5-a",
+   "etape": "5. Stocks, distribution et transport",
+   "constat": "L’approvisionnement est resté stable en 2025, avec des pénuries régionales passagères en été et pendant les fêtes, et des tensions répétées sur les globules rouges O négatif.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Texte sur la situation de l’approvisionnement", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Bon usage des concentrés O RhD négatif", "Appels ciblés en période de pénurie", "Anticipation des creux saisonniers", "O RhD positif en urgence pour les hommes"],
+   "beemyblood": {"etat": "en ligne", "module": "Baromètre des stocks de la page d’accueil (api/donnees.php)", "justification": "api/donnees.php lit l’API publique du baromètre de Transfusion CRS Suisse ; seuls les niveaux et la date sont affichés, jamais un nombre de poches."},
+   "confiance": "élevée",
+   "remarque": "Le rapport dit que les services régionaux ont géré les tensions sur O négatif par des appels ciblés ; il ne publie ni durée ni nombre d’alertes."
+  },
+  {
+   "id": "5-b",
+   "etape": "5. Stocks, distribution et transport",
+   "constat": "En 2024, 707 déclarations portaient sur des produits jetés après une erreur de stockage ou de manipulation ; plus de la moitié faisaient suite à une annulation.",
+   "chiffre": {"valeur": 389, "unite": "déclarations « annulation sans autre indication »", "annee": 2024, "definition": "55 % des 707 événements déclarés de produits jetés pour stockage ou manipulation incorrects ; les produits périmés en stock ne sont pas comptés. Pour les globules rouges, la cause la plus fréquente est la rupture de la chaîne du froid ou une surveillance insuffisante."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 4.6.1, tableau 18 et graphique 25, p. 45-46", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Retour rapide des poches non utilisées", "Conteneurs de transport validés pour le bloc", "Classer chaque poche détruite par cause", "Règle des 30 ou 60 minutes hors réfrigérateur"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction ne transmet les annulations ni ne suit la température des poches. L’onglet Stocks du portail professionnel est une démonstration."},
+   "confiance": "élevée",
+   "remarque": "Swissmedic recommande des boîtes de transport certifiées, un stockage intermédiaire validé et une communication rapide des annulations au laboratoire. Ces poches sont des poches détruites sans avoir servi, à nommer avec leur cause (annulation, température, manipulation)."
+  },
+  {
+   "id": "5-c",
+   "etape": "5. Stocks, distribution et transport",
+   "constat": "Le canton de Genève déclare lui-même ne pas être autosuffisant en sang, avec une consommation d’environ 60 poches par jour.",
+   "chiffre": {"valeur": 60, "unite": "poches de sang par jour", "annee": 2024, "definition": "Consommation indiquée par le communiqué ; baisse d’environ 100 dons par mois (9 %) en 2024 selon la même source."},
+   "portee": "Suisse",
+   "source": {"titre": "Communiqué du 2 décembre 2024 : Don du sang, des initiatives pour recruter de nouveaux volontaires", "editeur": "Hôpitaux universitaires de Genève", "annee": 2024, "url": "https://www.hug.ch/sites/interhug/files/presse/2024.12.02_cp_don_du_sang.pdf", "page": "Premier et deuxième paragraphes", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Entraide entre services régionaux de transfusion", "Niveaux de stock ajustés à la consommation"],
+   "beemyblood": {"etat": "en ligne", "module": "Baromètre des stocks par région (page d’accueil)", "justification": "Le baromètre officiel est affiché par région ; les échanges entre services régionaux ne sont publiés nulle part et BeeMyBlood ne les montre pas."},
+   "confiance": "élevée",
+   "remarque": "Constat attribué à une institution nommée parce que la source est cette institution. Aucun chiffre national public ne décrit les volumes échangés entre services régionaux : non publié pour la Suisse. Ne pas comparer les cantons entre eux."
+  },
+  {
+   "id": "5-d",
+   "etape": "5. Stocks, distribution et transport",
+   "constat": "Une projection nationale de 2016 prévoyait que la demande en globules rouges pourrait dépasser l’offre, avec un manque possible de 77 000 unités en 2035.",
+   "chiffre": {"valeur": 77000, "unite": "concentrés érythrocytaires manquants (projection)", "annee": 2035, "definition": "Modèles de tendance sur les données de 2014 des services régionaux et de neuf grands hôpitaux."},
+   "portee": "Suisse",
+   "source": {"titre": "Red blood cell use in Switzerland: trends and demographic challenges (Volken T et al., Blood Transfus 2018;16(1):73-82, PMID 27723455)", "editeur": "Blood Transfusion", "annee": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/27723455/", "page": "Résumé, Results et Discussion", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Prévision de la demande en globules rouges", "Simulation de la chaîne d’approvisionnement", "Simulation et jumeau numérique de la chaîne"],
+   "beemyblood": {"etat": "démonstration", "module": "Jumeau numérique du portail professionnel (pro/jumeau.js)", "justification": "Le moteur de simulation part du baromètre officiel quand il est joignable (api/donnees.php), mais la demande et les scénarios sont des hypothèses saisies ; le portail porte la mention « Démo · en développement »."},
+   "confiance": "faible",
+   "remarque": "Projection ancienne. La demande en globules rouges a baissé depuis (200 596 demandes en 2025, -1,6 %, rapport 2025 de Transfusion CRS Suisse). Ne pas publier ce chiffre sans le contexte et sans avis d’un spécialiste."
+  },
+  {
+   "id": "6-a",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "constat": "En 2024, près de la moitié des transfusions erronées déclarées venaient d’exigences particulières non respectées, surtout des tests incomplets et des erreurs sur le phénotype étendu.",
+   "chiffre": {"valeur": 32, "unite": "transfusions erronées de type « exigences spécifiques non satisfaites »", "annee": 2024, "definition": "46 % des transfusions erronées déclarées ; dont 12 transfusions malgré des tests immuno-hématologiques incomplets et 11 erreurs de prise en compte du phénotype érythrocytaire étendu."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 4.2.1 et 4.2.2, tableau 13, p. 31-32", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Appariement étendu au-delà de Rh et Kell", "Registre national des anticorps irréguliers", "Génotypage des patients transfusés au long cours", "Validité de l’échantillon avant transfusion"],
+   "beemyblood": {"etat": "démonstration", "module": "Portail professionnel, onglet de recherche de produits sanguins labiles (pro/index.html, panel-match)", "justification": "Les unités, distances et compatibilités affichées sont calculées avec Math.random() sur des données écrites en dur ; aucune banque de sang n’est interrogée."},
+   "confiance": "élevée",
+   "remarque": "L’onglet de démonstration annonce une « interrogation en temps réel des banques de sang suisses » : formulation à corriger, signalée dans le rapport à l’agent principal."
+  },
+  {
+   "id": "6-b",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "constat": "Les prescriptions suisses nomment trois grandes difficultés pour transfuser les personnes drépanocytaires, dont l’écart génétique entre ces patients, souvent d’origine africaine, et la population des donneurs.",
+   "chiffre": {"valeur": 1519, "unite": "allo-immunisations déclarées", "annee": 2024, "definition": "569 pour 100 000 transfusions, toutes personnes transfusées confondues (491 pour 100 000 en 2023) ; Swissmedic, rapport 2024, chap. 3.2.1."},
+   "portee": "Suisse",
+   "source": {"titre": "Prescriptions : Analyses de médecine transfusionnelle chez le patient (document n° 1145, version 14, en vigueur dès le 01.02.2026)", "editeur": "Transfusion CRS Suisse et Association suisse de médecine transfusionnelle", "annee": 2026, "url": "https://vorschriften.blutspende.ch/fr/downloads/", "page": "Chapitre 9.11 « Maladie drépanocytaire et thalassémie », p. 46-47", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Transfusion dans la drépanocytose", "Appariement RH par génotype dans la drépanocytose", "Donneurs d’ascendance africaine pour un sang assorti", "Reconnaître l’hémolyse retardée après transfusion"],
+   "beemyblood": {"etat": "démonstration", "module": "Espace receveur (receiver/index.html, receiver/mon-suivi.js)", "justification": "Le suivi personnel enregistre les données saisies par la personne ; la partie riche (jumeau numérique, parcours) est une patiente fictive marquée data-demo, masquée par défaut. Aucune fonction ne relie un receveur à des donneurs compatibles."},
+   "confiance": "élevée",
+   "remarque": "Les deux autres difficultés citées sont le risque élevé d’allo-immunisation et de réaction hémolytique grave, et la fréquence des variants RHD et RHCE. Le chiffre d’allo-immunisations concerne toutes les personnes transfusées, pas seulement les personnes drépanocytaires. L’espace receveur de démonstration cite des noms de médecins réels : à revoir."
+  },
+  {
+   "id": "6-c",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "constat": "Swissmedic relève que la décision de transfuser n’est en général pas contrôlée par des barrières de sécurité structurées.",
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 4.2.4, exemple d’une transfusion décidée sur un taux d’hémoglobine vieux d’environ quatre semaines", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Aide à la décision lors de la prescription", "Seuils transfusionnels restrictifs", "Programme de gestion du sang du patient", "Contrôle des commandes de sang par le laboratoire"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune aide à la prescription n’existe dans BeeMyBlood ; le référentiel (referentiel/, en ligne) décrit les preuves sur les seuils et la gestion du sang du patient sans s’intégrer à la prescription."},
+   "confiance": "moyenne",
+   "remarque": "Phrase tirée de l’analyse d’un cas ; elle n’est pas chiffrée. Aucune donnée nationale sur l’application de la gestion du sang du patient n’a été trouvée : non publié pour la Suisse."
+  },
+  {
+   "id": "6-d",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "constat": "En 2024, des hématies-tests défectueuses ont conduit à des transfusions erronées avant que le défaut soit détecté, et 20 % des transfusions erronées avaient une cause technique.",
+   "chiffre": {"valeur": 14, "unite": "transfusions erronées de cause technique", "annee": 2024, "definition": "20 % des transfusions erronées déclarées : problèmes du système informatique du laboratoire, alarmes de température insuffisantes, réactifs de test défectueux."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitres 4.4 et 4.5, p. 41-44", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Validation des systèmes informatisés", "Exigences de sécurité pour les logiciels", "Plan de panne des réfrigérateurs à sang"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne touche ni aux réactifs ni aux systèmes de laboratoire."},
+   "confiance": "élevée",
+   "remarque": "Swissmedic rappelle aussi les obligations de déclaration en matériovigilance pour ces dispositifs."
+  },
+  {
+   "id": "7-a",
+   "etape": "7. Transfusion au lit du patient",
+   "constat": "En 2024, 8 transfusions de globules rouges à la mauvaise personne ont été déclarées, toutes liées à une confusion entre patients ; une était incompatible ABO.",
+   "chiffre": {"valeur": 8, "unite": "transfusions à la mauvaise personne", "annee": 2024, "definition": "7 transfusions compatibles ABO par hasard et 1 transfusion incompatible ABO, déclarées à Swissmedic."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitres 4.2.2, 4.2.4 et 4.4, p. 32-41", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Guide d’assurance-qualité dans la pratique transfusionnelle, édition 2026", "editeur": "Groupe de travail suisse Assurance-qualité lors de l’utilisation de produits sanguins (publié par Swissmedic)", "annee": 2026, "url": "https://www.swissmedic.ch/dam/jcr:8f777f30-1526-415d-9869-2d793e341b12/Guide%20d%E2%80%99assurance-qualit%C3%A9%20dans%20la%20pratique%20transfusionnelle,%20%C3%89dition%202026.deff7e949d8ec15f40cc104e0d518dd1.pdf", "page": "Chapitre 8 « Contrôle pré-transfusionnel » : un système électronique d’identification peut remplacer une des deux personnes du contrôle", "lu_le": "2026-12-03"},
+    {"titre": "Quantifying Harms Associated With Red Cell ABO Incompatible Blood Transfusion: A Systematic Review of the UK SHOT Literature (Oyekan F et al., Transfus Med Rev 2025;39(3):150906, PMID 40628158)", "editeur": "Transfusion Medicine Reviews", "annee": 2025, "url": "https://pubmed.ncbi.nlm.nih.gov/40628158/", "page": "Résumé : au Royaume-Uni, 0,67 transfusion incompatible ABO pour 100 000, mortalité de 6,3 % parmi ces cas (1996-2023)", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Identification électronique au lit du patient", "Liste de contrôle au lit avant transfusion", "Formation et compétences des soignants qui transfusent"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood n’intervient au lit du patient."},
+   "confiance": "élevée",
+   "remarque": "Pour les transfusions à la mauvaise personne, la plupart des erreurs ont eu lieu à l’administration (5 cas selon le chapitre 4.4). Dans les deux cas décrits par Swissmedic, l’identification électronique ou le contrôle numérique n’était pas possible dans l’établissement ; Swissmedic dit qu’ils pourraient renforcer la sécurité. Le rapport cite aussi les questions fermées (oui ou non) posées au patient comme facteur d’erreur."
+  },
+  {
+   "id": "7-b",
+   "etape": "7. Transfusion au lit du patient",
+   "constat": "Un quart des transfusions erronées déclarées en 2024 a eu lieu le soir, la nuit ou le week-end ; le guide suisse recommande d’éviter si possible les transfusions de nuit.",
+   "chiffre": {"valeur": 26, "unite": "% des transfusions erronées attribuées à une équipe de nuit, du soir ou du week-end", "annee": 2024, "definition": "Part des transfusions erronées déclarées à Swissmedic ; 36 % en équipe de jour."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 4.5, graphique 24, p. 43-44", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Guide d’assurance-qualité dans la pratique transfusionnelle, édition 2026", "editeur": "Groupe de travail suisse Assurance-qualité lors de l’utilisation de produits sanguins (publié par Swissmedic)", "annee": 2026, "url": "https://www.swissmedic.ch/dam/jcr:8f777f30-1526-415d-9869-2d793e341b12/Guide%20d%E2%80%99assurance-qualit%C3%A9%20dans%20la%20pratique%20transfusionnelle,%20%C3%89dition%202026.deff7e949d8ec15f40cc104e0d518dd1.pdf", "page": "Chapitre 9 « Déroulement de la transfusion »", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Transfusions de nuit à éviter", "Analyse des causes et facteurs humains"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood n’intervient dans l’organisation des transfusions à l’hôpital."},
+   "confiance": "moyenne",
+   "remarque": "Le rapport ne donne pas la part des transfusions faites la nuit : on ne peut pas dire si le risque y est plus élevé. 45 % des déclarations citent des directives existantes non respectées ; Swissmedic évoque des contrôles numériques insensibles à la fatigue."
+  },
+  {
+   "id": "7-c",
+   "etape": "7. Transfusion au lit du patient",
+   "constat": "La surcharge circulatoire liée à la transfusion reste l’une des premières causes de réactions graves déclarées, et elle est probablement sous-déclarée.",
+   "chiffre": {"valeur": 14, "unite": "surcharges circulatoires déclarées pour 100 000 transfusions", "annee": 2024, "definition": "37 déclarations en Suisse, toutes causalités confondues ; 8 des réactions engageant le pronostic vital ou mortelles. Une méta-analyse de surveillance active trouve 2,2 cas pour 1000 unités (international)."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitres 3.2.1 et 3.2.4, tableau 5, p. 16-19", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Estimating the incidence of transfusion-associated circulatory overload using active surveillance: A systematic review and meta-analysis (White SK et al., Transfusion 2025;65(6):1061-1071, PMID 40342068)", "editeur": "Transfusion (AABB)", "annee": 2025, "url": "https://pubmed.ncbi.nlm.nih.gov/40342068/", "page": "Résumé", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Prévention de la surcharge circulatoire", "Surveillance du patient et réactions transfusionnelles aiguës", "Détection active des réactions transfusionnelles"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "Aucune fonction de BeeMyBlood ne porte sur la surveillance pendant la transfusion."},
+   "confiance": "moyenne",
+   "remarque": "Les deux taux ne se comparent pas directement (déclarations par transfusion en Suisse, surveillance active par unité ailleurs). Swissmedic observe une baisse des surcharges graves depuis 2020 et rappelle l’évaluation du risque, la transfusion lente et un diurétique préventif à envisager."
+  },
+  {
+   "id": "8-a",
+   "etape": "8. Hémovigilance et suivi des personnes transfusées",
+   "constat": "Le système national d’hémovigilance repose sur des déclarations spontanées : Swissmedic suppose une sous-déclaration et présente ses chiffres comme des valeurs minimales.",
+   "chiffre": {"valeur": 16.9, "unite": "déclarations pour 1000 transfusions", "annee": 2024, "definition": "Réactions transfusionnelles et incidents graves déclarés, rapportés aux 266 916 produits sanguins livrés ; 17,8 en 2023. Les quasi-erreurs de grade 1 ne sont plus à déclarer depuis 2024."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 1 « Système national d’hémovigilance », p. 7 ; chapitre 2.2, p. 8-9", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Système national d’hémovigilance", "Déclaration d’hémovigilance à Swissmedic", "Détection active des réactions transfusionnelles", "Signalement des presque-accidents"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood n’a aucune fonction de déclaration ; le bouton « Signaler » de l’espace receveur enregistre une note personnelle et n’est pas une déclaration d’hémovigilance."},
+   "confiance": "élevée",
+   "remarque": "Le rapport annuel 2025 de Swissmedic est annoncé par des moteurs de recherche, mais son adresse renvoie une erreur 404 depuis la refonte du site ; le dernier rapport téléchargeable le 3 décembre 2026 est celui de 2024. À mettre à jour dès qu’il est accessible."
+  },
+  {
+   "id": "8-b",
+   "etape": "8. Hémovigilance et suivi des personnes transfusées",
+   "constat": "Les taux de déclaration varient fortement d’une grande région à l’autre, sans que le rapport n’en donne l’explication.",
+   "chiffre": {"valeur": "3,3 à 19,4", "unite": "réactions transfusionnelles déclarées (hors allo-anticorps) pour 100 000 habitants", "annee": 2024, "definition": "Écart entre la grande région au taux le plus bas et celle au taux le plus haut, selon le tableau de Swissmedic."},
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 2.3, tableaux 3 et 4, p. 10-12", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Système national d’hémovigilance", "Praticien référent en transfusion", "Comité de transfusion de l’hôpital"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne publie aucune donnée d’hémovigilance."},
+   "confiance": "moyenne",
+   "remarque": "Un taux par habitant mélange l’activité transfusionnelle, la répartition des grands hôpitaux et l’habitude de déclarer : il ne mesure pas la sécurité. Ne nommer aucune région et ne pas classer les régions sur le site."
+  },
+  {
+   "id": "8-c",
+   "etape": "8. Hémovigilance et suivi des personnes transfusées",
+   "constat": "Aucun registre suisse publié des personnes transfusées au long cours (drépanocytose, thalassémie) ni des anticorps irréguliers n’a été trouvé.",
+   "portee": "Suisse",
+   "source": {"titre": "Recherche PubMed : registry AND (thalassemia OR thalassaemia OR sickle OR hemoglobinopath*) AND (Switzerland[tiab] OR Swiss[tiab]) ; (alloantibod* OR antibody) AND registry AND (Switzerland[tiab] OR Swiss[tiab]) AND transfusion", "editeur": "National Library of Medicine, PubMed (E-utilities)", "annee": 2026, "url": "https://pubmed.ncbi.nlm.nih.gov/", "page": "1 résultat par requête, sans registre de ce type (dépistage prénatal à Bâle ; greffe rénale 1977-1981)", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Registres de patients drépanocytaires et thalassémiques", "Registre national des anticorps irréguliers", "Mesures rapportées par les patients transfusés"],
+   "beemyblood": {"etat": "démonstration", "module": "Espace receveur (receiver/index.html, receiver/mon-suivi.js)", "justification": "Le suivi personnel (transfusions, mesures, symptômes) enregistre les données de la personne ; le reste de l’espace est illustré par une patiente fictive marquée data-demo. Aucun registre n’est tenu."},
+   "confiance": "faible",
+   "remarque": "Constat d’absence fondé sur PubMed seulement : un registre peut exister sans publication. À vérifier auprès de la médecin relectrice et de l’Association suisse de médecine transfusionnelle avant toute publication."
+  },
+  {
+   "id": "T-donnees-a",
+   "etape": "Données et interopérabilité",
+   "constat": "Transfusion CRS Suisse écrit que la numérisation offre des gains d’efficacité mais exige coordination, investissements et choix de systèmes à long terme.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Texte sur les défis : personnel qualifié, numérisation, mesures communes proposées par les présidents des services régionaux", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Échanges de données au format HL7 FHIR", "Étiquetage et codage ISBT 128", "Évaluation des outils numériques", "Tableaux de bord et stock en temps réel"],
+   "beemyblood": {"etat": "en ligne", "module": "Outil de maturité numérique (pro/maturite/)", "justification": "Questionnaire d’auto-évaluation par domaines, utilisable sans données externes ; il aide un service à situer sa maturité, sans relier les systèmes entre eux."},
+   "confiance": "élevée",
+   "remarque": "Le rapport mentionne aussi la difficulté de garder du personnel qualifié face à la concurrence des hôpitaux, des laboratoires et de l’industrie ; il ne chiffre ni l’un ni l’autre."
+  },
+  {
+   "id": "T-donnees-b",
+   "etape": "Données et interopérabilité",
+   "constat": "Une correction d’identité qui n’est pas reportée dans tous les systèmes informatiques peut rompre la traçabilité d’une transfusion, selon Swissmedic.",
+   "portee": "Suisse",
+   "source": {"titre": "Hémovigilance, Rapport annuel 2024", "editeur": "Swissmedic", "annee": 2025, "url": "https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf", "page": "Chapitre 4.2.4, cas d’une date de naissance erronée à l’admission en urgence ; éditorial, p. 5 (travaux préparatoires pour la transformation numérique du système de déclaration)", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Traçabilité du donneur au receveur", "Données reliées du donneur au receveur", "Codes-barres GS1 dans le parcours transfusionnel", "Plan de secours en cas de panne informatique"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood n’est relié à aucun système hospitalier ou de laboratoire."},
+   "confiance": "moyenne",
+   "remarque": "Constat tiré d’un exemple de cas, sans fréquence publiée. Le guide 2026 exige une traçabilité dans les deux sens, du donneur au receveur, et une conservation des documents pendant 30 ans."
+  },
+  {
+   "id": "T-donnees-c",
+   "etape": "Données et interopérabilité",
+   "constat": "Les données nationales sur l’âge et le sexe des donneurs et des personnes transfusées n’avaient été réunies pour la première fois qu’en 2014, et les auteurs demandaient un suivi continu.",
+   "portee": "Suisse",
+   "source": {"titre": "Red blood cell use in Switzerland: trends and demographic challenges (Volken T et al., Blood Transfus 2018;16(1):73-82, PMID 27723455)", "editeur": "Blood Transfusion", "annee": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/27723455/", "page": "Résumé, Background et Discussion", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Statistiques de donneurs par région et population", "Données reliées du donneur au receveur", "Prévision de la demande en globules rouges"],
+   "beemyblood": {"etat": "en ligne", "module": "Chiffres publics (chiffres/)", "justification": "chiffres/ rassemble les chiffres publiés par chaque service régional ; il ne contient aucune donnée sur les personnes transfusées."},
+   "confiance": "moyenne",
+   "remarque": "Nous n’avons pas trouvé de publication plus récente décrivant un tel suivi national continu : non publié pour la Suisse, sous réserve."
+  },
+  {
+   "id": "T-equite-a",
+   "etape": "Équité d’accès",
+   "constat": "Le génotypage de plus de 37 000 donneurs suisses a repéré 326 personnes de groupe rare et montré que certains génotypes rares se concentrent dans des sous-populations locales.",
+   "chiffre": {"valeur": 326, "unite": "donneurs homozygotes pour un antigène de faible fréquence", "annee": 2018, "definition": "Repérés par génotypage à haut débit de plus de 37 000 donneurs, et signalés aux spécialistes de la transfusion."},
+   "portee": "Suisse",
+   "source": {"titre": "Low-Frequency Blood Group Antigens in Switzerland (Gassner C et al., Transfus Med Hemother 2018;45(4):239-250, PMID 30283273)", "editeur": "Transfusion Medicine and Hemotherapy (Karger)", "annee": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/30283273/", "page": "Résumé", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Génotypage érythrocytaire des donneurs", "Repérage des donneurs rares par la génétique", "Registres et réserves de sang rare", "Demande internationale de sang rare"],
+   "beemyblood": {"etat": "démonstration", "module": "Jumeau numérique, scénario des poches rares (pro/jumeau.js)", "justification": "La simulation de poches rares repose sur des hypothèses saisies ; aucune donnée de génotypage ni de registre n’est raccordée."},
+   "confiance": "moyenne",
+   "remarque": "Aucune donnée publique suisse ne décrit la part des donneurs d’origine africaine ou d’autres origines peu représentées : non publié pour la Suisse."
+  },
+  {
+   "id": "T-equite-b",
+   "etape": "Équité d’accès",
+   "constat": "Depuis environ deux ans, les critères d’aptitude au don ne dépendent plus de l’orientation sexuelle, et depuis le 1er février 2026 les exclusions liées au risque de la variante de la maladie de Creutzfeldt-Jakob sont levées.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Sécurité des patients et des donneurs", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/securite-des-patients-et-des-donneurs", "page": "Blocs sur les critères unitaires d’aptitude et les critères révisés au 1er février 2026 (demande déposée en octobre 2024, approuvée par Swissmedic le 14 juillet 2025)", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Critères fondés sur le comportement sexuel individuel", "Levée des exclusions liées aux séjours à l’étranger", "Critères d’aptitude révisés selon les preuves"],
+   "beemyblood": {"etat": "en ligne", "module": "Test de pré-éligibilité de l’espace donneur (donor/pages/eligibilite.html)", "justification": "Le test cite les critères d’aptitude officiels comme source ; l’espace donneur est accessible sur invitation (version de test)."},
+   "confiance": "élevée",
+   "remarque": "Constat de progrès, à garder pour l’honnêteté du tableau. Selon le rapport, deux ans après, aucune hausse du risque infectieux n’a été observée. Vérifier que le test de pré-éligibilité suit bien la version en vigueur des critères."
+  },
+  {
+   "id": "T-equite-c",
+   "etape": "Équité d’accès",
+   "constat": "Dans le monde, l’accès au sang reste très inégal et de nombreuses personnes qui ont besoin d’une transfusion n’ont pas accès à temps à du sang sûr.",
+   "chiffre": {"valeur": 28.9, "unite": "dons pour 1000 habitants (médiane des pays à revenu élevé)", "annee": 2026, "definition": "Médiane publiée par l’OMS ; la Suisse compte 27,7 dons pour 1000 habitants en 2025 selon chiffres/chiffres.json (dons de Transfusion CRS Suisse rapportés à la population de l’OFS)."},
+   "portee": "international",
+   "source": {"titre": "Sécurité transfusionnelle et approvisionnement en sang (aide-mémoire)", "editeur": "Organisation mondiale de la santé", "annee": 2026, "url": "https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability", "page": "Principaux faits ; aide-mémoire daté du 12 juin 2026", "lu_le": "2026-12-03"},
+   "fiches_referentiel": ["Don volontaire et non rémunéré", "Politique nationale de gestion du sang"],
+   "beemyblood": {"etat": "en ligne", "module": "Chiffres publics (chiffres/) et lien vers l’aide-mémoire de l’OMS sur la page d’accueil", "justification": "Le ratio suisse est calculé et sourcé dans chiffres/chiffres.json (ch-ratio-dons-2025)."},
+   "confiance": "élevée",
+   "remarque": "Les deux chiffres n’ont pas la même méthode (médiane OMS de pays déclarants ; calcul BeeMyBlood pour la Suisse) : ne pas en tirer de classement."
+  },
+  {
+   "id": "T-regl-a",
+   "etape": "Réglementation",
+   "constat": "Le règlement européen sur les substances d’origine humaine s’applique dans l’Union dès le 7 août 2027 ; la Suisse n’y est pas soumise, et l’accord sur la santé Suisse-UE ne mentionne ni le sang ni ce règlement.",
+   "portee": "international",
+   "source": {"titre": "Règlement (UE) 2024/1938 du 13 juin 2024 concernant les normes de qualité et de sécurité des substances d’origine humaine destinées à une application humaine", "editeur": "Journal officiel de l’Union européenne, série L, 17.7.2024", "annee": 2024, "url": "http://data.europa.eu/eli/reg/2024/1938/oj", "page": "Article 2 (champ d’application) et article 87 (application à compter du 7 août 2027) ; texte lu par l’Office des publications (CELEX 32024R1938)", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Accord sur la santé Suisse-UE", "editeur": "Office fédéral de la santé publique", "annee": 2026, "url": "https://www.bag.admin.ch/fr/accord-sur-la-sante-suisse-ue", "page": "Page entière : accord centré sur la sécurité sanitaire, signé dans le paquet du 2 mars 2026, message du 13 mars 2026, pas encore en vigueur", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Système qualité et bonnes pratiques", "Système national d’hémovigilance"],
+   "beemyblood": {"etat": "en ligne", "module": "Outil de conformité SoHO (pro/soho/)", "justification": "Grille d’auto-évaluation article par article (pro/soho/grille.js), sans données externes ; journal des sources dans recherche/soho_2026-12.md."},
+   "confiance": "moyenne",
+   "remarque": "Pour l’Union, la Suisse est un pays tiers : un établissement de l’Union qui reçoit des produits suisses les traitera comme des importations (articles 47 et 48, d’après recherche/soho_2026-12.md, non relus ici). L’effet pratique pour les services suisses n’est décrit par aucune source officielle lue. À faire confirmer par Swissmedic ou l’OFSP."
+  },
+  {
+   "id": "T-regl-b",
+   "etape": "Réglementation",
+   "constat": "Le règlement européen demande aux États membres des plans d’urgence nationaux et des alertes de pénurie ; en Suisse, les Prescriptions renvoient à un concept de crise et à un stock stratégique de matériel, dont le contenu n’est pas public.",
+   "portee": "Suisse",
+   "source": {"titre": "Prescriptions pour le don de sang, Article 6 Gestion de crise (version 1, en vigueur dès le 01.07.2024)", "editeur": "Transfusion CRS Suisse", "annee": 2024, "url": "https://vorschriften.blutspende.ch/fr/downloads/", "page": "Article entier (une page) : concept de crise de Transfusion CRS Suisse, contrat de coopération avec les services régionaux, convention avec l’Office fédéral pour l’approvisionnement économique du pays", "lu_le": "2026-12-03"},
+   "sources_complementaires": [
+    {"titre": "Règlement (UE) 2024/1938, articles 62 à 64", "editeur": "Journal officiel de l’Union européenne", "annee": 2024, "url": "http://data.europa.eu/eli/reg/2024/1938/oj", "page": "Art. 62 approvisionnement suffisant, art. 63 plans d’urgence nationaux, art. 64 alertes relatives à l’approvisionnement", "lu_le": "2026-12-03"}
+   ],
+   "fiches_referentiel": ["Plan de pénurie par phases", "Préparation de l’approvisionnement à une pandémie", "Triage des transfusions en pénurie extrême"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne propose ni plan de pénurie ni alerte ; le baromètre (en ligne) montre les niveaux de stock sans phase d’alerte."},
+   "confiance": "moyenne",
+   "remarque": "Le concept de crise peut exister en détail sans être publié. Nous n’avons trouvé aucun plan public suisse de pénurie par phases : non publié pour la Suisse, sous réserve. Ne pas suggérer d’obligation suisse découlant du règlement européen."
+  }
+ ]
+}
