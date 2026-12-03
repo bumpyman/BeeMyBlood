@@ -14,7 +14,7 @@
     ['Poste de régulation', 'Écran du jumeau numérique qui rejoue une journée simulée heure par heure : stock par groupe, commandes en attente, poches qui périment, événements du jour.'],
     ['Substitution ABO', 'Servir une commande avec un groupe sanguin compatible quand le groupe demandé manque, par exemple du O négatif à la place d’un autre groupe. Réservée, selon le réglage, aux commandes vitales et urgentes.'],
     ['Jours de couverture', 'Nombre de jours pendant lesquels le stock d’un groupe couvre les commandes habituelles. Moins de 3 jours : risque de pénurie ; de 3 à 5 jours : tension.'],
-    ['Luxe communal', 'Concept fondateur de BeeMyBlood. Le sang est rare, précieux et impossible à fabriquer, comme un produit de luxe, et il existe seulement partagé, offert par les uns et reçu par les autres. BeeMyBlood entoure donc chaque don des égards d\'une maison de luxe, avec un accueil soigné, de la reconnaissance et un retour sur l\'impact du don.'],
+    ['Luxe communal', 'Concept fondateur de BeeMyBlood, un luxe communal est un bien rare et précieux qui s’offre et se reçoit, hors de tout échange marchand.\n\nLe sang est rare, précieux et impossible à fabriquer, comme un produit de luxe, et il existe seulement partagé, offert par les uns et reçu par les autres.\n\nBeeMyBlood entoure donc chaque don des égards d\'une maison de luxe, avec un accueil soigné, de la reconnaissance et un retour sur l\'impact du don.'],
     ['CRS', 'Croix-Rouge suisse. « Transfusion CRS Suisse » est l\'organisation faîtière qui fixe les critères du don de sang en Suisse.'],
     ['CTS', 'Centre de transfusion sanguine : le lieu où l\'on donne son sang et où les poches sont préparées.'],
     ['PSL', 'Produits sanguins labiles : globules rouges, plaquettes et plasma issus d\'un don, à durée de conservation courte.'],
@@ -81,8 +81,8 @@
 
   var css = '.bmb-term,.bmb-pop,.bmb-pill,.bmb-modal,.bmb-box{--l-carte:var(--dark-card,#212121);--l-fond:var(--dark,#1A1A1A);--l-fond-rgb:var(--dark-rgb,26,26,26);--l-texte:var(--text,#F2F0EC);--l-dim:var(--text-dim,#AEACA7);--l-or:var(--gold,#F2A93B);--l-or-rgb:var(--gold-rgb,242,169,59);--l-trait:var(--field-line,var(--dark-border,#716D68))}'
     + '.bmb-term{text-decoration:underline dotted;text-decoration-color:rgba(var(--l-or-rgb),.8);text-underline-offset:3px;cursor:help;border:0}'
-    + '.bmb-pop{position:fixed;z-index:100010;max-width:300px;padding:10px 12px;border-radius:10px;background:var(--l-carte);color:var(--l-texte);border:1px solid var(--l-trait);box-shadow:0 8px 28px rgba(0,0,0,.5);font:13px/1.5 "DM Sans",system-ui,sans-serif}'
-    + '.bmb-pop b{color:var(--l-or);display:block;margin-bottom:3px}'
+    + '.bmb-pop{position:fixed;z-index:100010;max-width:min(340px,calc(100vw - 24px));padding:10px 12px;border-radius:10px;background:var(--l-carte);color:var(--l-texte);border:1px solid var(--l-trait);box-shadow:0 8px 28px rgba(0,0,0,.5);font:13px/1.5 "DM Sans",system-ui,sans-serif}'
+    + '.bmb-pop b{color:var(--l-or);display:block;margin-bottom:3px}.bmb-par{display:block}.bmb-par+.bmb-par{margin-top:8px}'
     + '.bmb-pill{position:fixed;left:12px;bottom:14px;z-index:100000;padding:7px 12px;border-radius:99px;background:var(--l-carte);color:var(--l-or);border:1px solid var(--l-trait);font:600 12px "DM Sans",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.4)}'
     + '.bmb-pill:hover{background:rgba(var(--l-or-rgb),.15)}'
     + '@media(max-width:640px){.bmb-pill{bottom:76px;left:10px;padding:0;width:38px;height:38px;border-radius:50%;font-size:17px;display:flex;align-items:center;justify-content:center}.bmb-pill span{display:none}}'
@@ -130,7 +130,7 @@
     if(!ab) return;
     e.preventDefault();
     pop=document.createElement('div'); pop.className='bmb-pop';
-    pop.innerHTML='<b>'+ab.getAttribute('data-term')+'</b>'+DICT[ab.getAttribute('data-term')];
+    pop.innerHTML='<b>'+ab.getAttribute('data-term')+'</b>'+String(DICT[ab.getAttribute('data-term')]).split('\n\n').map(function(x){return '<span class="bmb-par">'+x+'</span>';}).join('');
     document.body.appendChild(pop);
     var r=ab.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
     var x=Math.max(8,Math.min(window.innerWidth-w-8,r.left)), y=r.top-h-8; if(y<8) y=r.bottom+8;
@@ -145,7 +145,7 @@
     m.innerHTML='<div class="bmb-box" role="dialog" aria-modal="true" aria-labelledby="bmb-lex-titre"><header><h3 id="bmb-lex-titre">Lexique</h3><input type="search" placeholder="Par ex. plaquettes" aria-label="Rechercher"><button aria-label="Fermer">×</button></header><dl class="bmb-list"></dl></div>';
     var list=m.querySelector('.bmb-list');
     function render(q){ q=(q||'').toLowerCase(); list.innerHTML=TERMES.filter(function(t){return !q||t[0].toLowerCase().indexOf(q)>=0||t[1].toLowerCase().indexOf(q)>=0;})
-      .sort(function(a,b){return a[0].localeCompare(b[0],'fr');}).map(function(t){return '<dt>'+t[0]+'</dt><dd>'+t[1]+'</dd>';}).join('')||'<dd style="margin-top:10px">Aucun terme trouvé.</dd>'; }
+      .sort(function(a,b){return a[0].localeCompare(b[0],'fr');}).map(function(t){return '<dt>'+t[0]+'</dt><dd>'+String(t[1]).split('\n\n').map(function(x){return '<span class="bmb-par">'+x+'</span>';}).join('')+'</dd>';}).join('')||'<dd style="margin-top:10px">Aucun terme trouvé.</dd>'; }
     render('');
     m.querySelector('input').addEventListener('input',function(){render(this.value);});
     function fermer(){ m.remove(); if(avant&&avant.focus&&document.body.contains(avant)) avant.focus(); }
