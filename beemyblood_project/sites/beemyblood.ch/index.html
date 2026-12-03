@@ -143,7 +143,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css?v=20261206">
-<script src="i18n/i18n.js?v=20261209" data-version="20261213f"></script>
+<script src="i18n/i18n.js?v=20261209" data-version="20261213g"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -169,7 +169,7 @@ footer a{color:var(--gold)}
   <p class="hero-sub">La médecine transfusionnelle, augmentée.</p>
   <div class="hero-stock" id="heroStock" hidden>
     <p class="hs-ligne"><span class="hs-titre" id="heroStockTitre">Stock de sang à Genève aujourd’hui</span> <span class="hs-groupes" id="heroStockGroupes"></span></p>
-    <p class="hs-pied"><span>Région romande où le stock est le plus bas.</span> <span>Baromètre de Transfusion CRS Suisse.</span> <a href="collectes/">Où donner →</a></p>
+    <p class="hs-pied"><span>Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.</span> <a href="collectes/" id="heroStockLien">Où donner →</a></p>
   </div>
 
   <div class="portals">
@@ -223,7 +223,7 @@ footer a{color:var(--gold)}
       <div class="cta-left">
         <span class="cta-title">Témoignages</span>
         <span class="cta-desc">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</span>
-        <span class="cta-choix"><a class="cta-btn" href="recits/">Lire les témoignages →</a> <a class="cta-btn plein" href="recits/#proposer">Raconter mon histoire</a></span>
+        <span class="cta-choix"><a class="cta-btn" href="recits/">Lire les témoignages →</a> <a class="cta-btn plein" href="recits/#proposer">Proposer un témoignage</a></span>
       </div>
     </div>
   </div>
@@ -271,10 +271,14 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
 </script>
 <script>
-/* Stock de sang sous le titre : la région romande du baromètre où le stock est le plus bas (Genève, ou Berne, Vaud et Valais).
+/* Stock de sang sous le titre : la région du baromètre où le stock est le plus bas.
    Seuls les groupes au niveau bas ou critique s’affichent, les plus critiques d’abord. Rien ne s’affiche si aucun groupe ne manque. */
 (function(){
-  var REGIONS = { geneve:'Stock de sang à Genève aujourd’hui', irb:'Stock de sang aujourd’hui: Berne, Vaud et Valais' };
+  // Toutes les régions du baromètre (la ligne « Suisse entière » n’est pas une région).
+  var REGIONS = { geneve:'Stock de sang à Genève aujourd’hui', irb:'Stock de sang aujourd’hui: Berne, Vaud et Valais', zuerich:'Stock de sang à Zurich aujourd’hui',
+    basel:'Stock de sang à Bâle aujourd’hui', zentralschweiz:'Stock de sang en Suisse centrale aujourd’hui', graubuenden:'Stock de sang aux Grisons aujourd’hui' };
+  // « Où donner » : la carte des collectes couvre la Suisse romande ; ailleurs, le calendrier officiel.
+  var ROMANDES = { geneve:1, irb:1 }, CALENDRIER = 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang';
   var rang = { critique:0, bas:1 };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function manques(s){ return (s.groupes || []).map(function(x, i){ return [x, i]; }).filter(function(c){ return rang[c[0].niveau] != null; }).sort(function(a, b){ return (rang[a[0].niveau] - rang[b[0].niveau]) || (a[1] - b[1]); }); }
@@ -291,6 +295,8 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     });
     if(!choix) return;
     document.getElementById('heroStockTitre').textContent = REGIONS[choix.code];
+    var lien = document.getElementById('heroStockLien');
+    if(!ROMANDES[choix.code]){ lien.href = CALENDRIER; lien.target = '_blank'; lien.rel = 'noopener'; }
     document.getElementById('heroStockGroupes').innerHTML = choix.g.map(function(c){ var x = c[0]; return '<span class="hs-puce ' + (x.niveau === 'critique' ? 'red' : 'yellow') + '"><span data-no-i18n>' + esc(x.groupe) + '</span> <small>' + esc(x.libelle) + '</small></span>'; }).join('');
     document.getElementById('heroStock').hidden = false;
   }).catch(function(){});

@@ -4,7 +4,6 @@
 module.exports = {
   // ---------------------------------------------------------------- lecture
   "Raconter mon histoire": ["Tell my story", "Meine Geschichte erzählen", "Raccontare la mia storia", "Raquintar mia istorgia"],
-  "Environ trois minutes, sans compte.": ["About three minutes, no account needed.", "Etwa drei Minuten, ohne Konto.", "Circa tre minuti, senza account.", "Var trais minutas, senza conto."],
   "Parcours par thème": ["Browse by theme", "Nach Thema lesen", "Percorso per tema", "Percurs tenor tema"],
   "Mode de lecture": ["Reading mode", "Lesemodus", "Modalità di lettura", "Modus da lectura"],
   "Carte et galerie": ["Map and gallery", "Karte und Galerie", "Mappa e galleria", "Charta e galaria"],
