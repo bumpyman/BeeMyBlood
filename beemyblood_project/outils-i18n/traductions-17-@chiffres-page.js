@@ -295,7 +295,7 @@ module.exports = {
   // ---- Méthode ----
   "Sources.": ["Sources.", "Quellen.", "Fonti.", "Funtaunas."],
   "Rapports annuels et pages publiques de Transfusion CRS Suisse et des services régionaux de transfusion. Chaque chiffre a été relu dans le document d’origine le": [
-    "Annual reports and public pages of Swiss Transfusion SRC and the regional blood services. Each figure was checked against the original document on",
+    "Annual reports and public pages of Swiss Transfusion SRC and the regional blood transfusion services. Each figure was checked against the original document on",
     "Jahresberichte und öffentliche Seiten von Blutspende SRK Schweiz und der regionalen Blutspendedienste. Jede Zahl wurde im Originaldokument geprüft am",
     "Rapporti annuali e pagine pubbliche di Trasfusione CRS Svizzera e dei servizi trasfusionali regionali. Ogni cifra è stata riletta nel documento originale il",
     "Rapports annuals e paginas publicas da Transfusiun CRS Svizra e dals servetschs regiunals da transfusiun. Mintga cifra è vegnida relegida en il document original ils"],

@@ -99,8 +99,8 @@ module.exports = {
   // textes écrits par le script de la page
   'Dimension de maturité': ['Maturity dimension', 'Reifedimension', 'Dimensione di maturità', 'Dimensiun da maturitad'],
   'Tous les services': ['All services', 'Alle Dienste', 'Tutti i servizi', 'Tut ils servetschs'],
-  'Établissements SoHO': ['SoHO establishments', 'SoHO-Einrichtungen', 'Istituti SoHO', 'Instituziuns SoHO'],
-  'Entités critiques': ['Critical entities', 'Kritische Einrichtungen', 'Entità critiche', 'Entitads criticas'],
+  'Établissements SoHO': ['SoHO establishments', 'SoHO-Betriebsstätten', 'Istituti SoHO', 'Instituziuns SoHO'],
+  'Entités critiques': ['Critical SoHO entities', 'Kritische SoHO-Einrichtungen', 'Entità critiche', 'Entitads criticas'],
   'D’après votre profil, ce critère ne concerne pas votre établissement. Il sort du profil.': ['According to your profile, this criterion does not apply to your institution. It leaves the profile.', 'Gemäss Ihrem Profil betrifft dieses Kriterium Ihre Institution nicht. Es fällt aus dem Profil.', 'Secondo il vostro profilo, questo criterio non riguarda il vostro istituto. Esce dal profilo.', 'Tenor Voss profil na pertutga quest criteri betg Vossa instituziun. El sorta dal profil.'],
   'Note pour ce critère': ['Note for this criterion', 'Notiz zu diesem Kriterium', 'Nota per questo criterio', 'Notizia per quest criteri'],
   'En place {0} · En partie {1} · Absent {2} · À renseigner {3}': ['In place {0} · Partly {1} · Absent {2} · To be answered {3}', 'Vorhanden {0} · Teilweise {1} · Fehlt {2} · Offen {3}', 'In atto {0} · In parte {1} · Assente {2} · Da compilare {3}', 'Existent {0} · Per part {1} · Absent {2} · Da respunder {3}'],

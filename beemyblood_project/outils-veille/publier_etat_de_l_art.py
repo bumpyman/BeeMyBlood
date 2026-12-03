@@ -28,7 +28,7 @@ OUTIL = {
     'T-donnees-a': 'maturite', 'T-donnees-c': 'chiffres', 'T-equite-a': 'jumeau', 'T-equite-b': 'eligibilite',
     'T-equite-c': 'chiffres', 'T-regl-a': 'soho',
     # défis rapportés par le terrain
-    '2-terrain-a': 'pro', '5-terrain-a': 'recherche', '5-terrain-b': 'jumeau', '6-terrain-a': 'recherche',
+    '2-terrain-a': 'pro', '5-terrain-a': 'recherche', '5-terrain-b': 'jumeau', '5-terrain-d': 'recherche', '6-terrain-a': 'recherche',
     '8-terrain-a': 'receveur', 'T-equite-terrain-a': 'recherche',
 }
 

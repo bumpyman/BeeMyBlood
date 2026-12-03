@@ -269,7 +269,7 @@ module.exports = {
     "Il barometro delle scorte e le date delle raccolte provengono dalle pubblicazioni ufficiali di Trasfusione",
     "Il barometer da las reservas e las datas da collecta derivan da las publicaziuns uffizialas da Transfusiun"],
   "Suisse et des services régionaux de transfusion, dont Transfusion Interrégionale": [
-    "and of the regional transfusion services, including Interregional Blood Transfusion",
+    "and of the regional blood transfusion services, including Interregional Blood Transfusion",
     "Schweiz und der regionalen Blutspendedienste, darunter die Interregionale Blutspende",
     "Svizzera e dei servizi trasfusionali regionali, tra cui Trasfusione Interregionale",
     "Svizra e dals servetschs da transfusiun regiunals, tranter quels Transfusiun Interregiunala"],

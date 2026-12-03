@@ -92,3 +92,11 @@ Contact conseillé pour la relecture : la Lia Rumantscha.
 - Applicaziuns per donaturas e donaturs ; carta da donatur digitala ; stritg da la vista (frottis de la joue, « vista » au sens de joue à confirmer) ; satgs da sang (poches transportées par drone) ; plasma liofilisà ; interpresa giuvna (jeune entreprise) ; Bassa Saxonia, Renania dal Nord-Vestfalia, Mecklenburg-Pomerania Anteriura (noms de Länder à confirmer) ; documentaziun permanenta dal plasma (Plasma Master File).
 ## Espace donneur, allègement des pages (lot 63-@donor, 3 décembre 2026)
 - « bandagi da compressiun » (pansement compressif) et « hematom » (bleu, hématome) : termes empruntés, à confirmer.
+## Termes officiels non vérifiés en romanche (vérification du 3 décembre 2026, voir TERMES_VERIFIES.md)
+- Aucune source officielle en romanche trouvée ; le Pledari Grond ne s’affiche pas sans navigateur. Traductions actuelles gardées, à faire confirmer :
+- Transfusiun CRS Svizra (Transfusion CRS Suisse ; en romanche la Croix-Rouge suisse se dit « Crusch Cotschna Svizra », sigle CCS, forme lue seulement sur Wikipédia) ; Transfusiun Interregiunala CRS ; servetschs da transfusiun regiunals.
+- Prescripziuns per la donaziun da sang (Prescriptions pour le don de sang).
+- Uffizi federal da sanadad publica UFSP ; Uffizi federal da statistica UST ; nLPD ; Ospitals universitars da Genevra.
+- entitad SoHO, instituziun SoHO, SoHO criticas, entitads criticas, plan d’urgenza naziunal, alarm SoHO.
+- Concentrats eritrocitars, plasma frestg congelà, aferesa, fenotip extendì, collecta mobila, emprima donaziun.
+- Termes d’hémovigilance des défis de la page projet (transfusion erronée, TACO, exigences particulières non respectées, presque-accident) : sbagls da transfusiun, pretensiuns spezialas betg resguardadas ; non vérifiés dans aucune langue (pages Swissmedic illisibles automatiquement).
