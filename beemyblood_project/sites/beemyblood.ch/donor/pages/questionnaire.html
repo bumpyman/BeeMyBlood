@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261203s">
+<link rel="stylesheet" href="../assets/styles.css?v=20261203t">
 <script src="../../i18n/i18n.js?v=20261209" data-version="20261218c" data-espace="donor"></script>
 <style>
 .qh-page{position:relative;background:#fff;aspect-ratio:595.22/842;width:100%;max-width:900px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
@@ -71,18 +71,17 @@
   <a href="../../" class="nav-home-btn" title="Retour à l'accueil BeeMyBlood™">🏠</a>
   <a class="nav-brand" href="../index.html"><span class="bee">🩸</span> <span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span></a>
   <div class="nav-tabs" id="nav-tabs">
-    <a class="nav-tab" href="../index.html">Accueil</a>
-    <a class="nav-tab" href="eligibilite.html">Éligibilité</a>
-    <a class="nav-tab" href="hemorush.html">HémoRush™</a>
-    <a class="nav-tab" href="centres.html">Collectes</a>
-    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug">📅 Prendre rendez-vous</a>
-    <div class="nav-group" data-menu="nav-group-menu-espace">
+    <a class="nav-tab" href="../index.html" data-prio="4">Accueil</a>
+    <a class="nav-tab" href="centres.html" data-prio="7">Collectes</a>
+    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug" data-prio="6">📅 Prendre rendez-vous</a>
+    <a class="nav-tab" href="eligibilite.html" data-prio="5">Éligibilité</a>
+    <div class="nav-group" data-menu="nav-group-menu-espace" data-prio="3">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'espace')">Mon espace ▾</button>
     </div>
-    <div class="nav-group" data-menu="nav-group-menu-decouvrir">
+    <div class="nav-group" data-menu="nav-group-menu-decouvrir" data-prio="2">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'decouvrir')">Découvrir ▾</button>
     </div>
-    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')">⚙️</a>
+    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')" data-prio="1" aria-label="Paramètres">⚙️</a>
     <button class="nav-overflow-btn" id="nav-overflow-btn" onclick="toggleOverflowMenu(event)">⋯ Plus</button>
   </div>
   <div class="nav-right">
@@ -118,12 +117,13 @@
 <div class="nav-overflow-menu" id="nav-overflow-menu"></div>
 <div class="nav-group-menu" id="nav-group-menu-espace">
   <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')">🪪 Mon profil</a>
-  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')">💛 Impact</a>
-  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')">⚔️ Défis</a>
+  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')">💛 À quoi sert mon don</a>
+  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')">⚔️ Défis et parrainage</a>
   <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')">📺 Flux CTS</a>
   <a class="nav-tab" href="actualites.html">📰 Actualités</a>
 </div>
 <div class="nav-group-menu" id="nav-group-menu-decouvrir">
+  <a class="nav-tab" href="hemorush.html">🎮 HémoRush™</a>
   <a class="nav-tab" href="guide.html">📖 Guide</a>
   <a class="nav-tab" href="videos.html">🎬 Vidéos</a>
   <a class="nav-tab bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')">🥽 VR</a>
@@ -137,21 +137,21 @@
   <div class="mob-section-label">Navigation</div>
   <div class="mob-menu-grid">
     <a class="mob-item" href="../index.html"><div class="mob-item-icon">🏠</div><div class="mob-item-label">Accueil</div></a>
-    <a class="mob-item" href="eligibilite.html"><div class="mob-item-icon">✅</div><div class="mob-item-label">Éligibilité</div></a>
-    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon">🎮</div><div class="mob-item-label">HémoRush™</div></a>
     <a class="mob-item" href="centres.html"><div class="mob-item-icon">📍</div><div class="mob-item-label">Collectes</div></a>
     <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon">📅</div><div class="mob-item-label">Prendre rendez-vous</div></a>
+    <a class="mob-item" href="eligibilite.html"><div class="mob-item-icon">✅</div><div class="mob-item-label">Éligibilité</div></a>
   </div>
   <div class="mob-section-label">Mon espace</div>
   <div class="mob-menu-grid">
     <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon">🪪</div><div class="mob-item-label">Mon profil</div></a>
-    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon">💛</div><div class="mob-item-label">Impact</div></a>
-    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon">⚔️</div><div class="mob-item-label">Défis</div></a>
+    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon">💛</div><div class="mob-item-label">À quoi sert mon don</div></a>
+    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon">⚔️</div><div class="mob-item-label">Défis et parrainage</div></a>
     <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon">📺</div><div class="mob-item-label">Flux CTS</div></a>
     <a class="mob-item" href="actualites.html"><div class="mob-item-icon">📰</div><div class="mob-item-label">Actualités</div></a>
   </div>
   <div class="mob-section-label">Découvrir</div>
   <div class="mob-menu-grid">
+    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon">🎮</div><div class="mob-item-label">HémoRush™</div></a>
     <a class="mob-item" href="guide.html"><div class="mob-item-icon">📖</div><div class="mob-item-label">Guide</div></a>
     <a class="mob-item" href="videos.html"><div class="mob-item-icon">🎬</div><div class="mob-item-label">Vidéos</div></a>
     <a class="mob-item bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><div class="mob-item-icon">🥽</div><div class="mob-item-label">VR</div></a>
@@ -509,7 +509,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0k"></script>
+<script src="../assets/app.js?v=0.7.0l"></script>
 <script src="../assets/questionnaire-hug.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('questionnaire');
