@@ -33,10 +33,10 @@ module.exports = {
   "Situez votre établissement, exigence par exigence, face au règlement européen.": ["See where your establishment stands, requirement by requirement, against the European regulation.", "Ordnen Sie Ihre Einrichtung ein, Anforderung für Anforderung, gegenüber der europäischen Verordnung.", "Collochi la Sua struttura, requisito per requisito, rispetto al regolamento europeo.", "Situai Voss stabiliment, pretensiun per pretensiun, envers il reglament europeic."],
   "Ouvrir le guide →": ["Open the guide →", "Leitfaden öffnen →", "Aprire la guida →", "Avrir il guid →"],
   "Où donner →": ["Where to give →", "Wo spenden →", "Dove donare →", "Nua dar sang →"],
-  "Tout le monde ne peut pas donner. Si vous le pouvez, votre geste compte d’autant plus.": [
-    "Not everyone can give. If you can, your gesture counts all the more.",
-    "Nicht alle können spenden. Wenn Sie es können, zählt Ihre Geste umso mehr.",
-    "Non tutti possono donare. Se Lei può, il Suo gesto conta ancora di più.",
-    "Betg tuts pon dar sang. Sche Vus pudais, quinta Voss gest anc dapli."],
+  "Tout le monde ne peut pas donner régulièrement. Si vous le pouvez, votre geste compte d’autant plus.": [
+    "Not everyone can give regularly. If you can, your gesture counts all the more.",
+    "Nicht alle können regelmässig spenden. Wenn Sie es können, zählt Ihre Geste umso mehr.",
+    "Non tutti possono donare regolarmente. Se Lei può, il Suo gesto conta ancora di più.",
+    "Betg tuts pon dar sang regularmain. Sche Vus pudais, quinta Voss gest anc dapli."],
   "Vérifier mon éligibilité →": ["Check my eligibility →", "Meine Spendetauglichkeit prüfen →", "Verificare la mia idoneità →", "Controllar mia idoneitad →"],
 };
