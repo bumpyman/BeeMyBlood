@@ -2,8 +2,7 @@
 // Les définitions, les noms des services et les titres des sources restent en français (data-no-i18n), comme dans les rapports cités.
 module.exports = {
   // ---- En-tête et cadre ----
-  "Chiffres": ["Figures", "Zahlen", "Cifre", "Cifras"],
-  "Chiffres · BeeMyBlood™": ["Figures · BeeMyBlood™", "Zahlen · BeeMyBlood™", "Cifre · BeeMyBlood™", "Cifras · BeeMyBlood™"],
+  "Chiffres clés · BeeMyBlood™": ["Key figures · BeeMyBlood™", "Kennzahlen · BeeMyBlood™", "Cifre chiave · BeeMyBlood™", "Cifras-clav · BeeMyBlood™"],
   "Les chiffres publics du don de sang en Suisse, par région et par groupe de population.": [
     "Public figures on blood donation in Switzerland, by region and by population group.",
     "Öffentliche Zahlen zur Blutspende in der Schweiz, nach Region und nach Bevölkerungsgruppe.",
