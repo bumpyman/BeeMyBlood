@@ -477,5 +477,11 @@
   allerEtape(0, false);
   proposerBrouillon();
   charger();
-  if(PARAMS.has('proposer') || location.hash === '#proposer') setTimeout(versDepot, 150);
+  // Arrivée directe sur le dépôt : la carte et la galerie se chargent ensuite et repoussent le formulaire,
+  // on y revient donc deux fois, sauf si la personne a déjà fait défiler la page elle-même.
+  if(PARAMS.has('proposer') || location.hash === '#proposer'){
+    var aBouge = false;
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ aBouge = true; }, { passive:true, once:true }); });
+    [150, 900, 2200].forEach(function(t){ setTimeout(function(){ if(!aBouge) versDepot(); }, t); });
+  }
 })();
