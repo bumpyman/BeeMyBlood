@@ -11,7 +11,7 @@ module.exports = {
   "Pour optimiser la": ["To optimise the", "Zur Optimierung der", "Per ottimizzare la", "Per optimar la"],
   "L’": ["The ", "Der ", "L’", "L’"],
   "de la": ["of the", "der", "della", "da la"],
-  "orchestrateur numérique": ["digital orchestrator", "digitale Orchestrator", "orchestratore digitale", "orchestratur digital"],
+  "orchestrateur numérique": ["digital orchestrator", "digitalen Orchestrator", "orchestratore digitale", "orchestratur digital"],
   "chaîne transfusionnelle": ["blood supply chain", "Transfusionskette", "catena trasfusionale", "chadaina da transfusiun"],
   "Orchestrateur numérique": ["Digital orchestrator", "Digitaler Orchestrator", "Orchestratore digitale", "Orchestratur digital"],
   "Rôle que BeeMyBlood veut tenir: relier par le numérique les acteurs de la chaîne transfusionnelle et optimiser leurs actions. Le don de sang reste dirigé par Transfusion CRS Suisse et les services régionaux.": [
