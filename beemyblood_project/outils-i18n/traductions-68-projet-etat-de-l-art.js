@@ -109,4 +109,6 @@ module.exports = {
   "{0} défis sur {1}": ["{0} challenges out of {1}", "{0} von {1} Herausforderungen", "{0} sfide su {1}", "{0} da {1} sfidas"],
   "{0} défi sur {1}": ["{0} challenge out of {1}", "{0} von {1} Herausforderungen", "{0} sfida su {1}", "{0} da {1} sfidas"],
   "Aucun défi ne correspond.": ["No challenge matches.", "Keine Herausforderung passt.", "Nessuna sfida corrisponde.", "Nagina sfida na correspunda."],
+  // État des lieux des problèmes non résolus
+  "Cet état des lieux des problèmes non résolus est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi.": ["This assessment of unresolved problems is our starting point. We then work with people in the field to find how to overcome each challenge.", "Diese Bestandsaufnahme der ungelösten Probleme ist unser Ausgangspunkt. Danach suchen wir gemeinsam mit den Akteuren vor Ort, wie sich jede Herausforderung überwinden lässt.", "Questo stato delle cose dei problemi irrisolti è il nostro punto di partenza. Cerchiamo poi, con gli attori sul campo, come superare ogni sfida.", "Quest stadi da las chaussas dals problems betg schliads è noss punct da partenza. Lura tschertgain nus, ensemen cun ils acturs al lieu, co superar mintga sfida."],
 };
