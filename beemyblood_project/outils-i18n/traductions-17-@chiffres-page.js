@@ -279,7 +279,7 @@ module.exports = {
   ": les collectes annoncées par commune en Suisse romande.": [": blood drives announced by municipality in French-speaking Switzerland.", ": angekündigte Blutspendeaktionen nach Gemeinde in der Westschweiz.", ": le raccolte annunciate per comune nella Svizzera romanda.", ": las collectas annunziadas tenor vischnanca en la Svizra franzosa."],
   "Référentiel, recrutement": ["Reference guide, recruitment", "Referenzrahmen, Rekrutierung", "Referenziale, reclutamento", "Referenzial, recrutaziun"],
   "Référentiel, collecte": ["Reference guide, collection", "Referenzrahmen, Blutentnahme", "Referenziale, raccolta", "Referenzial, collecta"],
-  "Référentiel, fidélisation": ["Reference guide, retention", "Referenzrahmen, Bindung", "Referenziale, fidelizzazione", "Referenzial, fidelisaziun"],
+  "Référentiel, sécurité des donneurs": ["Reference guide, donor safety", "Referenzrahmen, Sicherheit der Spender:innen", "Referenziale, sicurezza dei donatori", "Referenzial, segirezza da las donaturas e dals donaturs"],
   ": fiches « Statistiques de donneurs par région et population », « Recrutement des jeunes donneurs », « Messages adaptés aux hommes », « Recrutement de donneurs issus de minorités ».": [
     ": sheets on donor statistics by region and population, recruiting young donors, messages tailored to men and recruiting donors from minorities.",
     ": Karten zu Spenderstatistiken nach Region und Bevölkerung, zur Gewinnung junger Spender:innen, zu Botschaften für Männer und zur Gewinnung von Spender:innen aus Minderheiten.",

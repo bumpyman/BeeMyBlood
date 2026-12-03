@@ -19,8 +19,18 @@ import urllib.request
 ICI = os.path.dirname(os.path.abspath(__file__))
 RECH = os.path.join(ICI, '..', 'recherche')
 SORTIE = os.path.join(ICI, '..', 'sites', 'beemyblood.ch', 'referentiel', 'pratiques.json')
-MAILLONS = ['Recrutement', 'Fidélisation et sécurité des donneurs', 'Collecte', 'Stocks et logistique',
+MAILLONS = ['Recrutement', 'Fidélisation des donneurs', 'Sécurité des donneurs', 'Collecte', 'Stocks et logistique',
             'Compatibilité', 'Usage clinique', 'Vigilance et qualité', 'Outils numériques']
+# Depuis le 3 décembre 2026, « Fidélisation et sécurité des donneurs » est scindé en deux étapes.
+# Les fichiers de recherche plus anciens portent encore l'ancien nom : la répartition par titre s'applique à la lecture.
+# Une fiche à l'ancien nom absente de la table est signalée comme « maillon inconnu » : il faut alors la classer dans la table.
+REPARTITION_DONNEURS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'repartition_donneurs.json'), encoding='utf-8'))
+
+
+def maillon_actuel(f):
+    if f.get('maillon') == 'Fidélisation et sécurité des donneurs':
+        f['maillon'] = REPARTITION_DONNEURS.get(f.get('titre', ''), f['maillon'])
+    return f
 VERDICTS = ['Efficace', 'Probablement efficace', 'Preuves mitigées', 'Sans effet démontré', 'Peu étudié']
 NIVEAUX = ['Revue systématique', 'Essai randomisé', 'Recommandation', 'Étude observationnelle', 'Guide professionnel']
 
@@ -46,6 +56,7 @@ def main():
     # contrôle de forme
     vus = {}
     for f in fiches:
+        maillon_actuel(f)
         t = f.get('titre', '?')
         for champ in ('titre', 'maillon', 'verdict', 'en_clair', 'en_pratique', 'resume', 'limites', 'niveau', 'references'):
             if not f.get(champ):
