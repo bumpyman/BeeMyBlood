@@ -24,7 +24,7 @@
 <meta name="description" content="BeeMyBlood relie les personnes qui donnent leur sang, celles qui en reçoivent et les professionnel·le·s : assistants IA, simulation des stocks, sangs rares, accès équitable. Code ouvert, hébergé en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bmb.css?v=20261214">
+<link rel="stylesheet" href="assets/bmb.css?v=20261217">
 <script src="assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -43,7 +43,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .portal p{font-size:13px;color:var(--text-muted);margin-top:4px}
 .nav-don{font-size:13px;font-weight:600;color:var(--gold);padding:6px 12px;border:1px solid rgba(var(--gold-rgb),.35);border-radius:99px;text-decoration:none;white-space:nowrap}.nav-don:hover{background:rgba(var(--gold-rgb),.12)}
 .cta-benevole{display:table;margin:14px auto 0;font-size:15px;font-weight:600;color:var(--gold);padding:10px 20px;border:1.5px solid rgba(var(--gold-rgb),.4);border-radius:99px;text-decoration:none}.cta-benevole:hover{background:rgba(var(--gold-rgb),.12)}
-.hero-stock{max-width:640px;margin:-8px auto 30px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--dark-card);animation:fadeUp .6s .2s ease both}
+.hero-stock{max-width:640px;margin:-8px auto 30px;padding:12px 16px;border:1px solid var(--bord);box-shadow:var(--ombre);border-radius:14px;background:var(--dark-card);animation:fadeUp .6s .2s ease both}
 .hs-ligne{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
 .hs-titre{font-size:14px;font-weight:700;color:var(--text)}
 .hs-groupes{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -64,7 +64,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .luxe{position:relative}
 .luxe::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(var(--red-rgb),.06),transparent 65%);pointer-events:none}
 .luxe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
-.luxe-item{padding:24px 18px;border-radius:14px;border:1px solid rgba(var(--gold-rgb),.12);background:var(--dark-card)}
+.luxe-item{padding:24px 18px;border-radius:14px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card)}
 .lx-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:800;color:var(--gold);line-height:1}
 .lx-title{font-size:15px;font-weight:700;margin:10px 0 6px}
 .lx-desc{font-size:13.5px;color:var(--text-dim);line-height:1.6}
@@ -76,8 +76,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
 .portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px;width:100%;animation:fadeUp .6s .25s ease both}
-.portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid rgba(var(--gold-rgb),.12);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
-.portal:hover{border-color:rgba(var(--gold-rgb),.4);background:rgba(var(--gold-rgb),.03);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
+.portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
+.portal:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
 .portal-icon{font-size:40px;margin-bottom:14px}
 .portal h2{font-size:18px;font-weight:700}
 .portal.coming{opacity:.55;pointer-events:none;position:relative}
@@ -113,7 +113,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .why-item.wide{grid-column:1/-1}
-.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(var(--gold-rgb),.1);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+/* Survol : une carte qui porte un lien se clique entière et change de couleur */
+.why-item{position:relative;transition:border-color .2s,background-color .2s}
+.why-item .wi-lien::after{content:'';position:absolute;inset:0;border-radius:12px}
+.why-item:has(.wi-lien):hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card)}
+.why-item:has(.wi-lien):hover .wi-lien{text-decoration:underline}
+.why-item :is(.bmb-term,a:not(.wi-lien)){position:relative;z-index:1}
 .wi-icon{font-size:22px;line-height:1;margin-top:2px}.why-item>div:last-child{display:flex;flex-direction:column;align-self:stretch;flex:1;min-width:0}.wi-lien{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;align-self:flex-start}@media(min-width:520px){.wi-lien{white-space:nowrap}}.wi-but{font-size:17px;font-weight:800;color:var(--gold);line-height:1.3;margin:2px 0 4px}
 .wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
 .wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
@@ -143,7 +149,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css?v=20261206">
-<script src="i18n/i18n.js?v=20261209" data-version="20261213f"></script>
+<script src="i18n/i18n.js?v=20261209" data-version="20261213i"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -158,7 +164,7 @@ footer a{color:var(--gold)}
   <div class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span style="white-space:nowrap">Bee<span style="color:#C8A960">My</span>Blood™</span></div>
   <details class="bmb-menu">
     <summary>Menu</summary>
-    <div class="bmb-menu-liens"><a href="recits/">Témoignages</a><a href="collectes/">Collectes</a><a href="chiffres/">Chiffres</a><a href="reseau/">Réseau</a><a href="annonces/">Entraide</a><a href="referentiel/">Référentiel</a><a href="audits/">Audits</a><a href="projet/">Le projet</a></div>
+    <div class="bmb-menu-liens"><a href="recits/">Témoignages</a><a href="collectes/">Collectes</a><a href="chiffres/">Chiffres clés</a><a href="reseau/">Réseau</a><a href="annonces/">Entraide</a><a href="referentiel/">Référentiel</a><a href="audits/">Audits</a><a href="projet/">Le projet</a><a href="projet/faq/">FAQ</a></div>
   </details>
   <a class="nav-don" href="projet/#don">💛 Soutenir le projet</a>
 </nav>
@@ -169,7 +175,7 @@ footer a{color:var(--gold)}
   <p class="hero-sub">La médecine transfusionnelle, augmentée.</p>
   <div class="hero-stock" id="heroStock" hidden>
     <p class="hs-ligne"><span class="hs-titre" id="heroStockTitre">Stock de sang à Genève aujourd’hui</span> <span class="hs-groupes" id="heroStockGroupes"></span></p>
-    <p class="hs-pied"><span>Région romande où le stock est le plus bas.</span> <span>Baromètre de Transfusion CRS Suisse.</span> <a href="collectes/">Où donner →</a></p>
+    <p class="hs-pied"><span>Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.</span> <a href="collectes/" id="heroStockLien">Où donner →</a></p>
   </div>
 
   <div class="portals">
@@ -199,7 +205,7 @@ footer a{color:var(--gold)}
   <div class="luxe-grid">
     <div class="luxe-item"><div class="lx-num">2,5 %</div><div class="lx-title">Trop rare&#8239;!</div><div class="lx-desc">Seule 1 personne sur 40 donne son sang en Suisse.</div></div>
     <div class="luxe-item"><div class="lx-num">1 don, 3 vies</div><div class="lx-title">Hyper précieux&#8239;!</div><div class="lx-desc">Un seul don peut aider jusqu'à trois personnes.</div></div>
-    <div class="luxe-item"><div class="lx-num">45 min</div><div class="lx-title">Juste héroïque&#8239;!</div><div class="lx-desc">Un acte que personne ne peut accomplir à votre place, et quelques minutes qui sauvent des vies. Le sang humain reste impossible à fabriquer.</div></div>
+    <div class="luxe-item"><div class="lx-num">45 min</div><div class="lx-title">Juste héroïque&#8239;!</div><div class="lx-desc">Quelques minutes qui sauvent des vies. Le sang ne se fabrique pas.</div></div>
   </div>
   <p class="luxe-suite">Tout le monde ne peut pas donner. Si vous le pouvez, votre geste compte d’autant plus. <a href="donor/pages/eligibilite.html">Vérifier si je peux donner →</a></p>
 </section>
@@ -223,7 +229,7 @@ footer a{color:var(--gold)}
       <div class="cta-left">
         <span class="cta-title">Témoignages</span>
         <span class="cta-desc">Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.</span>
-        <span class="cta-choix"><a class="cta-btn" href="recits/">Lire les témoignages →</a> <a class="cta-btn plein" href="recits/#proposer">Raconter mon histoire</a></span>
+        <span class="cta-choix"><a class="cta-btn" href="recits/">Lire les témoignages →</a> <a class="cta-btn plein" href="recits/#proposer">Proposer un témoignage</a></span>
       </div>
     </div>
   </div>
@@ -271,10 +277,14 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
 </script>
 <script>
-/* Stock de sang sous le titre : la région romande du baromètre où le stock est le plus bas (Genève, ou Berne, Vaud et Valais).
+/* Stock de sang sous le titre : la région du baromètre où le stock est le plus bas.
    Seuls les groupes au niveau bas ou critique s’affichent, les plus critiques d’abord. Rien ne s’affiche si aucun groupe ne manque. */
 (function(){
-  var REGIONS = { geneve:'Stock de sang à Genève aujourd’hui', irb:'Stock de sang aujourd’hui: Berne, Vaud et Valais' };
+  // Toutes les régions du baromètre (la ligne « Suisse entière » n’est pas une région).
+  var REGIONS = { geneve:'Stock de sang à Genève aujourd’hui', irb:'Stock de sang aujourd’hui: Berne, Vaud et Valais', zuerich:'Stock de sang à Zurich aujourd’hui',
+    basel:'Stock de sang à Bâle aujourd’hui', zentralschweiz:'Stock de sang en Suisse centrale aujourd’hui', graubuenden:'Stock de sang aux Grisons aujourd’hui' };
+  // « Où donner » : la carte des collectes couvre la Suisse romande ; ailleurs, le calendrier officiel.
+  var ROMANDES = { geneve:1, irb:1 }, CALENDRIER = 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang';
   var rang = { critique:0, bas:1 };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function manques(s){ return (s.groupes || []).map(function(x, i){ return [x, i]; }).filter(function(c){ return rang[c[0].niveau] != null; }).sort(function(a, b){ return (rang[a[0].niveau] - rang[b[0].niveau]) || (a[1] - b[1]); }); }
@@ -291,6 +301,8 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     });
     if(!choix) return;
     document.getElementById('heroStockTitre').textContent = REGIONS[choix.code];
+    var lien = document.getElementById('heroStockLien');
+    if(!ROMANDES[choix.code]){ lien.href = CALENDRIER; lien.target = '_blank'; lien.rel = 'noopener'; }
     document.getElementById('heroStockGroupes').innerHTML = choix.g.map(function(c){ var x = c[0]; return '<span class="hs-puce ' + (x.niveau === 'critique' ? 'red' : 'yellow') + '"><span data-no-i18n>' + esc(x.groupe) + '</span> <small>' + esc(x.libelle) + '</small></span>'; }).join('');
     document.getElementById('heroStock').hidden = false;
   }).catch(function(){});

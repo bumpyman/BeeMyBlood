@@ -1,6 +1,6 @@
 // Traductions BeeMyBlood, lot 60 : page Chiffres en blocs repliés (résumés d'une ligne, « Lire plus », exemples dans les champs de recherche).
 module.exports = {
-  "Lire plus": ["Read more", "Mehr lesen", "Leggere di più", "Leger dapli"],
+  "En savoir plus": ["Find out more", "Mehr erfahren", "Per saperne di più", "Savair dapli"],
   "La Suisse et ses dix services régionaux.": ["Switzerland and its ten regional services.", "Die Schweiz und ihre zehn regionalen Dienste.", "La Svizzera e i suoi dieci servizi regionali.", "La Svizra e ses diesch servetschs regiunals."],
   "Dons pour 1000 habitants, là où le calcul est possible.": ["Donations per 1,000 inhabitants, where the calculation is possible.", "Spenden pro 1000 Einwohner, wo die Berechnung möglich ist.", "Donazioni per 1000 abitanti, dove il calcolo è possibile.", "Donaziuns per 1000 abitants, là nua ch’il quint è pussaivel."],
   "Femmes et hommes, âges, premiers dons.": ["Women and men, ages, first donations.", "Frauen und Männer, Alter, Erstspenden.", "Donne e uomini, età, prime donazioni.", "Dunnas ed umens, vegliadetgna, emprimas donaziuns."],
