@@ -27,6 +27,9 @@ h2.titre{font-size:26px;line-height:1.2;margin:26px 0 12px}
 .saut{position:absolute;left:-9999px}
 .saut:focus{position:static;display:inline-block;margin-bottom:8px;font-weight:600}
 h2[tabindex="-1"]:focus{outline:0}
+/* aide au clavier de la carte : lue par les lecteurs d’écran, visible dès que le focus est dans la carte */
+.aide-carte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#carte:focus-within+.aide-carte{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;font-size:14px;margin-top:6px}
 .leaflet-container{font:inherit}
 .leaflet-popup-content{font-size:14px;line-height:1.45;margin:12px 14px}
 .leaflet-popup-content ul{list-style:none;margin-top:6px}
@@ -77,7 +80,7 @@ details.methode strong{color:var(--text)}
 @media(max-width:640px){#carte{height:340px}.grille{grid-template-columns:1fr}.outils select{width:100%}.compacte .apercu{margin-left:24px;width:100%}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261218d"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261220a"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Collectes · BeeMyBlood">
 <meta property="og:description" content="Les collectes de sang annoncées en Suisse romande, par localité et par commune.">
@@ -130,7 +133,8 @@ details.methode strong{color:var(--text)}
 
   <h2 class="titre" id="titreCarte">Carte</h2>
   <a class="saut" href="#communes">Passer la carte</a>
-  <div id="carte" role="region" aria-labelledby="titreCarte"></div>
+  <div id="carte" role="region" aria-labelledby="titreCarte" aria-describedby="aideCarte"></div>
+  <p id="aideCarte" class="aide-carte">Au clavier, les flèches passent d’un lieu au suivant et Entrée ouvre ses collectes.</p>
   <ul class="legende" id="legende">
     <li><span class="pt" aria-hidden="true"></span><span>Collecte mobile. Le chiffre donne le nombre de dates annoncées.</span></li>
     <li><span class="pt fixe" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 2 7v7h4v-4h4v4h4V7z" fill="currentColor"/></svg></span><span>Centre de don fixe</span></li>
@@ -158,7 +162,7 @@ details.methode strong{color:var(--text)}
   </div>
   <p class="note" id="compte" role="status">Chargement…</p>
   <ul id="liste" class="lignes"></ul>
-  <button class="btn suite" type="button" id="suite" hidden>Afficher la suite</button>
+  <button class="btn suite" type="button" id="suite" hidden>Voir la suite</button>
 
   <details class="methode">
     <summary>Méthode</summary>
@@ -211,11 +215,12 @@ details.methode strong{color:var(--text)}
 
   var CANTONS = ['GE','VD','VS','FR','NE','JU','BE'];
   var ECART_MAX = 730; // jours : au-delà, la date est tenue pour une erreur de saisie du calendrier
-  var PAS = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 15 : 60; // éléments affichés à la fois
+  var PAS = 9; // éléments affichés à la fois, puis « Voir la suite »
   var ref = null, pop = null, hist = null, direct = null, directEchec = false;
   var communes = {}, ordre = [], localites = [], parNpa = {};
   var collectes = [], ecartees = [], orphelines = [], lieux = [];
   var etat = 'avec', limite = PAS, carte = null, couche = null, cadres = {};
+  var points = [], ptActif = 0; // lieux de la carte, du nord au sud : un seul est dans l'ordre de tabulation, les flèches passent aux autres
   var periode = '', vue = 'dates', B = ['', ''];
 
   // ---------- période choisie : bornes incluses, au format AAAA-MM-JJ ('' = sans borne) ----------
@@ -386,9 +391,23 @@ details.methode strong{color:var(--text)}
       couche = L.layerGroup().addTo(carte);
       if(carte.attributionControl) carte.attributionControl.getContainer().setAttribute('data-no-i18n', '');
       carte.on('popupopen', function(e){ var x = e.popup.getElement() && e.popup.getElement().querySelector('.leaflet-popup-close-button'); if(x) x.setAttribute('aria-label', 'Fermer'); });
+      // Clavier : la carte est un seul arrêt de tabulation ; les flèches, Début et Fin passent d'un lieu à l'autre, Entrée ouvre le lieu
+      $('carte').addEventListener('keydown', function(e){
+        var el = e.target && e.target.closest ? e.target.closest('.leaflet-marker-icon') : null, i = -1;
+        if(!el) return;
+        points.some(function(m, k){ if(m.getElement() === el){ i = k; return true; } return false; });
+        if(i < 0) return;
+        var pas = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key], vers = pas ? i + pas : e.key === 'Home' ? 0 : e.key === 'End' ? points.length - 1 : null;
+        if(vers == null) return;
+        e.preventDefault(); e.stopPropagation(); allerPoint(vers);
+      }, true);
+      $('carte').addEventListener('focusin', function(e){
+        var el = e.target && e.target.closest ? e.target.closest('.leaflet-marker-icon') : null;
+        if(el) points.some(function(m, k){ if(m.getElement() === el){ ptActif = k; marquerPoints(); return true; } return false; });
+      });
       cadrer();
     }
-    couche.clearLayers();
+    couche.clearLayers(); points = [];
     var gardees = {}, auj = aujourdhui(); rows.forEach(function(c){ gardees[c.ofs] = 1; });
     lieux.forEach(function(l){
       if(!gardees[l.commune.ofs]) return;
@@ -401,8 +420,20 @@ details.methode strong{color:var(--text)}
       m.bindPopup('<strong data-no-i18n>' + esc(l.loc.npa + ' ' + nom) + '</strong><br>Commune <span data-no-i18n>' + esc(l.commune.nom + ' (' + l.commune.canton + ')') + '</span><ul>'
         + l.centres.map(ligneCentre).join('') + lignesCollectes(l.vis, auj) + '</ul>', { maxWidth:270 });
       m.on('add', function(){ var el = m.getElement(); if(el) el.setAttribute('aria-label', titre); });
-      m.addTo(couche);
+      m.addTo(couche); points.push(m);
     });
+    points.sort(function(a, b){ var x = a.getLatLng(), y = b.getLatLng(); return (y.lat - x.lat) || (x.lng - y.lng); });
+    if(ptActif >= points.length) ptActif = 0;
+    marquerPoints();
+  }
+  function marquerPoints(){ points.forEach(function(m, k){ var el = m.getElement(); if(el) el.tabIndex = k === ptActif ? 0 : -1; }); }
+  function allerPoint(i){
+    if(!points.length) return;
+    ptActif = (i + points.length) % points.length; marquerPoints();
+    var m = points[ptActif], el = m.getElement();
+    carte.closePopup();
+    if(!carte.getBounds().pad(-0.1).contains(m.getLatLng())) carte.panTo(m.getLatLng(), { animate:false });
+    if(el) el.focus({ preventScroll:true });
   }
   function cadrer(){
     if(!carte) return;
@@ -417,15 +448,17 @@ details.methode strong{color:var(--text)}
     var auj = aujourdhui(), k = $('canton').value, q = $('recherche').value.trim();
     B = bornes();
     var bornee = !!(B[0] || B[1]);
+    // sans période choisie, on part d'aujourd'hui : les dates passées gardées par les relevés ne comptent plus
+    if(!bornee) B = [auj, ''];
     ordre.forEach(function(c){
-      c.vis = bornee ? c.collectes.filter(dansPeriode) : c.collectes;
+      c.vis = c.collectes.filter(dansPeriode);
       var suivantes = c.vis.filter(function(x){ return x.date_iso >= auj; });
       c.n = c.vis.length;
       c.prochaine = suivantes.length ? suivantes[0].date_iso : '';
       c.derniere = c.n ? c.vis[c.n - 1].date_iso : '';
       c.taux = (c.n && c.pop > 0) ? c.n / c.pop * 10000 : null;
     });
-    lieux.forEach(function(l){ l.vis = bornee ? l.collectes.filter(dansPeriode) : l.collectes; });
+    lieux.forEach(function(l){ l.vis = l.collectes.filter(dansPeriode); });
     Array.prototype.forEach.call(document.querySelectorAll('#periodes .filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.p || '') === periode ? 'true' : 'false'); });
     $('choixDates').hidden = periode !== 'dates';
     Array.prototype.forEach.call(document.querySelectorAll('#vues .filtre'), function(b){ b.setAttribute('aria-pressed', b.dataset.v === vue ? 'true' : 'false'); });
