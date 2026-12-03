@@ -31,7 +31,7 @@ module.exports = {
   "Un": ["A", "Ein", "Un", "In"],
   "luxe communal": ["communal luxury", "Gemeinschaftsluxus", "lusso comune", "luxus cuminaivel"],
   "Le don de sang est un luxe": ["Giving blood is a luxury", "Blutspenden ist ein Luxus,", "Donare il sangue è un lusso", "Dar sang è in luxus"],
-  "qui n’existe que partagé.": ["that exists only when shared.", "den es nur geteilt gibt.", "che esiste solo se condiviso.", "ch’exista mo partì."],
+  "qui n’existe que lorsque partagé.": ["that exists only when shared.", "den es nur geteilt gibt.", "che esiste solo se condiviso.", "ch’exista mo partì."],
   "est un bien rare et précieux qui s’offre et se reçoit, hors de tout échange marchand.": [
     "is a rare and precious good that is given and received, outside any market exchange.",
     "ist ein seltenes und kostbares Gut, das geschenkt und empfangen wird, ausserhalb jedes Markttauschs.",
