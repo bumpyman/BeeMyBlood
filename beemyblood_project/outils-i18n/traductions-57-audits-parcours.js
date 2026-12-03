@@ -22,7 +22,7 @@ module.exports = {
   "8 thèmes, 45 questions.": ["8 topics, 45 questions.", "8 Themen, 45 Fragen.", "8 temi, 45 domande.", "8 temas, 45 dumondas."],
   "D’où viennent les questions": ["Where the questions come from", "Woher die Fragen stammen", "Da dove vengono le domande", "Danunder che las dumondas vegnan"],
   "Les questions reprennent des bonnes pratiques du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation des donneurs, Sécurité des donneurs et Collecte. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.": [
-    "The questions draw on good practices from the BeeMyBlood Evidence base, in the Recruitment, Donor retention, Donor safety and Collection links. The verdicts shown are those of the Evidence base when the page is opened.",
+    "The questions draw on good practices from the BeeMyBlood Evidence-based library, in the Recruitment, Donor retention, Donor safety and Collection links. The verdicts shown are those of the Evidence-based library when the page is opened.",
     "Die Fragen stützen sich auf gute Praktiken der BeeMyBlood-Evidenzsammlung, Kettenglieder Rekrutierung, Bindung der Spendenden, Sicherheit der Spendenden sowie Blutentnahme. Die angezeigten Urteile sind die der Evidenzsammlung beim Öffnen der Seite.",
     "Le domande riprendono buone pratiche del Referenziale BeeMyBlood, anelli Reclutamento, Fidelizzazione dei donatori, Sicurezza dei donatori e Raccolta. I verdetti mostrati sono quelli del Referenziale al momento dell’apertura della pagina.",
     "Las dumondas sa basan sin bunas praticas dal Referenzial da BeeMyBlood, rintgs Recrutament, Fidelisaziun dals donaturs, Segirezza dals donaturs e Collecta. Ils verdicts mussads èn quels dal Referenzial il mument ch’ins avra la pagina."],
@@ -64,7 +64,7 @@ module.exports = {
   "Pourquoi cette question ?": ["Why this question?", "Warum diese Frage?", "Perché questa domanda?", "Pertge questa dumonda?"],
   "Ajouter une note": ["Add a note", "Notiz hinzufügen", "Aggiungere una nota", "Agiuntar ina notizia"],
   "Elle vient de ces bonnes pratiques du Référentiel BeeMyBlood. Le verdict dit ce que montrent les études.": [
-    "It comes from these good practices in the BeeMyBlood Evidence base. The verdict says what studies show.",
+    "It comes from these good practices in the BeeMyBlood Evidence-based library. The verdict says what studies show.",
     "Sie stammt aus diesen guten Praktiken der BeeMyBlood-Evidenzsammlung. Das Urteil sagt, was Studien zeigen.",
     "Viene da queste buone pratiche del Referenziale BeeMyBlood. Il verdetto dice ciò che mostrano gli studi.",
     "Ella deriva da questas bunas praticas dal Referenzial da BeeMyBlood. Il verdict di quai che studis mussan."],

@@ -1,6 +1,6 @@
 // Traductions BeeMyBlood, lot 2 : interface de la page Référentiel (les fiches elles-mêmes restent en français pour l'instant).
 module.exports = {
-  "Référentiel": ["Evidence library", "Evidenzsammlung", "Repertorio delle evidenze", "Repertori da las cumprovas"],
+  "Référentiel": ["Evidence-based library", "Evidenzsammlung", "Repertorio delle evidenze", "Repertori da las cumprovas"],
   "Les bonnes pratiques du don de sang et de la transfusion, et le verdict des preuves publiées.": [
     "Good practices in blood donation and transfusion, and the verdict of the published evidence.",
     "Bewährte Praktiken der Blutspende und der Transfusion, und das Urteil der publizierten Belege.",
