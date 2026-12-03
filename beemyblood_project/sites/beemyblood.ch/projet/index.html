@@ -138,6 +138,11 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .eco{padding:18px 28px;border-radius:12px;background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);font-size:16px;font-weight:600;color:var(--text-dim);transition:all .3s;text-decoration:none}
 .eco:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);color:var(--text)}
 .eco span{margin-right:6px}
+/* Logos des organisations : toujours sur fond blanc, quel que soit le thème */
+.eco-logo{display:inline-flex;align-items:center;gap:20px;padding:14px 22px;background:#fff}
+.eco-logo:hover{background:#fff;border-color:var(--gold)}
+.eco-logo img{display:block;width:auto;max-width:100%}
+@media(max-width:480px){.eco-logo{gap:14px;padding:12px 16px}.eco-logo img{max-height:40px;height:auto}}
 .don{max-width:640px;margin:28px auto 0;padding:22px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);text-align:left}
 .don-t{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;margin-bottom:8px}
 .don p{font-size:14.5px;color:var(--text-dim);line-height:1.6;margin-bottom:14px}
@@ -389,10 +394,10 @@ footer a{color:var(--gold)}
     <h2 class="stitle reveal">Écosystème</h2>
     <div class="sdesc reveal reveal-d1" style="margin-left:auto;margin-right:auto">BeeMyBlood est un projet du Convivens Lab (HES-SO Genève), développé en lien avec des acteurs de la chaîne transfusionnelle en Suisse.</div>
     <div class="eco-grid reveal reveal-d2">
-      <a href="https://www.hug.ch/don-du-sang" target="_blank" class="eco"><span>🏥</span>Centre de Transfusion Sanguine — HUG</a>
-      <a href="https://www.convivens.ch" target="_blank" class="eco"><span>🎓</span>Convivens Lab — HEG Genève</a>
-      <a href="https://www.unige.ch/medecine/simed/" target="_blank" class="eco"><span>🔬</span>SIMED — Université de Genève</a>
-      <a href="https://www.transfusion.ch" target="_blank" class="eco"><span>🩸</span>Transfusion Interrégionale CRS</a>
+      <a href="https://www.hug.ch/don-du-sang" target="_blank" rel="noopener" class="eco eco-logo" data-no-i18n><img src="logos/hug-don-du-sang.png" alt="Centre de transfusion sanguine des HUG, don du sang" height="40"></a>
+      <a href="https://www.convivens.ch" target="_blank" rel="noopener" class="eco eco-logo" data-no-i18n><img src="logos/convivens-lab.png" alt="Convivens Lab" height="18"><img src="logos/heg-geneve.webp" alt="Haute école de gestion de Genève" height="52"></a>
+      <a href="https://www.unige.ch/medecine/simed/" target="_blank" rel="noopener" class="eco eco-logo" data-no-i18n><img src="logos/simed.png" alt="SIMED" height="52"><img src="logos/unige-medecine.png" alt="Université de Genève, Faculté de médecine" height="52"></a>
+      <a href="https://www.transfusion.ch" target="_blank" rel="noopener" class="eco eco-logo" data-no-i18n><img src="logos/transfusion-interregionale-crs.png" alt="Transfusion Interrégionale CRS" height="40"></a>
     </div>
   </div>
 </section>
