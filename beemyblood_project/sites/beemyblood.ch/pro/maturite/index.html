@@ -139,7 +139,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
   #res-val th:nth-child(2),#res-val td:nth-child(2),#resultats thead th:nth-child(2){display:none}
 }
 </style>
-<link rel="stylesheet" href="../../a11y.css?v=20261206">
+<link rel="stylesheet" href="../../a11y.css?v=20261230a">
 </head>
 <body>
 <header>
@@ -214,7 +214,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--slate-500);border-top:1px so
       </div>
       <p class="note" style="margin:0">Ces valeurs servent uniquement au calcul de la valeur récupérable.</p>
       </details>
-      <table><thead><tr><th>Levier</th><th>Hypothèse</th><th style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th scope="row">Total</th><td></td><th class="num" id="res-val-tot"></th></tr></tfoot></table>
+      <table><thead><tr><th scope="col">Levier</th><th scope="col">Hypothèse</th><th scope="col" style="text-align:right">Par an</th></tr></thead><tbody id="res-val"></tbody><tfoot><tr><th scope="row">Total</th><td></td><th class="num" id="res-val-tot"></th></tr></tfoot></table>
       <details class="plie">
         <summary>Hypothèses du calcul</summary>
         <p class="note">Hypothèses reprises du dossier BeeMyBlood : une poche achetée hors canton coûte 267 francs et une prévision fiable en évite un cinquième ; des rappels réglés sur le besoin réduisent les absences d’un tiers, un créneau récupéré vaut 150 francs ; un point de péremption en moins vaut 200 francs par poche ; l’accueil numérique libère une heure par jour et par poste à 60 francs. Chaque levier est pondéré par l’écart restant de la dimension concernée. Ce sont des ordres de grandeur, à remplacer par vos propres mesures.</p>
@@ -489,6 +489,6 @@ window.addEventListener('beforeprint', function () { if (courante !== 'resultat'
 window.addEventListener('afterprint', function () { if (courante !== 'resultat') $('resultats').hidden = true; });
 afficher(false);
 </script>
-<script src="../../a11y.js?v=20261206" defer></script>
+<script src="../../a11y.js?v=20261224" defer></script>
 </body>
 </html>

@@ -578,7 +578,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
   #proBotSugg{overflow-x:auto;white-space:nowrap;scrollbar-width:none}#proBotSugg::-webkit-scrollbar{display:none}
 }
 </style>
-<link rel="stylesheet" href="../a11y.css?v=20261206">
+<link rel="stylesheet" href="../a11y.css?v=20261230a">
 </head>
 <body>
 
@@ -592,7 +592,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
     </div>
     <div class="login-card">
       <label>Adresse e-mail</label>
-      <input type="email" id="loginEmail" placeholder="votre@email.ch">
+      <input type="email" id="loginEmail" autocomplete="email" placeholder="votre@email.ch">
       <label>Mot de passe</label>
       <input type="password" id="loginPassword" placeholder="••••••••">
       <div class="login-error" id="loginError">
@@ -824,7 +824,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
                 </div>
               </div>
               <div style="position:relative">
-                <button class="map-fs-btn" onclick="toggleMapFS()" title="Plein écran">⛶</button>
+                <button class="map-fs-btn" onclick="toggleMapFS()" title="Plein écran" aria-label="Plein écran">⛶</button>
                 <div id="map"></div>
 
               </div>
@@ -940,7 +940,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
               <select id="twinScenario" onchange="twinScenarioChange()"></select>
             </div>
             <div class="twin-field hidden" id="twinAutreWrap">
-              <textarea id="twinAutre" placeholder="Décrivez le scénario…"></textarea>
+              <textarea id="twinAutre" placeholder="Décrivez le scénario…" aria-label="Décrivez le scénario…"></textarea>
             </div>
             <div class="twin-plan-grid">
               <div class="twin-field">
@@ -3248,7 +3248,7 @@ function twinSimuler(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="cycle.js?v=20261216r"></script>
-<script src="jumeau.js?v=20261216s"></script>
+<script src="jumeau.js?v=20261224"></script>
 <script>
 // Nom français de chaque onglet, mémorisé avant toute traduction : le bouton « Menu » du mobile l'affiche, puis le moteur le traduit
 function proNomsOnglets(){ document.querySelectorAll('.tab[data-tab]').forEach(function(b){ if(!b.hasAttribute('data-nom')) b.setAttribute('data-nom', b.textContent.trim()); }); }
@@ -3257,7 +3257,7 @@ document.addEventListener('DOMContentLoaded', proNomsOnglets); // onglets « Op�
 </script>
 <script src="../acces.js?v=20261208" data-espace="pro" data-racine="../" defer></script>
 <script src="../partage.js?v=0.7.0e" defer></script>
-<script src="../a11y.js?v=20261206" defer></script>
+<script src="../a11y.js?v=20261224" defer></script>
 <script>
 // Partage de l'état des stocks : toujours à partir du baromètre officiel de la région, jamais des données de démonstration
 function proPartagerStocks(){ var m={geneve:'geneve',vaud:'irb',valais:'irb',berne:'irb',zurich:'zuerich'}; var r=(typeof selectedRegion!=='undefined')?selectedRegion:'geneve'; if(window.BeePartage) window.BeePartage.stocks({code:m[r]||'gesamt',ton:'pro'}); }

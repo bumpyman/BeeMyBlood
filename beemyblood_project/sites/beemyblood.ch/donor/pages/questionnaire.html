@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261203t">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261219b" data-espace="donor"></script>
+<link rel="stylesheet" href="../assets/styles.css?v=20261230a">
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261220b" data-espace="donor"></script>
 <style>
 .qh-page{position:relative;background:#fff;aspect-ratio:595.22/842;width:100%;max-width:900px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .qh-page img,.qh-page svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -177,7 +177,7 @@
 
     <!-- ====== ÉTAPE 1 : Formulaire d'information ANH Art.7.7 ====== -->
     <div id="qhug-step1" style="display:flex;flex-direction:column;gap:10px">
-      <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">📄 Étape 1/3 — Formulaire d'information</div>
+      <div id="qhug-t1" tabindex="-1" role="heading" aria-level="2" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">📄 Étape 1/3 — Formulaire d'information</div>
       <div style="padding:14px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.2);border-radius:var(--radius-sm);font-size:13px;line-height:1.7;color:var(--text-dim)">
         <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Annexe Art. 7.7 — Formulaire d'information pour les donneuses et donneurs de sang</div>
         <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">Type : ANH · Version 3 · En vigueur depuis le 01.02.2026 · Transfusion CRS Suisse · N° 3391</div>
@@ -218,9 +218,9 @@
 
     <!-- ====== ÉTAPE 2 : Consentement ====== -->
     <div id="qhug-step2" style="display:none;flex-direction:column;gap:10px">
-      <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">✅ Étape 2/3 — Consentement</div>
-      <div style="padding:14px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.2);border-radius:var(--radius-sm);font-size:13px;line-height:1.8;color:var(--text-dim)">
-        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px">En cochant ci-dessous, je confirme :</div>
+      <div id="qhug-t2" tabindex="-1" role="heading" aria-level="2" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">✅ Étape 2/3 — Consentement</div>
+      <div role="group" aria-labelledby="qhug-consent-titre" style="padding:14px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.2);border-radius:var(--radius-sm);font-size:13px;line-height:1.8;color:var(--text-dim)">
+        <div id="qhug-consent-titre" style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px">En cochant ci-dessous, je confirme :</div>
         <label style="display:flex;align-items:start;gap:8px;margin-bottom:6px;cursor:pointer"><input type="checkbox" class="qhug-consent-cb" style="width:16px;height:16px;margin-top:2px;accent-color:var(--green)"><span>Je consens à donner de mon sang.</span></label>
         <label style="display:flex;align-items:start;gap:8px;margin-bottom:6px;cursor:pointer"><input type="checkbox" class="qhug-consent-cb" style="width:16px;height:16px;margin-top:2px;accent-color:var(--green)"><span>Je confirme avoir lu et compris le Formulaire d'information ANH Art.7.7 et avoir reçu toutes les explications nécessaires.</span></label>
         <label style="display:flex;align-items:start;gap:8px;margin-bottom:6px;cursor:pointer"><input type="checkbox" class="qhug-consent-cb" style="width:16px;height:16px;margin-top:2px;accent-color:var(--green)"><span>Je confirme l'exactitude de mes données personnelles et la véracité de mes réponses au questionnaire médical.</span></label>
@@ -236,10 +236,10 @@
 
     <!-- ====== ÉTAPE 3 : Questionnaire médical ====== -->
     <div id="qhug-step3" style="display:none;flex-direction:column;gap:10px">
-      <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">🩺 Étape 3/3 — Questionnaire médical</div>
+      <div id="qhug-t3" tabindex="-1" role="heading" aria-level="2" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">🩺 Étape 3/3 — Questionnaire médical</div>
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;line-height:1.6">Répondez avec sincérité pour votre sécurité et celle des patients. <a href="https://www.hug.ch/sites/interhug/files/structures/don_du_sang/cts-questionnairedondusangv01fev26.pdf" target="_blank" aria-describedby="ext-link-notice" style="color:var(--blue)">📄 Voir le questionnaire officiel HUG (PDF)</a></div>
 
-      <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">👤 Informations personnelles</div>
+      <div role="heading" aria-level="3" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:6px 0 2px">👤 Informations personnelles</div>
       <div class="qh-grille" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <div><label for="qh-nom" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:2px">Nom *</label><input id="qh-nom" required style="width:100%;padding:8px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:6px;color:var(--text);font-size:14px;box-sizing:border-box"></div>
         <div><label for="qh-prenom" style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:2px">Prénom(s) *</label><input id="qh-prenom" required style="width:100%;padding:8px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:6px;color:var(--text);font-size:14px;box-sizing:border-box"></div>
@@ -261,7 +261,7 @@
       </div>
 
       <!-- Section 2: Questions médicales OUI/NON -->
-      <div style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:10px 0 2px;border-top:1px solid var(--dark-border);margin-top:4px">🩺 Questionnaire médical</div>
+      <div role="heading" aria-level="3" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:10px 0 2px;border-top:1px solid var(--dark-border);margin-top:4px">🩺 Questionnaire médical</div>
       <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;line-height:1.6">Les questions sont celles du formulaire officiel, mot pour mot. Tes réponses sont reportées dans ce formulaire, que tu imprimes et signes au centre.</div>
       <div id="qhug-langue-fr" hidden style="font-size:12px;color:var(--text-muted);margin-bottom:4px;line-height:1.6">Le formulaire officiel des HUG est proposé ici en français. Ses questions restent donc en français.</div>
       <div id="qhug-questions" style="display:flex;flex-direction:column;gap:4px"></div>
@@ -498,7 +498,7 @@
 <br><br>Que veux-tu savoir ?</div>
   </div>
   <div class="beebot-input">
-    <input type="text" id="beebot-in" placeholder="Pose ta question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
+    <input type="text" id="beebot-in" placeholder="Pose ta question…" aria-label="Pose ta question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
     <button onclick="sendBeeBot()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer </span>➤</button>
   </div>
   <div style="padding:4px 10px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--dark-border)">
@@ -533,6 +533,8 @@ function qhugGoStep(n){
     var el=document.getElementById(id);
     if(el){el.style.display=(i+1===n)?'flex':'none';}
   });
+  // le bouton qui vient d'être activé disparaît : le focus passe au titre de l'étape, que les lecteurs d'écran annoncent
+  var titre=document.getElementById('qhug-t'+n); if(titre)titre.focus({preventScroll:true});
   // Scroll to top of card
   var card=document.querySelector('#quest-hug-acc .card');
   if(card)card.scrollIntoView({behavior:'smooth',block:'start'});
@@ -549,7 +551,7 @@ function initQHUG(){
   if(!ct)return;
   ct.innerHTML=qhugItems.map(function(q){
     var intro=q.intro?'<div style="font-size:13px;font-weight:700;color:var(--text);padding:10px 8px 2px" data-no-i18n lang="fr">'+qhEsc(q.intro)+'</div>':'';
-    var opts=q.options?'<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">'+q.options.map(function(o,i){
+    var opts=q.options?'<div role="group" aria-labelledby="qh-n-'+q.n+' qh-q-'+q.n+'" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">'+q.options.map(function(o,i){
       return '<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--text-dim)"><input type="checkbox" data-qo="'+q.n+'" data-i="'+i+'" onchange="qhCoche(this)" style="width:18px;height:18px;margin-top:1px;accent-color:var(--blue);flex:none"><span data-no-i18n lang="fr">'+qhEsc(o)+'</span></label>';
     }).join('')+'</div>':'';
     var champs=q.champs?'<div id="qh-champs-'+q.n+'" style="display:none;margin-top:4px">'+q.champs.map(function(c){
@@ -559,7 +561,7 @@ function initQHUG(){
     var boutons=['OUI','NON'].map(function(v){
       return '<button type="button" class="qh-yn" data-q="'+q.n+'" data-v="'+v+'" aria-pressed="false" onclick="selectQH(this)" style="min-width:48px;min-height:36px;padding:3px 10px;border-radius:4px;border:1px solid var(--dark-border);background:none;color:var(--text-dim);font-size:13px;cursor:pointer">'+(v==='OUI'?'Oui':'Non')+'</button>';
     }).join('');
-    return intro+'<div data-qh="'+q.n+'" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:8px;background:var(--dark-surface);border-radius:6px;font-size:13px;line-height:1.5"><span style="font-weight:700;color:var(--gold);min-width:30px">'+q.n+'.</span><div style="flex:1 1 220px;min-width:0"><span style="color:var(--text-dim)" data-no-i18n lang="fr">'+qhEsc(q.q)+'</span>'+(q.facultatif?' <span style="color:var(--text-muted)">(réponse facultative)</span>':'')+opts+champs+'</div><div role="group" aria-label="Réponse à la question '+q.n+'" style="display:flex;gap:4px;flex-shrink:0;margin-left:auto">'+boutons+'</div></div>';
+    return intro+'<div data-qh="'+q.n+'" style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;padding:8px;background:var(--dark-surface);border-radius:6px;font-size:13px;line-height:1.5"><span id="qh-n-'+q.n+'" style="font-weight:700;color:var(--gold);min-width:30px">'+q.n+'.</span><div style="flex:1 1 220px;min-width:0"><span id="qh-q-'+q.n+'" style="color:var(--text-dim)" data-no-i18n lang="fr">'+qhEsc(q.q)+'</span>'+(q.facultatif?' <span style="color:var(--text-muted)">(réponse facultative)</span>':'')+opts+champs+'</div><div role="group" aria-labelledby="qh-n-'+q.n+' qh-q-'+q.n+'" style="display:flex;gap:4px;flex-shrink:0;margin-left:auto">'+boutons+'</div></div>';
   }).join('');
 }
 function selectQH(el){
@@ -614,7 +616,7 @@ function qhugDonnees(){
       if(!d.coche[q.n].length)sansOption.push(q.n);
     }
   });
-  var aller=function(n){var e=document.querySelector('[data-qh="'+n+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});};
+  var aller=function(n){var e=document.querySelector('[data-qh="'+n+'"]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});var b=document.querySelector('.qh-yn[data-q="'+n+'"]');if(b)b.focus({preventScroll:true});};
   if(manquantes.length){ alert('Il reste '+manquantes.length+' question'+(manquantes.length>1?'s':'')+' sans réponse ('+manquantes.slice(0,6).join(', ')+(manquantes.length>6?'…':'')+'). Le questionnaire doit être complet.'); aller(manquantes[0]); return null; }
   if(sansOption.length){ alert('Question '+sansOption[0]+' : coche la ou les situations qui te concernent.'); aller(sansOption[0]); return null; }
   return d;

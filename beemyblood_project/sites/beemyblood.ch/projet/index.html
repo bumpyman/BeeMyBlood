@@ -96,6 +96,23 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 @media(max-width:640px){details.pbloc>summary{padding:14px 16px}.pbloc-corps{padding:16px 14px 18px}}
 
 /* L'état de l'art : un hexagone par étape, puis les faits de l'étape choisie */
+.feat[hidden]{display:none}
+.feat-lien{display:inline-block;margin-top:10px;font-size:15px;font-weight:600}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.pager-etat{font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums;text-align:center}
+.pager-btn,.ea-effacer{font:inherit;font-size:15px;font-weight:700;color:var(--gold);background:var(--dark-card);border:1.5px solid var(--neutral);border-radius:12px;padding:10px 16px;cursor:pointer;box-shadow:var(--ombre)}
+.pager-btn:hover:not([disabled]),.ea-effacer:hover{border-color:var(--gold)}
+.pager-btn[disabled]{opacity:.45;cursor:default}
+.pager-btn:focus-visible,.ea-effacer:focus-visible,.ea-champ input:focus-visible,.ea-champ select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ea-filtres{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-top:18px;max-width:900px}
+.ea-champ{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--text-dim);min-width:0}
+.ea-champ input,.ea-champ select{font:inherit;font-size:15px;font-weight:400;color:var(--text);background:var(--dark-card);border:1.5px solid var(--neutral);border-radius:12px;padding:10px 12px;min-width:0;width:100%}
+.ea-effacer[hidden]{display:none}
+.ea-faits>.ea-effacer{justify-self:start}
+.ea-etape{font-size:12.5px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.alveole.vide .hexa{opacity:.45}
+@media(max-width:760px){.ea-filtres{grid-template-columns:1fr 1fr}.ea-filtres .ea-champ:first-child{grid-column:1/-1}}
+@media(max-width:420px){.ea-filtres{grid-template-columns:1fr}}
 .ea-chapo{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch}
 .ea-legende{margin-top:14px;font-size:14px;color:var(--text-dim);max-width:70ch}
 .ea-legende summary{cursor:pointer;color:var(--gold);font-weight:700}
@@ -276,7 +293,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261219a"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261220a"></script>
 </head>
 <body>
 
@@ -322,13 +339,13 @@ footer a{color:var(--gold)}
     <summary><h2 class="stitle">Pourquoi le nom <span class="marque" translate="no" data-no-i18n>Bee<span class="gold">My</span>Blood</span> ?</h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
-    <div class="feat-grid">
-      <div class="feat reveal reveal-d1"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
-      <div class="feat reveal reveal-d2"><div class="feat-icon">🍯</div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
-      <div class="feat reveal reveal-d3"><div class="feat-icon">💉</div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
-      <div class="feat reveal reveal-d4"><div class="feat-icon">💃</div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
-      <div class="feat reveal reveal-d1"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
-      <div class="feat reveal reveal-d2"><div class="feat-icon">✨</div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
+    <div class="feat-grid" data-pas="2">
+      <div class="feat"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
+      <div class="feat"><div class="feat-icon">🍯</div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
+      <div class="feat"><div class="feat-icon">💉</div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
+      <div class="feat"><div class="feat-icon">💃</div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
+      <div class="feat"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
+      <div class="feat"><div class="feat-icon">✨</div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
     </div>
     </div>
     </details>
@@ -339,26 +356,17 @@ footer a{color:var(--gold)}
 <section class="sec-pli" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle"><span class="gold">15 fonctionnalités innovantes</span> réparties sur 3 espaces</h2></summary>
+    <summary><h2 class="stitle"><span class="gold">17 fonctionnalités innovantes</span> réparties sur 3 espaces</h2></summary>
     <div class="pbloc-corps">
-    <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités concrètes.</div>
+    <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités innovantes.</div>
 
-    <div class="feat-grid">
-      <div class="feat reveal reveal-d1"><div class="feat-num">01</div><div class="feat-icon">📋</div><h3>Parcours donneur simplifié</h3><p>Préparer son don avant d'arriver au centre : questionnaire d'éligibilité, prise de rendez-vous, informations personnalisées.</p></div>
-      <div class="feat reveal reveal-d2"><div class="feat-num">02</div><div class="feat-icon">📊</div><h3>Vision en temps réel</h3><p>Visualiser les niveaux de stock par groupe et par région, identifier les zones en tension, coordonner entre centres suisses et européens.</p></div>
-      <div class="feat reveal reveal-d3"><div class="feat-num">03</div><div class="feat-icon">🤖</div><h3>BeeBot — assistant IA</h3><p>Un assistant qui s'adapte à son interlocuteur : répondre aux questions d'un·e donneur·se, ou accompagner un·e professionnel·le dans une décision clinique.</p></div>
-      <div class="feat reveal reveal-d4"><div class="feat-num">04</div><div class="feat-icon">🎮</div><h3>HémoRush™</h3><p>Apprendre les compatibilités sanguines en jouant. 5 modes, des faits médicaux à chaque partie, pour sensibiliser tout en s'amusant.</p></div>
-      <div class="feat reveal reveal-d1"><div class="feat-num">05</div><div class="feat-icon">🌍</div><h3>Accès équitable aux soins</h3><p>Mesurer les écarts, identifier les zones sous-desservies, rendre visibles les inégalités pour mieux les corriger.</p></div>
-      <div class="feat reveal reveal-d2"><div class="feat-num">06</div><div class="feat-icon">🔬</div><h3>Jumeau numérique</h3><p>Rejouer des mois de chaîne transfusionnelle en quelques secondes sous différents épisodes, lire chaque résultat avec sa marge d'incertitude et comparer deux organisations avant de décider.</p></div>
-    </div>
-
-    <!-- More features -->
-    <div class="more-wrap reveal">
-      <button class="more-btn" type="button" onclick="toggleMore(this)" aria-expanded="false" aria-controls="moreFeats">
-        <span class="more-label">Voir toutes les fonctionnalités</span>
-        <span class="chev" aria-hidden="true">▼</span>
-      </button>
-      <div class="more-grid" id="moreFeats">
+    <div class="feat-grid" data-pas="2">
+      <div class="feat"><div class="feat-num">01</div><div class="feat-icon">📋</div><h3>Parcours donneur simplifié</h3><p>Préparer son don avant d'arriver au centre : questionnaire d'éligibilité, prise de rendez-vous, informations personnalisées.</p></div>
+      <div class="feat"><div class="feat-num">02</div><div class="feat-icon">📊</div><h3>Vision en temps réel</h3><p>Visualiser les niveaux de stock par groupe et par région, identifier les zones en tension, coordonner entre centres suisses et européens.</p></div>
+      <div class="feat"><div class="feat-num">03</div><div class="feat-icon">🤖</div><h3>BeeBot — assistant IA</h3><p>Un assistant qui s'adapte à son interlocuteur : répondre aux questions d'un·e donneur·se, ou accompagner un·e professionnel·le dans une décision clinique.</p></div>
+      <div class="feat"><div class="feat-num">04</div><div class="feat-icon">🎮</div><h3>HémoRush™</h3><p>Apprendre les compatibilités sanguines en jouant. 5 modes, des faits médicaux à chaque partie, pour sensibiliser tout en s'amusant.</p></div>
+      <div class="feat"><div class="feat-num">05</div><div class="feat-icon">🌍</div><h3>Accès équitable aux soins</h3><p>Mesurer les écarts, identifier les zones sous-desservies, rendre visibles les inégalités pour mieux les corriger.</p></div>
+      <div class="feat"><div class="feat-num">06</div><div class="feat-icon">🔬</div><h3>Jumeau numérique</h3><p>Rejouer des mois de chaîne transfusionnelle en quelques secondes sous différents épisodes, lire chaque résultat avec sa marge d'incertitude et comparer deux organisations avant de décider.</p></div>
         <div class="feat"><div class="feat-num">07</div><div class="feat-icon">📍</div><h3>Carte des centres</h3><p>Les centres de don, avec leurs horaires et le lien de prise de rendez-vous.</p></div>
         <div class="feat"><div class="feat-num">08</div><div class="feat-icon">🎬</div><h3>Vidéos & témoignages</h3><p>Carrousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.</p></div>
         <div class="feat"><div class="feat-num">09</div><div class="feat-icon">🏆</div><h3>Parcours gamifié</h3><p>Streaks, badges, carte de donneur partageable, système de fratrie et de parrainage pour motiver et fidéliser les donneur·se·s.</p></div>
@@ -368,7 +376,8 @@ footer a{color:var(--gold)}
         <div class="feat"><div class="feat-num">13</div><div class="feat-icon">📖</div><h3>Protocoles CRS</h3><p>Accès direct aux directives officielles de Transfusion CRS Suisse : critères d'éligibilité, transfusion massive, phénotypes, compatibilité.</p></div>
         <div class="feat"><div class="feat-num">14</div><div class="feat-icon">🗓️</div><h3>Le quotidien du centre</h3><p>Agenda et réservations, dossier donneur·se, accueil avec questionnaire pré-rempli et consentement électronique, rappels réglés sur le besoin, journal d'audit chaîné et rapports.</p></div>
         <div class="feat"><div class="feat-num">15</div><div class="feat-icon">❓</div><h3>FAQ intelligente</h3><p>Questions fréquentes avec recherche instantanée. De « Puis-je donner si j'ai un tatouage ? » à « Comment se passe le don de plaquettes ? ».</p></div>
-      </div>
+        <div class="feat" data-sans-lexique><div class="feat-num">16</div><div class="feat-icon">📊</div><h3>Maturité numérique de votre établissement</h3><p>Une grille situe votre établissement, domaine par domaine.</p><a class="feat-lien" href="../pro/maturite/">Faire l’évaluation →</a></div>
+        <div class="feat" data-sans-lexique><div class="feat-num">17</div><div class="feat-icon">📋</div><h3>Conformité SoHO de votre établissement</h3><p>Situez votre établissement, exigence par exigence: en place, en partie ou absent.</p><a class="feat-lien" href="../pro/soho/">Ouvrir le guide →</a></div>
     </div>
     </div>
     </details>
@@ -420,6 +429,13 @@ footer a{color:var(--gold)}
         <p><span class="ea-puce faible">Certitude très faible</span> <span>échantillon non représentatif, projection ancienne ou absence de données publiques.</span></p>
         <p><span class="ea-puce terrain">Rapporté par le terrain</span> <span>difficulté décrite par des médecins transfusionnistes lors d’entretiens.</span></p>
       </details>
+      <form class="ea-filtres" id="eaFiltres" role="search" aria-label="Chercher dans les défis" onsubmit="return false">
+        <label class="ea-champ"><span>Chercher dans les défis</span><input type="search" id="eaQ" placeholder="Mot-clé" autocomplete="off"></label>
+        <label class="ea-champ"><span>Niveau de preuve</span><select id="eaNiveau"><option value="">Tous les niveaux</option><option value="élevée">Certitude élevée</option><option value="modérée">Certitude modérée</option><option value="faible">Certitude faible</option><option value="très faible">Certitude très faible</option><option value="terrain">Rapporté par le terrain</option></select></label>
+        <label class="ea-champ"><span>Outil de BeeMyBlood</span><select id="eaOutil"><option value="">Avec ou sans outil</option><option value="ligne">Outil en ligne</option><option value="proto">Prototype ou test</option><option value="aucun">Pas encore d’outil</option></select></label>
+        <button type="button" class="ea-effacer" id="eaEffacer" hidden>Effacer</button>
+      </form>
+      <p class="ea-note" id="eaCompte" role="status" data-no-i18n></p>
       <p class="ea-note" style="margin-top:18px">Choisissez une étape pour voir ses défis.</p>
       <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
       <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
@@ -665,17 +681,38 @@ footer a{color:var(--gold)}
 var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
 
-function toggleMore(btn){
-  var grid=document.getElementById('moreFeats');
-  btn.classList.toggle('open');
-  grid.classList.toggle('open');
-  btn.setAttribute('aria-expanded', grid.classList.contains('open') ? 'true' : 'false');
-  btn.querySelector('.more-label').textContent=grid.classList.contains('open')?'Moins de fonctionnalités':'Voir toutes les fonctionnalités';
-}
+/* Cartes deux par deux : une grille marquée data-pas ne montre que quelques cartes à la fois, avec « Précédent » et « Suivant ».
+   Sans JavaScript, toutes les cartes restent visibles. */
+(function(){
+  function T(t){ return (window.bmbT || String)(t); }
+  [].forEach.call(document.querySelectorAll('.feat-grid[data-pas]'), function(g){
+    var cartes = [].slice.call(g.children), pas = +g.getAttribute('data-pas') || 2, debut = 0;
+    if(cartes.length <= pas) return;
+    var barre = document.createElement('div'), prec = document.createElement('button'), etat = document.createElement('p'), suiv = document.createElement('button');
+    barre.className = 'pager'; barre.setAttribute('data-no-i18n', '');
+    prec.type = suiv.type = 'button'; prec.className = suiv.className = 'pager-btn'; etat.className = 'pager-etat'; etat.setAttribute('role', 'status');
+    barre.appendChild(prec); barre.appendChild(etat); barre.appendChild(suiv);
+    g.parentNode.insertBefore(barre, g.nextSibling);
+    function montrer(){
+      var actif = document.activeElement, a = debut + 1, b = Math.min(debut + pas, cartes.length);
+      cartes.forEach(function(c, i){ c.hidden = i < debut || i >= debut + pas; });
+      etat.textContent = a === b ? T(a + ' sur ' + cartes.length) : T(a + ' et ' + b + ' sur ' + cartes.length);
+      prec.textContent = '← ' + T('Précédent'); suiv.textContent = T('Suivant') + ' →';
+      prec.disabled = debut === 0; suiv.disabled = debut + pas >= cartes.length;
+      // un bouton désactivé perd le focus : on le donne à l'autre
+      if(actif === suiv && suiv.disabled) prec.focus();
+      if(actif === prec && prec.disabled) suiv.focus();
+    }
+    prec.addEventListener('click', function(){ debut = Math.max(0, debut - pas); montrer(); });
+    suiv.addEventListener('click', function(){ if(debut + pas < cartes.length) debut += pas; montrer(); });
+    window.addEventListener('bmb-lang', montrer);
+    montrer();
+  });
+})();
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script>
 <script src="../lexique.js?v=20261223" defer></script>
-<script src="../a11y.js?v=20261206" defer></script>
+<script src="../a11y.js?v=20261224" defer></script>
 <script src="benevole.js?v=20261217a" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
@@ -752,51 +789,96 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   var ETATS = { ligne:'En ligne', test:'Test sur invitation', proto:'Prototype' };
   var CERT = { 'élevée':['Certitude élevée','elevee'], 'modérée':['Certitude modérée','moderee'], 'faible':['Certitude faible','faible'], 'très faible':['Certitude très faible','faible'] };
   var data = null, courant = -1; // aucune étape ouverte au départ
+  // Recherche et filtres : sans étape choisie, les défis trouvés s'affichent toutes étapes confondues, 10 à la fois
+  var filtre = { q:'', niveau:'', outil:'' }, PAR_PAGE = 10, montres = PAR_PAGE, minuterie;
+  var champQ = document.getElementById('eaQ'), selNiveau = document.getElementById('eaNiveau'), selOutil = document.getElementById('eaOutil'),
+      btnEffacer = document.getElementById('eaEffacer'), compte = document.getElementById('eaCompte');
   function T(t){ return (window.bmbT || String)(t); }
   function el(balise, classe, texte){ var x = document.createElement(balise); if(classe) x.className = classe; if(texte != null) x.textContent = texte; return x; }
-  function montrer(i, garder){
-    // un second clic sur la même étape referme la liste
-    if(i === courant && !garder){ courant = -1; zone.textContent = ''; [].forEach.call(ruche.children, function(b){ b.setAttribute('aria-pressed', 'false'); }); return; }
-    courant = i;
-    var e = data.etapes[i];
-    [].forEach.call(ruche.children, function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-    zone.textContent = '';
-    zone.appendChild(el('h3', null, T(e)));
-    // texte du défi dans la langue choisie (f.t, écrit par le générateur), sinon en français
-    var langue = window.bmbLangue || 'fr', faits = data.faits.filter(function(f){ return f.e === e; });
-    function traduit(f){ return langue !== 'fr' && f.t && f.t[langue] ? f.t[langue] : null; }
-    if(langue !== 'fr' && faits.some(function(f){ return !traduit(f); })) zone.appendChild(el('p', 'ea-note', T('Ces défis sont affichés en français.')));
-    faits.forEach(function(f){
-      var a = el('article', 'ea-fait'), tr = traduit(f);
-      var t = el('p', 'ea-texte', tr || f.c); t.lang = tr ? langue : 'fr'; a.appendChild(t);
-      var p = el('div', 'ea-puces'), c = CERT[f.cert] || [f.cert, 'faible'];
-      // défi rapporté par le terrain : une seule pastille, sans niveau de certitude
-      if(f.or === 'terrain') p.appendChild(el('span', 'ea-puce terrain', T('Rapporté par le terrain')));
-      else {
-        p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
-        p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
-      }
-      a.appendChild(p);
-      var o = el('p', 'ea-outil'), outil = OUTILS[f.o];
-      o.appendChild(el('span', null, T('Outil de BeeMyBlood:')));
-      if(outil){ var l = el('a', null, T(outil[0])); l.href = outil[1]; o.appendChild(l); o.appendChild(el('span', 'ea-etat ' + outil[2], T(ETATS[outil[2]]))); }
-      else o.appendChild(el('span', null, T('pas encore d’outil')));
-      a.appendChild(o);
-      var s = el('p', 'ea-source');
-      s.appendChild(document.createTextNode(T('Source:') + ' '));
-      function lienSource(x){ var l = el('a', null, x.ed + (x.a ? ', ' + x.a : '')); l.href = x.u; l.target = '_blank'; l.rel = 'noopener'; return l; }
-      if(f.or === 'terrain'){
-        // entretiens sans nom ni lien ; un chiffre éventuel renvoie à sa source publique (f.sp)
-        s.appendChild(document.createTextNode(T(f.s.t) + (f.s.a ? ', ' + f.s.a : '') + '.'));
-        if(f.sp){ s.appendChild(document.createTextNode(' ' + T('Chiffre:') + ' ')); s.appendChild(lienSource(f.sp)); s.appendChild(document.createTextNode('. ' + f.sp.t)); }
-      } else {
-        s.appendChild(lienSource(f.s));
-        s.appendChild(document.createTextNode('. ' + f.s.t));
-      }
-      a.appendChild(s);
-      zone.appendChild(a);
-    });
+  // comparaison sans majuscules ni accents
+  function norm(s){ s = String(s == null ? '' : s).toLowerCase(); return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s; }
+  // texte du défi dans la langue choisie (f.t, écrit par le générateur), sinon en français
+  function traduit(f){ var l = window.bmbLangue || 'fr'; return l !== 'fr' && f.t && f.t[l] ? f.t[l] : null; }
+  function actif(){ return !!(filtre.q || filtre.niveau || filtre.outil); }
+  function garde(f){
+    var outil = OUTILS[f.o];
+    if(filtre.niveau && (filtre.niveau === 'terrain' ? f.or !== 'terrain' : (f.or === 'terrain' || f.cert !== filtre.niveau))) return false;
+    if(filtre.outil === 'ligne' && !(outil && outil[2] === 'ligne')) return false;
+    if(filtre.outil === 'proto' && !(outil && outil[2] !== 'ligne')) return false;
+    if(filtre.outil === 'aucun' && outil) return false;
+    if(!filtre.q) return true;
+    var foin = norm([traduit(f) || f.c, T(f.e), f.s && f.s.t, f.s && f.s.ed, f.sp && f.sp.t, outil ? T(outil[0]) : ''].join(' '));
+    return norm(filtre.q).split(/\s+/).every(function(m){ return foin.indexOf(m) >= 0; });
   }
+  function carte(f, avecEtape){
+    var a = el('article', 'ea-fait'), tr = traduit(f);
+    if(avecEtape) a.appendChild(el('p', 'ea-etape', T(f.e)));
+    var t = el('p', 'ea-texte', tr || f.c); t.lang = tr ? (window.bmbLangue || 'fr') : 'fr'; a.appendChild(t);
+    var p = el('div', 'ea-puces'), c = CERT[f.cert] || [f.cert, 'faible'];
+    // défi rapporté par le terrain : une seule pastille, sans niveau de certitude
+    if(f.or === 'terrain') p.appendChild(el('span', 'ea-puce terrain', T('Rapporté par le terrain')));
+    else {
+      p.appendChild(el('span', 'ea-puce', T(f.p === 'ch' ? 'Source suisse' : 'Source internationale')));
+      p.appendChild(el('span', 'ea-puce ' + c[1], T(c[0])));
+    }
+    a.appendChild(p);
+    var o = el('p', 'ea-outil'), outil = OUTILS[f.o];
+    o.appendChild(el('span', null, T('Outil de BeeMyBlood:')));
+    if(outil){ var l = el('a', null, T(outil[0])); l.href = outil[1]; o.appendChild(l); o.appendChild(el('span', 'ea-etat ' + outil[2], T(ETATS[outil[2]]))); }
+    else o.appendChild(el('span', null, T('pas encore d’outil')));
+    a.appendChild(o);
+    var s = el('p', 'ea-source');
+    s.appendChild(document.createTextNode(T('Source:') + ' '));
+    function lienSource(x){ var l = el('a', null, x.ed + (x.a ? ', ' + x.a : '')); l.href = x.u; l.target = '_blank'; l.rel = 'noopener'; return l; }
+    if(f.or === 'terrain'){
+      // entretiens sans nom ni lien ; un chiffre éventuel renvoie à sa source publique (f.sp)
+      s.appendChild(document.createTextNode(T(f.s.t) + (f.s.a ? ', ' + f.s.a : '') + '.'));
+      if(f.sp){ s.appendChild(document.createTextNode(' ' + T('Chiffre:') + ' ')); s.appendChild(lienSource(f.sp)); s.appendChild(document.createTextNode('. ' + f.sp.t)); }
+    } else {
+      s.appendChild(lienSource(f.s));
+      s.appendChild(document.createTextNode('. ' + f.s.t));
+    }
+    a.appendChild(s);
+    return a;
+  }
+  function afficher(){
+    var e = courant >= 0 ? data.etapes[courant] : null, retenus = data.faits.filter(garde), filtrage = actif();
+    [].forEach.call(ruche.children, function(b, k){
+      var n = retenus.filter(function(f){ return f.e === data.etapes[k]; }).length, nb = b.querySelector('b');
+      b.setAttribute('aria-pressed', k === courant ? 'true' : 'false');
+      b.classList.toggle('vide', n === 0);
+      if(nb && nb.firstChild) nb.firstChild.nodeValue = String(n);
+    });
+    if(btnEffacer) btnEffacer.hidden = !filtrage;
+    if(compte) compte.textContent = filtrage ? T(retenus.length + (retenus.length > 1 ? ' défis sur ' : ' défi sur ') + data.faits.length) : '';
+    // pendant une recherche, le compte annonce le résultat ; la liste n'est pas relue à chaque lettre
+    zone.setAttribute('aria-live', filtrage ? 'off' : 'polite');
+    zone.textContent = '';
+    if(!e && !filtrage) return;
+    // toutes étapes confondues : dans l'ordre de la chaîne
+    var faits = e ? retenus.filter(function(f){ return f.e === e; }) : retenus.slice().sort(function(x, y){ return data.etapes.indexOf(x.e) - data.etapes.indexOf(y.e); });
+    zone.appendChild(el('h3', null, T(e || 'Défis trouvés')));
+    if(!faits.length){ zone.appendChild(el('p', 'ea-note', T('Aucun défi ne correspond.'))); return; }
+    if((window.bmbLangue || 'fr') !== 'fr' && faits.some(function(f){ return !traduit(f); })) zone.appendChild(el('p', 'ea-note', T('Ces défis sont affichés en français.')));
+    faits.slice(0, montres).forEach(function(f){ zone.appendChild(carte(f, !e)); });
+    if(faits.length > montres){
+      var plus = el('button', 'ea-effacer', T('Afficher plus')); plus.type = 'button';
+      plus.addEventListener('click', function(){ montres += PAR_PAGE; afficher(); });
+      zone.appendChild(plus);
+    }
+  }
+  // un second clic sur la même étape referme la liste
+  function montrer(i){ courant = i === courant ? -1 : i; montres = PAR_PAGE; afficher(); }
+  function lireFiltres(){
+    filtre.q = champQ ? champQ.value.trim() : ''; filtre.niveau = selNiveau ? selNiveau.value : ''; filtre.outil = selOutil ? selOutil.value : '';
+    montres = PAR_PAGE; if(data) afficher();
+  }
+  if(champQ) champQ.addEventListener('input', function(){ clearTimeout(minuterie); minuterie = setTimeout(lireFiltres, 200); });
+  [selNiveau, selOutil].forEach(function(x){ if(x) x.addEventListener('change', lireFiltres); });
+  if(btnEffacer) btnEffacer.addEventListener('click', function(){
+    if(champQ) champQ.value = ''; if(selNiveau) selNiveau.value = ''; if(selOutil) selOutil.value = '';
+    lireFiltres(); if(champQ) champQ.focus();
+  });
   function dessiner(){
     titre.textContent = T('L’état des lieux en ' + data.faits.length + ' défis documentés.');
     ruche.textContent = '';
@@ -808,10 +890,10 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
       b.addEventListener('click', function(){ montrer(i); });
       ruche.appendChild(b);
     });
-    if(courant >= 0) montrer(courant, true);
+    afficher();
   }
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('etat-de-l-art.json?v=20261219b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261220a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }

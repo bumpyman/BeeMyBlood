@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BeeMyBlood™ · Conformité SoHO de votre établissement</title>
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261218d" data-espace="pro"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261220a" data-espace="pro"></script>
 <meta name="description" content="Auto-évaluation gratuite de la préparation numérique d’un service de transfusion ou d’une banque de sang hospitalière au règlement (UE) 2024/1938 sur les substances d’origine humaine (SoHO).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -147,7 +147,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
   a{color:#111}
 }
 </style>
-<link rel="stylesheet" href="../../a11y.css?v=20261206">
+<link rel="stylesheet" href="../../a11y.css?v=20261230a">
 </head>
 <body>
 <header>
@@ -185,7 +185,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
       <details class="plie">
         <summary>Calendrier du règlement</summary>
         <table>
-          <thead><tr><th>Date</th><th>Étape</th><th>Référence</th></tr></thead>
+          <thead><tr><th scope="col">Date</th><th scope="col">Étape</th><th scope="col">Référence</th></tr></thead>
           <tbody>
             <tr><td class="d">17 juillet 2024</td><td>Publication au Journal officiel</td><td><span class="ref" translate="no">JO L 2024/1938</span></td></tr>
             <tr><td class="d">6 août 2024</td><td>Entrée en vigueur</td><td><span class="ref" translate="no">art. 87(1)</span></td></tr>
@@ -226,7 +226,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
         <summary>En savoir plus sur la méthode</summary>
         <p style="font-size:15px">Huit domaines et cinquante critères, tirés du règlement (UE) 2024/1938 et de ses deux premiers actes d’exécution. Le résumé est le nôtre. Chaque domaine renvoie à la dimension correspondante de l’outil de maturité numérique.</p>
         <p style="font-size:15px">Il n’y a pas de note globale. Une moyenne cacherait un manque sérieux dans un seul domaine.</p>
-        <p style="font-size:15px">D’abord les critères absents, puis ceux en partie. À égalité, les critères qui concernent tous les services passent avant ceux des établissements et des entités critiques.</p>
+        <p style="font-size:15px">D’abord les critères absents, puis ceux en partie. À égalité, les critères qui concernent tous les services passent avant ceux des établissements et des entités SoHO critiques.</p>
         <p class="note">Grille version 1.0 du 2 décembre 2026, publiée sous licence CC BY 4.0. Les références « IA1 » renvoient au règlement d’exécution (UE) 2025/1467.</p>
         <p class="note">Vos réponses restent sur cet appareil.</p>
       </details>
@@ -252,7 +252,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
         <div><label class="f" for="critique">Votre établissement fournit des produits critiques qu’aucun autre ne pourrait remplacer</label>
           <select id="critique"><option value="?">Je ne sais pas</option><option value="oui">Oui</option><option value="non">Non</option></select></div>
       </div>
-      <p class="note">Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités critiques vous concernent.</p>
+      <p class="note">Ces deux réponses indiquent si les critères propres aux établissements SoHO ou aux entités SoHO critiques vous concernent.</p>
     </section>
 
     <section id="e-dom" data-etape aria-labelledby="t-dom" hidden>
@@ -275,7 +275,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
       </div>
       <div class="card print-only">
         <h2>Réponses détaillées</h2>
-        <table><thead><tr><th>Critère</th><th>Réponse</th><th>Note</th></tr></thead><tbody id="res-detail"></tbody></table>
+        <table><thead><tr><th scope="col">Critère</th><th scope="col">Réponse</th><th scope="col">Note</th></tr></thead><tbody id="res-detail"></tbody></table>
       </div>
       <div class="btns">
         <button type="button" class="btn gold" id="b-imprimer">Imprimer ou enregistrer en PDF</button>
@@ -311,7 +311,7 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
   var CLE = 'bmb_soho_v1';
   var DIMS = { securite: 'Gouvernance et sécurité', vigilance: 'Vigilance et conformité', donnees: 'Données et raccordement', donneur: 'Parcours donneur', anticipation: 'Anticipation', quotidien: 'Quotidien du centre' };
   var STATUTS = [['oui', 'En place'], ['partiel', 'En partie'], ['non', 'Absent'], ['so', 'Sans objet']];
-  var PORTE = { toutes: 'Tous les services', etab: 'Établissements SoHO', critique: 'Entités critiques' };
+  var PORTE = { toutes: 'Tous les services', etab: 'Établissements SoHO', critique: 'Entités SoHO critiques' };
   var T = function (s) { return window.bmbT ? window.bmbT(s) : s; };
   var $ = function (id) { return document.getElementById(id); };
   var etat = { profil: { type: 'regional', etab: '?', critique: '?' }, rep: {} };
@@ -501,6 +501,6 @@ footer{padding:16px 28px;font-size:13px;color:var(--muted);border-top:1px solid 
   afficher();
 })();
 </script>
-<script src="../../a11y.js?v=20261206" defer></script>
+<script src="../../a11y.js?v=20261224" defer></script>
 </body>
 </html>

@@ -386,7 +386,7 @@ footer a{color:var(--gold)}
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script>
 <script src="lexique.js?v=20261223" defer></script>
-<script src="a11y.js?v=20261206" defer></script>
+<script src="a11y.js?v=20261224" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});Array.prototype.forEach.call(document.querySelectorAll('a[data-fedlex]'),function(a){var f=/^(fr|de|it|en|rm)$/.test(l)?l:'fr';a.href='https://www.fedlex.admin.ch/eli/'+a.getAttribute('data-fedlex')+'/'+f;a.setAttribute('hreflang',f);});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
