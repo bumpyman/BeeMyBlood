@@ -96,11 +96,11 @@ module.exports = {
     'Die Kriterien bauen aufeinander auf: Die Stufe einer Dimension ist das letzte Kriterium, das ohne Unterbruch erreicht ist.',
     'I criteri sono cumulativi: il livello di una dimensione è l’ultimo criterio raggiunto senza interruzioni.',
     'Ils criteris èn cumulativs: il stgalim d’ina dimensiun è l’ultim criteri cuntanschì senza interrupziun.'],
-  'Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY 4.0. L’auto-évaluation est gratuite et anonyme.': [
-    'Grid version 1.1 of 1 December 2026, published under the CC BY 4.0 licence. The self-assessment is free and anonymous.',
-    'Raster Version 1.1 vom 1. Dezember 2026, veröffentlicht unter der Lizenz CC BY 4.0. Die Selbstbeurteilung ist kostenlos und anonym.',
-    'Griglia versione 1.1 del 1° dicembre 2026, pubblicata con licenza CC BY 4.0. L’autovalutazione è gratuita e anonima.',
-    'Grilla versiun 1.1 dal 1. da december 2026, publitgada sut la licenza CC BY 4.0. L’autoevaluaziun è gratuita ed anonima.'],
+  'Grille version 1.1 du 1er décembre 2026, publiée sous licence CC BY-SA 4.0. L’auto-évaluation est gratuite et anonyme.': [
+    'Grid version 1.1 of 1 December 2026, published under the CC BY-SA 4.0 licence. The self-assessment is free and anonymous.',
+    'Raster Version 1.1 vom 1. Dezember 2026, veröffentlicht unter der Lizenz CC BY-SA 4.0. Die Selbstbeurteilung ist kostenlos und anonym.',
+    'Griglia versione 1.1 del 1° dicembre 2026, pubblicata con licenza CC BY-SA 4.0. L’autovalutazione è gratuita e anonima.',
+    'Grilla versiun 1.1 dal 1. da december 2026, publitgada sut la licenza CC BY-SA 4.0. L’autoevaluaziun è gratuita ed anonima.'],
   'Voir les {0} autres dimensions': ['See the {0} other dimensions', 'Die {0} weiteren Dimensionen ansehen', 'Vedere le altre {0} dimensioni', 'Vesair las {0} autras dimensiuns'],
   'Dimension {0} sur {1}': ['Dimension {0} of {1}', 'Dimension {0} von {1}', 'Dimensione {0} di {1}', 'Dimensiun {0} da {1}'],
   'stade {0} sur 7': ['stage {0} of 7', 'Stufe {0} von 7', 'livello {0} su 7', 'stgalim {0} da 7'],

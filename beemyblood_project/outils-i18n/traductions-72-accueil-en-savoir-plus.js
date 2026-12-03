@@ -78,4 +78,8 @@ module.exports = {
   // Titre de la carte du Référentiel : seul le mot « Référentiel » porte l’explication (​ : espaces de largeur nulle)
   "Le​": ["The BeeMyBlood", "Die", "Il", "Il"],
   "BeeMyBlood​​": ["​", "von BeeMyBlood", "BeeMyBlood", "BeeMyBlood"],
+  // Licence de contenu des fiches du Référentiel (CC BY-SA 4.0)
+  "Les fiches sont publiées sous licence": ["The sheets are published under the", "Die Merkblätter stehen unter der Lizenz", "Le schede sono pubblicate con licenza", "Las fitgas èn publitgadas sut la licenza"],
+  ": vous pouvez les reprendre, les traduire et les adapter, en citant BeeMyBlood et en gardant la même licence.": [" licence: you may reuse, translate and adapt them, provided you credit BeeMyBlood and keep the same licence.", ": Sie dürfen sie übernehmen, übersetzen und anpassen, wenn Sie BeeMyBlood nennen und dieselbe Lizenz beibehalten.", ": può riprenderle, tradurle e adattarle, citando BeeMyBlood e mantenendo la stessa licenza.", ": Vus pudais las surpigliar, translatar ed adattar, sche Vus numnais BeeMyBlood e mantegnais la medema licenza."],
+  "Fiches sous licence": ["Sheets under the licence", "Merkblätter unter der Lizenz", "Schede con licenza", "Fitgas sut la licenza"],
 };
