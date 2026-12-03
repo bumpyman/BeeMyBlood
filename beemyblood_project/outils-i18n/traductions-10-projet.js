@@ -140,7 +140,7 @@ module.exports = {
     "Misurare gli scarti, individuare le zone poco servite, rendere visibili le disuguaglianze per correggerle meglio.",
     "Mesirar las differenzas, identifitgar las zonas mal servidas, render visiblas las inegualitads per las pudair curreger meglier."],
   "Rejouer des mois de chaîne transfusionnelle en quelques secondes sous différents épisodes, lire chaque résultat avec sa marge d'incertitude et comparer deux organisations avant de décider.": [
-    "Replay months of the transfusion chain in a few seconds under different events, read each result with its margin of uncertainty and compare two ways of organising before deciding.",
+    "Replay months of the blood supply chain in a few seconds under different events, read each result with its margin of uncertainty and compare two ways of organising before deciding.",
     "Monate der Transfusionskette in wenigen Sekunden unter verschiedenen Ereignissen durchspielen, jedes Ergebnis mit seiner Unsicherheitsmarge lesen und zwei Organisationsformen vergleichen, bevor man entscheidet.",
     "Riprodurre mesi di catena trasfusionale in pochi secondi con diversi episodi, leggere ogni risultato con il suo margine di incertezza e confrontare due organizzazioni prima di decidere.",
     "Reproducir mais da la chadaina da transfusiun en paucas secundas cun differents episodis, leger mintga resultat cun sia marga d’intschertezza e cumparegliar duas organisaziuns avant che decider."],
@@ -215,7 +215,7 @@ module.exports = {
   "Notre": ["Our", "Unser", "La nostra", "Nossa"],
   "différence": ["difference", "Unterschied", "differenza", "differenza"],
   "La chaîne transfusionnelle manque de numérisation, et les outils récents s'attaquent à la prise de rendez-vous et à la gestion du centre. BeeMyBlood couvre ce quotidien et la chaîne entière, du bras du donneur à la veine du patient, en code ouvert, sur des standards publics et avec l'exigence suisse de qualité.": [
-    "The transfusion chain lacks digitalisation, and recent tools tackle appointment booking and centre management. BeeMyBlood covers this day-to-day work and the entire chain, from the donor’s arm to the patient’s vein, in open code, on public standards and with Swiss quality standards.",
+    "The blood supply chain lacks digitalisation, and recent tools tackle appointment booking and centre management. BeeMyBlood covers this day-to-day work and the entire chain, from the donor’s arm to the patient’s vein, in open code, on public standards and with Swiss quality standards.",
     "Der Transfusionskette fehlt es an Digitalisierung, und neuere Werkzeuge befassen sich mit der Terminvereinbarung und der Führung des Zentrums. BeeMyBlood deckt diesen Alltag und die ganze Kette ab, vom Arm der spendenden bis zur Vene der empfangenden Person, mit offenem Code, auf öffentlichen Standards und mit dem Schweizer Qualitätsanspruch.",
     "Alla catena trasfusionale manca la digitalizzazione, e gli strumenti recenti si occupano della prenotazione degli appuntamenti e della gestione del centro. BeeMyBlood copre questa quotidianità e l’intera catena, dal braccio di chi dona alla vena di chi riceve, con codice aperto, su standard pubblici e con l’esigenza svizzera di qualità.",
     "A la chadaina da transfusiun manca la digitalisaziun, ed ils utensils recents s’occupan da fixar termins e da manar il center. BeeMyBlood cuvra questa lavur quotidiana e l’entira chadaina, dal bratsch da la persuna che dat fin a la vaina da la persuna che retschaiva, cun code avert, sin standards publics e cun la pretensiun svizra da qualitad."],
@@ -255,7 +255,7 @@ module.exports = {
     "✔ punteggio di rarità, ricerca di prodotti sanguigni in Svizzera e poi nella rete europea (",
     "✔ punctaziun da raritad, tschertga da products da sang en Svizra e lura en la rait europeica ("],
   "), registre national des donneurs rares": ["), national register of rare donors", "), nationales Register seltener Spender:innen", "), registro nazionale dei donatori rari", "), register naziunal da las donaturas e dals donaturs rars"],
-  "de la chaîne transfusionnelle": ["of the transfusion chain", "der Transfusionskette", "della catena trasfusionale", "da la chadaina da transfusiun"],
+  "de la chaîne transfusionnelle": ["of the blood supply chain", "der Transfusionskette", "della catena trasfusionale", "da la chadaina da transfusiun"],
   "✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios,": [
     "✔ discrete-event engine, replications with confidence interval, eight events (pandemic, heatwave, major accident, stock-out of a blood group…), scenario comparison,",
     "✔ ereignisdiskrete Simulation, Replikationen mit Konfidenzintervall, acht Ereignisse (Pandemie, Hitzewelle, Grossunfall, Engpass einer Blutgruppe…), Vergleich von Szenarien,",
@@ -297,7 +297,7 @@ module.exports = {
   "Écosystème": ["Ecosystem", "Ökosystem", "Ecosistema", "Ecosistem"],
   "BeeMyBlood est un projet du Convivens Lab (": ["BeeMyBlood is a project of the Convivens Lab (", "BeeMyBlood ist ein Projekt des Convivens Lab (", "BeeMyBlood è un progetto del Convivens Lab (", "BeeMyBlood è in project dal Convivens Lab ("],
   "Genève), développé en lien avec des acteurs de la chaîne transfusionnelle en Suisse.": [
-    "Geneva), developed together with actors of the transfusion chain in Switzerland.",
+    "Geneva), developed together with actors of the blood supply chain in Switzerland.",
     "Genf), entwickelt in Verbindung mit Akteuren der Transfusionskette in der Schweiz.",
     "Ginevra), sviluppato in collaborazione con attori della catena trasfusionale in Svizzera.",
     "Genevra), sviluppà en collavuraziun cun acturs da la chadaina da transfusiun en Svizra."],

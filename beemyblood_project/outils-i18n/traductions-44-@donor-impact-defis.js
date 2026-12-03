@@ -187,7 +187,7 @@ module.exports = {
   "Module 3 · La": ["Module 3 ·","Modul 3 · Die","Modulo 3 · La","Modul 3 · La"],
   "5 min · Pourquoi les phénotypés comptent": ["5 min · Why phenotyped donors matter","5 Min. · Warum phänotypisierte Spenden zählen","5 min · Perché i fenotipizzati contano","5 min · Pertge ch'ils fenotipisads quintan"],
   "▶ Commencer": ["▶ Start","▶ Starten","▶ Inizia","▶ Cumenzar"],
-  "Module 4 · Chaîne transfusionnelle": ["Module 4 · Transfusion chain","Modul 4 · Transfusions­kette","Modulo 4 · Catena trasfusionale","Modul 4 · Chadaina da transfusiun"],
+  "Module 4 · Chaîne transfusionnelle": ["Module 4 · Blood supply chain","Modul 4 · Transfusions­kette","Modulo 4 · Catena trasfusionale","Modul 4 · Chadaina da transfusiun"],
   "Du bras au patient ·": ["From arm to patient ·","Vom Arm zum Patienten ·","Dal braccio al paziente ·","Dal bratsch al pazient ·"],
   "FHIR": ["FHIR","FHIR","FHIR","FHIR"],
   "& traçabilité": ["& traceability","& Rückverfolgbarkeit","& tracciabilità","& traciabilitad"],
