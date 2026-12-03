@@ -63,4 +63,6 @@ module.exports = {
   "L’or & le noir": ["Gold & black", "Gold & Schwarz", "L’oro & il nero", "L’aur & il nair"],
   "En​": ["In practical", "In der", "In", "En"],
   "Niveaux de preuves: élevé, modéré, faible ou très faible": ["Levels of evidence: high, moderate, low or very low", "Evidenzgrade: hoch, moderat, niedrig oder sehr niedrig", "Livelli di evidenza: alto, moderato, basso o molto basso", "Nivels da cumprova: aut, moderà, bass u fitg bass"],
+  "Relever les défis,": ["Overcoming the challenges,", "Die Herausforderungen meistern,", "Superare le sfide,", "Superar las sfidas,"],
+  "des preuves à la pratique": ["from evidence to practice", "von der Evidenz zur Praxis", "dalle prove alla pratica", "da las cumprovas a la pratica"],
 };
