@@ -42,6 +42,8 @@
     ['Chaîne transfusionnelle', 'Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.'],
     ['Hémovigilance', 'Surveillance et déclaration des effets indésirables liés aux transfusions.'],
     ['Orchestrateur numérique', 'Il s’agit d’une plateforme logicielle qui coordonne chaque étape critique, relie les acteurs de la chaîne transfusionnelle et optimise leurs actions. Le don de sang reste dirigé par Transfusion CRS Suisse et les services régionaux.'],
+    ['Référentiel', 'Un référentiel est un ouvrage de référence: un ensemble d’informations structurées, des définitions aux méthodes recommandées.\n\nNotre référentiel s’adresse surtout aux professionnels du secteur, aux bénévoles et aux communes.'],
+    ['Fiche', 'Une fiche résume ce que disent les études publiées sur une méthode et donne un verdict sur son efficacité.\n\nPar exemple, pour fidéliser les donneurs, notre fiche « Rappeler les donneurs par téléphone ».'],
     ['Swissmedic', 'Autorité suisse des produits thérapeutiques, qui autorise et surveille les services de transfusion.'],
     ['OFSP', 'Office fédéral de la santé publique.'],
     ['HUG', 'Hôpitaux universitaires de Genève.'],

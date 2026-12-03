@@ -70,7 +70,7 @@ details.hbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .block h2.hbloc-titre{font-size:clamp(22px,3.2vw,28px);line-height:1.2;margin:0;color:var(--text)}
 .hbloc-ligne{grid-column:1;color:var(--text);font-size:clamp(17px,2.1vw,20px);line-height:1.45;font-weight:500}
 .hbloc-ligne span{color:var(--gold)}
-.hbloc-ligne .bmb-term{color:inherit;text-decoration-thickness:1.5px}
+.hbloc-ligne .bmb-term,.hbloc-titre .bmb-term{color:inherit;text-decoration-thickness:1.5px}
 .hbloc-corps{padding:18px 18px 20px}
 @media(max-width:640px){details.hbloc>summary{padding:14px 16px}.hbloc-corps{padding:14px 12px 16px}}
 .block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
@@ -188,8 +188,10 @@ footer a{color:var(--gold)}
 .ef-cles i{width:12px;height:12px;border-radius:3px}
 .ef-cles b{color:var(--text);font-variant-numeric:tabular-nums}
 .c-efficace{background:var(--ok)}.c-probable{background:color-mix(in srgb,var(--ok) 55%,var(--card))}.c-mitige{background:var(--warn)}.c-sans{background:var(--crit)}.c-peu{background:var(--neutral)}
-.ef-exemple{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--dark-card);border:1px solid var(--bord);font-size:15px;line-height:1.55;color:var(--text)}
-.ef-exemple em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:2px}
+.ef-exemple{margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);border:1.5px solid var(--gold);font-size:15px;line-height:1.55;color:var(--text-dim)}
+.ef-exemple em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.ef-ex-titre{display:block;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px}
+.ef-cle{color:var(--text);font-weight:700}
 .ef-verdict{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;border:1.5px solid var(--ok);color:var(--ok-text)}
 .ef-lien{display:inline-block;margin-top:12px;font-size:14px;font-weight:600}
 .ef-outils{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -199,7 +201,8 @@ footer a{color:var(--gold)}
 .ef-etat.ligne{color:var(--ok-text);border-color:var(--ok)}
 .ef-etat.test{color:var(--warn-text);border-color:var(--warn)}
 .ef-etat.proto{color:var(--text-dim);border-color:var(--neutral);border-style:dashed}
-.ef-lexique{margin-top:10px;font-size:13px;color:var(--text-dim)}
+.ef-legende{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--bord);display:grid;gap:6px;font-size:13px;color:var(--text-dim)}
+.ef-legende li{display:flex;align-items:center;gap:8px}
 @media(max-width:760px){
   .geant{grid-template-columns:1fr}
   .quarante,.legende-40,.atlas-source{margin-left:0}
@@ -226,7 +229,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css?v=20261206">
-<script src="i18n/i18n.js?v=20261209" data-version="20261215k"></script>
+<script src="i18n/i18n.js?v=20261209" data-version="20261215l"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -338,16 +341,9 @@ footer a{color:var(--gold)}
 
 <section class="block bloc-accueil">
   <details class="hbloc" id="chaine" data-sans-lexique>
-  <summary><h2 class="hbloc-titre">Le Référentiel BeeMyBlood</h2><span class="hbloc-ligne">Des fiches qui résument les études <span>décrivant comment mieux recruter et fidéliser les donneurs, collecter, sécuriser, stocker et transfuser du sang.</span></span></summary>
+  <summary><h2 class="hbloc-titre"><abbr class="bmb-term" data-term="Référentiel" title="Un référentiel est un ouvrage de référence: un ensemble d’informations structurées, des définitions aux méthodes recommandées. Notre référentiel s’adresse surtout aux professionnels du secteur, aux bénévoles et aux communes.">Le Référentiel BeeMyBlood</abbr></h2><span class="hbloc-ligne"><abbr class="bmb-term" data-term="Fiche" title="Une fiche résume ce que disent les études publiées sur une méthode et donne un verdict sur son efficacité. Par exemple, pour fidéliser les donneurs, notre fiche « Rappeler les donneurs par téléphone ».">Des fiches</abbr> qui résument <span>comment mieux recruter et fidéliser les donneurs, collecter, sécuriser, stocker et transfuser du sang.</span></span></summary>
   <div class="hbloc-corps">
-  <div class="ref-texte">
-    <p>Un référentiel est un ouvrage de référence: un ensemble d’informations structurées, des définitions aux méthodes recommandées.</p>
-    <details class="wi-plus"><summary>En savoir plus</summary><div>
-      <p>Par exemple, pour fidéliser les donneurs, notre fiche « Rappeler les donneurs par téléphone » résume ce que disent les études publiées à ce sujet et donne un verdict sur l’efficacité de cette méthode.</p>
-      <p>Notre référentiel s’adresse surtout aux professionnels du secteur, aux bénévoles et aux communes.</p>
-    </div></details>
-  </div>
-  <p class="luxe-hint" style="margin:0 auto 20px">Choisissez une étape pour l’ouvrir.</p>
+  <p class="luxe-hint" style="margin:0 auto 20px">Choisissez une étape pour explorer ses fiches.</p>
   <div class="ruche" id="ruche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
   <div class="etape-fiche" id="etapeFiche" aria-live="polite" data-no-i18n hidden></div>
   </div>
@@ -388,7 +384,7 @@ footer a{color:var(--gold)}
 
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script>
-<script src="lexique.js?v=20261219" defer></script>
+<script src="lexique.js?v=20261220" defer></script>
 <script src="a11y.js?v=20261206" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
@@ -462,14 +458,17 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     var outils = (OUTILS[e.nom] || []).map(function(o){
       return '<li><a href="' + esc(o[1]) + '"><span>' + esc(T(o[0])) + '</span><span class="ef-etat ' + o[2] + '">' + esc(T(ETATS[o[2]])) + '</span></a></li>';
     }).join('');
-    var ex = e.exemple || {}, texte = (ex.en_clair || {})[l] || (ex.en_clair || {}).fr || '';
+    var ex = e.exemple || {}, texte = (ex.en_clair || {})[l] || (ex.en_clair || {}).fr || '', titreEx = (ex.titres || {})[l] || ex.titre || '';
+    // la phrase de conclusion (numéro donné par le résumé) ressort ; si la traduction ne se découpe pas comme le français, rien n'est mis en gras
+    var phrases = texte.split(/(?<=[.!?])\s+/), fr = ((ex.en_clair || {}).fr || '').split(/(?<=[.!?])\s+/), cle = (phrases.length === fr.length && phrases.length > 1) ? (ex.cle || 0) : -1;
+    var corpsEx = phrases.map(function(ph, k){ return k === cle ? '<strong class="ef-cle">' + esc(ph) + '</strong>' : esc(ph); }).join(' ');
     fiche.innerHTML = '<h3>' + esc(T(e.nom)) + '</h3>'
       + '<div><h4>' + esc(T('Verdict des études')) + '</h4><p class="ef-phrase">' + esc(T('Le Référentiel compte ' + n + ' fiches pour cette étape.')) + '</p>'
       + '<div class="ef-pile" aria-hidden="true">' + pile + '</div><ul class="ef-cles">' + cles + '</ul>'
-      + (texte ? '<div class="ef-exemple"><em>' + esc(T('Exemple de fiche')) + '</em>' + esc(texte) + '<br><span class="ef-verdict">' + esc(T(ex.verdict)) + '</span></div>' : '')
+      + (texte ? '<div class="ef-exemple"><em>' + esc(T('Exemple de fiche')) + '</em>' + (titreEx ? '<b class="ef-ex-titre">' + esc(titreEx) + '</b>' : '') + corpsEx + '<br><span class="ef-verdict">' + esc(T(ex.verdict)) + '</span></div>' : '')
       + '<a class="ef-lien" href="referentiel/?maillon=' + encodeURIComponent(e.nom) + '">' + esc(T('Voir les ' + n + ' fiches →')) + '</a></div>'
-      + '<div><h4>' + esc(T('Outils de BeeMyBlood pour soutenir cette étape')) + '</h4><ul class="ef-outils">' + outils + '</ul>'
-      + '<p class="ef-lexique">' + esc(T('En ligne: ouvert à tous. Test sur invitation: accès sur demande. Prototype: données fictives.')) + '</p></div>';
+      + '<div><h4>' + esc(T('Outils de BeeMyBlood qui soutiennent cette étape')) + '</h4><ul class="ef-outils">' + outils + '</ul>'
+      + '<ul class="ef-legende">' + [['ligne','ouvert à tous'],['test','accès sur demande'],['proto','données fictives']].map(function(x){ return '<li><span class="ef-etat ' + x[0] + '">' + esc(T(ETATS[x[0]])) + '</span><span>' + esc(T(x[1])) + '</span></li>'; }).join('') + '</ul></div>';
     fiche.hidden = false;
   }
   function dessiner(){
@@ -480,7 +479,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   }
   ruche.addEventListener('click', function(e){ var b = e.target.closest('.alveole'); if(b) ouvrir(+b.dataset.i); });
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('referentiel/resume.json?v=20261203d').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('referentiel/resume.json?v=20261215a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.etapes || !d.etapes.length) return;
     data = d; dessiner();
   }).catch(function(){});
