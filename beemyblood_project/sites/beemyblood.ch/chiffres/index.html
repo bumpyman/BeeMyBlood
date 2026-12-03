@@ -40,6 +40,7 @@ h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
 .pl-luxe span{margin-top:4px}
 .pl-jauge{height:10px;border-radius:5px;background:var(--field);border:1px solid var(--bord);margin-top:12px;overflow:hidden}
 .pl-jauge i{display:block;height:100%;background:var(--gold)}
+.pl-note{font-size:15px;color:var(--text);margin-top:14px;line-height:1.5}
 .pl-source{font-size:13px;color:var(--dim);margin-top:12px;text-wrap:pretty}
 @media(max-width:700px){.pl-trio,.pl-trio.deux{grid-template-columns:1fr}.pl-partage .mobile,.pl-partage .reste{font-size:13px;padding:0 10px}}
 details.bloc{border:1.5px solid var(--field-line);border-radius:14px;background:var(--card);margin:12px 0}
@@ -113,7 +114,7 @@ h2[tabindex="-1"]:focus{outline:0}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261214x" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261214y" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres clés · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -148,11 +149,13 @@ h2[tabindex="-1"]:focus{outline:0}
   <section class="planche" aria-labelledby="pl1">
     <p class="pl-sur">La chaîne transfusionnelle en Suisse</p>
     <div class="pl-geant"><div class="pl-nombre">700</div><h2 class="pl-phrase" id="pl1">dons de sang sont nécessaires chaque jour en Suisse.</h2></div>
-    <div class="pl-trio deux">
+    <div class="pl-trio">
+      <div><b>692</b><span>dons prélevés par jour en moyenne en 2025</span></div>
       <div><b>252 703</b><span>dons de sang prélevés en 2025</span></div>
       <div><b>27,7</b><span>dons pour 1000 habitants en 2025</span></div>
     </div>
-    <p class="pl-source">Source: Transfusion CRS Suisse, rapport annuel 2025. Dons pour 1000 habitants: calcul BeeMyBlood avec la population de l’OFS.</p>
+    <p class="pl-note">En 2025, l’approvisionnement est resté stable, avec des pénuries régionales passagères en été et pendant les fêtes.</p>
+    <p class="pl-source">Source: Transfusion CRS Suisse, rapport annuel 2025. Moyenne par jour et dons pour 1000 habitants: calculs BeeMyBlood, avec la population de l’OFS.</p>
   </section>
   <section class="planche" aria-labelledby="pl2">
     <p class="pl-sur">La géographie du don de sang</p>
