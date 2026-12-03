@@ -6,7 +6,7 @@
  */
 (function(){
   var TERMES = [
-    ['Label BeeMyBlood Ready', 'Reconnaissance délivrée à un établissement ou à un logiciel qui échange ses données de la filière sang dans les formats ouverts du projet et qui publie ses indicateurs. Trois niveaux, Bronze, Argent et Or, correspondent aux stades 3, 5 et 7 du modèle de maturité.'],
+    ['Label BeeMyBlood Ready', 'Reconnaissance délivrée à un établissement ou à un logiciel qui échange ses données de la chaîne transfusionnelle dans les formats ouverts du projet et qui publie ses indicateurs. Trois niveaux, Bronze, Argent et Or, correspondent aux stades 3, 5 et 7 du modèle de maturité.'],
     ['Modèle de maturité', 'Échelle de 0 à 7 qui décrit la transformation numérique d’un service de transfusion sur huit dimensions, des données au parcours donneur et à l’équité. Le stade global est le plus bas des huit. Auto-évaluation gratuite dans l’espace professionnel.'],
     ['Marge d’incertitude', 'Écart, noté ±, autour d’un résultat de simulation. La valeur réelle se situe dans cette marge dix-neuf fois sur vingt. Deux résultats dont les marges se recouvrent ne se distinguent pas.'],
     ['Mise en régime', 'Jours simulés avant le début de la mesure, le temps que le stock atteigne un état stable. Ils ne comptent pas dans les résultats.'],
@@ -39,6 +39,7 @@
     ['Ferritine', 'Marqueur sanguin des réserves de fer.'],
     ['Hémoglobine', 'Protéine des globules rouges qui transporte l\'oxygène ; son taux conditionne l\'aptitude au don.'],
     ['Polytransfusé', 'Personne qui reçoit des transfusions de façon répétée, souvent chaque mois.'],
+    ['Chaîne transfusionnelle', 'Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.'],
     ['Hémovigilance', 'Surveillance et déclaration des effets indésirables liés aux transfusions.'],
     ['Swissmedic', 'Autorité suisse des produits thérapeutiques, qui autorise et surveille les services de transfusion.'],
     ['OFSP', 'Office fédéral de la santé publique.'],
@@ -55,7 +56,7 @@
     ['AGPL-3.0', 'Licence de logiciel libre : le code est public et toute version modifiée mise en ligne doit l\'être aussi.'],
     ['BeeOS', 'Le noyau logiciel open source de BeeMyBlood : services métier, jumeau numérique, connecteurs, agents.'],
     ['BeeBot', 'Les assistants conversationnels de BeeMyBlood, alignés sur les critères officiels suisses.'],
-    ['Jumeau numérique', 'Copie virtuelle de la chaîne du sang qui permet de simuler des scénarios (pénurie, campagne, crise) avant d\'agir.'],
+    ['Jumeau numérique', 'Copie virtuelle de la chaîne transfusionnelle qui permet de simuler des scénarios (pénurie, campagne, crise) avant d\'agir.'],
     ['Système compagnon', 'Logiciel qui s\'ajoute aux systèmes existants sans les remplacer : il lit d\'abord, écrit ensuite.'],
     ['Primo-donneur', 'Personne qui donne son sang pour la première fois.'],
     ['Collecte mobile', 'Don du sang organisé hors du centre, dans un bus ou une salle communale, une école, une entreprise.'],
@@ -71,7 +72,7 @@
   ];
   var DICT = {}; TERMES.forEach(function(t){ DICT[t[0]] = t[1]; });
   // Sigles à souligner automatiquement dans le texte (ordre : les plus longs d'abord)
-  var AUTO = ['Luxe communal','luxe communal','Marge d’incertitude','marge d’incertitude','Mise en régime','mise en régime','Poste de régulation','poste de régulation','Substitution ABO','substitution ABO','Jours de couverture','jours de couverture','Événement simulé','événement simulé','Rare Donor File','HL7 FHIR','Phénotype étendu','phénotype étendu','Jumeau numérique','jumeau numérique','Système compagnon','système compagnon','Primo-donneur','primo-donneur','Collecte mobile','collecte mobile',
+  var AUTO = ['Chaîne transfusionnelle','chaîne transfusionnelle','Luxe communal','luxe communal','Marge d’incertitude','marge d’incertitude','Mise en régime','mise en régime','Poste de régulation','poste de régulation','Substitution ABO','substitution ABO','Jours de couverture','jours de couverture','Événement simulé','événement simulé','Rare Donor File','HL7 FHIR','Phénotype étendu','phénotype étendu','Jumeau numérique','jumeau numérique','Système compagnon','système compagnon','Primo-donneur','primo-donneur','Collecte mobile','collecte mobile',
               'Hémovigilance','hémovigilance','Numéro de tirage','numéro de tirage','Situation normale','situation normale','Sites en tension','Valeur la plus probable','valeur la plus probable','Polytransfusé','polytransfusé','Drépanocytose','drépanocytose','Thalassémie','thalassémie','Chélation','chélation','Ferritine','ferritine','Aphérèse','aphérèse','Phénotype','phénotype',
               'Swissmedic','HES-SO','SIMED','UNIGE','AGPL-3.0','BeeOS','nLPD','RGPD','FHIR','SoHO','ISBT','OFSP','CRS','CTS','PSL','PFC','RAI','ABO','EBA','HUG','HEG','TIR','Kell','Duffy','Kidd'];
   var RE = new RegExp('(^|[^\\wÀ-ÿ-])(' + AUTO.map(function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|') + ')(?![\\wÀ-ÿ-])', 'g');

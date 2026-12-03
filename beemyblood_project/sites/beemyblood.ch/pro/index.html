@@ -3248,7 +3248,7 @@ function twinSimuler(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="cycle.js?v=20261216r"></script>
-<script src="jumeau.js?v=20261216r"></script>
+<script src="jumeau.js?v=20261216s"></script>
 <script>
 // Nom français de chaque onglet, mémorisé avant toute traduction : le bouton « Menu » du mobile l'affiche, puis le moteur le traduit
 function proNomsOnglets(){ document.querySelectorAll('.tab[data-tab]').forEach(function(b){ if(!b.hasAttribute('data-nom')) b.setAttribute('data-nom', b.textContent.trim()); }); }
@@ -3262,7 +3262,7 @@ document.addEventListener('DOMContentLoaded', proNomsOnglets); // onglets « Op�
 // Partage de l'état des stocks : toujours à partir du baromètre officiel de la région, jamais des données de démonstration
 function proPartagerStocks(){ var m={geneve:'geneve',vaud:'irb',valais:'irb',berne:'irb',zurich:'zuerich'}; var r=(typeof selectedRegion!=='undefined')?selectedRegion:'geneve'; if(window.BeePartage) window.BeePartage.stocks({code:m[r]||'gesamt',ton:'pro'}); }
 </script>
-<script src="../lexique.js?v=20261213" defer></script>
+<script src="../lexique.js?v=20261214" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();
 document.addEventListener('focusin',function(e){var t=e.target;if(!t||!t.matches||!t.matches('.chat-in,#beebot-in,#chatIn,#proBotInput'))return;setTimeout(function(){fit();var box=t.closest('.chat-container,.beebot-panel,.cd,#proBotBox');var m=box&&box.querySelector('.chat-msgs,.beebot-msgs,.chb,#proBotMsgs');if(m)m.scrollTop=m.scrollHeight;t.scrollIntoView({block:'nearest'});},350);});})();</script>
 </body>

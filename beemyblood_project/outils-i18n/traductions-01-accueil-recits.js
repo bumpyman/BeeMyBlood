@@ -61,11 +61,11 @@ module.exports = {
   "Pourquoi BeeMyBlood": ["Why BeeMyBlood", "Warum BeeMyBlood", "Perché BeeMyBlood", "Pertge BeeMyBlood"],
   "Au-delà de la prise de rendez-vous:": ["Beyond appointment booking:", "Mehr als Terminbuchung:", "Oltre la prenotazione:", "Dapli che la reservaziun da termins:"],
   "toute la chaîne transfusionnelle digitalisée.": ["the whole transfusion chain, digitised.", "die ganze Transfusionskette, digitalisiert.", "tutta la catena trasfusionale digitalizzata.", "l'entira chadaina da transfusiun digitalisada."],
-  "Numériser la chaîne du sang, du donneur au patient": [
-    "Digitising the blood chain, from donor to patient",
-    "Die Blutkette digitalisieren, von der Spende bis zur Transfusion",
-    "Digitalizzare la catena del sangue, da chi dona a chi riceve",
-    "Digitalisar la chadaina dal sang, da la donaziun fin a la transfusiun"],
+  "Numériser la chaîne transfusionnelle, du donneur au patient": [
+    "Digitising the transfusion chain, from donor to patient",
+    "Die Transfusionskette digitalisieren, von der Spende bis zur Transfusion",
+    "Digitalizzare la catena trasfusionale, da chi dona a chi riceve",
+    "Digitalisar la chadaina da transfusiun, da la donaziun fin a la transfusiun"],
   "En Suisse, le parcours d'une poche de sang, du don jusqu'à la transfusion, passe encore par des tableurs, des formulaires papier et des logiciels fermés qui communiquent mal entre eux. BeeMyBlood relie chaque étape avec un logiciel dont le code est public, qui parle le langage standardisé des systèmes d'information hospitaliers (par exemple": [
     "In Switzerland, the journey of a unit of blood, from donation to transfusion, still runs through spreadsheets, paper forms and closed software that communicate poorly with each other. BeeMyBlood connects every step with software whose code is public, which speaks the standard language of hospital information systems (for example",
     "In der Schweiz führt der Weg eines Blutbeutels, von der Spende bis zur Transfusion, noch über Tabellen, Papierformulare und geschlossene Software, die schlecht miteinander kommuniziert. BeeMyBlood verbindet jeden Schritt mit einer Software, deren Code öffentlich ist, die die Standardsprache der Spitalinformationssysteme spricht (zum Beispiel",
@@ -80,11 +80,11 @@ module.exports = {
     "In spazi per pazientas e pazients: chapir l'atgna transfusiun, il tractament cunter la surchargia da fier, ils agens dretgs, l'atgna cumpatibilitad. Pertge ch'ozendi sa ferman ils utensils existents tar l'administraziun da las donaturas e dals donaturs."],
   "Prédire à 14 jours": ["Forecasting 14 days ahead", "14 Tage vorausschauen", "Prevedere a 14 giorni", "Prevair 14 dis ordavant"],
   "jumeau numérique": ["digital twin", "digitaler Zwilling", "gemello digitale", "schumellin digital"],
-  "de la filière: stock, saisonnalité, scénarios de crise et de campagne, pour anticiper les pénuries plutôt que les subir.": [
-    "of the blood chain: stock, seasonality, crisis and campaign scenarios, to anticipate shortages instead of enduring them.",
-    "der Blutkette: Vorrat, Saisonalität, Krisen- und Kampagnenszenarien, um Engpässe vorherzusehen statt sie zu erleiden.",
-    "della filiera: scorte, stagionalità, scenari di crisi e di campagna, per anticipare le carenze invece di subirle.",
-    "da la chadaina dal sang: reserva, stagiunalitad, scenaris da crisa e da campagna, per prevesair mancanzas enstagl da las subir."],
+  "de la chaîne transfusionnelle: stock, saisonnalité, scénarios de crise et de campagne, pour anticiper les pénuries plutôt que les subir.": [
+    "of the transfusion chain: stock, seasonality, crisis and campaign scenarios, to anticipate shortages instead of enduring them.",
+    "der Transfusionskette: Vorrat, Saisonalität, Krisen- und Kampagnenszenarien, um Engpässe vorherzusehen statt sie zu erleiden.",
+    "della catena trasfusionale: scorte, stagionalità, scenari di crisi e di campagna, per anticipare le carenze invece di subirle.",
+    "da la chadaina da transfusiun: reserva, stagiunalitad, scenaris da crisa e da campagna, per prevesair mancanzas enstagl da las subir."],
   "Trouver du sang compatible, même rare": ["Finding compatible blood, even rare", "Passendes Blut finden, auch seltenes", "Trovare sangue compatibile, anche raro", "Chattar sang cumpatibel, era rar"],
   "Faciliter la recherche de sang très compatible pour les personnes transfusées régulièrement, en Suisse puis dans le réseau européen, grâce au profil sanguin détaillé (phénotypage étendu).": [
     "Making it easier to find closely matched blood for people who are transfused regularly, in Switzerland and then across the European network, thanks to the detailed blood profile (extended phenotyping).",
@@ -125,11 +125,11 @@ module.exports = {
     "Internationale Gesellschaft für Bluttransfusion; ihre Norm ISBT 128 dient dazu, jeden Beutel zu kennzeichnen und zu verfolgen.",
     "Società internazionale di trasfusione del sangue; la sua norma ISBT 128 serve a etichettare e tracciare ogni sacca.",
     "Societad internaziunala da transfusiun da sang; sia norma ISBT 128 serva ad etichettar e suandar mintga satg."],
-  "Copie virtuelle de la chaîne du sang qui permet de simuler des scénarios (pénurie, campagne, crise) avant d'agir.": [
-    "Virtual copy of the blood chain that makes it possible to simulate scenarios (shortage, campaign, crisis) before acting.",
-    "Virtuelle Kopie der Blutkette, mit der sich Szenarien (Engpass, Kampagne, Krise) simulieren lassen, bevor gehandelt wird.",
-    "Copia virtuale della catena del sangue che permette di simulare scenari (carenza, campagna, crisi) prima di agire.",
-    "Copia virtuala da la chadaina dal sang che permetta da simular scenaris (mancanza, campagna, crisa) avant che agir."],
+  "Copie virtuelle de la chaîne transfusionnelle qui permet de simuler des scénarios (pénurie, campagne, crise) avant d'agir.": [
+    "Virtual copy of the transfusion chain that makes it possible to simulate scenarios (shortage, campaign, crisis) before acting.",
+    "Virtuelle Kopie der Transfusionskette, mit der sich Szenarien (Engpass, Kampagne, Krise) simulieren lassen, bevor gehandelt wird.",
+    "Copia virtuale della catena trasfusionale che permette di simulare scenari (carenza, campagna, crisi) prima di agire.",
+    "Copia virtuala da la chadaina da transfusiun che permetta da simular scenaris (mancanza, campagna, crisa) avant che agir."],
   "Le « profil » détaillé du sang d'une personne, au-delà du groupe ABO et du Rhésus. Il compte pour les personnes transfusées régulièrement.": [
     "The detailed “profile” of a person's blood, beyond the ABO group and the Rhesus factor. It matters for people who are transfused regularly.",
     "Das detaillierte «Profil» des Bluts einer Person, über die AB0-Gruppe und den Rhesusfaktor hinaus. Es ist wichtig für regelmässig transfundierte Personen.",

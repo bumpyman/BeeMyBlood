@@ -19,11 +19,11 @@ module.exports = {
     "Risposte sul sito e sul progetto. Le domande sulla donazione stessa (idoneità, svolgimento, piastrine) trovano risposta nelle FAQ dello spazio donatori e presso BeeBot, aperti a tutti.",
     "Respostas davart la website ed il project. Las dumondas davart la donaziun sezza (idoneitad, decurs, plachettas) chattan resposta en las FAQ dal spazi per donaturas e donaturs e tar BeeBot, averts a tuts."],
   "Qu’est-ce que BeeMyBlood?": ["What is BeeMyBlood?", "Was ist BeeMyBlood?", "Che cos’è BeeMyBlood?", "Tge è BeeMyBlood?"],
-  "Une plateforme ouverte pour la chaîne du sang en Suisse, avec un espace pour les personnes qui donnent, un pour celles qui reçoivent et un pour les professionnel·le·s de la transfusion. Elle est développée par le Convivens Lab (": [
-    "An open platform for the blood chain in Switzerland, with one space for people who give, one for those who receive and one for transfusion professionals. It is developed by the Convivens Lab (",
-    "Eine offene Plattform für die Blutkette in der Schweiz, mit einem Bereich für Menschen, die spenden, einem für jene, die empfangen, und einem für Fachpersonen der Transfusion. Sie wird vom Convivens Lab (",
-    "Una piattaforma aperta per la catena del sangue in Svizzera, con uno spazio per chi dona, uno per chi riceve e uno per i professionisti della trasfusione. È sviluppata dal Convivens Lab (",
-    "Ina plattafurma averta per la chadaina dal sang en Svizra, cun in spazi per las persunas che dattan, in per quellas che retschaivan ed in per las persunas dal fatg da la transfusiun. Ella vegn sviluppada dal Convivens Lab ("],
+  "Une plateforme ouverte pour la chaîne transfusionnelle en Suisse, avec un espace pour les personnes qui donnent, un pour celles qui reçoivent et un pour les professionnel·le·s de la transfusion. Elle est développée par le Convivens Lab (": [
+    "An open platform for the transfusion chain in Switzerland, with one space for people who give, one for those who receive and one for transfusion professionals. It is developed by the Convivens Lab (",
+    "Eine offene Plattform für die Transfusionskette in der Schweiz, mit einem Bereich für Menschen, die spenden, einem für jene, die empfangen, und einem für Fachpersonen der Transfusion. Sie wird vom Convivens Lab (",
+    "Una piattaforma aperta per la catena trasfusionale in Svizzera, con uno spazio per chi dona, uno per chi riceve e uno per i professionisti della trasfusione. È sviluppata dal Convivens Lab (",
+    "Ina plattafurma averta per la chadaina da transfusiun en Svizra, cun in spazi per las persunas che dattan, in per quellas che retschaivan ed in per las persunas dal fatg da la transfusiun. Ella vegn sviluppada dal Convivens Lab ("],
   ") dans le cadre d’un projet de recherche.": [") as part of a research project.", ") im Rahmen eines Forschungsprojekts entwickelt.", ") nell’ambito di un progetto di ricerca.", ") en il rom d’in project da perscrutaziun."],
   "Pourquoi ce nom?": ["Why this name?", "Warum dieser Name?", "Perché questo nome?", "Pertge quest num?"],
   "« Bee my blood » se lit « be my blood », sois mon sang. L’abeille transporte de fleur en fleur ce qui permet la vie, comme le sang voyage d’un bras à une veine.": [
