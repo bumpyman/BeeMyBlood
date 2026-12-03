@@ -47,6 +47,8 @@
       if(!el.getAttribute('role') && !/^(TR|TD|TH|TBODY|THEAD|TABLE)$/.test(el.tagName) && !el.querySelector('a[href],button,input,select,textarea')) el.setAttribute('role','button');
       el.setAttribute('tabindex','0');
     });
+    // cellules d'en-tête de colonne : on précise leur portée pour les lecteurs d'écran (tableaux écrits à la main ou construits par les pages)
+    document.querySelectorAll('thead th:not([scope])').forEach(function(th){ th.setAttribute('scope','col'); });
     // libellé posé juste avant son champ sans attribut « for » : on les rattache
     document.querySelectorAll('label:not([for]):not([data-a11y-lbl])').forEach(function(l){
       l.setAttribute('data-a11y-lbl','1');
