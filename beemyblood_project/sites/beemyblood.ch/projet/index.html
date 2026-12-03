@@ -98,7 +98,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .ea-chapo{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch}
 .ea-legende{margin-top:14px;font-size:14px;color:var(--text-dim);max-width:70ch}
 .ea-legende summary{cursor:pointer;color:var(--gold);font-weight:700}
-.ea-legende p{margin-top:6px}
+.ea-legende p{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;color:var(--text)}
 .ea-ruche{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px 8px;margin-top:24px}
 .alveole{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;display:grid;justify-items:center;align-content:start;gap:8px;min-width:0}
 .alveole .hexa{width:100%;max-width:88px;aspect-ratio:1/1.12;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--bord);display:grid;place-items:center;transition:background .2s}
@@ -274,7 +274,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261215l"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261215o"></script>
 </head>
 <body>
 
@@ -310,26 +310,6 @@ footer a{color:var(--gold)}
       <span class="hi-compte" id="hiCompte" data-no-i18n>1 / 5</span>
       <button type="button" class="hi-btn" id="hiSuiv" aria-label="Suivant"><span aria-hidden="true">›</span></button>
     </div>
-  </div>
-</section>
-
-<!-- NOTRE RÔLE : bloc repris mot pour mot de la page d’accueil -->
-<section id="role" class="sec-pli" style="padding-top:24px">
-  <div class="container">
-    <details class="pbloc">
-    <summary><h2 class="stitle">Notre rôle</h2></summary>
-    <div class="pbloc-corps">
-    <p class="pbloc-sous">L’orchestrateur numérique<br><span class="gold">de la chaîne transfusionnelle.</span></p>
-    <p class="sdesc" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang.<br>BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
-  <div class="why-grid">
-    <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble.</div><a class="wi-lien" href="../reseau/">Voir le réseau →</a></div></div>
-    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines.</div><a class="wi-lien" href="../collectes/">Voir la carte des collectes →</a></div></div>
-    <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine.</div><a class="wi-lien" href="../referentiel/">Voir les fiches →</a></div></div>
-    <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi.</div><a class="wi-lien" href="https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability" target="_blank" rel="noopener" hreflang="fr" data-oms>Voir le site de l’OMS →</a></div></div>
-    <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-but">Mettre fin aux pénuries de sang d’ici 2033.</div><div class="wi-desc">Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s.</div><a class="wi-lien" href="https://europeanbloodalliance.eu/" target="_blank" rel="noopener" hreflang="en">Voir le site de l’European Blood Alliance →</a></div></div>
-  </div>
-    </div>
-    </details>
   </div>
 </section>
 
@@ -426,13 +406,13 @@ footer a{color:var(--gold)}
     <summary><h2 class="stitle">L’état de l’art</h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
-      <p class="ea-chapo">Chaque fait vient d’un rapport officiel ou d’une étude publiée, avec le lien. Ensemble, ils montrent où en est la Suisse à chaque étape et où agir en premier.</p>
+      <p class="ea-chapo">Ce qui freine ou fragilise chaque étape, d’après les rapports officiels et les études publiées, avec le lien vers la source. Pour voir où agir en premier.</p>
       <details class="ea-legende">
         <summary>Certitude des preuves: élevée, modérée, faible ou très faible</summary>
-        <p>Élevée: donnée nationale complète ou texte officiel récent.</p>
-        <p>Modérée: donnée officielle partielle, ou fait non chiffré.</p>
-        <p>Faible: une seule étude, une seule région ou des données de plus de 10 ans.</p>
-        <p>Très faible: échantillon non représentatif, projection ancienne ou absence de données publiques.</p>
+        <p><span class="ea-puce elevee">Certitude élevée</span> <span>donnée nationale complète ou texte officiel récent.</span></p>
+        <p><span class="ea-puce moderee">Certitude modérée</span> <span>donnée officielle partielle, ou fait non chiffré.</span></p>
+        <p><span class="ea-puce faible">Certitude faible</span> <span>une seule étude, une seule région ou des données de plus de 10 ans.</span></p>
+        <p><span class="ea-puce faible">Certitude très faible</span> <span>échantillon non représentatif, projection ancienne ou absence de données publiques.</span></p>
       </details>
       <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
       <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
@@ -794,7 +774,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     });
   }
   function dessiner(){
-    titre.textContent = T(data.faits.length + ' faits documentés sur la chaîne transfusionnelle.');
+    titre.textContent = T('Les défis de la chaîne transfusionnelle en ' + data.faits.length + ' faits documentés.');
     ruche.textContent = '';
     data.etapes.forEach(function(e, i){
       var n = data.faits.filter(function(f){ return f.e === e; }).length;
