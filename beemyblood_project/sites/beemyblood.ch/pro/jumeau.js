@@ -278,8 +278,20 @@
       + '<details class="jm-limits"><summary>Précautions de lecture</summary><ul><li>Le résultat décrit ce que la chaîne transfusionnelle produirait dans les conditions décrites. Il ne prédit pas ce qui arrivera.</li><li>Les groupes rares reposent sur peu de poches, leurs marges d’incertitude sont donc larges.</li><li>Deux valeurs dont les marges se recouvrent ne se distinguent pas, même si les moyennes diffèrent.</li><li>Le coût des poches manquantes suppose un achat hors canton à 267 CHF par concentré.</li></ul></details></div>';
   }
 
+  // un graphique dessiné en canvas prend pour nom le titre qui le précède (« jm-h »), traduit avec la page ; les valeurs sont données dans les tableaux voisins
+  function nommer(c){
+    try{
+      var h = c.previousElementSibling;
+      while(h && !(h.classList && h.classList.contains('jm-h'))) h = h.previousElementSibling;
+      if(!h) return;
+      if(!h.id) h.id = 'jm-t-' + c.id;
+      c.setAttribute('role', 'img'); c.setAttribute('aria-labelledby', h.id);
+    }catch(e){}
+  }
+
   function dessinerSerie(){
     var c = document.getElementById('jm-c1'), r = UI.courant; if(!c||!r) return;
+    nommer(c);
     var g = UI.groupe||GROUPES[0], s = r.series[g], sc = r.sc, W = c.clientWidth||600, Hh = 220; c.width = W*devicePixelRatio; c.height = Hh*devicePixelRatio; var ctx = c.getContext('2d'); ctx.scale(devicePixelRatio, devicePixelRatio);
     var conso = sc.demandeJour*PARTS[g]/100, max = Math.max.apply(null, s.p90.concat([conso*sc.cibleJours]))*1.1||1, n = s.med.length, pl=36, pr=8, pt=10, pb=22;
     var x = function(i){ return pl+(W-pl-pr)*i/Math.max(1,n-1); }, y = function(v){ return pt+(Hh-pt-pb)*(1-v/max); };
@@ -319,7 +331,7 @@
       + '<div class="jm-h">Stock total, jour après jour</div><p class="jm-muted" style="margin-bottom:.4rem">L’axe du temps part d’aujourd’hui et avance jour par jour sur la durée simulée.</p><canvas class="jm-canvas" id="jm-c2"></canvas><div class="jm-legend"><span><i class="jm-dot" style="background:var(--neutral)"></i>Référence</span><span><i class="jm-dot" style="background:var(--gold-light)"></i>Variante</span><span>La zone entre les deux courbes est bleue quand la variante a plus de stock, rouge quand elle en a moins.</span></div></div>';
   }
   function dessinerComparaison(){
-    var c = document.getElementById('jm-c2'); if(!c||!UI.ref||!UI.variante) return;
+    var c = document.getElementById('jm-c2'); if(!c||!UI.ref||!UI.variante) return; nommer(c);
     var tot = function(r){ var out=[]; for(var d=0; d<r.sc.horizon; d++){ var s=0; GROUPES.forEach(function(g){ s+=r.series[g].med[d]||0; }); out.push(s); } return out; };
     var A=tot(UI.ref), B=tot(UI.variante), n=Math.max(A.length,B.length), W=c.clientWidth||600, Hh=220; c.width=W*devicePixelRatio; c.height=Hh*devicePixelRatio; var ctx=c.getContext('2d'); ctx.scale(devicePixelRatio,devicePixelRatio);
     var max = Math.max.apply(null, A.concat(B))*1.1||1, pl=36, pr=8, pt=10, pb=22, x=function(i){ return pl+(W-pl-pr)*i/Math.max(1,n-1); }, y=function(v){ return pt+(Hh-pt-pb)*(1-v/max); };
@@ -347,7 +359,7 @@
       + '<div class="sidebar-card" style="margin-top:1rem"><h4 aria-level="3" style="font-weight:700;margin-bottom:.4rem">Et si… ?</h4><p class="jm-muted">Et si la collecte de '+JOURS[(jour+sc.chauffe+2)%7]+' était annulée ? Et si une campagne pour le groupe '+pire+' partait demain ? Et si un hôpital doublait ses commandes ? Chaque question se traduit par un événement dans l’écran Scénario, puis se compare à la situation de référence.</p><button class="jm-btn s" id="jm-versSc" style="margin-top:.4rem">Créer une variante de cette situation</button></div></div></div>';
   }
   function dessinerJournee(){
-    var c = document.getElementById('jm-c3'), p = UI.poste, r = p.run||UI.courant; if(!c||!r||!r.trace) return;
+    var c = document.getElementById('jm-c3'), p = UI.poste, r = p.run||UI.courant; if(!c||!r||!r.trace) return; nommer(c);
     var sc=r.sc, tr=r.trace, jour=Math.min(p.jour, sc.horizon-1), W=c.clientWidth||600, Hh=220; c.width=W*devicePixelRatio; c.height=Hh*devicePixelRatio; var ctx=c.getContext('2d'); ctx.scale(devicePixelRatio,devicePixelRatio);
     var pts=[]; for(var hh=0;hh<24;hh++){ var s=tr.heures[jour*24+hh]; pts.push(s? GROUPES.reduce(function(a,g,i){return a+(s[i]||0);},0) : null); }
     var max=Math.max.apply(null, pts.filter(function(v){return v!=null;}))*1.15||1, pl=36, pr=8, pt=10, pb=22, x=function(i){ return pl+(W-pl-pr)*i/23; }, y=function(v){ return pt+(Hh-pt-pb)*(1-v/max); };
