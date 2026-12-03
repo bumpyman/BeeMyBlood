@@ -154,8 +154,6 @@ module.exports = {
   // ---------------------------------------------------------------- page Récits
   "Proposer un témoignage": ["Share a testimonial", "Erfahrungsbericht einreichen", "Proporre una testimonianza", "Proponer ina perditga"],
   "Stock de sang": ["Blood stock", "Blutvorrat", "Scorte di sangue", "Reserva da sang"],
-  "Stock de sang, {0} · mis à jour le {1}": ["Blood stock, {0} · updated on {1}", "Blutvorrat, {0} · aktualisiert am {1}", "Scorte di sangue, {0} · aggiornate il {1}", "Reserva da sang, {0} · actualisada ils {1}"],
-  "Stock de sang, {0}": ["Blood stock, {0}", "Blutvorrat, {0}", "Scorte di sangue, {0}", "Reserva da sang, {0}"],
   "Baromètre de Transfusion CRS Suisse.": ["Barometer of Swiss Transfusion SRC.", "Barometer der Blutspende SRK Schweiz.", "Barometro di Trasfusione CRS Svizzera.", "Barometer da Transfusiun CRS Svizra."],
   "Élevé": ["High", "Hoch", "Alto", "Aut"],
   "Normal": ["Normal", "Normal", "Normale", "Normal"],

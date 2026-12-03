@@ -4,12 +4,6 @@ header.tete{padding-bottom:20px}
 .tete-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px!important}
 .tete-actions .btn{font-size:16px;padding:12px 22px}
 .tete-note{font-size:15px;color:var(--dim)}
-.baro{max-width:var(--col);margin:0 auto 22px;padding:0 24px}
-.baro-boite{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.baro-titre{font-weight:700;font-size:15px}
-.baro-groupes{display:flex;flex-wrap:wrap;gap:6px;order:3}
-.baro-source{font-size:13px;color:var(--muted)}
-.baro-groupes{width:100%}
 .zone{max-width:var(--col);margin:0 auto;padding:0 24px 40px}
 
 /* Lecture : parcours par thème et mode */
@@ -139,7 +133,7 @@ details.regles{font-size:14px;color:var(--dim);margin-top:14px}
 
 @media(max-width:820px){
   .scene{grid-template-columns:1fr}#carte{min-height:300px}
-  header.tete{padding:28px 18px 14px}.zone,.baro{padding-left:18px;padding-right:18px}
+  header.tete{padding:28px 18px 14px}.zone{padding-left:18px;padding-right:18px}
   .fil{grid-template-columns:1fr;gap:12px}
   .fil-carte{top:var(--haut-nav);margin:0 -18px;padding:0 0 6px;background:var(--dark)}
   #carteFil{border-radius:0;border-left:0;border-right:0}

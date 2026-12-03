@@ -263,26 +263,7 @@
     sb.rpc('recits_participation').then(function(r){ version = !r.error && !!r.data; majPhoto(); }, function(){});
   }
 
-  // ------------------------------------------------------------------ baromètre officiel
-  var stock = null;
-  function barometre(){
-    var s = stock; if(!s) return;
-    var jma = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/.exec(s.date || '');
-    var jour = jma ? new Date(+jma[3], +jma[2]-1, +jma[1]) : (s.date ? new Date(s.date) : null);
-    var date = (jour && !isNaN(jour)) ? jour.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
-    $('baroTitre').textContent = 'Stock de sang, ' + (s.court || s.label) + (date ? ' · mis à jour le ' + date : '');
-    var rang = { critique:0, bas:1, normal:2, eleve:3 }; // les groupes qui manquent d'abord
-    var groupes = s.groupes.map(function(g, i){ return [g, i]; }).sort(function(a, b){ var x = rang[a[0].niveau], y = rang[b[0].niveau]; return ((x == null ? 2 : x) - (y == null ? 2 : y)) || (a[1] - b[1]); }).map(function(c){ return c[0]; });
-    $('baroGroupes').innerHTML = groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
-    $('baroSource').textContent = 'Baromètre de Transfusion CRS Suisse.';
-    $('baro').hidden = false;
-  }
-  fetch('../api/donnees.php').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-    if(!d || !d.stocks || !d.stocks.length) return;
-    stock = d.stocks.filter(function(x){ return /gen/i.test((x.court||'') + (x.label||'')); })[0] || d.stocks[0];
-    barometre();
-  }).catch(function(){});
-  window.addEventListener('bmb-lang', function(){ barometre(); if(tous().length) filtres(tous()); majBoutons(); });
+  window.addEventListener('bmb-lang', function(){ if(tous().length) filtres(tous()); majBoutons(); });
 
   // ------------------------------------------------------------------ dépôt en étapes
   var ETAPES = 6, etape = 0, fichier = null, apercuUrl = '', ecriture = 'guide', reponses = {};
