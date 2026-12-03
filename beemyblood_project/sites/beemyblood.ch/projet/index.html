@@ -59,7 +59,7 @@ section{padding:56px 24px}
 .block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.why-item.wide{grid-column:1/-1}
 .why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(var(--gold-rgb),.1);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
-.wi-icon{font-size:22px;line-height:1;margin-top:2px}.wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}.wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
+.wi-icon{font-size:22px;line-height:1;margin-top:2px}.why-item>div:last-child{display:flex;flex-direction:column;align-self:stretch;flex:1;min-width:0}.wi-lien{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;align-self:flex-start}@media(min-width:520px){.wi-lien{white-space:nowrap}}.wi-but{font-size:17px;font-weight:800;color:var(--gold);line-height:1.3;margin:2px 0 4px}.wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}.wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
 .feat{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.1);overflow:hidden;transition:border-color .3s,transform .25s}
 .feat:hover{border-color:rgba(var(--gold-rgb),.18);transform:translateY(-2px)}
 .feat-num{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:2px;margin-bottom:8px}
@@ -190,7 +190,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261212c"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213a"></script>
 </head>
 <body>
 
@@ -227,13 +227,13 @@ footer a{color:var(--gold)}
   <div class="container">
     <p class="block-kicker">Notre rôle</p>
     <h2 class="stitle">L’orchestrateur numérique<br><span class="gold">de la chaîne du sang.</span></h2>
-    <p class="sdesc" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang. BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
+    <p class="sdesc" data-sans-lexique>Transfusion CRS Suisse et les services régionaux dirigent le don de sang.<br>BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.</p>
   <div class="why-grid">
-    <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble. <a href="../reseau/">Voir le réseau →</a></div></div></div>
-    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="../recits/">Lire les témoignages →</a> · <a href="../collectes/">Voir la carte des collectes →</a></div></div></div>
-    <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine. <a href="../referentiel/">Voir les fiches →</a></div></div></div>
-    <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi. <a href="https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability" target="_blank" rel="noopener" hreflang="fr" data-oms>Voir le site de l’OMS →</a></div></div></div>
-    <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-desc"><strong>Mettre fin aux pénuries de sang d’ici 2033.</strong> Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s. <a href="https://europeanbloodalliance.eu/" target="_blank" rel="noopener" hreflang="en">Voir le site de l’European Blood Alliance →</a></div></div></div>
+    <div class="why-item"><div class="wi-icon">🤝</div><div><div class="wi-title">Relier les acteurs</div><div class="wi-desc">Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble.</div><a class="wi-lien" href="../reseau/">Voir le réseau →</a></div></div>
+    <div class="why-item"><div class="wi-icon">📍</div><div><div class="wi-title">Davantage visibiliser les pénuries</div><div class="wi-desc">Des témoignages et des cartes montrent l’effet concret qu’un stock de sang bas a sur des vies humaines. <a href="../recits/">Lire les témoignages →</a> ·</div><a class="wi-lien" href="../collectes/">Voir la carte des collectes →</a></div></div>
+    <div class="why-item"><div class="wi-icon">📚</div><div><div class="wi-title">Partager les meilleures pratiques</div><div class="wi-desc">Des recommandations à jour et faciles à appliquer pour le recrutement et la fidélisation des donneur·se·s, l’organisation des collectes et pour la gestion des stocks et de la compatibilité sanguine.</div><a class="wi-lien" href="../referentiel/">Voir les fiches →</a></div></div>
+    <div class="why-item"><div class="wi-icon">⚙️</div><div><div class="wi-title">Optimiser et sécuriser la chaîne transfusionnelle</div><div class="wi-desc">Prévoir les stocks, planifier les collectes au bon endroit et au bon moment, et éviter que des poches soient détruites sans avoir servi.</div><a class="wi-lien" href="https://www.who.int/fr/news-room/fact-sheets/detail/blood-safety-and-availability" target="_blank" rel="noopener" hreflang="fr" data-oms>Voir le site de l’OMS →</a></div></div>
+    <div class="why-item wide"><div class="wi-icon">🎯</div><div><div class="wi-title">Un objectif commun</div><div class="wi-but">Mettre fin aux pénuries de sang d’ici 2033.</div><div class="wi-desc">Plus de dons, moins de poches détruites sans avoir servi, des coûts évités pour les hôpitaux et une meilleure qualité de vie pour les patient·e·s.</div><a class="wi-lien" href="https://europeanbloodalliance.eu/" target="_blank" rel="noopener" hreflang="en">Voir le site de l’European Blood Alliance →</a></div></div>
   </div>
   </div>
 </section>

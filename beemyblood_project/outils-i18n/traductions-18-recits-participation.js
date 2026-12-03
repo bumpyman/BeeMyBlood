@@ -21,7 +21,6 @@ module.exports = {
   "Signaler ou demander le retrait": ["Report or request removal", "Melden oder Entfernung verlangen", "Segnalare o chiedere la rimozione", "Annunziar u dumandar l'allontanament"],
   "Carte qui suit la lecture": ["Map that follows your reading", "Karte, die dem Lesen folgt", "Mappa che segue la lettura", "Charta che suonda la lectura"],
   "Faire connaître la page": ["Spread the word about this page", "Seite bekannt machen", "Far conoscere la pagina", "Far enconuscher la pagina"],
-  "Stock de sang aujourd’hui, {0}": ["Blood stock today, {0}", "Blutvorrat heute, {0}", "Scorte di sangue oggi, {0}", "Reserva da sang oz, {0}"],
   "Les témoignages, commune après commune": ["The testimonials, town by town", "Die Erfahrungsberichte, Gemeinde für Gemeinde", "Le testimonianze, comune dopo comune", "Las perditgas, vischnanca per vischnanca"],
   "Faites défiler la page. La carte suit votre lecture.": ["Scroll down the page. The map follows your reading.", "Scrollen Sie die Seite. Die Karte folgt Ihrem Lesen.", "Scorra la pagina. La mappa segue la Sua lettura.", "Scrollai la pagina. La charta suonda Vossa lectura."],
   "Lien copié. Vous pouvez le coller dans un message.": ["Link copied. You can paste it into a message.", "Link kopiert. Sie können ihn in eine Nachricht einfügen.", "Link copiato. Può incollarlo in un messaggio.", "Link copià. Vus pudais l'encollar en in messadi."],

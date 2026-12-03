@@ -3,11 +3,16 @@ module.exports = {
   "Notre rôle": ["Our role", "Unsere Rolle", "Il nostro ruolo", "Nossa rolla"],
   "L’orchestrateur numérique": ["The digital orchestrator", "Der digitale Orchestrator", "L'orchestratore digitale", "L'orchestratur digital"],
   "de la chaîne du sang.": ["of the blood chain.", "der Blutkette.", "della catena del sangue.", "da la chadaina dal sang."],
-  "Transfusion CRS Suisse et les services régionaux dirigent le don de sang. BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.": [
-    "Swiss Transfusion SRC and the regional services lead blood donation. BeeMyBlood connects the players through digital tools and optimises their actions.",
-    "Die Blutspende SRK Schweiz und die regionalen Dienste leiten die Blutspende. BeeMyBlood verbindet die Akteure digital und optimiert ihre Massnahmen.",
-    "Trasfusione CRS Svizzera e i servizi regionali dirigono la donazione di sangue. BeeMyBlood collega gli attori con il digitale e ottimizza le loro azioni.",
-    "Transfusiun CRS Svizra ed ils servetschs regiunals mainan la donaziun da sang. BeeMyBlood collia ils acturs cun meds digitals ed optimescha lur acziuns."],
+  "Transfusion CRS Suisse et les services régionaux dirigent le don de sang.": [
+    "Swiss Transfusion SRC and the regional services lead blood donation.",
+    "Die Blutspende SRK Schweiz und die regionalen Dienste leiten die Blutspende.",
+    "Trasfusione CRS Svizzera e i servizi regionali dirigono la donazione di sangue.",
+    "Transfusiun CRS Svizra ed ils servetschs regiunals mainan la donaziun da sang."],
+  "BeeMyBlood relie les acteurs par le numérique et optimise leurs actions.": [
+    "BeeMyBlood connects the players through digital tools and optimises their actions.",
+    "BeeMyBlood verbindet die Akteure digital und optimiert ihre Massnahmen.",
+    "BeeMyBlood collega gli attori con il digitale e ottimizza le loro azioni.",
+    "BeeMyBlood collia ils acturs cun meds digitals ed optimescha lur acziuns."],
   "Relier les acteurs": ["Connecting the players", "Die Akteure verbinden", "Collegare gli attori", "Colliar ils acturs"],
   "Croix-Rouge, bénévoles, communes, écoles, transports publics, clubs sportifs, organisateurs d’événements et fournisseurs des hôpitaux préparent leurs campagnes plus facilement ensemble.": [
     "Red Cross, volunteers, municipalities, schools, public transport, sports clubs, event organisers and hospital suppliers prepare their campaigns together more easily.",
