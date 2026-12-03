@@ -24,7 +24,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261203r">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261213d" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261213e" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -179,8 +179,9 @@
   </div>
 
   </div><!-- /acc-body coll-list -->
-  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="coll-smart-acc" style="font-size:13px;padding:6px 10px;margin-top:12px">📍 Détection intelligente & AR <span class="acc-arrow">▼</span></button>
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="coll-smart-acc" style="font-size:13px;padding:6px 10px;margin-top:12px">📍 Détection intelligente & AR <span class="badge badge-orange" style="font-size:12px;padding:2px 9px">Aperçu fictif</span> <span class="acc-arrow">▼</span></button>
   <div class="acc-body" id="coll-smart-acc">
+    <p style="margin:8px 0 0;font-size:14px;color:var(--text-muted)"><strong style="color:var(--text)">Aperçu fictif.</strong> Ces fonctions n’existent pas encore.</p>
     <!-- Détection intelligente -->
   <div class="card" style="margin-top:8px;border:1px solid rgba(15,149,241,.15)">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
