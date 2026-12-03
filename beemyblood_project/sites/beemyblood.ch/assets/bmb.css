@@ -26,7 +26,7 @@
      Après tout changement : node assets/outils/verifier-contraste.js */
 
   /* Fonds (--dark-rgb : le même fond en triplet, pour les voiles translucides rgba(var(--dark-rgb),.9)) */
-  --dark:#1A1A1A;--card:#212121;--field:#282828;--tag:#282828;--bar:rgba(26,26,26,.92);--dark-rgb:26,26,26;
+  --dark:#1A1A1A;--card:#242424;--field:#2A2A2A;--tag:#2A2A2A;--bar:rgba(26,26,26,.92);--dark-rgb:26,26,26;
   /* Accent orange (anciennement l'or : les noms --gold restent) */
   --gold:#F2A93B;--gold-light:#F7C167;--gold-deep:#E08906;--on-gold:#1A1A1A;--gold-rgb:242,169,59;
   --tint:rgba(242,169,59,.1);--tint-strong:rgba(242,169,59,.14);
@@ -40,6 +40,8 @@
   --on-ok:#1A1A1A;--on-crit:#1A1A1A;
   /* Traits : --line et --line-strong sont décoratifs (sous 3:1) ; --field-line borde les champs (3:1 au moins) */
   --line:rgba(242,169,59,.16);--line-strong:rgba(242,169,59,.45);--field-line:#716D68;--focus:#F2A93B;
+  /* Relief des cartes : contour net et ombre douce, pour qu'une carte se détache du fond et de ses voisines */
+  --bord:#4A4640;--ombre:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.42);
   /* États : couleur du trait et du texte seul, texte sur fond teinté, fond teinté, triplet pour les teintes */
   --ok:#0F95F1;--ok-text:#42A2E4;--ok-bg:rgba(15,149,241,.12);--ok-rgb:15,149,241;
   --warn:#F2A93B;--warn-text:#F7C167;--warn-bg:rgba(242,169,59,.12);--warn-rgb:242,169,59;
@@ -66,6 +68,7 @@
   --text:#1A1A1A;--dim:#56534F;--text-dim:#56534F;--muted:#6C6863;--text-rgb:26,26,26;
   --on-ok:#FFFFFF;--on-crit:#FFFFFF;
   --line:rgba(146,91,10,.22);--line-strong:rgba(146,91,10,.5);--field-line:#5D5A56;--focus:#925B0A;
+  --bord:#CBC5BC;--ombre:0 1px 2px rgba(26,26,26,.08),0 8px 20px rgba(26,26,26,.10);
   --ok:#0A67A8;--ok-text:#0A67A8;--ok-bg:rgba(15,149,241,.1);--ok-rgb:10,103,168;
   --warn:#925B0A;--warn-text:#7A4C08;--warn-bg:rgba(242,169,59,.16);--warn-rgb:146,91,10;
   --bas:#B4480A;--bas-text:#A13F08;--bas-bg:rgba(255,140,66,.16);
@@ -192,8 +195,13 @@ nav .bmb-langue{min-width:0;max-width:100%}
 @media(min-width:641px){:where(html.bmb) details.repli-filtres[open]>summary{display:none}}
 
 /* Cartes : .boite (carte simple), .fiche (carte de contenu avec en-tête, titre, texte, listes) */
-:where(html.bmb) .boite{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-:where(html.bmb) .fiche{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
+:where(html.bmb) .boite{background:var(--card);border:1px solid var(--bord);box-shadow:var(--ombre);border-radius:14px;padding:20px;margin-bottom:16px}
+:where(html.bmb) .fiche{border:1px solid var(--bord);box-shadow:var(--ombre);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:12px}
+/* Relief (règle générale) : les cartes propres à une page reçoivent le même contour et la même ombre.
+   Un bloc repliable ouvert a un corps au ton de la page, pour que les cartes qu'il contient ressortent. */
+html.bmb :is(.service,.recit,.fil-recit,.vignette,.apercu,.public-prive>div,.guide-questions,.q){border-color:var(--bord);box-shadow:var(--ombre)}
+html.bmb details.bloc{background:var(--dark);border-color:var(--field-line);box-shadow:var(--ombre)}
+html.bmb details.bloc>summary{background:var(--card)}
 :where(html.bmb) .fiche-tete{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 :where(html.bmb) .fiche h2{font-size:21px;line-height:1.3;margin-bottom:8px}
 :where(html.bmb) .fiche p{font-size:16px;margin-bottom:10px}

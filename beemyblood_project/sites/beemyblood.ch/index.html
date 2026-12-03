@@ -24,7 +24,7 @@
 <meta name="description" content="BeeMyBlood relie les personnes qui donnent leur sang, celles qui en reçoivent et les professionnel·le·s : assistants IA, simulation des stocks, sangs rares, accès équitable. Code ouvert, hébergé en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bmb.css?v=20261214">
+<link rel="stylesheet" href="assets/bmb.css?v=20261215">
 <script src="assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -43,7 +43,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .portal p{font-size:13px;color:var(--text-muted);margin-top:4px}
 .nav-don{font-size:13px;font-weight:600;color:var(--gold);padding:6px 12px;border:1px solid rgba(var(--gold-rgb),.35);border-radius:99px;text-decoration:none;white-space:nowrap}.nav-don:hover{background:rgba(var(--gold-rgb),.12)}
 .cta-benevole{display:table;margin:14px auto 0;font-size:15px;font-weight:600;color:var(--gold);padding:10px 20px;border:1.5px solid rgba(var(--gold-rgb),.4);border-radius:99px;text-decoration:none}.cta-benevole:hover{background:rgba(var(--gold-rgb),.12)}
-.hero-stock{max-width:640px;margin:-8px auto 30px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--dark-card);animation:fadeUp .6s .2s ease both}
+.hero-stock{max-width:640px;margin:-8px auto 30px;padding:12px 16px;border:1px solid var(--bord);box-shadow:var(--ombre);border-radius:14px;background:var(--dark-card);animation:fadeUp .6s .2s ease both}
 .hs-ligne{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px}
 .hs-titre{font-size:14px;font-weight:700;color:var(--text)}
 .hs-groupes{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -64,7 +64,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .luxe{position:relative}
 .luxe::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(var(--red-rgb),.06),transparent 65%);pointer-events:none}
 .luxe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
-.luxe-item{padding:24px 18px;border-radius:14px;border:1px solid rgba(var(--gold-rgb),.12);background:var(--dark-card)}
+.luxe-item{padding:24px 18px;border-radius:14px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card)}
 .lx-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:800;color:var(--gold);line-height:1}
 .lx-title{font-size:15px;font-weight:700;margin:10px 0 6px}
 .lx-desc{font-size:13.5px;color:var(--text-dim);line-height:1.6}
@@ -76,7 +76,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
 .portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px;width:100%;animation:fadeUp .6s .25s ease both}
-.portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid rgba(var(--gold-rgb),.12);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
+.portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
 .portal:hover{border-color:rgba(var(--gold-rgb),.4);background:rgba(var(--gold-rgb),.03);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
 .portal-icon{font-size:40px;margin-bottom:14px}
 .portal h2{font-size:18px;font-weight:700}
@@ -113,7 +113,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
 .why-item.wide{grid-column:1/-1}
-.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid rgba(var(--gold-rgb),.1);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
+.why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
 .wi-icon{font-size:22px;line-height:1;margin-top:2px}.why-item>div:last-child{display:flex;flex-direction:column;align-self:stretch;flex:1;min-width:0}.wi-lien{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;align-self:flex-start}@media(min-width:520px){.wi-lien{white-space:nowrap}}.wi-but{font-size:17px;font-weight:800;color:var(--gold);line-height:1.3;margin:2px 0 4px}
 .wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}
 .wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
