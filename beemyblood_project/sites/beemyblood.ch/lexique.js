@@ -57,6 +57,7 @@
     ['HL7 FHIR', 'Standard international d\'échange de données de santé entre logiciels hospitaliers.'],
     ['FHIR', 'Standard international d\'échange de données de santé entre logiciels hospitaliers (HL7 FHIR).'],
     ['SoHO', 'Règlement européen 2024/1938 sur les substances d\'origine humaine (sang, tissus), applicable dès 2027.'],
+    ['Ajournement', 'Refus temporaire du don: la personne pourra donner plus tard, par exemple quand son taux d’hémoglobine sera remonté ou après un délai au retour d’un voyage.'],
     ['AGPL-3.0', 'Licence de logiciel libre : le code est public et toute version modifiée mise en ligne doit l\'être aussi.'],
     ['BeeOS', 'Le noyau logiciel open source de BeeMyBlood : services métier, jumeau numérique, connecteurs, agents.'],
     ['BeeBot', 'Les assistants conversationnels de BeeMyBlood, alignés sur les critères officiels suisses.'],
