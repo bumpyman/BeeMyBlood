@@ -63,12 +63,6 @@ module.exports = {
     "Der heutige Kalender ist nicht verfügbar. Die letzte Erhebung wird angezeigt.",
     "Il calendario di oggi non è disponibile. È mostrato l’ultimo rilevamento.",
     "Il chalender dad oz n'è betg disponibel. L'ultima registraziun vegn mussada."],
-  "Relevé chaque semaine depuis le": ["Recorded every week since", "Wöchentlich erhoben seit dem", "Rilevato ogni settimana dal", "Registrà mintga emna dapi ils"],
-  "Moins d’un an de relevés. La liste reste incomplète.": [
-    "Less than a year of records. The list is still incomplete.",
-    "Weniger als ein Jahr Erhebungen. Die Liste ist noch unvollständig.",
-    "Meno di un anno di rilevamenti. L’elenco resta incompleto.",
-    "Main ch'in onn da registraziuns. La glista resta incumpletta."],
   "Le calendrier n’a pas pu se charger. Rechargez la page.": [
     "The calendar could not be loaded. Reload the page.",
     "Der Kalender konnte nicht geladen werden. Laden Sie die Seite neu.",
