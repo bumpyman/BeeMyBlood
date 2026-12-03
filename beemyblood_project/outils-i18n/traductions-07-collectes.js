@@ -6,31 +6,21 @@ module.exports = {
     "Die angekündigten Blutspendeaktionen in der Westschweiz, nach Ortschaft und Gemeinde.",
     "Le raccolte di sangue annunciate nella Svizzera romanda, per località e per comune.",
     "Las collectas da sang annunziadas en la Svizra franzosa, tenor lieu e vischnanca."],
-  "Cette page montre les lieux où donner son sang selon le calendrier officiel. Le nombre de personnes qui donnent n’y figure pas.": [
-    "This page shows where to give blood according to the official calendar. The number of people who give is absent from it.",
-    "Diese Seite zeigt die Orte, an denen man laut offiziellem Kalender Blut spenden kann. Die Zahl der Spenderinnen und Spender steht hier nicht.",
-    "Questa pagina mostra i luoghi dove donare il sangue secondo il calendario ufficiale. Il numero di persone che donano non vi figura.",
-    "Questa pagina mussa ils lieus nua ch'ins po dar sang tenor il chalender uffizial. Il dumber da persunas che dattan sang na figurescha betg qua."],
-  "Le calendrier annonce les dates à venir. Une commune sans collecte annoncée peut en accueillir une plus tard.": [
-    "The calendar announces upcoming dates. A municipality with no announced drive may host one later.",
-    "Der Kalender kündigt die kommenden Termine an. Eine Gemeinde ohne angekündigte Aktion kann später eine erhalten.",
-    "Il calendario annuncia le prossime date. Un comune senza raccolta annunciata può ospitarne una più tardi.",
-    "Il chalender annunzia las proximas datas. Ina vischnanca senza collecta annunziada po retschaiver ina pli tard."],
+  "Cette page montre les lieux où donner son sang selon le calendrier officiel.": [
+    "This page shows where to give blood according to the official calendar.",
+    "Diese Seite zeigt die Orte, an denen man laut offiziellem Kalender Blut spenden kann.",
+    "Questa pagina mostra i luoghi dove donare il sangue secondo il calendario ufficiale.",
+    "Questa pagina mussa ils lieus nua ch'ins po dar sang tenor il chalender uffizial."],
   "Relevé partiel aujourd’hui. Seules les prochaines dates de chaque canton sont lues.": [
     "Partial record today. Only the next dates of each canton are read.",
     "Heute nur teilweise erfasst. Es werden nur die nächsten Termine jedes Kantons gelesen.",
     "Rilevamento parziale oggi. Sono lette solo le prossime date di ogni cantone.",
     "Registraziun parziala oz. I vegnan legidas mo las proximas datas da mintga chantun."],
-  "Genève et Neuchâtel publient peu de dates à l’avance. Leur image reste partielle.": [
-    "Geneva and Neuchâtel publish few dates in advance. Their picture remains partial.",
-    "Genf und Neuenburg veröffentlichen nur wenige Termine im Voraus. Ihr Bild bleibt unvollständig.",
-    "Ginevra e Neuchâtel pubblicano poche date in anticipo. La loro immagine resta parziale.",
-    "Genevra e Neuchâtel publitgeschan paucas datas ordavant. Lur maletg resta parzial."],
-  "Une petite commune accueille naturellement peu de collectes. Les centres de don fixes ne figurent pas tous dans ces données.": [
-    "A small municipality naturally hosts few drives. Some fixed donation centres are missing from these data.",
-    "Eine kleine Gemeinde hat naturgemäss wenige Aktionen. Einige feste Blutspendezentren fehlen in diesen Daten.",
-    "Un piccolo comune ospita naturalmente poche raccolte. Alcuni centri di donazione fissi mancano in questi dati.",
-    "Ina pitschna vischnanca ha natiralmain paucas collectas. Intgins centers da donaziun fixs mancan en questas datas."],
+  "Une petite commune accueille naturellement peu de collectes. Genève et Neuchâtel publient peu de dates à l’avance.": [
+    "A small municipality naturally hosts few drives. Geneva and Neuchâtel publish few dates in advance.",
+    "Eine kleine Gemeinde hat naturgemäss wenige Aktionen. Genf und Neuenburg veröffentlichen nur wenige Termine im Voraus.",
+    "Un piccolo comune ospita naturalmente poche raccolte. Ginevra e Neuchâtel pubblicano poche date in anticipo.",
+    "Ina pitschna vischnanca ha natiralmain paucas collectas. Genevra e Neuchâtel publitgeschan paucas datas ordavant."],
   "Commune, localité ou code postal": ["Municipality, locality or postcode", "Gemeinde, Ortschaft oder Postleitzahl", "Comune, località o codice postale", "Vischnanca, lieu u numer postal"],
   "Canton": ["Canton", "Kanton", "Cantone", "Chantun"],
   "Carte": ["Map", "Karte", "Mappa", "Charta"],
@@ -116,11 +106,11 @@ module.exports = {
     "BeeMyBlood conserva ogni rilevamento. Il conteggio inizia il",
     "BeeMyBlood conserva mintga registraziun. La dumbraziun cumenza ils"],
   "Centres fixes.": ["Fixed centres.", "Feste Zentren.", "Centri fissi.", "Centers fixs."],
-  "Le calendrier les annonce jour par jour. La carte les montre à part, sans les compter parmi les collectes. Leur liste peut être incomplète.": [
-    "The calendar announces them day by day. The map shows them separately and leaves them out of the count of drives. Their list may be incomplete.",
-    "Der Kalender kündigt sie Tag für Tag an. Die Karte zeigt sie getrennt und zählt sie nicht zu den Aktionen. Ihre Liste kann unvollständig sein.",
-    "Il calendario li annuncia giorno per giorno. La mappa li mostra a parte, senza contarli tra le raccolte. Il loro elenco può essere incompleto.",
-    "Il chalender als annunzia di per di. La charta als mussa separadamain, senza als dumbrar tar las collectas. Lur glista po esser incumpletta."],
+  "Lieux de don ouverts toute l’année au même endroit. Le calendrier les annonce jour par jour. La carte les montre à part, sans les compter parmi les collectes. Leur liste peut être incomplète.": [
+    "Donation sites open all year round at the same place. The calendar announces them day by day. The map shows them separately and leaves them out of the count of drives. Their list may be incomplete.",
+    "Spendeorte, die das ganze Jahr am selben Ort geöffnet sind. Der Kalender kündigt sie Tag für Tag an. Die Karte zeigt sie getrennt und zählt sie nicht zu den Aktionen. Ihre Liste kann unvollständig sein.",
+    "Luoghi di donazione aperti tutto l’anno nello stesso posto. Il calendario li annuncia giorno per giorno. La mappa li mostra a parte, senza contarli tra le raccolte. Il loro elenco può essere incompleto.",
+    "Lieus da donaziun averts l’entir onn al medem lieu. Il chalender als annunzia di per di. La charta als mussa separadamain, senza als dumbrar tar las collectas. Lur glista po esser incumpletta."],
   "Localités et communes.": ["Localities and municipalities.", "Ortschaften und Gemeinden.", "Località e comuni.", "Lieus e vischnancas."],
   "Répertoire officiel des localités avec le code postal et le périmètre": [
     "Official index of cities and towns including postal codes and perimeter",

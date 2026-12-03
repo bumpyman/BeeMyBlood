@@ -7,8 +7,9 @@ header.tete{padding-bottom:20px}
 .baro{max-width:var(--col);margin:0 auto 22px;padding:0 24px}
 .baro-boite{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .baro-titre{font-weight:700;font-size:15px}
-.baro-groupes{display:flex;flex-wrap:wrap;gap:6px}
-.baro-source{font-size:13px;color:var(--muted);width:100%}
+.baro-groupes{display:flex;flex-wrap:wrap;gap:6px;order:3}
+.baro-source{font-size:13px;color:var(--muted)}
+.baro-groupes{width:100%}
 .zone{max-width:var(--col);margin:0 auto;padding:0 24px 40px}
 
 /* Lecture : parcours par thème et mode */
@@ -29,9 +30,6 @@ header.tete{padding-bottom:20px}
 .recit h2,.fil-recit h3{font-family:var(--font-display);font-size:24px;line-height:1.25;margin:6px 0 10px}
 .recit-texte{font-size:16px;color:var(--text);white-space:pre-line}
 .recit-qui{margin-top:12px;font-size:14px;color:var(--dim)}
-.recit-stock{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.recit-stock .stock-titre{font-size:13px;font-weight:700;color:var(--dim);width:100%}
-.recit-stock .puce{font-size:12px;padding:2px 8px}
 .recit-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 .recit-actions .btn{padding:9px 16px;font-size:14px}
 .recit-retrait{font-size:13px;color:var(--dim)}

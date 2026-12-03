@@ -133,14 +133,13 @@
     return '<li><article class="fil-recit" data-i="'+i+'" aria-labelledby="filT'+i+'">' +
       '<div class="recit-photo"><img src="'+image(r)+'" alt="'+esc(altPhoto(r))+'" loading="lazy">' + (r.fictif ? '<span class="fictif">Exemple fictif</span>' : '') + '</div>' +
       '<div class="recit-corps"><div class="recit-lieu">'+esc(r.commune)+'</div><h3 id="filT'+i+'">'+esc(r.titre)+'</h3>' +
-      '<p class="recit-texte">'+esc(r.texte)+'</p><p class="recit-qui">'+esc(qui(r))+'</p><div class="recit-stock" hidden></div>' +
+      '<p class="recit-texte">'+esc(r.texte)+'</p><p class="recit-qui">'+esc(qui(r))+'</p>' +
       '<div class="recit-actions"><button class="btn" type="button" data-partager="'+i+'">Partager</button><button class="btn" type="button" data-image="'+i+'">Image à partager</button></div>' +
       '<p class="recit-retour" role="status"></p></div></article></li>';
   }
   function vueFil(){
     mesurer();
     $('filListe').innerHTML = '<li><div class="fil-recit fil-intro"><h3>Les témoignages, commune après commune</h3><p>Faites défiler la page. La carte suit votre lecture.</p></div></li>' + recits.map(carteFicheHtml).join('');
-    stockPartout();
     if(!carteFil){ carteFil = L.map('carteFil', { scrollWheelZoom:false, zoomControl:true }).setView([46.55, 6.85], 8); fond(carteFil); }
     marqueursFil.forEach(function(m){ if(m) carteFil.removeLayer(m); }); marqueursFil = [];
     recits.forEach(function(r, i){
@@ -272,16 +271,11 @@
     var jour = jma ? new Date(+jma[3], +jma[2]-1, +jma[1]) : (s.date ? new Date(s.date) : null);
     var date = (jour && !isNaN(jour)) ? jour.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' }) : '';
     $('baroTitre').textContent = 'Stock de sang, ' + (s.court || s.label) + (date ? ' · mis à jour le ' + date : '');
-    $('baroGroupes').innerHTML = s.groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
+    var rang = { critique:0, bas:1, normal:2, eleve:3 }; // les groupes qui manquent d'abord
+    var groupes = s.groupes.map(function(g, i){ return [g, i]; }).sort(function(a, b){ var x = rang[a[0].niveau], y = rang[b[0].niveau]; return ((x == null ? 2 : x) - (y == null ? 2 : y)) || (a[1] - b[1]); }).map(function(c){ return c[0]; });
+    $('baroGroupes').innerHTML = groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
     $('baroSource').textContent = 'Baromètre de Transfusion CRS Suisse.';
     $('baro').hidden = false;
-    stockPartout();
-  }
-  // Le niveau du jour, repris sous chaque témoignage
-  function stockPartout(){
-    var s = stock; if(!s) return;
-    var h = '<span class="stock-titre">'+esc('Stock de sang aujourd’hui, ' + (s.court || s.label))+'</span>' + s.groupes.map(function(g){ return '<span class="puce '+esc(g.couleur)+'">'+esc(g.groupe)+' <small>'+esc(g.libelle)+'</small></span>'; }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('.recit-stock'), function(el){ el.innerHTML = h; el.hidden = false; });
   }
   fetch('../api/donnees.php').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.stocks || !d.stocks.length) return;
