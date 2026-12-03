@@ -172,7 +172,7 @@
       <button class="chat-sg" onclick="chatSg(this)">Prendre RDV</button>
     </div>
     <div class="chat-in-wrap">
-      <input class="chat-in" id="chat-in" placeholder="Pose ta question à BeeBot…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')chatSend()">
+      <input class="chat-in" id="chat-in" placeholder="Pose ta question à BeeBot…" aria-label="Pose ta question à BeeBot…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')chatSend()">
       <button class="chat-send" onclick="chatSend()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer</span>➤</button>
     </div>
   </div>
@@ -397,7 +397,7 @@
 <br><br>Que veux-tu savoir ?</div>
   </div>
   <div class="beebot-input">
-    <input type="text" id="beebot-in" placeholder="Pose ta question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
+    <input type="text" id="beebot-in" placeholder="Pose ta question…" aria-label="Pose ta question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
     <button onclick="sendBeeBot()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer </span>➤</button>
   </div>
   <div style="padding:4px 10px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--dark-border)">
