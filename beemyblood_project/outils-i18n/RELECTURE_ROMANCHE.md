@@ -90,3 +90,5 @@ Contact conseillé pour la relecture : la Lia Rumantscha.
 - Interface : conformitad, criteris respundids, da respunder (à renseigner), ordaifer il profil (hors profil), betg relevant (sans objet), accumpagnament.
 ## Réseau élargi aux pays voisins (lot 54 et rôles de reseau/acteurs.rm.json, décembre 2026)
 - Applicaziuns per donaturas e donaturs ; carta da donatur digitala ; stritg da la vista (frottis de la joue, « vista » au sens de joue à confirmer) ; satgs da sang (poches transportées par drone) ; plasma liofilisà ; interpresa giuvna (jeune entreprise) ; Bassa Saxonia, Renania dal Nord-Vestfalia, Mecklenburg-Pomerania Anteriura (noms de Länder à confirmer) ; documentaziun permanenta dal plasma (Plasma Master File).
+## Espace donneur, allègement des pages (lot 63-@donor, 3 décembre 2026)
+- « bandagi da compressiun » (pansement compressif) et « hematom » (bleu, hématome) : termes empruntés, à confirmer.

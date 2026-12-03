@@ -1392,3 +1392,5 @@ body.light-mode .acc-toggle.open{background:#FFF8EC;border-color:var(--gold)}
 @media(min-width:1025px){.game-wrap:not(.fullscreen){min-height:620px}}
 /* Tutoriel d’accueil et formulaire du profil : la barre du haut (logo, sélecteur de langue, menu) reste au premier plan, au-dessus du voile */
 body:has(#onboard-modal.show) nav,body:has(.bmbp-ov) nav{z-index:3300}
+/* Allègement (3 décembre) : sur téléphone, un libellé et son champ par ligne dans le questionnaire HUG */
+@media(max-width:640px){.qh-grille{grid-template-columns:1fr!important}.qh-grille>[aria-hidden]{display:none}}

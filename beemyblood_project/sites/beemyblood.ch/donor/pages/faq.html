@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261209">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261213f" data-espace="donor"></script>
+<link rel="stylesheet" href="../assets/styles.css?v=20261203r">
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261213d" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -154,10 +154,14 @@
   <div class="sec-header"><div class="sec-label">❓ Questions fréquentes</div><h1 class="sec-title">Tout comprendre sur le don de sang</h1><div class="sec-sub">Les réponses simples aux questions que tout le monde se pose</div></div>
 
 
-  <div style="margin-bottom:12px"><input type="text" id="faq-search" placeholder="🔍 Rechercher dans la FAQ..." oninput="filterFAQ(this.value)" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-family:var(--font-body);box-sizing:border-box" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--dark-border)'"></div>
-  <!-- GLOSSAIRE PRODUITS SANGUINS -->
-  <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title">🩸 Les produits sanguins — c'est quoi exactement ?</div></div>
+  <div style="margin-bottom:12px"><input type="search" id="faq-search" aria-label="Rechercher dans la FAQ" placeholder="Par ex. conduire" oninput="filterFAQ(this.value)" style="width:100%;padding:10px 14px;background:var(--dark-surface);border:1px solid var(--dark-border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-family:var(--font-body);box-sizing:border-box" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--dark-border)'"></div>
+  <!-- FAQ QUESTIONS -->
+  <div style="display:flex;flex-direction:column;gap:6px">
+
+  <!-- GLOSSAIRE PRODUITS SANGUINS (replié) -->
+  <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-produits">🩸 Les produits sanguins — c'est quoi exactement ? <span class="acc-arrow">▼</span></button>
+  <div class="acc-body" id="faq-produits">
+  <div class="card" style="margin:4px 0">
     <div style="font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:12px">Quand tu donnes ton sang, une poche de ~450 ml est prélevée. Mais ce sang total n'est presque jamais transfusé tel quel ! Il est séparé en <strong style="color:var(--text)">3 composants</strong>, chacun destiné à des patients différents :</div>
 
     <div style="display:flex;flex-direction:column;gap:12px">
@@ -177,9 +181,7 @@
       </div>
     </div>
   </div>
-
-  <!-- FAQ QUESTIONS -->
-  <div style="display:flex;flex-direction:column;gap:6px">
+  </div><!-- /faq-produits -->
 
     <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:8px 0 2px">💡 L’essentiel pour les donneurs</div>
 
@@ -209,7 +211,10 @@
     <div style="font-size:13px;font-weight:700;color:var(--green-soft);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🥇 Préparation & Avant le don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep1">🍽️ Comment me préparer avant un don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Ne viens pas à jeun. Évite les repas lourds et l'alcool dans les 24 heures avant le don. Bois au moins 1 litre de plus que d'habitude dans la journée. Apporte une <strong>pièce d'identité</strong>. Abstiens-toi si tu es fatigué·e.</div></div>
+    <div class="acc-body" id="faq-prep1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Ne viens pas à jeun.<br>Évite les repas lourds et l'alcool dans les 24 heures avant le don, et le sport intense la veille et le jour du don.<br>Bois au moins 1 litre de plus que d'habitude dans la journée.<br>Apporte une <strong>pièce d'identité</strong>.<br>Abstiens-toi si tu es fatigué·e.</div></div>
+
+    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-jeun">🍳 Puis-je donner à jeun ? <span class="acc-arrow">▼</span></button>
+    <div class="acc-body" id="faq-jeun"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7"><strong style="color:var(--red-soft)">Non</strong>. Ne viens pas à jeun : le centre ne peut pas accepter le don.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep2">⏳ Combien de temps ça prend en tout ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-prep2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Le prélèvement lui-même dure <strong>environ 10 minutes</strong>. Aux HUG, compte environ 1 heure en tout : accueil, questionnaire, vidéo, test d'hémoglobine, entretien, prélèvement, repos.</div></div>
@@ -223,7 +228,7 @@
     <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🚗 Après le don</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after1">🛋️ Quelles précautions après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Repos et collation offerte, environ 15 min. Bois en suffisance. Évite le sport intense ; 48 heures avant la plongée, l'escalade ou une compétition. Garde le pansement au moins 2 heures. En cas de malaise ou de symptôme dans les 14 jours, appelle le CTS (24h/24).</div></div>
+    <div class="acc-body" id="faq-after1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Repos et collation offerte, environ 15 min.<br>Bois en suffisance.<br>Évite le sport intense ; 48 heures avant la plongée, l'escalade ou une compétition.<br>Garde le pansement compressif au moins 2 heures.<br>En cas de malaise, de bleu ou de symptôme dans les 14 jours, appelle le CTS (24h/24).</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after2">🚗 Puis-je conduire après ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-after2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui, après <strong>30 minutes de repos</strong>, si tu te sens bien. Piloter un avion : 48 h. Conduire un train ou un bus : 12 h. Plongée sous-marine : 48 h.</div></div>
@@ -234,7 +239,7 @@
     <div style="font-size:13px;font-weight:700;color:var(--red-soft);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🆕 Nouveautés février 2026</div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new1">📢 Quels changements en février 2026 ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7"><strong>Transfusion reçue</strong> : plus d'exclusion définitive, délai de 4 mois.<br><strong>Séjour au Royaume-Uni 1980-1996</strong> : plus d'exclusion.<br><strong>Opération du cerveau ou de la moelle en Suisse, avec ouverture de la dure-mère</strong> : délai de 12 mois.<br><strong>Implants dentaires posés en Suisse après 1993</strong> : acceptés.</div></div>
+    <div class="acc-body" id="faq-new1"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7"><strong>Transfusion reçue</strong> : plus d'exclusion définitive, délai de 4 mois.<br><strong>Séjour au Royaume-Uni 1980-1996</strong> : plus d'exclusion.<br><strong>Opération du cerveau ou de la moelle en Suisse, avec ouverture de la dure-mère</strong> : délai de 12 mois.<br><strong>Implants dentaires posés en Suisse après 1993</strong> : acceptés.<br><br>Transfusion CRS Suisse a demandé ces changements après une réévaluation des risques par un groupe d'experts. Swissmedic les a approuvés le 14 juillet 2025.</div></div>
 
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new2">🇬🇧 Séjour au Royaume-Uni années 80-90 ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-new2"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Depuis le 1er février 2026, ce séjour n'est plus une contre-indication. Les autres critères s'appliquent comme pour tout le monde.</div></div>
@@ -243,47 +248,11 @@
     <div class="acc-body" id="faq-new3"><div class="card" style="margin:4px 0;font-size:14px;color:var(--text-dim);line-height:1.7">Oui. Depuis le 1er février 2026, une transfusion n'est plus une contre-indication définitive. Il faut attendre <strong>4 mois</strong> après chaque transfusion, quel que soit le pays.</div></div>
 
 
-    <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🍽️ Préparation au don</div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep1">🥗 Comment me préparer au don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Ne viens pas à jeun et bois au moins 1 litre de plus que d'habitude dans la journée. Apporte une <strong style="color:var(--text)">pièce d'identité</strong>. Évite l'alcool et les repas lourds dans les 24 heures avant, et le sport intense la veille et le jour du don.</div></div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-prep2">🍳 Puis-je donner à jeun ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-prep2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--red-soft)">Non</strong>. Ne viens pas à jeun : le centre ne peut pas accepter le don.</div></div>
-
-    <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🩹 Après le don</div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after1">🛋️ Quelles précautions après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Repos et collation offerte, environ 15 min. Bois en suffisance. Évite le sport intense. Garde le pansement compressif au moins 2 heures. En cas de bleu ou de symptôme dans les 14 jours, appelle le CTS (24h/24).</div></div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after2">🚗 Puis-je conduire après le don ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Oui, après <strong style="color:var(--text)">30 minutes de repos</strong>, si tu te sens bien. Piloter un avion : 48 h. Conduire un train ou un bus : 12 h.</div></div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-after3">🔄 Quand puis-je redonner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-after3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px">Au moins 10 semaines entre deux dons de sang total.<br><strong style="color:var(--blue)">Hommes</strong> : en général 4 dons par an au plus.<br><strong style="color:var(--purple)">Femmes</strong> : en général 3 dons par an au plus.</div></div>
-
-    <div style="font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🆕 Nouveautés février 2026</div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new1">📢 Quels changements depuis février 2026 ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new1"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Assouplissements majeurs :</strong><br>• Transfusion reçue : plus de contre-indication définitive (CID), CIT de 4 mois<br>• Séjour au Royaume-Uni 1980-1996 : plus de contre-indication<br>• Opération du cerveau ou de la moelle en Suisse, avec ouverture de la dure-mère : CIT 12 mois<br>• Implants dentaires posés en Suisse après 1993 : acceptés<br><br>Transfusion CRS Suisse a demandé ces changements après une réévaluation des risques par un groupe d'experts. Swissmedic les a approuvés le 14 juillet 2025.</div></div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new2">🇬🇧 J'ai vécu au Royaume-Uni dans les années 80-90, puis-je donner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new2"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui !</strong> Depuis le 1er février 2026, un séjour au Royaume-Uni entre 1980 et 1996 n'est plus une contre-indication.</div></div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-new3">💉 J'ai reçu une transfusion, puis-je donner ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-new3"><div class="card" style="font-size:14px;color:var(--text-dim);line-height:1.7;padding:14px"><strong style="color:var(--green)">Oui, avec un délai de 4 mois.</strong> Avant février 2026, une transfusion était une contre-indication définitive. C'est désormais une CIT de 4 mois après chaque transfusion.</div></div>
     <div style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;padding:12px 0 2px;border-top:1px solid var(--dark-border);margin-top:8px">🧪 Pour aller plus loin</div>
     <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-4">🔄 C'est quoi une érythrocytaphérèse ? <span class="acc-arrow">▼</span></button>
     <div class="acc-body" id="faq-4">
       <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
         Chez le donneur, l'érythrocytaphérèse prélève <strong>deux concentrés de globules rouges</strong> en une seule séance, avec une machine. Elle demande notamment une hémoglobine d'au moins 140 g/l et un volume sanguin suffisant. Le délai avant le don suivant est d'au moins 6 mois.<br><br>Chez le patient, une machine du même type sert à l'<strong>échange de globules rouges</strong> : les globules malades sont retirés et remplacés par ceux de donneurs compatibles. Ce traitement est utilisé surtout dans la <strong>drépanocytose</strong> et demande beaucoup de poches de sang au phénotype compatible.
-      </div>
-    </div>
-
-    <button class="acc-toggle" onclick="toggleAcc(this)" data-target="faq-5">⏱️ Combien de temps dure un don ? Est-ce que ça fait mal ? <span class="acc-arrow">▼</span></button>
-    <div class="acc-body" id="faq-5">
-      <div style="padding:14px;font-size:14px;color:var(--text-dim);line-height:1.7">
-        Le prélèvement lui-même dure <strong>environ 10 minutes</strong>. Avec l'accueil, le questionnaire, l'entretien et la collation, compte environ <strong>1 heure</strong> au total. La douleur ? Une petite piqûre quand l'aiguille entre. Si tu as peur, dis-le à l'équipe.
       </div>
     </div>
 
@@ -553,7 +522,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0i"></script>
+<script src="../assets/app.js?v=0.7.0j"></script>
 <script>
 updateBreadcrumb('faq');
 function filterFAQ(q){
@@ -567,8 +536,6 @@ function filterFAQ(q){
     btn.style.display=m?'':'none';
     if(body)body.style.display=m?'':'none';
   });
-  var g=fv.querySelector('.card[style*="margin-bottom:16px"]');
-  if(g)g.style.display=q?'none':'';
   fv.querySelectorAll('div[style*="uppercase"]').forEach(function(h){h.style.display=q?'none':'';});
 }
 </script>
