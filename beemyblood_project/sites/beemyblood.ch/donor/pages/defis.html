@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
-<link rel="stylesheet" href="../assets/styles.css?v=20261203r">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261217g" data-espace="donor"></script>
+<link rel="stylesheet" href="../assets/styles.css?v=20261203s">
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261218c" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -61,6 +61,7 @@
     <a class="nav-tab" href="eligibilite.html">Éligibilité</a>
     <a class="nav-tab" href="hemorush.html">HémoRush™</a>
     <a class="nav-tab" href="centres.html">Collectes</a>
+    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug">📅 Prendre rendez-vous</a>
     <div class="nav-group" data-menu="nav-group-menu-espace">
       <button class="nav-group-btn active" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'espace')">Mon espace ▾</button>
     </div>
@@ -87,22 +88,22 @@
         <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')"><span class="ni-icon">🧬</span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Ton phénotype Duffy négatif te place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
       </div>
       </div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px">Notifs</span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Notifs</span>
     </div>
     <a class="mob-settings-btn" style="display:none;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="parametres.html" onclick="bmbGuard(event,'parametres.html')">
       <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px">⚙️</div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px">Param.</span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600">Param.</span>
     </a>
     <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')">
       <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only">👤</span></div>
-      <span style="font-size:9px;color:var(--text-muted);font-weight:600;letter-spacing:.5px"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
+      <span style="font-size:12px;color:var(--text-muted);font-weight:600"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
     </a>
   </div>
 </nav>
 </header>
 <div class="nav-overflow-menu" id="nav-overflow-menu"></div>
 <div class="nav-group-menu" id="nav-group-menu-espace">
-  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')">📊 Dashboard</a>
+  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')">🪪 Mon profil</a>
   <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')">💛 Impact</a>
   <a class="nav-tab bmb-reserve active" href="defis.html" aria-current="page" onclick="bmbGuard(event,'defis.html')">⚔️ Défis</a>
   <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')">📺 Flux CTS</a>
@@ -125,10 +126,11 @@
     <a class="mob-item" href="eligibilite.html"><div class="mob-item-icon">✅</div><div class="mob-item-label">Éligibilité</div></a>
     <a class="mob-item" href="hemorush.html"><div class="mob-item-icon">🎮</div><div class="mob-item-label">HémoRush™</div></a>
     <a class="mob-item" href="centres.html"><div class="mob-item-icon">📍</div><div class="mob-item-label">Collectes</div></a>
+    <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon">📅</div><div class="mob-item-label">Prendre rendez-vous</div></a>
   </div>
   <div class="mob-section-label">Mon espace</div>
   <div class="mob-menu-grid">
-    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon">📊</div><div class="mob-item-label">Dashboard</div></a>
+    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon">🪪</div><div class="mob-item-label">Mon profil</div></a>
     <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon">💛</div><div class="mob-item-label">Impact</div></a>
     <a class="mob-item bmb-reserve active" href="defis.html" aria-current="page" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon">⚔️</div><div class="mob-item-label">Défis</div></a>
     <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon">📺</div><div class="mob-item-label">Flux CTS</div></a>
@@ -269,17 +271,17 @@
           <div style="background:var(--dark-card);border:2px solid var(--green);padding:8px 16px;border-radius:16px;font-size:14px;font-weight:600;color:var(--green);text-align:center">
             ✅ Érable-142
           </div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:4px">2 dons · Oct. 2025</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">2 dons · Oct. 2025</div>
           <div style="width:2px;height:14px;background:var(--green);margin-top:4px"></div>
           <!-- Level 2: Their recruits -->
           <div style="display:flex;gap:12px">
             <div style="display:flex;flex-direction:column;align-items:center">
               <div style="background:var(--dark-surface);border:1px solid var(--dark-border);padding:6px 12px;border-radius:12px;font-size:12px;color:var(--text-dim)">Saphir-408</div>
-              <div style="font-size:10px;color:var(--text-muted);margin-top:2px">1 don</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">1 don</div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:center">
               <div style="background:var(--dark-surface);border:1px solid var(--dark-border);padding:6px 12px;border-radius:12px;font-size:12px;color:var(--text-dim)">Cèdre-721</div>
-              <div style="font-size:10px;color:var(--text-muted);margin-top:2px">Inscrit</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Inscrit</div>
             </div>
           </div>
         </div>
@@ -287,7 +289,7 @@
           <div style="background:var(--dark-card);border:2px dashed var(--dark-border);padding:8px 16px;border-radius:16px;font-size:14px;color:var(--text-muted);text-align:center;cursor:pointer" onclick="navigator.clipboard&&navigator.clipboard.writeText('BMB-7K9X2');this.innerHTML='✅ Code copié !';setTimeout(()=>this.innerHTML='＋ Inviter un ami',2000)">
             ＋ Inviter un ami
           </div>
-          <div style="font-size:11px;color:var(--text-muted);margin-top:4px">Partage ton code</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Partage ton code</div>
         </div>
       </div>
     </div>
@@ -318,7 +320,7 @@
         </div>
         <div style="text-align:right">
           <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--gold)">34</div>
-          <div style="font-size:11px;color:var(--text-dim)">dons ce mois</div>
+          <div style="font-size:12px;color:var(--text-dim)">dons ce mois</div>
         </div>
       </div>
       <!-- Squad challenge -->
@@ -349,42 +351,42 @@
     <div style="display:flex;flex-direction:column;gap:6px">
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:16px;width:24px;text-align:center">🥇</span>
-        <span style="font-size:14px;flex:1"><strong>Les Pâquis solidaires</strong> <span style="font-size:11px;color:var(--text-muted)">· Quartier</span></span>
+        <span style="font-size:14px;flex:1"><strong>Les Pâquis solidaires</strong> <span style="font-size:12px;color:var(--text-muted)">· Quartier</span></span>
         <span style="font-size:14px;color:var(--gold);font-weight:600">89 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:16px;width:24px;text-align:center">🥈</span>
-        <span style="font-size:14px;flex:1"><strong>Servette FC Fans</strong> <span style="font-size:11px;color:var(--text-muted)">· Club sportif</span></span>
+        <span style="font-size:14px;flex:1"><strong>Servette FC Fans</strong> <span style="font-size:12px;color:var(--text-muted)">· Club sportif</span></span>
         <span style="font-size:14px;color:var(--text-dim);font-weight:600">72 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.15);border-radius:var(--radius-sm)">
         <span style="font-size:16px;width:24px;text-align:center">🥉</span>
-        <span style="font-size:14px;flex:1"><strong style="color:var(--gold)">Escouade Uni Mail ★</strong> <span style="font-size:11px;color:var(--text-muted)">· Campus</span></span>
+        <span style="font-size:14px;flex:1"><strong style="color:var(--gold)">Escouade Uni Mail ★</strong> <span style="font-size:12px;color:var(--text-muted)">· Campus</span></span>
         <span style="font-size:14px;color:var(--gold);font-weight:600">34 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:14px;width:24px;text-align:center;color:var(--text-muted)">4</span>
-        <span style="font-size:14px;flex:1;color:var(--text-dim)">Suisse Drépano <span style="font-size:11px;color:var(--text-muted)">· Association</span></span>
+        <span style="font-size:14px;flex:1;color:var(--text-dim)">Suisse Drépano <span style="font-size:12px;color:var(--text-muted)">· Association</span></span>
         <span style="font-size:14px;color:var(--text-dim)">31 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:14px;width:24px;text-align:center;color:var(--text-muted)">5</span>
-        <span style="font-size:14px;flex:1;color:var(--text-dim)">La bande à Momo <span style="font-size:11px;color:var(--text-muted)">· Amis</span></span>
+        <span style="font-size:14px;flex:1;color:var(--text-dim)">La bande à Momo <span style="font-size:12px;color:var(--text-muted)">· Amis</span></span>
         <span style="font-size:14px;color:var(--text-dim)">28 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:14px;width:24px;text-align:center;color:var(--text-muted)">6</span>
-        <span style="font-size:14px;flex:1;color:var(--text-dim)">Carouge Runners <span style="font-size:11px;color:var(--text-muted)">· Club sportif</span></span>
+        <span style="font-size:14px;flex:1;color:var(--text-dim)">Carouge Runners <span style="font-size:12px;color:var(--text-muted)">· Club sportif</span></span>
         <span style="font-size:14px;color:var(--text-dim)">24 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:14px;width:24px;text-align:center;color:var(--text-muted)">7</span>
-        <span style="font-size:14px;flex:1;color:var(--text-dim)">Équipe SIMED <span style="font-size:11px;color:var(--text-muted)">· HUG</span></span>
+        <span style="font-size:14px;flex:1;color:var(--text-dim)">Équipe SIMED <span style="font-size:12px;color:var(--text-muted)">· HUG</span></span>
         <span style="font-size:14px;color:var(--text-dim)">21 dons</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <span style="font-size:14px;width:24px;text-align:center;color:var(--text-muted)">8</span>
-        <span style="font-size:14px;flex:1;color:var(--text-dim)">Team Academy <span style="font-size:11px;color:var(--text-muted)">· HES-SO</span></span>
+        <span style="font-size:14px;flex:1;color:var(--text-dim)">Team Academy <span style="font-size:12px;color:var(--text-muted)">· HES-SO</span></span>
         <span style="font-size:14px;color:var(--text-dim)">18 dons</span>
       </div>
     </div>
@@ -446,7 +448,7 @@
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.12);border-radius:var(--radius-sm)">
         <div style="width:36px;height:36px;border-radius:50%;background:rgba(242,169,59,.15);display:flex;align-items:center;justify-content:center;font-size:14px">🌟</div>
         <div style="flex:1"><div style="font-weight:600;font-size:14px">Corail-517</div><div style="font-size:12px;color:var(--text-muted)">Ambassadeur Uni Mail · 23 filleuls · 5 collectes organisées</div></div>
-        <span style="font-size:11px;background:var(--gold);color:var(--dark);padding:3px 8px;border-radius:4px;font-weight:700">TOP</span>
+        <span style="font-size:12px;background:var(--gold);color:var(--dark);padding:3px 8px;border-radius:4px;font-weight:700">TOP</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <div style="width:36px;height:36px;border-radius:50%;background:rgba(15,149,241,.15);display:flex;align-items:center;justify-content:center;font-size:14px">🏃</div>
@@ -484,7 +486,7 @@
           <div style="font-size:14px;font-weight:600;color:var(--gold)">Défi en cours avec Saphir-408</div>
           <div style="font-size:12px;color:var(--text-muted)">« On donne avant fin février ? » · 14 jours restants</div>
         </div>
-        <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--gold)">1/2</div><div style="font-size:10px;color:var(--text-muted)">Toi ✅</div></div>
+        <div style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--gold)">1/2</div><div style="font-size:12px;color:var(--text-muted)">Toi ✅</div></div>
       </div>
     </div>
 
@@ -532,11 +534,11 @@
     <!-- Leaderboard -->
     <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px">🏆 Classement Corporate — Genève 2026</div>
     <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.15);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--gold);width:24px">🥇</span><span style="flex:1">Pictet & Cie</span><span style="font-weight:700;color:var(--gold)">234 dons</span><span style="font-size:11px;color:var(--text-muted)">~702 vies</span></div>
-      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--text-dim);width:24px">🥈</span><span style="flex:1">Procter & Gamble GVA</span><span style="font-weight:700">187 dons</span><span style="font-size:11px;color:var(--text-muted)">~561 vies</span></div>
-      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--text-dim);width:24px">🥉</span><span style="flex:1">HUG — Personnel soignant</span><span style="font-weight:700">156 dons</span><span style="font-size:11px;color:var(--text-muted)">~468 vies</span></div>
-      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="width:24px;font-size:13px;color:var(--text-muted)">4</span><span style="flex:1">Firmenich</span><span style="font-weight:700">134 dons</span><span style="font-size:11px;color:var(--text-muted)">~402 vies</span></div>
-      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="width:24px;font-size:13px;color:var(--text-muted)">5</span><span style="flex:1">Lombard Odier</span><span style="font-weight:700">121 dons</span><span style="font-size:11px;color:var(--text-muted)">~363 vies</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:rgba(242,169,59,.06);border:1px solid rgba(242,169,59,.15);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--gold);width:24px">🥇</span><span style="flex:1">Pictet & Cie</span><span style="font-weight:700;color:var(--gold)">234 dons</span><span style="font-size:12px;color:var(--text-muted)">~702 vies</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--text-dim);width:24px">🥈</span><span style="flex:1">Procter & Gamble GVA</span><span style="font-weight:700">187 dons</span><span style="font-size:12px;color:var(--text-muted)">~561 vies</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="font-weight:700;color:var(--text-dim);width:24px">🥉</span><span style="flex:1">HUG — Personnel soignant</span><span style="font-weight:700">156 dons</span><span style="font-size:12px;color:var(--text-muted)">~468 vies</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="width:24px;font-size:13px;color:var(--text-muted)">4</span><span style="flex:1">Firmenich</span><span style="font-weight:700">134 dons</span><span style="font-size:12px;color:var(--text-muted)">~402 vies</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:8px;background:var(--dark-surface);border-radius:var(--radius-sm);font-size:14px"><span style="width:24px;font-size:13px;color:var(--text-muted)">5</span><span style="flex:1">Lombard Odier</span><span style="font-weight:700">121 dons</span><span style="font-size:12px;color:var(--text-muted)">~363 vies</span></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-outline btn-sm" onclick="alert('📧 Formulaire envoyé à tes RH')">📧 Inscrire mon entreprise</button>
@@ -568,11 +570,11 @@
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px">
       <div style="text-align:center;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--green)">47</div>
-        <div style="font-size:11px;color:var(--text-muted)">Techniciens formés</div>
+        <div style="font-size:12px;color:var(--text-muted)">Techniciens formés</div>
       </div>
       <div style="text-align:center;padding:10px;background:var(--dark-surface);border-radius:var(--radius-sm)">
         <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--gold)">312</div>
-        <div style="font-size:11px;color:var(--text-muted)">Poches de conservation envoyées</div>
+        <div style="font-size:12px;color:var(--text-muted)">Poches de conservation envoyées</div>
       </div>
     </div>
     <div style="font-size:12px;color:var(--text-muted);text-align:center">Partenaires : GEDREPACAM · Univ. Yaoundé 1 · Imperial College London · Transfusion Interrégionale CRS</div>
@@ -623,7 +625,7 @@
       <div style="font-size:24px;margin-bottom:4px">🏅</div>
       <div style="font-size:14px;font-weight:700;color:var(--gold)">Certificat « Literacy Sanguin »</div>
       <div style="font-size:12px;color:var(--text-dim)">Complète les 5 modules → certificat LinkedIn-shareable</div>
-      <div style="font-size:11px;color:var(--text-dim);margin-top:4px">Encore 3 modules · ~15 min</div>
+      <div style="font-size:12px;color:var(--text-dim);margin-top:4px">Encore 3 modules · ~15 min</div>
     </div>
   </div>
   </div><!-- /comm-academy-acc -->
@@ -636,9 +638,9 @@
       <!-- Receveur-Témoin story -->
       <div style="background:rgba(242,169,59,.04);border:1px solid rgba(242,169,59,.12);border-radius:var(--radius);padding:12px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-          <div style="width:34px;height:34px;border-radius:50%;background:rgba(242,169,59,.15);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gold)">Jas</div>
-          <div><div style="font-size:13px;font-weight:600">Jasmin-412</div><div style="font-size:11px;color:var(--text-muted)">Receveur-Témoin · Il y a 2h</div></div>
-          <span style="font-size:10px;background:rgba(242,169,59,.15);color:var(--gold);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">TÉMOIGNAGE</span>
+          <div style="width:34px;height:34px;border-radius:50%;background:rgba(242,169,59,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold)">Jas</div>
+          <div><div style="font-size:13px;font-weight:600">Jasmin-412</div><div style="font-size:12px;color:var(--text-muted)">Receveur-Témoin · Il y a 2h</div></div>
+          <span style="font-size:12px;background:rgba(242,169,59,.15);color:var(--gold);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">TÉMOIGNAGE</span>
         </div>
         <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Je vis avec une drépanocytose. Chaque mois, je reçois des transfusions. Chaque poche vient d'un inconnu qui a pris 30 min de sa journée pour moi. Je ne peux pas donner mon sang, mais je peux vous dire que vous changez ma vie. Merci. 💛</div>
         <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--text-muted)">
@@ -650,9 +652,9 @@
       <!-- Soignant story -->
       <div style="background:rgba(15,149,241,.04);border:1px solid rgba(15,149,241,.12);border-radius:var(--radius);padding:12px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-          <div style="width:34px;height:34px;border-radius:50%;background:rgba(15,149,241,.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--green-soft)">Dre</div>
-          <div><div style="font-size:13px;font-weight:600">Dre M.</div><div style="font-size:11px;color:var(--text-muted)">Soignant-Ambassadeur · Hématologie HUG · Hier</div></div>
-          <span style="font-size:10px;background:rgba(15,149,241,.12);color:var(--green-soft);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">SOIGNANT</span>
+          <div style="width:34px;height:34px;border-radius:50%;background:rgba(15,149,241,.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--green-soft)">Dre</div>
+          <div><div style="font-size:13px;font-weight:600">Dre M.</div><div style="font-size:12px;color:var(--text-muted)">Soignant-Ambassadeur · Hématologie HUG · Hier</div></div>
+          <span style="font-size:12px;background:rgba(15,149,241,.12);color:var(--green-soft);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">SOIGNANT</span>
         </div>
         <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Aujourd'hui on a eu besoin de 4 CE phénotypés Fy(a−) en urgence pour une patiente vivant avec une drépanocytose, en crise. Grâce à vous, les donneurs rares, on les a eus. Vous ne le savez peut-être pas, mais vous avez sauvé une jeune femme de 24 ans ce matin. 🏥</div>
         <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--text-muted)">
@@ -664,9 +666,9 @@
       <!-- Promoteur post -->
       <div style="background:rgba(15,149,241,.04);border:1px solid rgba(15,149,241,.12);border-radius:var(--radius);padding:12px">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-          <div style="width:34px;height:34px;border-radius:50%;background:rgba(15,149,241,.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--green-soft)">Zen</div>
-          <div><div style="font-size:13px;font-weight:600">Zénia-305</div><div style="font-size:11px;color:var(--text-muted)">Promoteur · Il y a 6h</div></div>
-          <span style="font-size:10px;background:rgba(15,149,241,.12);color:var(--green-soft);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">PROMOTEUR</span>
+          <div style="width:34px;height:34px;border-radius:50%;background:rgba(15,149,241,.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--green-soft)">Zen</div>
+          <div><div style="font-size:13px;font-weight:600">Zénia-305</div><div style="font-size:12px;color:var(--text-muted)">Promoteur · Il y a 6h</div></div>
+          <span style="font-size:12px;background:rgba(15,149,241,.12);color:var(--green-soft);padding:2px 6px;border-radius:4px;font-weight:600;margin-left:auto">PROMOTEUR</span>
         </div>
         <div style="font-size:13px;color:var(--text-dim);line-height:1.6">Je ne peux pas donner à cause de mon traitement, mais j'ai recruté 8 donneurs ce mois ! Mon arbre de parrainage pousse 🌳 Qui dit que seuls les donneurs sont des héros ? 📣</div>
         <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--text-muted)">
@@ -740,7 +742,7 @@
         <div style="font-size:36px;margin-bottom:6px">✅</div>
         <div style="font-size:16px;font-weight:700;margin-bottom:8px">Test d'éligibilité + Questionnaire médical</div>
         <div style="font-size:14px;color:var(--text-dim);line-height:1.7;text-align:left">
-          <strong style="color:var(--green)">Pré-éligibilité rapide</strong> — 8 questions simples (âge, poids, santé, voyages…) pour savoir si tu peux donner aujourd'hui.<br><br>
+          <strong style="color:var(--green)">Test d’éligibilité rapide</strong> — 8 questions simples (âge, poids, santé, voyages…) pour savoir si tu es éligible aujourd’hui.<br><br>
           <strong style="color:var(--gold)">Questionnaire médical HUG</strong> — Le vrai formulaire du Centre de Transfusion Sanguine (CTS), que tu peux pré-remplir chez toi et <strong>générer en PDF</strong> à imprimer. Gain de temps : ~15 min au CTS.<br><br>
           <span style="color:var(--text-muted)">💡 Si le test dit « éligible », un bouton te dirige directement vers le questionnaire.</span>
         </div>
@@ -860,7 +862,7 @@
 <!-- KEYBOARD SHORTCUTS HINT -->
 <div class="kbd-hint" id="kbd-hint">
   <div style="font-weight:600;margin-bottom:4px;color:var(--gold)">⌨️ Raccourcis clavier</div>
-  <kbd class="kbd">D</kbd> Dashboard · <kbd class="kbd">G</kbd> Guide · <kbd class="kbd">H</kbd> HémoRush™ · <kbd class="kbd">E</kbd> Éligibilité<br>
+  <kbd class="kbd">D</kbd> Mon profil · <kbd class="kbd">G</kbd> Guide · <kbd class="kbd">H</kbd> HémoRush™ · <kbd class="kbd">E</kbd> Éligibilité<br>
   <kbd class="kbd">C</kbd> Collectes · <kbd class="kbd">B</kbd> Chatbot · <kbd class="kbd">V</kbd> VR · <kbd class="kbd">P</kbd> Profil<br>
   <kbd class="kbd">F</kbd> Flux CTS · <kbd class="kbd">M</kbd> Vidéos · <kbd class="kbd">I</kbd> Impact · <kbd class="kbd">?</kbd> Aide
 </div>
@@ -888,7 +890,7 @@
 <div class="beebot-panel" id="beebot-panel">
   <div class="beebot-header">
     <span style="font-size:22px">🤖</span>
-    <div style="flex:1"><div style="font-weight:700;font-size:14px;color:var(--gold)">BeeBot™</div><div style="font-size:11px;color:var(--text-muted)">Ton conseiller sanguin IA</div></div>
+    <div style="flex:1"><div style="font-weight:700;font-size:14px;color:var(--gold)">BeeBot™</div><div style="font-size:12px;color:var(--text-muted)">Ton conseiller sanguin IA</div></div>
     <span style="cursor:pointer;font-size:18px;color:var(--text-muted)" onclick="toggleBeeBot()">✕</span>
   </div>
   <div class="beebot-msgs" id="beebot-msgs">
@@ -905,14 +907,14 @@
     <button onclick="sendBeeBot()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer </span>➤</button>
   </div>
   <div style="padding:4px 10px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--dark-border)">
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Suis-je éligible après un voyage en Afrique ?')">✈️ Voyage</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Prochain créneau ?')">📅 Créneau</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('C\'est quoi mon phénotype rare ?')">🧬 Phénotype</span>
-    <span style="font-size:11px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Suis-je éligible après un voyage en Afrique ?')">✈️ Voyage</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Prochain créneau ?')">📅 Créneau</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('C\'est quoi mon phénotype rare ?')">🧬 Phénotype</span>
+    <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0j"></script>
+<script src="../assets/app.js?v=0.7.0k"></script>
 <script>
 updateBreadcrumb('communaute');
 // refonte-multipage : page reservee, meme garde qu'impact.html au chargement.
@@ -940,7 +942,7 @@ function filterSquad(el,cat){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../acces.js?v=20261208" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
 <script src="../../profil.js?v=20261215" data-espace="donneur" defer></script>
-<script src="../assets/mon-profil.js?v=0.7.0h" defer></script>
+<script src="../assets/mon-profil.js?v=0.7.0i" defer></script>
 <script src="../../partage.js?v=0.7.0e" defer></script>
 <script src="../../lexique.js?v=20261223" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();

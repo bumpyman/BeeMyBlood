@@ -724,7 +724,7 @@ function updateOb(){
 var tourSteps=[
   {target:'[data-v="hero"]',title:'🏠 Accueil',desc:'Page d\'accueil avec tes stats, l\'actualité du don et un accès rapide à toutes les fonctionnalités.'},
   {target:'[data-v="dashboard"]',title:'🪪 Mon profil',desc:'Ton espace personnel : prochain don, stocks, historique, objectifs et badges.'},
-  {target:'[data-v="eligibilite"]',title:'✅ Éligibilité',desc:'Test rapide en 8 questions pour savoir si tu peux donner. Puis questionnaire médical HUG complet avec génération PDF.'},
+  {target:'[data-v="eligibilite"]',title:'✅ Éligibilité',desc:'Test rapide en 8 questions pour savoir si tu es éligible. Puis questionnaire médical HUG complet avec génération PDF.'},
   {target:'[data-v="collectes"]',title:'📍 Collectes',desc:'Carte interactive avec tous les centres CRS de Suisse. Rayon de recherche et détection GPS.'},
   {target:'[data-v="flux"]',title:'🔬 Flux CTS',desc:'Visualisation en temps réel de l\'activité du Centre de Transfusion Sanguine des HUG.'},
   {target:'[data-v="hemorush"]',title:'🎮 HémoRush™',desc:'Mini-jeu éducatif sur la compatibilité sanguine. Apprends en jouant !'},
@@ -750,7 +750,7 @@ function showTourStep(){
   if(!tt){tt=document.createElement('div');tt.id='tour-tt';tt.className='tour-tooltip';document.body.appendChild(tt);}
   var n=tourIdx+1,tot=tourSteps.length;
   var dots='<div class="tour-step-dots">'+tourSteps.map(function(_,i){return '<span class="'+(i===tourIdx?'active':'')+'"></span>';}).join('')+'</div>';
-  tt.innerHTML=dots+'<h4>'+step.title+'</h4><p>'+step.desc+'</p><div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">'+n+' / '+tot+'</div><div class="tour-btns">'+(tourIdx>0?'<button class="btn btn-outline btn-sm" onclick="tourIdx--;showTourStep()">←</button>':'')+'<button class="btn btn-outline btn-sm" onclick="endTour()">Fermer</button>'+(tourIdx<tourSteps.length-1?'<button class="btn btn-gold btn-sm" onclick="tourIdx++;showTourStep()">Suivant →</button>':'<button class="btn btn-gold btn-sm" onclick="endTour()">C\'est parti ! 🚀</button>')+'</div>';
+  tt.innerHTML=dots+'<h4>'+step.title+'</h4><p>'+step.desc+'</p><div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">'+n+' / '+tot+'</div><div class="tour-btns">'+(tourIdx>0?'<button class="btn btn-outline btn-sm" onclick="tourIdx--;showTourStep()">←</button>':'')+'<button class="btn btn-outline btn-sm" onclick="endTour()">Fermer</button>'+(tourIdx<tourSteps.length-1?'<button class="btn btn-gold btn-sm" onclick="tourIdx++;showTourStep()">Suivant →</button>':'<button class="btn btn-gold btn-sm" onclick="endTour()">C\'est parti ! 🚀</button>')+'</div>';
   var ttTop=hasEl?Math.min(r.bottom+12,window.innerHeight-240):Math.max(100,(window.innerHeight-200)/2);
   var ttLeft=hasEl?Math.max(12,Math.min(r.left,window.innerWidth-360)):Math.max(12,(window.innerWidth-Math.min(340,window.innerWidth-24))/2);
   tt.style.top=ttTop+'px';tt.style.left=ttLeft+'px';tt.style.maxWidth=Math.min(340,window.innerWidth-24)+'px';
@@ -767,7 +767,7 @@ function setTheme(t){
 }
 try{if(localStorage.getItem('bmb-theme')==='light')setTheme('light');}catch(e){}
 
-var bcNames={'hero':'Accueil','dashboard':'Mon profil','communaute':'Défis','actualites':'Actualités','flux':'Flux CTS','guide':'Guide du don','eligibilite':'Pré-éligibilité','hemorush':'HémoRush™','collectes':'Collectes','impact':'Impact','chatbot':'BeeBot™','vr':'Réalité virtuelle','videos':'Vidéos','faq':'FAQ','settings':'Paramètres','contact':'Contact','profil':'Mon profil','questionnaire':'Questionnaire médical'};
+var bcNames={'hero':'Accueil','dashboard':'Mon profil','communaute':'Défis','actualites':'Actualités','flux':'Flux CTS','guide':'Guide du don','eligibilite':'Test d’éligibilité','hemorush':'HémoRush™','collectes':'Collectes','impact':'Impact','chatbot':'BeeBot™','vr':'Réalité virtuelle','videos':'Vidéos','faq':'FAQ','settings':'Paramètres','contact':'Contact','profil':'Mon profil','questionnaire':'Questionnaire médical'};
 
 // Keep old profile links working while exposing one canonical destination.
 function normaliserNavigationProfil(){
@@ -915,7 +915,7 @@ function updateARPosition(){
     if(el&&best){
       const dStr=best.d<1000?Math.round(best.d)+'m':(best.d/1000).toFixed(1)+'km';
       const d2=second.d<1000?Math.round(second.d)+'m':(second.d/1000).toFixed(1)+'km';
-      el.innerHTML='<strong>'+best.name+'</strong> — '+dStr+'<br><span style="font-size:11px;color:var(--text-muted)">Aussi : '+second.name+' ('+d2+')</span>';
+      el.innerHTML='<strong>'+best.name+'</strong> — '+dStr+'<br><span style="font-size:12px;color:var(--text-muted)">Aussi : '+second.name+' ('+d2+')</span>';
       el.style.color=best.d<2000?'var(--green)':best.d<10000?'var(--gold)':'var(--text-dim)';
       if(btn)btn.textContent='📱 Activer le guidage AR → '+best.name+' ('+dStr+')';
     }
@@ -958,7 +958,7 @@ function bmbRenderDonnees(d){
   var actus=(d.actualites||[]).slice(0,8);
   if(feed){
     if(actus.length){
-      feed.innerHTML=actus.slice(0,5).map(function(a){ return '<div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(179,38,30,.15);border-radius:var(--radius)"><div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">📰 '+bmbEsc(a.source)+' · '+bmbEsc(a.date)+'</div><div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:8px">'+bmbEsc(a.titre)+'</div><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold);font-size:12px;font-weight:600">Lire l’article →</a></div>'; }).join('');
+      feed.innerHTML=actus.slice(0,5).map(function(a){ return '<div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(179,38,30,.15);border-radius:var(--radius)"><div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">📰 '+bmbEsc(a.source)+' · '+bmbEsc(a.date)+'</div><div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:8px">'+bmbEsc(a.titre)+'</div><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold);font-size:12px;font-weight:600">Lire l’article →</a></div>'; }).join('');
       newsTotal=Math.min(5,actus.length); newsIdx=0; feed.style.transform='translateX(0)';
       if(dotsWrap) dotsWrap.innerHTML=actus.slice(0,5).map(function(_,i){ return '<span class="news-dot'+(i===0?' active':'')+'" onclick="goNewsSlide('+i+')"></span>'; }).join('');
     } else {
@@ -968,7 +968,7 @@ function bmbRenderDonnees(d){
   }
   var liste=document.getElementById('actus-jour-liste');
   if(liste){
-    liste.innerHTML=actus.length ? actus.map(function(a){ return '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:74px;font-family:var(--font-mono);font-size:11px;color:var(--gold);padding-top:2px">'+bmbEsc(a.date)+'</div><div style="flex:1"><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px;line-height:1.4">'+bmbEsc(a.titre)+'</a><div style="font-size:11px;color:var(--text-muted)">'+bmbEsc(a.source)+'</div></div></div>'; }).join('')+'<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Sélection automatique (Google Actualités, Suisse, français), actualisée chaque jour. Les titres sont ceux des médias.</div>'
+    liste.innerHTML=actus.length ? actus.map(function(a){ return '<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:74px;font-family:var(--font-mono);font-size:12px;color:var(--gold);padding-top:2px">'+bmbEsc(a.date)+'</div><div style="flex:1"><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px;line-height:1.4">'+bmbEsc(a.titre)+'</a><div style="font-size:12px;color:var(--text-muted)">'+bmbEsc(a.source)+'</div></div></div>'; }).join('')+'<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Sélection automatique (Google Actualités, Suisse, français), actualisée chaque jour. Les titres sont ceux des médias.</div>'
       : 'Actualités indisponibles pour le moment.';
     var dd=document.getElementById('actus-jour-date'); if(dd&&d.maj) dd.textContent=new Date(d.maj).toLocaleDateString(bmbLoc());
   }
@@ -999,7 +999,7 @@ function bmbRenderDonnees(d){
     var c=CANTONS_DATA[code]; if(!c||!c.items||!c.items.length) return '<div style="padding:6px 0">Aucune date publiée pour ce canton en ce moment. <a href="https://www.blutspende.ch/fr/dates-de-collecte-de-sang" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold)">Recherche officielle</a></div>';
     return '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">'+bmbEsc(c.nom)+' — dates publiées par Transfusion CRS Suisse (collectes mobiles d’abord, puis rendez-vous en centre)</div>'
       + c.items.map(function(x){ return '<div style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:104px;font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700">'+bmbEsc((x.jour?x.jour+' ':'')+(x.date||''))+'</div><div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere"><a href="'+bmbEsc(x.url||'https://www.blutspende.ch/fr/dates-de-collecte-de-sang')+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px">'+(x.mobile?'🚌 ':'🏥 ')+bmbEsc(x.localite||'')+'</a><div style="font-size:12px;color:var(--text-muted)">'+bmbEsc([x.lieu,x.horaire].filter(Boolean).join(' · '))+(x.type&&x.type!=='Don de sang'?' · '+bmbEsc(x.type):'')+'</div></div>'+bmbReserverBtn(x.url||'https://www.blutspende.ch/fr/dates-de-collecte-de-sang', (x.date_iso||'')+' '+(x.localite||''), (x.canton||code||'').toLowerCase()==='ge'?'geneve':(x.canton||code||'').toLowerCase())+bmbIcsBtn((x.lieu||x.localite||'Collecte'), x.date_iso, x.horaire, [x.lieu,x.localite].filter(Boolean).join(', '), x.url)+'</div>'; }).join('')
-      + '<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Source : Transfusion CRS Suisse (blutspende.ch), actualisé chaque jour · <a href="'+bmbEsc(c.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold)">toutes les dates et réservation</a></div>';
+      + '<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Source : Transfusion CRS Suisse (blutspende.ch), actualisé chaque jour · <a href="'+bmbEsc(c.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold)">toutes les dates et réservation</a></div>';
   }
   window.bmbCollectesRegion=function(id){
     var r=REGIONS_COLL.filter(function(x){return x.id===id;})[0]||REGIONS_COLL[0];
@@ -1015,7 +1015,7 @@ function bmbRenderDonnees(d){
   if(cl){
     var cs=(d.collectes&&d.collectes.geneve)||[];
     window.bmbCollectesGeneveHtml=(cs.length ? '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Genève — calendrier du CTS des HUG</div>'+cs.map(function(c){ return '<div style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:86px;font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700">'+bmbEsc(c.date||'')+'</div><div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere"><a href="'+bmbEsc(c.url||'#')+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px">'+bmbEsc(c.titre)+'</a><div style="font-size:12px;color:var(--text-muted)">'+bmbEsc([c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '))+(c.debut?' · '+bmbEsc(c.debut)+(c.fin?'–'+bmbEsc(c.fin):''):'')+'</div></div>'+bmbReserverBtn(c.url, (c.date_iso||'')+' '+(c.localite||''), 'geneve')+bmbIcsBtn(c.titre, c.date_iso, (c.debut||'')+' – '+(c.fin||''), [c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '), c.url)+'</div>'; }).join('') : '<div>Aucune collecte annoncée par les HUG pour le moment.</div>')
-      +'<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Source : calendrier officiel du CTS des HUG, actualisé chaque jour.</div>';
+      +'<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Source : calendrier officiel du CTS des HUG, actualisé chaque jour.</div>';
     cl.innerHTML=window.bmbCollectesGeneveHtml;
     var cm=document.getElementById('collectes-hug-maj'); if(cm&&d.maj) cm.textContent='màj '+new Date(d.maj).toLocaleDateString(bmbLoc());
   }
@@ -1083,7 +1083,7 @@ function bmbRenderCentres(d){
   var feed=document.getElementById('newsFeed');
   if(feed){
     feed.insertAdjacentHTML('afterbegin', vie.slice(0,3).map(function(a){
-      return '<div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(242,169,59,.3);border-radius:var(--radius)"><div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">'+(a.type==='evenement'?'🎉 Événement':'📣 Annonce')+' · '+bmbEsc(a.source)+(a.date?' · '+bmbEsc(a.date):'')+'</div><div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:6px">'+bmbEsc(a.titre)+'</div>'+(a.texte?'<div style="font-size:13px;color:var(--text-dim);line-height:1.5;margin-bottom:8px">'+bmbEsc(a.texte)+'</div>':'')+'<a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold);font-size:12px;font-weight:600">Voir sur le site des HUG →</a></div>'; }).join(''));
+      return '<div class="news-slide" style="min-width:100%;padding:16px;border:1px solid rgba(242,169,59,.3);border-radius:var(--radius)"><div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">'+(a.type==='evenement'?'🎉 Événement':'📣 Annonce')+' · '+bmbEsc(a.source)+(a.date?' · '+bmbEsc(a.date):'')+'</div><div style="font-size:15px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:6px">'+bmbEsc(a.titre)+'</div>'+(a.texte?'<div style="font-size:13px;color:var(--text-dim);line-height:1.5;margin-bottom:8px">'+bmbEsc(a.texte)+'</div>':'')+'<a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold);font-size:12px;font-weight:600">Voir sur le site des HUG →</a></div>'; }).join(''));
     var slides=feed.querySelectorAll('.news-slide'); for(var i=slides.length-1;i>=6;i--) slides[i].remove();
     var n=Math.min(6,slides.length); try{ newsTotal=n; newsIdx=0; }catch(e){}
     feed.style.transform='translateX(0)';
@@ -1093,7 +1093,7 @@ function bmbRenderCentres(d){
   if(presse&&!document.getElementById('actus-centres')){
     presse.insertAdjacentHTML('beforebegin','<div class="card" id="actus-centres" style="margin-bottom:16px"><div class="card-header"><div class="card-title">🏥 Au centre de transfusion de Genève</div><span class="badge">HUG</span></div>'
       + vie.map(function(a){ return '<div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--dark-border)"><div style="font-size:20px" aria-hidden="true">'+(a.type==='evenement'?'🎉':'📣')+'</div><div style="flex:1"><a href="'+bmbEsc(a.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:14px;line-height:1.4">'+bmbEsc(a.titre)+'</a>'+(a.date?'<div style="font-size:12px;color:var(--gold);font-family:var(--font-mono)">'+bmbEsc(a.date)+'</div>':'')+(a.texte?'<div style="font-size:13px;color:var(--text-dim);line-height:1.5;margin-top:2px">'+bmbEsc(a.texte)+'</div>':'')+'</div></div>'; }).join('')
-      + '<div style="font-size:11px;color:var(--text-muted);margin-top:8px">Annonces et événements publiés par le centre de transfusion des HUG (hug.ch/don-du-sang et agenda des HUG), relus chaque heure. Les animations ponctuelles, goûters ou collectes à thème, apparaissent ici dès leur publication.</div></div>');
+      + '<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Annonces et événements publiés par le centre de transfusion des HUG (hug.ch/don-du-sang et agenda des HUG), relus chaque heure. Les animations ponctuelles, goûters ou collectes à thème, apparaissent ici dès leur publication.</div></div>');
   }
 }
 
