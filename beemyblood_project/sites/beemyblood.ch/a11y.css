@@ -23,3 +23,59 @@ body ::placeholder{color:var(--muted,#95918c);opacity:1}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* ===== Contraste renforcé (réglage « contraste plus élevé » de l'appareil) =====
+   Redéfinit les jetons de assets/bmb.css : texte courant et secondaire à 7:1 au moins sur les fonds des deux thèmes,
+   contours de cartes, de champs et de boutons à 4,5:1 au moins. La marque garde ses deux couleurs (« My » en or).
+   Les dégradés sous du texte deviennent des aplats, les liens sont soulignés, le focus est épaissi.
+   Vérifié par assets/outils/verifier-contraste.js (section « Contraste renforcé »). */
+@media (prefers-contrast: more) {
+  :root{
+    --dark:#000;--card:#0D0D0D;--field:#171717;--tag:#171717;--bar:rgba(0,0,0,.96);--dark-rgb:0,0,0;
+    --gold:#FFC857;--gold-light:#FFD98A;--gold-deep:#FFC857;--on-gold:#000;--gold-rgb:255,200,87;
+    --tint:rgba(255,200,87,.1);--tint-strong:rgba(255,200,87,.14);--logo-my:#FFC857;
+    --text:#FFF;--dim:#EAE7E2;--text-dim:#EAE7E2;--muted:#D6D3CD;--text-rgb:255,255,255;
+    --on-ok:#000;--on-crit:#000;
+    --line:#9A968F;--line-strong:#C9C5BE;--field-line:#B9B5AF;--focus:#FFC857;--bord:#9A968F;--ombre:none;
+    --ok:#6CC4FF;--ok-text:#8DD0FF;--ok-rgb:108,196,255;
+    --warn:#FFC857;--warn-text:#FFD98A;--warn-rgb:255,200,87;
+    --bas:#FFA46B;--bas-text:#FFB68A;
+    --crit:#FF9C96;--crit-text:#FFAAA5;--red:#8F1912;--red-rgb:143,25,18;
+    --neutral:#CFCBC5;--neutral-text:#EAE7E2;
+  }
+  :root.light-mode{
+    --dark:#FFF;--card:#FFF;--field:#F0F0F0;--tag:#F0F0F0;--bar:rgba(255,255,255,.96);--dark-rgb:255,255,255;
+    --gold:#6B4000;--gold-light:#5C3600;--gold-deep:#5C3600;--on-gold:#FFF;--gold-rgb:107,64,0;
+    --tint:rgba(107,64,0,.08);--tint-strong:rgba(107,64,0,.12);--logo-my:#6B4000;
+    --text:#000;--dim:#2A2825;--text-dim:#2A2825;--muted:#3A3733;--text-rgb:0,0,0;
+    --on-ok:#FFF;--on-crit:#FFF;
+    --line:#6F6B66;--line-strong:#4A4743;--field-line:#55524E;--focus:#6B4000;--bord:#6F6B66;--ombre:none;
+    --ok:#004C80;--ok-text:#004C80;--ok-rgb:0,76,128;
+    --warn:#6B4000;--warn-text:#5C3600;--warn-rgb:107,64,0;
+    --bas:#7F2F00;--bas-text:#7A2D00;
+    --crit:#8F1912;--crit-text:#8F1912;--red:#8F1912;--red-rgb:143,25,18;
+    --neutral:#45423E;--neutral-text:#3A3733;
+  }
+  /* Dégradés : aplats */
+  :is(.hero,.luxe)::before,.cta-projet::after{display:none!important}
+  .hero h1 .gold,.block h2 span,.cta-title,.mission-tagline span{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--gold)!important}
+  .cta-projet{background:var(--card)!important}
+  .cta-btn{background:var(--card)!important;color:var(--gold-light)!important}
+  .cta-double .cta-btn.plein,.cta-double .cta-btn:hover,.cta-double .cta-btn:focus-visible,.cta-projet:not(.cta-double):hover .cta-btn,.bv-envoyer{background:var(--gold)!important;color:var(--on-gold)!important}
+  /* Contours nets pour les cartes, boutons et blocs de l'accueil et de la page projet */
+  nav,.nav-don,.cta-benevole,details.hbloc[open]>summary,details.pbloc[open]>summary,.portal.coming .coming-badge,.cta-projet,.cta-btn,.mission-item,.stats div,.partner,.more-btn,.ptag,.don-copy,.bv-famille,.infos a,.cmp-wrap,.cmp th,.cmp td,footer{border-color:var(--field-line)!important}
+  /* Liens soulignés, focus épaissi */
+  a[href]{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+  :focus-visible{outline-width:4px!important;outline-offset:3px}
+  /* Fenêtre de connexion (acces.js) */
+  .bmba-wrap .bmba-box{border-color:var(--a-trait)}
+}
+/* ===== Couleurs forcées de Windows : contours et focus restent visibles, aucun état porté par la seule couleur de fond ===== */
+@media (forced-colors: active) {
+  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+  button,summary,select,input,textarea,.cta-btn,.cta-projet,.portal,.lien-carte,.hexa,.mission-item,.partner,.ptag,.eco,.infos a,.don-copy,.more-btn,.bmb-theme,.bmb-menu>summary,.bmb-menu nav a{outline:1px solid transparent;outline-offset:-1px}
+  button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
+  .hero h1 .gold,.block h2 span,.cta-title,.mission-tagline span{background:none!important;-webkit-text-fill-color:currentColor!important}
+  :is(.hero,.luxe)::before,.cta-projet::after{display:none}
+  [aria-pressed="true"],[aria-current="page"],[aria-expanded="true"]{outline:2px solid Highlight;outline-offset:-2px}
+  a[href]{text-decoration:underline}
+}
