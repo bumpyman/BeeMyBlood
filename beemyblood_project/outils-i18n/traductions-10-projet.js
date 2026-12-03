@@ -255,7 +255,7 @@ module.exports = {
     "✔ punteggio di rarità, ricerca di prodotti sanguigni in Svizzera e poi nella rete europea (",
     "✔ punctaziun da raritad, tschertga da products da sang en Svizra e lura en la rait europeica ("],
   "), registre national des donneurs rares": ["), national register of rare donors", "), nationales Register seltener Spender:innen", "), registro nazionale dei donatori rari", "), register naziunal da las donaturas e dals donaturs rars"],
-  "de la chaîne transfusionnelle": ["of the blood supply chain", "der Transfusionskette", "della catena trasfusionale", "da la chadaina da transfusiun"],
+  "de la chaîne transfusionnelle": ["across the blood supply chain", "der Transfusionskette", "della catena trasfusionale", "da la chadaina da transfusiun"],
   "✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios,": [
     "✔ discrete-event engine, replications with confidence interval, eight events (pandemic, heatwave, major accident, stock-out of a blood group…), scenario comparison,",
     "✔ ereignisdiskrete Simulation, Replikationen mit Konfidenzintervall, acht Ereignisse (Pandemie, Hitzewelle, Grossunfall, Engpass einer Blutgruppe…), Vergleich von Szenarien,",
