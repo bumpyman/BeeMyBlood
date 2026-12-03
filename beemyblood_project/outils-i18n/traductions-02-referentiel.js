@@ -11,6 +11,8 @@ module.exports = {
   "Toutes": ["All", "Alle", "Tutte", "Tuttas"],
   "Maillon de la chaîne": ["Link in the chain", "Glied der Kette", "Anello della catena", "Anè da la chadaina"],
   "Recrutement": ["Recruitment", "Rekrutierung", "Reclutamento", "Recrutaziun"],
+  "Fidélisation des donneurs": ["Donor retention", "Bindung der Spender:innen", "Fidelizzazione dei donatori", "Fidelisaziun da las donaturas e dals donaturs"],
+  "Sécurité des donneurs": ["Donor safety", "Sicherheit der Spender:innen", "Sicurezza dei donatori", "Segirezza da las donaturas e dals donaturs"],
   "Fidélisation et sécurité des donneurs": ["Donor retention and safety", "Bindung und Sicherheit der Spender:innen", "Fidelizzazione e sicurezza dei donatori", "Fidelisaziun e segirezza da las donaturas e dals donaturs"],
   "Collecte": ["Collection", "Blutentnahme", "Raccolta", "Collecta"],
   "Stocks et logistique": ["Inventory and logistics", "Vorrat und Logistik", "Scorte e logistica", "Reservas e logistica"],

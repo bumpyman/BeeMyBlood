@@ -111,7 +111,7 @@ fieldset{border:0;min-width:0}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213i"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261214a"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Audit d’une commune · BeeMyBlood">
 <meta property="og:description" content="Une visite à une commune qui accueille des collectes de sang, pour noter avec elle ce qu’elle fait pour que ses habitants viennent donner.">
@@ -154,7 +154,7 @@ fieldset{border:0;min-width:0}
   <p class="petit"><span>8 thèmes, 45 questions.</span></p>
   <details class="methode">
     <summary>D’où viennent les questions</summary>
-    <p>Les questions reprennent des bonnes pratiques du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation et sécurité des donneurs et Collecte. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.</p>
+    <p>Les questions reprennent des bonnes pratiques du Référentiel BeeMyBlood, maillons Recrutement, Fidélisation des donneurs, Sécurité des donneurs et Collecte. Les verdicts affichés sont ceux du Référentiel au moment de l’ouverture de la page.</p>
     <p><span>Questions</span> <span data-no-i18n>1.1</span> · <span id="dateGrille" data-no-i18n></span></p>
     <p>Vos réponses restent sur cet appareil.</p>
     <p>Liste des communes : © swisstopo.</p>
@@ -579,7 +579,7 @@ fieldset{border:0;min-width:0}
   remplirChamps();
   fetch('grille.json?v=20261211a').then(function(r){ if(!r.ok) throw new Error('grille'); return r.json(); }).then(function(g){
     grille = g; traduire(); afficher();
-    return fetch('../referentiel/pratiques.json?v=20261203c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    return fetch('../referentiel/pratiques.json?v=20261203d').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       ((d && d.pratiques) || []).forEach(function(p){ verdicts[p.titre] = p.verdict; });
       afficher(false);
     }, function(){});
