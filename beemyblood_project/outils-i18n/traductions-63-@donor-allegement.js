@@ -21,4 +21,22 @@ module.exports = {
   "Aperçu fictif": ["Fictitious preview", "Fiktive Vorschau", "Anteprima fittizia", "Prevista fictiva"],
   "Aperçu fictif.": ["Fictitious preview.", "Fiktive Vorschau.", "Anteprima fittizia.", "Prevista fictiva."],
   "Ces fonctions n’existent pas encore.": ["These features do not exist yet.", "Diese Funktionen gibt es noch nicht.", "Queste funzioni non esistono ancora.", "Questas funcziuns n’existan anc betg."],
+  "Fév. 2027": ["Feb. 2027", "Feb. 2027", "Feb. 2027", "Favr. 2027"],
+  "Nouvelles règles dès le 1er février 2027": ["New rules from 1 February 2027", "Neue Regeln ab 1. Februar 2027", "Nuove regole dal 1° febbraio 2027", "Novas reglas a partir dal 1. da favrer 2027"],
+  "Transfusion CRS Suisse a publié le 30 octobre 2026 la version 4 de ses critères d’aptitude.": [
+    "Swiss Transfusion SRC published version 4 of its eligibility criteria on 30 October 2026.",
+    "Blutspende SRK Schweiz hat am 30. Oktober 2026 die Version 4 ihrer Tauglichkeitskriterien veröffentlicht.",
+    "Trasfusione CRS Svizzera ha pubblicato il 30 ottobre 2026 la versione 4 dei suoi criteri di idoneità.",
+    "Transfusiun CRS Svizra ha publitgà ils 30 d’october 2026 la versiun 4 da ses criteris d’idoneitad."],
+  "Âge: le don est accepté de 18 à 59 ans. De 60 à 75 ans, un premier don demande l’avis d’un médecin.": [
+    "Age: donation is accepted from 18 to 59. From 60 to 75, a first donation requires a doctor’s opinion.",
+    "Alter: Die Spende ist von 18 bis 59 Jahren zugelassen. Von 60 bis 75 Jahren braucht eine Erstspende die Beurteilung einer Ärztin oder eines Arztes.",
+    "Età: la donazione è ammessa da 18 a 59 anni. Da 60 a 75 anni, una prima donazione richiede il parere di un medico.",
+    "Vegliadetgna: la donaziun è admessa da 18 fin 59 onns. Da 60 fin 75 onns dovra ina emprima donaziun il parairi d’in medi."],
+  "Questionnaire: les séjours à l’hôpital, les accidents et les opérations sont demandés pour les 12 derniers mois, au lieu de 3 ans.": [
+    "Questionnaire: hospital stays, accidents and operations are asked about for the last 12 months, instead of 3 years.",
+    "Fragebogen: Spitalaufenthalte, Unfälle und Operationen werden für die letzten 12 Monate erfragt, statt für 3 Jahre.",
+    "Questionario: i ricoveri in ospedale, gli incidenti e le operazioni sono richiesti per gli ultimi 12 mesi, invece di 3 anni.",
+    "Questiunari: las dimoras a l’ospital, ils accidents e las operaziuns vegnan dumandads per ils ultims 12 mais, empè da 3 onns."],
+  "Prescriptions pour le don de sang, annexes 7.5 et 7.6 (version 4)": ["Blood donation regulations, annexes 7.5 and 7.6 (version 4)", "Vorschriften für die Blutspende, Anhänge 7.5 und 7.6 (Version 4)", "Prescrizioni per la donazione di sangue, allegati 7.5 e 7.6 (versione 4)", "Prescripziuns per la donaziun da sang, agiuntas 7.5 e 7.6 (versiun 4)"],
 };
