@@ -18,7 +18,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>BeeMyBlood Pro — Portail Professionnel</title>
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213f" data-espace="pro"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213p" data-espace="pro"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- heatmap via CSS circles -->
@@ -549,6 +549,23 @@ body.map-fullscreen .toast-container{z-index:100003!important}
 .bmb-langue:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
 /* ancien écran d'accès neutralisé : l'entrée se fait par acces.js */
 #loginPage{display:none!important}
+/* Blocs repliés du portail (même dessin que details.bloc de chiffres/) : un titre, le contenu au clic.
+   Utilisés aussi par cycle.js et jumeau.js. Contour --field-line (3:1 au moins), flèche visible. */
+details.pro-repli{border:1.5px solid var(--field-line);border-radius:.75rem;background:var(--card);margin-top:.75rem}
+details.pro-repli>summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;cursor:pointer;list-style:none;border-radius:.7rem;font-weight:700;font-size:.9rem;color:var(--text)}
+details.pro-repli>summary::-webkit-details-marker{display:none}
+details.pro-repli>summary::after{content:"▾";flex:none;font-size:1.15rem;line-height:1;color:var(--gold-light)}
+details.pro-repli[open]>summary::after{content:"▴"}
+details.pro-repli>summary:hover{background:rgba(var(--gold-rgb),.06)}
+details.pro-repli[open]>summary{border-bottom:1px solid var(--line);border-radius:.7rem .7rem 0 0}
+details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inherit}
+.pro-repli-corps{padding:.75rem 1rem 1rem}
+.pro-repli-corps>.sim-panel{margin-top:0;padding:0;border:0;background:none}
+.pro-repli-corps>.sim-panel>label:first-child{margin-top:0}
+/* « Afficher la suite » sous une liste coupée */
+.pro-suite{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.75rem;font-size:.8rem;color:var(--slate-400)}
+.pro-suite button{min-height:40px;padding:.45rem 1rem;border-radius:.5rem;border:1.5px solid var(--field-line);background:var(--slate-800);color:var(--text);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.pro-suite button:hover{border-color:var(--amber-500)}
 </style>
 <style id="bmb-chat-mobile">
 .chat-send-lbl{display:none}
@@ -816,12 +833,12 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           <div id="quartierDetail" class="hidden"></div>
         </div>
         <div>
-          <div class="sidebar-card">
-            <h4 aria-level="3">
+          <details class="pro-repli" id="simRepli">
+            <summary><h4 aria-level="3" style="display:flex;align-items:center;gap:.5rem">
               <svg style="width:16px;height:16px;stroke:var(--amber-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               Simuler une collecte
-            </h4>
-            <div class="sim-panel">
+            </h4></summary>
+            <div class="pro-repli-corps"><div class="sim-panel">
               <label>Site</label>
               <select id="simSite"><option value="">— Choisir un site —</option></select>
               <label>Date</label>
@@ -834,8 +851,8 @@ body.map-fullscreen .toast-container{z-index:100003!important}
               </select>
               <button class="btn-sim" onclick="runSimulation()">🔮 Estimer les dons</button>
               <div class="sim-result" id="simResult"></div>
-            </div>
-          </div>
+            </div></div>
+          </details>
           <div class="sidebar-card" style="margin-top:1rem">
             <h4 aria-level="3">
               <svg style="width:16px;height:16px;stroke:var(--amber-400);fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1033,8 +1050,9 @@ body.map-fullscreen .toast-container{z-index:100003!important}
             <tbody id="planBody"></tbody>
           </table>
         </div>
+        <div class="pro-suite" id="planSuite" hidden></div>
       </div>
-      <div class="card" id="campaignPanel" style="margin-top:.75rem"></div>
+      <div id="campaignPanel"></div>
     </div>
 
     <!-- ========== EQUITY ========== -->
@@ -1120,10 +1138,10 @@ body.map-fullscreen .toast-container{z-index:100003!important}
           </div>
           <div id="campList"></div>
         </div>
-        <div style="margin-top:1.5rem">
-          <h4 aria-level="3" style="font-weight:700;margin-bottom:.75rem">Modèles de messages</h4>
-          <div class="grid-3" id="campTemplates"></div>
-        </div>
+        <details class="pro-repli" style="margin-top:1.25rem">
+          <summary><h4 aria-level="3">Modèles de messages</h4></summary>
+          <div class="pro-repli-corps"><div class="grid-3" id="campTemplates"></div></div>
+        </details>
       </div>
     </div>
 
@@ -1965,6 +1983,9 @@ function filterCollectes(){
   });
   const container = document.getElementById('collecteListContainer');
   if(!container)return;
+  // exemple en filigrane tiré des collectes de la région, pour qu'il donne toujours un résultat
+  const champ = document.getElementById('collecteSearchInput');
+  if(champ){ const reg = allCollectes.filter(c=>c.region===selectedRegion), nomR = (regions[selectedRegion]&&regions[selectedRegion].name)||''; const ex = reg.find(c=>c.ville&&nomR.indexOf(c.ville)<0) || reg[0]; const ph = ex ? 'Par ex. '+ex.ville : 'Lieu, ville...'; if(champ.dataset.ex!==ph){ champ.dataset.ex=ph; champ.setAttribute('placeholder', ph); } }
   container.innerHTML = list.map(c=>{
     const cls = c.status==='active'?'active-c':c.status==='future'?'future-c':'past-c';
     const pct = c.actual?((c.actual/c.capacity)*100).toFixed(0):0;
@@ -2172,7 +2193,12 @@ function renderPlanTable(){
     var d=new Date(c.date);
     return d<=maxDate;
   }).sort((a,b)=>new Date(a.date)-new Date(b.date));
-  body.innerHTML = rows.map(c=>{
+  // affichage par 12 lignes, « Afficher la suite » pour les suivantes
+  if(!window.planVue) window.planVue={cle:'',n:12};
+  var cle=selectedRegion+'|'+planPeriod; if(planVue.cle!==cle){ planVue.cle=cle; planVue.n=12; }
+  var suite=document.getElementById('planSuite');
+  if(suite){ if(rows.length>planVue.n){ suite.hidden=false; suite.innerHTML='<button type="button" onclick="planVue.n+=12;renderPlanTable();var b=document.querySelector(\'#planSuite button\');if(b)b.focus()">Afficher la suite</button><span>'+planVue.n+' affichées sur '+rows.length+'</span>'; } else { suite.hidden=true; suite.innerHTML=''; } }
+  body.innerHTML = rows.slice(0,planVue.n).map(c=>{
     const d = new Date(c.date);
     const dateStr = proDate(d,{weekday:'short',day:'numeric',month:'short'});
     return `<tr style="cursor:pointer;transition:background .15s" onclick="openCollecteDetail(${c.id})" onmouseover="this.style.background='rgba(var(--gold-rgb),.05)'" onmouseout="this.style.background=''">
@@ -2193,7 +2219,8 @@ function renderPlanTable(){
   if(cp){
     var r=regions[selectedRegion];
     var underserved=r.quartiers.filter(q=>q.needScore>=0.75).map(q=>q.name);
-    cp.innerHTML='<div class="card-title" role="heading" aria-level="2" style="margin-bottom:.75rem"><svg style="stroke:var(--amber-400);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Outils de campagne — '+r.name+'</div>'+
+    var cpOuvert=!!cp.querySelector('details[open]');
+    cp.innerHTML='<details class="pro-repli"'+(cpOuvert?' open':'')+'><summary><div class="card-title" role="heading" aria-level="2"><svg style="stroke:var(--amber-400);width:18px;height:18px" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Outils de campagne — '+r.name+'</div></summary><div class="pro-repli-corps">'+
     '<div class="grid-2" style="margin-bottom:1rem">'+
     '<div style="padding:1rem;background:rgba(var(--gold-rgb),.05);border:1px solid rgba(var(--gold-rgb),.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📢 Zones prioritaires</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+(underserved.length?'Quartiers sous-desservis (needScore ≥0.75) :<br><b style="color:var(--amber-400)" translate="no">'+underserved.join(', ')+'</b><br>→ Planifier des collectes mobiles en priorité':'<span style="color:var(--ok-text)">✓ Bonne couverture géographique</span>')+'</div></div>'+
     '<div style="padding:1rem;background:rgba(var(--ok-rgb),.05);border:1px solid rgba(var(--ok-rgb),.2);border-radius:.5rem"><div style="font-weight:700;margin-bottom:.5rem">📊 Recommandations IA</div><div style="font-size:.8rem;color:var(--slate-300);line-height:1.7">'+
@@ -2206,7 +2233,7 @@ function renderPlanTable(){
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📱 SMS d’appel aux donneurs</button>'+
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">🎯 Campagne groupes rares</button>'+
     '<button class="tab" style="font-size:.75rem;padding:.4rem .8rem" onclick="showToast(\'success\',\'✓ Action lancée avec succès.\')">📋 Export planning PDF</button>'+
-    '</div>';
+    '</div></div></details>';
   }
 }
 var planPeriod='week';
@@ -3222,8 +3249,8 @@ function twinSimuler(){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="cycle.js?v=20261209"></script>
-<script src="jumeau.js?v=20261206a"></script>
+<script src="cycle.js?v=20261216r"></script>
+<script src="jumeau.js?v=20261216r"></script>
 <script>
 // Nom français de chaque onglet, mémorisé avant toute traduction : le bouton « Menu » du mobile l'affiche, puis le moteur le traduit
 function proNomsOnglets(){ document.querySelectorAll('.tab[data-tab]').forEach(function(b){ if(!b.hasAttribute('data-nom')) b.setAttribute('data-nom', b.textContent.trim()); }); }
