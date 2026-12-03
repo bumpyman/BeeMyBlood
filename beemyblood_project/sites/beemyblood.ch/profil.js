@@ -361,7 +361,7 @@
       if(nom.length < 2){ err.textContent = TU ? 'Indique ton prénom et ton nom.' : 'Indiquez votre prénom et votre nom.'; form.elements.nom.focus(); return; }
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = 'Adresse courriel invalide.'; form.elements.email.focus(); return; }
       err.textContent = ''; btn.disabled = true; btn.textContent = 'Envoi…';
-      sb.rpc('demander_acces', { p:{ nom:nom, email:email, organisation:'', roles:[ESPACE], role:ESPACE, motif:'' } }).then(function(r){
+      sb.rpc('demander_acces', { p:{ nom:nom, email:email, organisation:'', roles:[ESPACE], role:ESPACE, motif:'Profil commencé dans l’espace '+ESPACE } }).then(function(r){
         if(r.error) throw r.error;
         drapeau(localStorage, CLE_DEMANDE, true); try{ localStorage.setItem('bmba_email', email); }catch(x){} // l’écran de connexion reprendra cette adresse
         var deja = r.data && r.data.deja;
