@@ -53,6 +53,7 @@ Les défis affichés sur la page projet viennent du champ `constat` de `recherch
 1. Toute modification d'un `constat`, par exemple après la veille hebdomadaire d'hémovigilance ou des prescriptions, demande de mettre à jour son entrée dans le fichier de traductions : les quatre traductions, et le champ `fr` recopié à l'identique du nouveau constat. Un constat ajouté reçoit une nouvelle entrée.
 2. Relancer `python publier_etat_de_l_art.py`. Une traduction dont le champ `fr` ne correspond plus au constat n'est pas publiée : ce défi s'affiche en français dans toutes les langues, et le script le signale dans sa sortie (« affichés en français faute de traduction à jour »).
 3. Changer `?v=` de `etat-de-l-art.json` dans `sites/beemyblood.ch/projet/index.html`.
+4. Un défi rapporté par le terrain porte `"origine": "terrain"` : source « Entretiens avec des médecins transfusionnistes » sans adresse ni nom, aucun niveau de certitude, pastille « Rapporté par le terrain » sur la page. Un chiffre n'y figure que s'il vient d'une source publique lue, donnée dans `appui_public`.
 
 ## Règles communes
 
