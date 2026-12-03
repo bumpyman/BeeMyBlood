@@ -56,4 +56,5 @@ module.exports = {
     "Ein Beispiel: Um Spender:innen zu binden, fasst das Merkblatt «Spender:innen telefonisch erinnern» zusammen, was die veröffentlichten Studien dazu sagen, und gibt ein Urteil über die Wirksamkeit dieser Methode ab.",
     "Ad esempio, per fidelizzare i donatori, la scheda «Richiamare i donatori per telefono» riassume ciò che dicono gli studi pubblicati sull’argomento e dà un verdetto sull’efficacia di questo metodo.",
     "Per exempel, per fidelisar las donaturas ed ils donaturs, resumescha la fitga «Regurdar las donaturas ed ils donaturs per telefon» quai che dian ils studis publitgads en chaussa e dat in verdict davart l’efficacitad da questa metoda."],
+  "Source: Transfusion CRS Suisse, rapport annuel 2025.": ["Source: Swiss Transfusion SRC, annual report 2025.", "Quelle: Blutspende SRK Schweiz, Jahresbericht 2025.", "Fonte: Trasfusione CRS Svizzera, rapporto annuale 2025.", "Funtauna: Transfusiun CRS Svizra, rapport annual 2025."],
 };
