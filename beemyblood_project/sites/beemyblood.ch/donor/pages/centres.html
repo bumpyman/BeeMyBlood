@@ -24,7 +24,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261230a">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261221a" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261221b" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -159,7 +159,7 @@
   <div class="sec-header"><div class="sec-label">📍 Carte interactive</div><h1 class="sec-title">Où donner en Suisse</h1><div class="sec-sub">Centres permanents CRS · Collectes mobiles · Prochains événements</div></div>
   <div class="card" id="collectes-hug" style="margin-bottom:16px"><div class="card-header"><div class="card-title">🚌 Prochaines collectes mobiles</div><span class="badge" id="collectes-hug-maj"></span></div><p style="font-size:13px;color:var(--text-dim);margin:0 0 10px;line-height:1.5">Chaque bouton ouvre la page officielle de la collecte, avec le lieu et l’horaire.<br>Le bouton 📅 ajoute une collecte à ton agenda.<br>BeeMyBlood ne prend pas encore de réservation : pour donner au centre de transfusion des HUG, le rendez-vous se prend sur OneDoc.</p><div style="margin:0 0 12px"><a class="btn btn-gold btn-sm" href="https://www.onedoc.ch/fr/infirmier/geneve/pb5bt/centre-de-transfusion-sanguine-1" target="_blank" rel="noopener" aria-describedby="ext-link-notice" onclick="if(window.bmbReserver)bmbReserver(this.href,'onedoc','geneve')">📅 Prendre rendez-vous au centre des HUG (OneDoc)</a></div><div id="collectes-regions" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div><div id="collectes-hug-liste" style="font-size:13px;color:var(--text-muted)">Chargement du calendrier officiel…</div></div>
   <div class="lien-rassurant">
-    <p><strong>💛 Peur de l’aiguille ou d’un malaise?</strong> C’est très courant. Dis-le à l’équipe dès ton arrivée: elle a l’habitude d’accompagner les personnes qui ont peur des aiguilles.</p>
+    <p><strong>💛 Peur de l’aiguille ou d’un malaise?</strong> C’est très courant. Dis-le à l’infirmier·ère dès ton arrivée: il·elle a l’habitude d’accompagner les personnes qui ont peur des aiguilles.</p>
     <p class="lr-liens"><a href="faq.html#faq-prep3">Lire la FAQ →</a><a href="../../referentiel/?maillon=S%C3%A9curit%C3%A9%20des%20donneurs&amp;q=malaise">Prévenir un malaise →</a></p>
   </div>
 <div class="card" id="map-card" style="position:relative;padding:0;overflow:hidden">
@@ -509,7 +509,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0l"></script>
+<script src="../assets/app.js?v=0.7.0m"></script>
 <script>
 updateBreadcrumb('collectes');
 
