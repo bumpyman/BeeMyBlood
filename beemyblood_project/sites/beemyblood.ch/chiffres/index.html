@@ -18,6 +18,20 @@
 .cadre{border-left:3px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:22px;font-size:16px;color:var(--dim);max-width:820px}
 .cadre p+p{margin-top:6px}
 h2.titre{font-size:26px;line-height:1.2;margin:34px 0 10px}
+/* Blocs repliés : un titre, une ligne de résumé, le contenu au clic */
+details.bloc{border:1.5px solid var(--field-line);border-radius:14px;background:var(--card);margin:12px 0}
+details.bloc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 18px;list-style:none;border-radius:13px}
+details.bloc>summary::-webkit-details-marker{display:none}
+details.bloc>summary::after{content:"▾";grid-column:2;grid-row:1/3;font-size:20px;color:var(--gold-light)}
+details.bloc[open]>summary::after{content:"▴"}
+details.bloc>summary:hover{background:rgba(var(--gold-rgb),.06)}
+details.bloc>summary h2.titre{margin:0;font-size:22px;color:var(--text)}
+.bloc-resume{grid-column:1;color:var(--dim);font-size:15px;font-weight:400}
+details.bloc[open]>summary{border-bottom:1px solid var(--line);border-radius:13px 13px 0 0}
+.bloc-corps{padding:10px 18px 18px}
+.bloc-corps>h3.sous:first-child{margin-top:8px}
+details.lire-plus{margin:-6px 0 18px}
+details.lire-plus .cadre{margin:10px 0 0}
 h3.sous{font-family:var(--font-display);font-size:20px;line-height:1.3;margin:22px 0 8px}
 .intro{color:var(--dim);font-size:16px;max-width:820px;margin-bottom:12px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;list-style:none}
@@ -60,8 +74,6 @@ details.tab summary{cursor:pointer;color:var(--gold-light)}
 .type{font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--neutral);color:var(--neutral-text);white-space:nowrap}
 .type.calc{border-color:var(--gold);color:var(--gold-light);border-style:dashed}
 .type.enq{border-color:var(--warn);color:var(--warn-text)}
-.limites{border:1px solid var(--line-strong);border-radius:14px;padding:16px 18px;margin:30px 0 10px;background:var(--card)}
-.limites h2{font-size:22px;margin-bottom:6px}
 .limites ul{margin:6px 0 0 20px;color:var(--dim);font-size:15.5px}
 .limites li{margin-top:6px}
 .liens{margin:6px 0 0 20px;font-size:16px;color:var(--dim)}
@@ -73,10 +85,10 @@ details.methode li{margin-top:5px}
 .saut{position:absolute;left:-9999px}
 .saut:focus{position:static;display:inline-block;margin-bottom:8px;font-weight:600}
 h2[tabindex="-1"]:focus{outline:0}
-@media(max-width:640px){.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
+@media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261206">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261213d" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261213e" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -100,16 +112,20 @@ h2[tabindex="-1"]:focus{outline:0}
 </header>
 
 <main class="page" id="contenu" data-sans-lexique>
-  <div class="cadre">
-    <p>Chaque chiffre vient d’un rapport public. Sa source et son année figurent à côté.</p>
-    <p>Les services de transfusion ne comptent pas tous de la même façon. Un chiffre se lit avec sa définition.</p>
-    <p>Aucune région n’est classée. Les régions s’entraident : une région qui collecte moins reçoit des poches de ses voisines.</p>
-  </div>
+  <details class="lire-plus">
+    <summary>Lire plus</summary>
+    <div class="cadre">
+      <p>Chaque chiffre vient d’un rapport public. Sa source et son année figurent à côté.</p>
+      <p>Les services de transfusion ne comptent pas tous de la même façon. Un chiffre se lit avec sa définition.</p>
+      <p>Aucune région n’est classée. Les régions s’entraident : une région qui collecte moins reçoit des poches de ses voisines.</p>
+    </div>
+  </details>
   <p class="note" id="noteLangue" hidden>Les définitions et les références restent en français, comme dans les rapports cités.</p>
   <p class="note" id="etat" role="status">Chargement…</p>
 
-  <h2 class="titre" id="regions">Par région</h2>
-  <p class="intro">Onze périmètres : la Suisse entière et les dix services régionaux de transfusion. Les chiffres clés viennent de la dernière année publiée.</p>
+  <details class="bloc" id="regions">
+    <summary><h2 class="titre">Par région</h2><span class="bloc-resume">La Suisse et ses dix services régionaux.</span></summary>
+    <div class="bloc-corps">
   <ul class="grille" id="services"></ul>
 
   <h3 class="sous" id="titreDispo">Chiffres publiés par service</h3>
@@ -117,8 +133,12 @@ h2[tabindex="-1"]:focus{outline:0}
     <table class="donnees" id="dispo"></table>
   </div>
   <p class="note">« Non trouvé » : aucun chiffre de ce type dans les rapports et les pages consultés le <span class="dateVerif" data-no-i18n></span>.</p>
+    </div>
+  </details>
 
-  <h2 class="titre" id="population">Rapporté à la population</h2>
+  <details class="bloc" id="population">
+    <summary><h2 class="titre">Rapporté à la population</h2><span class="bloc-resume">Dons pour 1000 habitants, là où le calcul est possible.</span></summary>
+    <div class="bloc-corps">
   <p class="intro">BeeMyBlood ne fait ce calcul que lorsque le service et la population couvrent le même territoire : la Suisse entière, le canton de Fribourg, Saint-Gall avec les deux Appenzell. Ailleurs, une partie des dons vient d’autres cantons ou le périmètre n’est pas publié.</p>
   <figure class="graph">
     <ul class="barres" id="grRatio"></ul>
@@ -130,8 +150,12 @@ h2[tabindex="-1"]:focus{outline:0}
   <div class="defile" tabindex="0" role="region" aria-label="Part des habitants de 18 à 75 ans qui donnent">
     <table class="donnees" id="tabPart"></table>
   </div>
+    </div>
+  </details>
 
-  <h2 class="titre" id="groupes">Par groupe de population</h2>
+  <details class="bloc" id="groupes">
+    <summary><h2 class="titre">Par groupe de population</h2><span class="bloc-resume">Femmes et hommes, âges, premiers dons.</span></summary>
+    <div class="bloc-corps">
   <p class="intro">Aucun chiffre national récent par âge ou par sexe n’est publié. Quelques services en donnent pour leur région.</p>
 
   <h3 class="sous">Femmes et hommes</h3>
@@ -161,8 +185,12 @@ h2[tabindex="-1"]:focus{outline:0}
     <figcaption>Personnes de 18 à 45 ans qui déclarent avoir donné leur sang au moins une fois dans leur vie. Enquête téléphonique de la ZHAW auprès de 904 personnes, septembre et octobre 2010. Ces réponses surestiment le nombre de donneurs.</figcaption>
     <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Enquête nationale de 2010"><table class="donnees" id="tabEnquete"></table></div></details>
   </figure>
+    </div>
+  </details>
 
-  <h2 class="titre" id="evolution">Évolution</h2>
+  <details class="bloc" id="evolution">
+    <summary><h2 class="titre">Évolution</h2><span class="bloc-resume">Une série au choix, année après année.</span></summary>
+    <div class="bloc-corps">
   <div class="outils">
     <label for="serie">Série</label>
     <select id="serie"></select>
@@ -172,8 +200,12 @@ h2[tabindex="-1"]:focus{outline:0}
     <figcaption id="legSerie"></figcaption>
     <details class="tab"><summary>Tableau des valeurs</summary><div class="defile" tabindex="0" role="region" aria-label="Évolution"><table class="donnees" id="tabSerie"></table></div></details>
   </figure>
+    </div>
+  </details>
 
-  <h2 class="titre" id="localites">Par localité</h2>
+  <details class="bloc" id="localites">
+    <summary><h2 class="titre">Par localité</h2><span class="bloc-resume">Dons recueillis à chaque collecte mobile, dans deux régions.</span></summary>
+    <div class="bloc-corps">
   <p class="intro">Deux services publient les dons recueillis lors de chaque collecte mobile : Neuchâtel-Jura et la Suisse italienne. Un lieu qui reçoit peu de collectes recueille naturellement peu de dons. Les collectes annoncées dans chaque commune se trouvent sur la page <a href="../collectes/">Collectes</a>.</p>
   <div class="outils">
     <label for="locService">Région</label>
@@ -181,18 +213,22 @@ h2[tabindex="-1"]:focus{outline:0}
     <label for="locAnnee">Année</label>
     <select id="locAnnee"></select>
     <label for="locRecherche">Chercher</label>
-    <input type="search" id="locRecherche" autocomplete="off">
+    <input type="search" id="locRecherche" autocomplete="off" placeholder="Par ex. Delémont">
   </div>
   <p class="note" id="locCompte" role="status"></p>
   <div class="defile" tabindex="0" role="region" aria-label="Dons par localité">
     <table class="donnees" id="tabLoc"></table>
   </div>
+    </div>
+  </details>
 
-  <h2 class="titre" id="tous" tabindex="-1">Tous les chiffres</h2>
+  <details class="bloc" id="tous">
+    <summary><h2 class="titre">Tous les chiffres</h2><span class="bloc-resume">Chaque chiffre avec sa définition et sa source.</span></summary>
+    <div class="bloc-corps">
   <a class="saut" href="#limites">Passer le tableau</a>
   <div class="outils">
     <label for="recherche">Chercher</label>
-    <input type="search" id="recherche" autocomplete="off">
+    <input type="search" id="recherche" autocomplete="off" placeholder="Par ex. premiers dons">
     <label for="fRegion">Région</label>
     <select id="fRegion"><option value="">Toutes</option></select>
     <label for="fTheme">Thème</label>
@@ -205,9 +241,12 @@ h2[tabindex="-1"]:focus{outline:0}
     <table class="donnees" id="tabTous"></table>
   </div>
   <button class="btn suite" type="button" id="suite" hidden>Afficher la suite</button>
+    </div>
+  </details>
 
-  <section class="limites" id="limites" aria-labelledby="titreLimites">
-    <h2 id="titreLimites">À lire avant de comparer</h2>
+  <details class="bloc" id="limites">
+    <summary><h2 class="titre" id="titreLimites">À lire avant de comparer</h2><span class="bloc-resume">Pourquoi deux régions ne se comparent pas directement.</span></summary>
+    <div class="bloc-corps limites">
     <ul>
       <li>Les services régionaux ne recouvrent pas toujours les cantons. Zurich recueille environ un quart de ses dons hors du canton. Le service des Grisons collecte aussi à Glaris et dans des localités saint-galloises.</li>
       <li>Une personne peut donner hors de sa région de domicile, près de son travail par exemple. Un chiffre régional décrit le lieu du don. Le domicile des donneurs n’est pas publié.</li>
@@ -215,15 +254,20 @@ h2[tabindex="-1"]:focus{outline:0}
       <li>Les enquêtes surestiment le nombre de donneurs. Dans l’Enquête suisse sur la santé 2012, le nombre de donneurs déclarés est 1,6 à 2,4 fois plus élevé que le nombre enregistré par les services (<a href="https://pubmed.ncbi.nlm.nih.gov/27994526/" target="_blank" rel="noopener" data-no-i18n>Volken et al., 2016</a>).</li>
       <li>Les chiffres décrivent l’activité d’un service. Ils ne disent rien de la générosité des habitants d’une région.</li>
     </ul>
-  </section>
+    </div>
+  </details>
 
-  <h2 class="titre" id="plus">Pour aller plus loin</h2>
+  <details class="bloc" id="plus">
+    <summary><h2 class="titre">Pour aller plus loin</h2><span class="bloc-resume">Collectes par commune et fiches du Référentiel.</span></summary>
+    <div class="bloc-corps">
   <ul class="liens">
     <li><a href="../collectes/">Collectes</a> : les collectes annoncées par commune en Suisse romande.</li>
     <li><a href="../referentiel/?maillon=Recrutement">Référentiel, recrutement</a> : fiches « Statistiques de donneurs par région et population », « Recrutement des jeunes donneurs », « Messages adaptés aux hommes », « Recrutement de donneurs issus de minorités ».</li>
     <li><a href="../referentiel/?maillon=Collecte">Référentiel, collecte</a> : fiches « Proximité du lieu de don », « Rôle de la commune dans les collectes », « Jeunes donneurs et collectes scolaires », « Sites fixes et collectes mobiles ».</li>
     <li><a href="../referentiel/?maillon=Fid%C3%A9lisation%20et%20s%C3%A9curit%C3%A9%20des%20donneurs">Référentiel, fidélisation</a> : fiche « Donneurs réguliers plus âgés ».</li>
   </ul>
+    </div>
+  </details>
 
   <details class="methode">
     <summary>Méthode</summary>
@@ -463,7 +507,19 @@ h2[tabindex="-1"]:focus{outline:0}
   }).catch(function(){ $('etat').textContent = 'Les chiffres n’ont pas pu se charger. Rechargez la page.'; });
 })();
 </script>
-<script src="../lexique.js?v=20261207" defer></script>
+<script src="../lexique.js?v=20261213" defer></script>
 <script src="../a11y.js?v=20261206" defer></script>
+<script>
+/* Blocs repliés : un lien vers une ancre (#regions, #tous, #limites…) ouvre le bloc qui la contient. */
+(function(){
+  function viser(){
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e) {}
+    var el = id && document.getElementById(id); if(!el) return;
+    var b = el.closest('details.bloc'); if(!b) return;
+    b.open = true; el.scrollIntoView({ block:'start' });
+  }
+  window.addEventListener('hashchange', viser); viser();
+})();
+</script>
 </body>
 </html>

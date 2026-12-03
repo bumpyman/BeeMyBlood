@@ -4,7 +4,6 @@
 // Clé = définition française exacte. Valeur = [anglais, allemand, italien, romanche (rumantsch grischun)].
 module.exports = {
   "Jumeau numérique": ["Digital twin", "Digitaler Zwilling", "Gemello digitale", "Schumellin digital"],
-  "Rechercher un terme…": ["Search for a term…", "Begriff suchen…", "Cercare un termine…", "Tschertgar in term…"],
   "Rechercher": ["Search", "Suchen", "Cercare", "Tschertgar"],
   "Aucun terme trouvé.": ["No term found.", "Kein Begriff gefunden.", "Nessun termine trovato.", "Nagin term chattà."],
   "Écran du jumeau numérique qui rejoue une journée simulée heure par heure : stock par groupe, commandes en attente, poches qui périment, événements du jour.": [
