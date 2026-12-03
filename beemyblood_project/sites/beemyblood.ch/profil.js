@@ -14,8 +14,9 @@
   var ESPACE = (script && script.getAttribute('data-espace')) || 'donneur';
   var TU = ESPACE === 'donneur';
   var GROUPES = ['O−','O+','A−','A+','B−','B+','AB−','AB+'];
-  // Phénotype étendu : antigènes des systèmes Rhésus, Kell, Duffy, Kidd et MNS, tels qu’ils figurent sur une carte de groupe
-  var PHENO = [['Rhésus',[['C','C'],['c','c'],['E','E'],['e','e']]],['Kell',[['K','K']]],['Duffy',[['Fya','Fyᵃ'],['Fyb','Fyᵇ']]],['Kidd',[['Jka','Jkᵃ'],['Jkb','Jkᵇ']]],['MNS',[['S','S'],['s','s']]]];
+  // Phénotype étendu : antigènes des systèmes Rhésus, Kell, Duffy, Kidd, MNS, Lutheran et Dombrock, tels qu’ils figurent sur une carte de groupe.
+  // Le champ libre « autres » accueille tout antigène absent de cette liste.
+  var PHENO = [['Rhésus',[['C','C'],['c','c'],['E','E'],['e','e'],['Cw','Cʷ']]],['Kell',[['K','K'],['k','k'],['Kpa','Kpᵃ'],['Kpb','Kpᵇ']]],['Duffy',[['Fya','Fyᵃ'],['Fyb','Fyᵇ']]],['Kidd',[['Jka','Jkᵃ'],['Jkb','Jkᵇ']]],['MNS',[['M','M'],['N','N'],['S','S'],['s','s']]],['Lutheran',[['Lua','Luᵃ'],['Lub','Luᵇ']]],['Dombrock',[['Doa','Doᵃ'],['Dob','Doᵇ']]]];
   var CHAMPS = {
     donneur: [
       { id:'prenom', l:'Prénom', t:'text', req:1, ac:'given-name' },
@@ -99,10 +100,13 @@
     var s = function(k){ return ph[k] === '+' ? '+' : ph[k] === '-' ? '−' : ''; }, out = [];
     var suite = function(ks){ return ks.filter(s).map(function(k){ return k + s(k); }).join(' '); };
     var paire = function(nom, a, b){ if(s(a) || s(b)) out.push(nom + '(' + [s(a) ? 'a' + s(a) : '', s(b) ? 'b' + s(b) : ''].filter(Boolean).join(' ') + ')'); };
-    if(suite(['C','c','E','e'])) out.push(suite(['C','c','E','e']));
-    if(s('K')) out.push('K' + s('K'));
+    if(suite(['C','c','E','e','Cw'])) out.push(suite(['C','c','E','e','Cw']));
+    if(suite(['K','k'])) out.push(suite(['K','k']));
+    paire('Kp','Kpa','Kpb');
     paire('Fy','Fya','Fyb'); paire('Jk','Jka','Jkb');
-    if(suite(['S','s'])) out.push(suite(['S','s']));
+    if(suite(['M','N','S','s'])) out.push(suite(['M','N','S','s']));
+    paire('Lu','Lua','Lub'); paire('Do','Doa','Dob');
+    if(ph.autres) out.push(String(ph.autres));
     return out.join(' · ');
   }
   function phenoNote(p){
@@ -202,7 +206,7 @@
     +'.bmbp input[type=text],.bmbp input[type=number],.bmbp input[type=date],.bmbp select{min-height:46px;padding:10px 12px;border-radius:11px;border:1px solid var(--field-line,var(--dark-border,#716D68));background:var(--dark-surface,#282828);color:var(--text,#F2F0EC);color-scheme:inherit;font:inherit;font-size:16px;width:100%}'
     +'.bmbp .ck{flex-direction:row;align-items:center;gap:10px}.bmbp .ck input{width:22px;height:22px;accent-color:var(--gold,#F2A93B);flex:none}.bmbp .ck label{font-weight:500}'
     +'.bmbp details{border:1px solid var(--field-line,var(--dark-border,#716D68));border-radius:12px;padding:10px 14px;background:var(--dark-surface,#282828)}.bmbp summary{cursor:pointer;font-size:14px;font-weight:600;min-height:28px;display:flex;align-items:center;gap:8px}.bmbp summary span{font-weight:400;color:var(--text-dim,#AEACA7);font-size:13px}'
-    +'.bmbp fieldset{border:0;padding:0;margin:12px 0 0}.bmbp legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--gold,#F2A93B)}.bmbp .ph{display:flex;gap:10px;flex-wrap:wrap}.bmbp .ph div{display:flex;flex-direction:column;gap:3px;width:104px}.bmbp .ph label{font-size:13px;font-weight:500}.bmbp .ph select{min-height:44px;padding:8px 8px}'
+    +'.bmbp fieldset{border:0;padding:0;margin:12px 0 0}.bmbp legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--gold,#F2A93B)}.bmbp .ph{display:flex;gap:10px;flex-wrap:wrap}.bmbp .ph div{display:flex;flex-direction:column;gap:3px;width:104px}.bmbp .ph label{font-size:13px;font-weight:500}.bmbp .ph select{min-height:44px;padding:8px 8px}.bmbp .ph-autres{display:flex;flex-direction:column;gap:3px;margin-top:12px}.bmbp .ph-autres label{font-size:13px;color:var(--gold,#F2A93B)}'
     +'.bmbp-b{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}'
     +'.bmbp-b button{min-height:46px;padding:10px 18px;border-radius:12px;border:1px solid var(--field-line,var(--dark-border,#716D68));background:var(--dark-surface,#282828);color:var(--text,#F2F0EC);font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
     +'.bmbp-b .or{background:var(--gold,#F2A93B);border-color:var(--gold,#F2A93B);color:var(--on-gold,var(--dark,#1A1A1A))}.bmbp :focus-visible{outline:3px solid var(--focus,var(--gold,#F2A93B));outline-offset:2px}'
@@ -217,6 +221,7 @@
       h += '<fieldset><legend>'+sys[0]+'</legend><div class="ph">' + sys[1].map(function(a){ var id = 'bmbp-ph-'+a[0], cur = val[a[0]] || '';
         return '<div><label for="'+id+'">'+a[1]+'</label><select id="'+id+'" name="ph-'+a[0]+'" data-ph="'+a[0]+'"><option value=""'+(cur===''?' selected':'')+'>?</option><option value="+"'+(cur==='+'?' selected':'')+'>positif</option><option value="-"'+(cur==='-'?' selected':'')+'>négatif</option></select></div>'; }).join('') + '</div></fieldset>';
     });
+    h += '<div class="ph-autres"><label for="bmbp-ph-autres">Autres antigènes</label><input type="text" id="bmbp-ph-autres" name="ph-autres" data-ph="autres" maxlength="120" autocomplete="off" placeholder="Par ex. Co(a+) Yt(a+)" value="'+esc(val.autres || '')+'"></div>';
     return h + '</details></div>';
   }
   var ouvert = false;
