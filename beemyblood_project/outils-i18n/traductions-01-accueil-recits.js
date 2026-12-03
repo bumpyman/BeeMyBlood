@@ -38,11 +38,11 @@ module.exports = {
     "è un bene raro e prezioso che si offre e si riceve, fuori da ogni scambio di mercato.",
     "è in bain rar e prezius ch'ins regala e retschaiva, ordaifer mintga barat da martgà."],
   "Trop rare!": ["Too rare!", "Zu selten!", "Troppo raro!", "Memia rar!"],
-  "Seule une personne sur quarante donne son sang en Suisse.": [
-    "Only one person in forty gives blood in Switzerland.",
-    "Nur eine von vierzig Personen spendet in der Schweiz Blut.",
-    "In Svizzera solo una persona su quaranta dona il sangue.",
-    "Mo ina da quaranta persunas dat sang en Svizra."],
+  "Seule 1 personne sur 40 donne son sang en Suisse.": [
+    "Only 1 person in 40 gives blood in Switzerland.",
+    "Nur 1 von 40 Personen spendet in der Schweiz Blut.",
+    "In Svizzera solo 1 persona su 40 dona il sangue.",
+    "Mo 1 da 40 persunas dat sang en Svizra."],
   "1 don, 3 vies": ["1 donation, 3 lives", "1 Spende, 3 Leben", "1 donazione, 3 vite", "1 donaziun, 3 vitas"],
   "Hyper précieux!": ["Truly precious!", "Äusserst kostbar!", "Preziosissimo!", "Fitg prezius!"],
   "Un seul don peut aider jusqu'à trois personnes.": [
