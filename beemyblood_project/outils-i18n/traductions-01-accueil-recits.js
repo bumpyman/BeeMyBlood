@@ -19,9 +19,9 @@ module.exports = {
   "Je soigne": ["I provide care", "Ich pflege und behandle", "Io curo", "Jau tgir"],
 
   // ---------------------------------------------------------------- accueil
-  "BeeMyBlood™ — La médecine transfusionnelle, augmentée": ["BeeMyBlood™ — Transfusion medicine, augmented", "BeeMyBlood™ — Transfusionsmedizin, erweitert", "BeeMyBlood™ — La medicina trasfusionale, aumentata", "BeeMyBlood™ — La medischina da transfusiun, augmentada"],
+  "BeeMyBlood™ — La médecine transfusionnelle, augmentée": ["BeeMyBlood™ — Transfusion medicine, AI-augmented", "BeeMyBlood™ — Transfusionsmedizin, erweitert", "BeeMyBlood™ — La medicina trasfusionale, aumentata", "BeeMyBlood™ — La medischina da transfusiun, augmentada"],
   "💛 Soutenir le projet": ["💛 Support the project", "💛 Projekt unterstützen", "💛 Sostenere il progetto", "💛 Sustegnair il project"],
-  "La médecine transfusionnelle, augmentée.": ["Transfusion medicine, augmented.", "Transfusionsmedizin, erweitert.", "La medicina trasfusionale, aumentata.", "La medischina da transfusiun, augmentada."],
+  "La médecine transfusionnelle, augmentée.": ["Transfusion medicine, AI-augmented.", "Transfusionsmedizin, erweitert.", "La medicina trasfusionale, aumentata.", "La medischina da transfusiun, augmentada."],
   "Je donne": ["I donate", "Ich spende", "Io dono", "Jau dun"],
   "Espace donneur·se": ["Donor space", "Bereich für Spender:innen", "Spazio donatori", "Spazi per donaturas e donaturs"],
   "Je reçois": ["I receive", "Ich empfange", "Io ricevo", "Jau retschaiv"],
