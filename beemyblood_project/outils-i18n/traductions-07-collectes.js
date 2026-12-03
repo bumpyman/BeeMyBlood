@@ -139,4 +139,7 @@ module.exports = {
     "Il codice postale pubblicato manca nell’elenco.",
     "Il numer postal publitgà manca en il register."],
   "Une erreur à signaler ? Écrivez à": ["An error to report? Write to", "Einen Fehler melden? Schreiben Sie an", "Un errore da segnalare? Scrivete a", "In sbagl d'annunziar? Scrivai a"],
+  // Liste 9 par 9 et aide au clavier de la carte
+  "Voir la suite": ["Show more", "Mehr anzeigen", "Mostra altri", "Mussar dapli"],
+  "Au clavier, les flèches passent d’un lieu au suivant et Entrée ouvre ses collectes.": ["With the keyboard, the arrow keys move from one place to the next and Enter opens its blood drives.", "Mit der Tastatur wechseln die Pfeiltasten von einem Ort zum nächsten, und die Eingabetaste öffnet seine Blutspendeaktionen.", "Con la tastiera, le frecce passano da un luogo al successivo e Invio apre le sue raccolte.", "Cun la tastatura midan las frizzas d’in lieu al proxim, ed Enter avra sias collectas."],
 };
