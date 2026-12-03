@@ -133,7 +133,7 @@ module.exports = {
     "Blutgruppen-Kompatibilitäten spielerisch lernen. 5 Modi, medizinische Fakten in jeder Runde, um zu sensibilisieren und dabei Spass zu haben.",
     "Imparare le compatibilità del sangue giocando. 5 modalità, fatti medici a ogni partita, per sensibilizzare divertendosi.",
     "Emprender las cumpatibilitads dal sang cun giugar. 5 modus, fatgs medicinals en mintga partida, per sensibilisar e sa divertir."],
-  "Accès équitable aux soins": ["Fair access to care", "Gerechter Zugang zur Versorgung", "Accesso equo alle cure", "Access equitabel a la tgira"],
+  "Accès équitable aux soins": ["Equitable access to care", "Gerechter Zugang zur Versorgung", "Accesso equo alle cure", "Access equitabel a la tgira"],
   "Mesurer les écarts, identifier les zones sous-desservies, rendre visibles les inégalités pour mieux les corriger.": [
     "Measure gaps, identify underserved areas, make inequalities visible so they can be corrected better.",
     "Unterschiede messen, unterversorgte Gebiete erkennen, Ungleichheiten sichtbar machen, um sie besser zu beheben.",

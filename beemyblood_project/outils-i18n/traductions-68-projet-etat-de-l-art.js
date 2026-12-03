@@ -72,4 +72,6 @@ module.exports = {
   "Les fonctionnalités": ["Features", "Funktionen", "Le funzionalità", "Las funcziuns"],
   "pour donner, recevoir et soigner": ["for giving, receiving and caring", "zum Spenden, Empfangen und Behandeln", "per donare, ricevere e curare", "per dar, retschaiver e curar"],
   "BeeMyBlood avance aujourd’hui grâce à des bénévoles. Nous avons toujours besoin d’aide.": ["BeeMyBlood moves forward today thanks to volunteers. We always need help.", "BeeMyBlood kommt heute dank Freiwilligen voran. Wir brauchen weiterhin Hilfe.", "BeeMyBlood avanza oggi grazie a volontari. Abbiamo sempre bisogno di aiuto.", "BeeMyBlood avanza oz grazia a voluntarias e voluntaris. Nus avain adina basegn d’agid."],
+  "Nos": ["Our", "Unsere", "Le nostre", "Nossas"],
+  "15 fonctionnalités": ["15 features", "15 Funktionen", "15 funzionalità", "15 funcziuns"],
 };
