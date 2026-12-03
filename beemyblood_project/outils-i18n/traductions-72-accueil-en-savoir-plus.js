@@ -25,4 +25,7 @@ module.exports = {
   "pour toute la": ["for the whole", "für die ganze", "per tutta la", "per l’entira"],
   "Des fiches d’information qui résument les études": ["Information sheets that summarise the studies", "Merkblätter, die die Studien zusammenfassen", "Schede informative che riassumono gli studi", "Fitgas d’infurmaziun che resumeschan ils studis"],
   "et donnent un verdict.": ["and give a verdict.", "und ein Urteil abgeben.", "e danno un verdetto.", "e dattan in verdict."],
+  "Notre idée fondatrice: le": ["Our founding idea:", "Unsere Gründungsidee: der", "La nostra idea fondatrice: il", "Nossa idea fundamentala: il"],
+  "donne régulièrement son sang.": ["gives blood regularly.", "spenden regelmässig Blut.", "dona regolarmente il sangue.", "dat regularmain sang."],
+  "Nos algorithmes, encore en prototype, visent à accélérer la recherche de sang très compatible pour les personnes transfusées régulièrement.": ["Our algorithms, still at the prototype stage, aim to speed up the search for closely matched blood for people who are transfused regularly.", "Unsere Algorithmen, noch im Prototypstadium, sollen die Suche nach sehr gut passendem Blut für regelmässig transfundierte Personen beschleunigen.", "I nostri algoritmi, ancora allo stadio di prototipo, mirano ad accelerare la ricerca di sangue molto compatibile per le persone trasfuse regolarmente.", "Noss algoritmus, anc en il stadi da prototip, duain accelerar la tschertga da sang fitg cumpatibel per persunas che retschaivan regularmain transfusiuns."],
 };
