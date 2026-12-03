@@ -68,4 +68,6 @@ module.exports = {
   "recruter et fidéliser les donneurs, collecter, sécuriser, stocker et transfuser du sang.": ["recruit and engage donors, collect, store, secure and transfuse blood products.", "Spender:innen gewinnen und binden sowie Blutprodukte entnehmen, lagern, sichern und transfundieren lassen.", "reclutare e fidelizzare i donatori, raccogliere, conservare, mettere in sicurezza e trasfondere i prodotti sanguigni.", "recrutar e fidelisar donaturas e donaturs, rimnar, conservar, segirar e transfunder products da sang."],
   "qui résument ce qui marche,": ["that summarise what works,", "die zusammenfassen, was wirkt,", "che riassumono ciò che funziona,", "che resumeschan quai che funcziuna,"],
   "du don à la transfusion.": ["from donation to transfusion.", "von der Spende bis zur Transfusion.", "dalla donazione alla trasfusione.", "da la donaziun fin a la transfusiun."],
+  "qui résument les meilleures pratiques": ["that summarise best practices", "die die besten Praktiken zusammenfassen", "che riassumono le migliori pratiche", "che resumeschan las meglras praticas"],
+  "en matière de gestion de la chaîne transfusionnelle.": ["in blood supply chain management.", "für das Management der Transfusionskette.", "nella gestione della catena trasfusionale.", "en la gestiun da la chadaina da transfusiun."],
 };
