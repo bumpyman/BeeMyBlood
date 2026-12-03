@@ -144,11 +144,11 @@ module.exports = {
     "Il sito si consulta liberamente, in modo anonimo e senza alcuna misurazione del pubblico. Un accesso tester comporta la conservazione, in Svizzera e per tre anni al massimo, delle informazioni utili alla gestione dell’accesso. Le domande poste a BeeBot transitano da un servizio di intelligenza artificiale con sede negli Stati Uniti e sono trattate al volo.",
     "La website sa lascha consultar liberamain, en moda anonima e senza mesiraziun da l’audienza. In access da test cumpiglia che las infurmaziuns necessarias per administrar l’access vegnan conservadas en Svizra e durant maximalmain trais onns. Las dumondas a BeeBot passan tras in servetsch d’intelligenza artifiziala cun sedia en ils Stadis Unids e vegnan tractadas directamain."],
   "Responsable du traitement": ["Data controller", "Verantwortliche Stelle", "Titolare del trattamento", "Responsabel da l’elavuraziun"],
-  "), représenté par David-Zacharie Issom. Pour toute question ou demande, écrivez à": [
-    "), represented by David-Zacharie Issom. For any question or request, write to",
-    "), vertreten durch David-Zacharie Issom. Für Fragen oder Anliegen schreiben Sie an",
-    "), rappresentato da David-Zacharie Issom. Per qualsiasi domanda o richiesta, scriva a",
-    "), represchentà da David-Zacharie Issom. Per mintga dumonda u giavisch scrivai a"],
+  "), représenté par le Professeur David-Zacharie Issom. Pour toute question ou demande, écrivez à": [
+    "), represented by Professor David-Zacharie Issom. For any question or request, write to",
+    "), vertreten durch Professor David-Zacharie Issom. Für Fragen oder Anliegen schreiben Sie an",
+    "), rappresentato dal Professor David-Zacharie Issom. Per qualsiasi domanda o richiesta, scriva a",
+    "), represchentà dal professer David-Zacharie Issom. Per mintga dumonda u giavisch scrivai a"],
   ". Le traitement suit la loi fédérale sur la protection des données (": [
     ". Processing follows the Federal Act on Data Protection (",
     ". Die Bearbeitung richtet sich nach dem Bundesgesetz über den Datenschutz (",
@@ -338,4 +338,5 @@ module.exports = {
     "Es gilt Schweizer Recht. Gerichtsstand ist Genf, unter Vorbehalt zwingender Bestimmungen.",
     "Si applica il diritto svizzero. Il foro è a Ginevra, fatte salve le disposizioni imperative.",
     "Il dretg svizzer è applitgabel. Il lieu da giurisdicziun è Genevra, resalvadas las disposiziuns imperativas."],
+  "Réponses sur le site et le projet.": ["Answers about the site and the project.", "Antworten zur Website und zum Projekt.", "Risposte sul sito e sul progetto.", "Respostas davart la website ed il project."],
 };
