@@ -75,4 +75,7 @@ module.exports = {
   "de gestion de la chaîne transfusionnelle.": ["best practices.", "für das Management der Transfusionskette.", "nella gestione della catena trasfusionale.", "en la gestiun da la chadaina da transfusiun."],
   "Choisissez une étape pour explorer ses": ["Choose a step to explore its", "Wählen Sie einen Schritt, um seine", "Scelga una tappa per esplorarne le", "Tscherni ina etappa per explorar sias"],
   ".​": [".", " zu erkunden.", ".", "."],
+  // Titre de la carte du Référentiel : seul le mot « Référentiel » porte l’explication (​ : espaces de largeur nulle)
+  "Le​": ["The BeeMyBlood", "Die", "Il", "Il"],
+  "BeeMyBlood​​": ["​", "von BeeMyBlood", "BeeMyBlood", "BeeMyBlood"],
 };
