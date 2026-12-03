@@ -1,7 +1,7 @@
 /*
  * BeeMyBlood Pro — Jumeau numérique de la filière sang, version 2
  * Transposition du travail de Bachelor « Digital Twin des urgences pédiatriques des HUG »
- * (Morsch, Poupard-Kuimi, Gonçalves Silva, HEG Genève 2026) à la chaîne du sang :
+ * (Morsch, Poupard-Kuimi, Gonçalves Silva, HEG Genève 2026) à la chaîne transfusionnelle :
  * moteur à événements discrets, flux aléatoires séparés par source, réplications avec
  * intervalle de confiance, loi de Little contrôlée à chaque réplication, scénario déclaratif,
  * cinq écrans (Scénario, Résultats, Comparaison, Poste de régulation, Phénotypes).
@@ -227,7 +227,7 @@
     poste:       ['4. Revivre une journée', 'Le poste de régulation rejoue une journée simulée heure par heure : stock par groupe, commandes en attente, poches qui périment, événements du jour. Il montre à quel moment la tension apparaît.'],
     pheno:       ['Rechercher un profil sanguin', 'Cherchez les poches compatibles avec un groupe et un profil détaillé (Rhésus, Kell, Duffy) par site de collecte, sur la carte de la région.']
   };
-  function nav(){ var V=[['scenario','1 · Scénario'],['resultats','2 · Résultats'],['comparaison','3 · Comparaison'],['poste','4 · Poste de régulation'],['pheno','Phénotypes']]; var g = GUIDE[UI.vue]; return '<div class="jm-intro"><b>Le jumeau numérique</b> reproduit sur ordinateur la chaîne du sang de la région : les dons qui arrivent, les poches qualifiées puis stockées, les commandes des hôpitaux, les poches qui périment. Il sert à répondre à une question du type « que se passerait-il si… » avant de décider.</div><div class="jm-nav">'+V.map(function(v){ return '<button data-v="'+v[0]+'" class="'+(UI.vue===v[0]?'on':'')+'">'+v[1]+'</button>'; }).join('')+'</div>'+(g?'<div class="jm-guide"><b>'+g[0]+'</b>'+g[1]+'</div>':''); }
+  function nav(){ var V=[['scenario','1 · Scénario'],['resultats','2 · Résultats'],['comparaison','3 · Comparaison'],['poste','4 · Poste de régulation'],['pheno','Phénotypes']]; var g = GUIDE[UI.vue]; return '<div class="jm-intro"><b>Le jumeau numérique</b> reproduit sur ordinateur la chaîne transfusionnelle de la région : les dons qui arrivent, les poches qualifiées puis stockées, les commandes des hôpitaux, les poches qui périment. Il sert à répondre à une question du type « que se passerait-il si… » avant de décider.</div><div class="jm-nav">'+V.map(function(v){ return '<button data-v="'+v[0]+'" class="'+(UI.vue===v[0]?'on':'')+'">'+v[1]+'</button>'; }).join('')+'</div>'+(g?'<div class="jm-guide"><b>'+g[0]+'</b>'+g[1]+'</div>':''); }
 
   function vueScenario(){
     var sc = UI.sc, init = stockInitial(sc, UI.reel);
@@ -275,7 +275,7 @@
       + '<div class="jm-h">Couverture par semaine et par groupe</div><p class="jm-muted" style="margin-bottom:.4rem">Bleu : plus de '+sc.seuilTension+' jours de couverture. Orange : tension. Rouge : moins de '+sc.seuilCritique+' jours, risque de pénurie. Une colonne par semaine simulée, en partant d’aujourd’hui.</p>'+heat
       + '<div class="jm-h">Détail par groupe sanguin</div><p class="jm-muted" style="margin-bottom:.4rem">Une pénurie commence quand la couverture passe sous '+sc.seuilCritique+' jours et dure jusqu’au retour au-dessus de ce seuil.</p>'+table
       + '<div class="jm-actions" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem"><button class="jm-btn s" id="jm-ref">Utiliser comme référence</button><button class="jm-btn s" id="jm-var">Utiliser comme variante</button><button class="jm-btn s" id="jm-poste">Revivre une journée</button><button class="jm-btn s" id="jm-exp">Exporter (JSON)</button></div>'
-      + '<details class="jm-limits"><summary>Précautions de lecture</summary><ul><li>Le résultat décrit ce que la filière produirait dans les conditions décrites. Il ne prédit pas ce qui arrivera.</li><li>Les groupes rares reposent sur peu de poches, leurs marges d’incertitude sont donc larges.</li><li>Deux valeurs dont les marges se recouvrent ne se distinguent pas, même si les moyennes diffèrent.</li><li>Le coût des poches manquantes suppose un achat hors canton à 267 CHF par concentré.</li></ul></details></div>';
+      + '<details class="jm-limits"><summary>Précautions de lecture</summary><ul><li>Le résultat décrit ce que la chaîne transfusionnelle produirait dans les conditions décrites. Il ne prédit pas ce qui arrivera.</li><li>Les groupes rares reposent sur peu de poches, leurs marges d’incertitude sont donc larges.</li><li>Deux valeurs dont les marges se recouvrent ne se distinguent pas, même si les moyennes diffèrent.</li><li>Le coût des poches manquantes suppose un achat hors canton à 267 CHF par concentré.</li></ul></details></div>';
   }
 
   function dessinerSerie(){

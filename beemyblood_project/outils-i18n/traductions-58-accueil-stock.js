@@ -8,8 +8,15 @@ module.exports = {
   "Stock de sang en Suisse centrale aujourd’hui": ["Blood stock in Central Switzerland today", "Blutvorrat in der Zentralschweiz heute", "Scorte di sangue nella Svizzera centrale oggi", "Reserva da sang en la Svizra centrala oz"],
   "Stock de sang aux Grisons aujourd’hui": ["Blood stock in Graubünden today", "Blutvorrat in Graubünden heute", "Scorte di sangue nei Grigioni oggi", "Reserva da sang en il Grischun oz"],
   "Nos outils": ["Our tools", "Unsere Werkzeuge", "I nostri strumenti", "Noss utensils"],
-  "Bien plus que la prise de rendez-vous:": ["Much more than appointment booking:", "Viel mehr als Terminbuchung:", "Molto più della prenotazione:", "Bler dapli che la reservaziun da termins:"],
-  "toute la chaîne du sang, du donneur au patient.": ["the whole blood chain, from donor to patient.", "die ganze Blutkette, von der spendenden bis zur empfangenden Person.", "tutta la catena del sangue, dal donatore al paziente.", "l’entira chadaina dal sang, dal donatur fin al pazient."],
+  "Pour améliorer la chaîne transfusionnelle étape par étape,": ["To improve the transfusion chain step by step,", "Um die Transfusionskette Schritt für Schritt zu verbessern,", "Per migliorare la catena trasfusionale tappa dopo tappa,", "Per meglierar la chadaina da transfusiun pass per pass,"],
+  "du donneur au receveur": ["from donor to recipient", "von der spendenden bis zur empfangenden Person", "dal donatore al ricevente", "dal donatur fin al retschavider"],
+  ", en passant par les bénévoles, les transporteurs et les soignants.": [", by way of volunteers, carriers and caregivers.", ", über Freiwillige, Transporteure und Pflegende.", ", passando per i volontari, i trasportatori e il personale curante.", ", sur ils voluntaris, ils transportaders ed il persunal da tgira."],
+  "Chaîne transfusionnelle": ["Transfusion chain", "Transfusionskette", "Catena trasfusionale", "Chadaina da transfusiun"],
+  "Toutes les étapes qui relient la personne qui donne son sang à celle qui le reçoit, de la collecte au suivi après la transfusion.": [
+    "All the steps that link the person who gives blood to the person who receives it, from collection to follow-up after the transfusion.",
+    "Alle Schritte, die die spendende Person mit der empfangenden verbinden, von der Entnahme bis zur Nachsorge nach der Transfusion.",
+    "Tutte le tappe che collegano chi dona il sangue a chi lo riceve, dalla raccolta al seguito dopo la trasfusione.",
+    "Tut ils pass che collian la persuna che dat sang cun quella che al retschaiva, da la prelevaziun fin al controll suenter la transfusiun."],
   "Où donner →": ["Where to give →", "Wo spenden →", "Dove donare →", "Nua dar sang →"],
   "Tout le monde ne peut pas donner. Si vous le pouvez, votre geste compte d’autant plus.": [
     "Not everyone can give. If you can, your gesture counts all the more.",

@@ -1,11 +1,11 @@
 // Traductions BeeMyBlood, lot 3 : interface de la page Réseau (noms et rôles des organisations en français).
 module.exports = {
   "Réseau": ["Network", "Netzwerk", "Rete", "Rait"],
-  "Les organisations de la chaîne d’approvisionnement du sang, en Suisse romande et autour d’elle.": [
-    "The organisations of the blood supply chain, in French-speaking Switzerland and around it.",
-    "Die Organisationen der Blutversorgungskette, in der Westschweiz und um sie herum.",
-    "Le organizzazioni della catena di approvvigionamento del sangue, nella Svizzera romanda e attorno ad essa.",
-    "Las organisaziuns da la chadaina da provediment da sang, en la Svizra franzosa ed enturn ella."],
+  "Les organisations de la chaîne transfusionnelle, en Suisse romande et autour d’elle.": [
+    "The organisations of the transfusion chain, in French-speaking Switzerland and around it.",
+    "Die Organisationen der Transfusionskette, in der Westschweiz und um sie herum.",
+    "Le organizzazioni della catena trasfusionale, nella Svizzera romanda e attorno ad essa.",
+    "Las organisaziuns da la chadaina da transfusiun, en la Svizra franzosa ed enturn ella."],
   "Territoire": ["Area", "Gebiet", "Territorio", "Territori"],
   "Tous": ["All", "Alle", "Tutti", "Tuts"],
   "Vaud": ["Vaud", "Waadt", "Vaud", "Vad"],
