@@ -108,6 +108,8 @@ const TEXTE = [
   ['warn sur card', 'warn', ['card']],
   ['warn-text sur warn-bg', 'warn-text', ['dark', 'warn-bg']],
   ['warn-text sur warn-bg, dans une carte', 'warn-text', ['card', 'warn-bg']],
+  ['bas-text sur bas-bg (niveau bas du baromètre)', 'bas-text', ['dark', 'bas-bg']],
+  ['bas-text sur bas-bg, dans une carte', 'bas-text', ['card', 'bas-bg']],
   ['crit sur dark (message d’erreur en texte seul)', 'crit', ['dark']],
   ['crit sur card', 'crit', ['card']],
   ['crit-text sur crit-bg', 'crit-text', ['dark', 'crit-bg']],
