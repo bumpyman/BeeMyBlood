@@ -51,4 +51,9 @@ module.exports = {
   "Applications de prise de rendez-vous et logiciels de gestion des centres de don du sang": ["Appointment-booking apps and management software for blood donation centres", "Terminbuchungs-Apps und Verwaltungssoftware für Blutspendezentren", "App di prenotazione e software di gestione dei centri di donazione di sangue", "Apps da reservaziun da termins e software da gestiun dals centers da donaziun da sang"],
   "Quelques défis": ["A few challenges", "Einige Herausforderungen,", "Alcune sfide", "Insaquantas sfidas"],
   "à relever": ["to overcome", "die es zu meistern gilt", "da superare", "da superar"],
+  "défis": ["challenges", "Herausforderungen", "sfide", "sfidas"],
+  "L’état des lieux en {0} défis documentés.": ["The current situation in {0} documented challenges.", "Die Bestandsaufnahme in {0} belegten Herausforderungen.", "Lo stato delle cose in {0} sfide documentate.", "Il stadi da las chaussas en {0} sfidas documentadas."],
+  "Choisissez une étape pour voir ses défis.": ["Choose a step to see its challenges.", "Wählen Sie einen Schritt, um seine Herausforderungen zu sehen.", "Scelga una tappa per vederne le sfide.", "Tscherni ina etappa per vesair sias sfidas."],
+  "Ces défis sont affichés en français.": ["These challenges are shown in French.", "Diese Herausforderungen werden auf Französisch angezeigt.", "Queste sfide sono mostrate in francese.", "Questas sfidas vegnan mussadas en franzos."],
+  "Le projet, participatif par nature, avance grâce à vous et avec vous.": ["The project, participatory by nature, moves forward thanks to you and with you.", "Das Projekt ist von Natur aus partizipativ und kommt dank Ihnen und mit Ihnen voran.", "Il progetto, partecipativo per natura, avanza grazie a voi e con voi.", "Il project, participativ da natira, avanza grazia a Vus e cun Vus."],
 };
