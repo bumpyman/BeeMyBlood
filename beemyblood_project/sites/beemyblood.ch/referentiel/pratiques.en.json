@@ -2408,6 +2408,32 @@
    ],
    "resume": "A model of the Canadian platelet network predicts 16.3% fewer losses for each additional day of storage, or 38% at seven days. A model of an Italian collection centre compares ways of organising it according to cost and quality of service. In Geneva, a prototype digital twin suggests about 25% more donations with evening slots, in an illustrative scenario.",
    "limites": "Model results, sensitive to assumptions; tools that have been described but not evaluated in real conditions."
+  },
+  "Collectes et accueil pensés pour les femmes": {
+   "titre": "Blood drives and welcome designed for women",
+   "en_clair": "Worldwide, women make about a third of donations, and far fewer in some regions. This gap often comes from how donation is organised more than from low iron. Suitable hours, places and welcome are proposed, but their effect on donations has not been measured.",
+   "pourquoi": "When women donate little, the blood service misses a large share of possible donors.",
+   "en_pratique": [
+    "Count donors and deferrals by sex to see where the gap lies.",
+    "Plan nearby blood drives, at hours that fit with childcare, with a place where children can wait.",
+    "Protect privacy during the interview and the collection.",
+    "Support female donors with low iron, so as not to lose them after a deferral.",
+    "Remind women who have donated once."
+   ],
+   "resume": "In the Eastern Mediterranean region, women make a median of about 6% of donations, against nearly a third worldwide. A review of the literature from 2000 to 2025 shows that anaemia does not explain this gap: regions where anaemia is more common have many more female donors. The barriers cited are caring for relatives, difficult travel, family norms, fixed sites designed for men and the lack of figures by sex. In Nigeria, in an online survey, women who had never donated first cited the attitude of hospital staff and the fear of infection; younger women also cited the lack of privacy, and reminders motivated female donors ready to come back.",
+   "limites": "Descriptive reviews and one survey, mostly from the Middle East, Africa and Asia; no study measures the effect of blood drives adapted to women on the number of donations."
+  },
+  "Donneurs d’aphérèse convoqués selon la demande": {
+   "titre": "Apheresis donors called according to demand",
+   "en_clair": "Some apheresis donors keep a flexible appointment, set once demand becomes clearer. A mathematical model shows that this flexibility lowers costs. No blood service has yet evaluated it in practice.",
+   "pourquoi": "Platelets keep for only a few days and demand varies: calling donors too early or too late leads to units discarded unused or to shortages.",
+   "en_pratique": [
+    "Distinguish donors called on a fixed date from those who agree to be called as needed.",
+    "Match the calls to these second donors to the needs observed week after week.",
+    "When possible, prefer apheresis that collects several products in a single donation."
+   ],
+   "resume": "An optimisation model plans the stock of blood products and the donation calendar together. It includes apheresis donations of several products at once and two groups of donors: some called in advance, others whose date follows actual demand. On computed test cases, it lowers operating costs by more than 18% on average compared with a calendar where all donors are called in advance. Its solutions stay close to the best possible, with an average gap below 7%.",
+   "limites": "A single modelling study, on computed test cases; donors’ agreement to a flexible appointment and the effect on real donations are not measured."
   }
  }
 }
