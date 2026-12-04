@@ -26,7 +26,7 @@ Most digital tools in the blood sector stop at the donor: booking, reminders, re
 
 ## Digital twin (pro/jumeau.js)
 
-The professional portal ships a browser-only digital twin of the regional blood chain, transposed from the HEG Geneva Bachelor thesis *Digital Twin des urgences pédiatriques des HUG* (Morsch, Poupard-Kuimi, Gonçalves Silva, 2026): discrete-event engine with an event heap, one seeded random stream per source of randomness, replications aggregated with Student 95 % intervals, Little's law checked at every replication, declarative scenario with cumulative episodes (pandemic, summer, heatwave, campaign, major accident, group shortage, laboratory outage, extra mobile collection), five screens (Scenario with a pre-run judgement, Results, two-run Comparison with a five-state rule, Regulation desk replaying the first replication hour by hour, Phenotypes). The starting stock reads the official barometer through api/donnees.php; everything else is demonstration data.
+The professional portal ships a browser-only digital twin of the regional blood chain, transposed from the HEG Geneva Bachelor thesis *Digital Twin des urgences pédiatriques des HUG* (Morsch, Poupard-Kuimi, Gonçalves Silva, 2026): discrete-event engine with an event heap, one seeded random stream per source of randomness, replications aggregated with Student 95 % intervals, Little's law checked at every replication, declarative scenario with cumulative episodes (pandemic, summer, heatwave, campaign, major accident, group shortage, laboratory outage, extra mobile collection), five screens (Scenario with a pre-run judgement, Results, two-run Comparison with a five-state rule, Regulation desk replaying the first replication hour by hour, Phenotypes). The starting inventory reads the official barometer through api/donnees.php; everything else is demonstration data.
 
 ## Centre operations (pro/cycle.js)
 
@@ -39,7 +39,7 @@ The three spaces are behind a shared access module, `acces.js`, backed by Supaba
 ## The three spaces
 
 - **Donor space** (`/donor`) — eligibility check against CRS criteria, pre-donation questionnaire, centre map with schedules, video guides, gamified journey, BeeBot donor assistant.
-- **Professional portal** (`/pro`, demo login) — dashboard, interactive cartography with heatmaps, labile blood product (PSL) search across Switzerland and the EBA network, mobile-unit routing, collection planning, equity indicators, stocks, campaigns, CRS protocols, BeeBot Pro, and the **digital twin** tab (phenotype search and scenario planning).
+- **Professional portal** (`/pro`, demo login) — dashboard, interactive cartography with heatmaps, labile blood product (PSL) search across Switzerland and the EBA network, mobile-unit routing, collection planning, equity indicators, blood supply, campaigns, CRS protocols, BeeBot Pro, and the **digital twin** tab (phenotype search and scenario planning).
 - **Recipient space** (`/receiver`) — patient portal for people receiving red cells, platelets or plasma: transfusion journey, iron overload and chelation, blood compatibility, rights, patient associations, BeeBot Receveur.
 
 The standalone digital-twin prototype has been integrated into the professional portal; its earlier standalone version is kept in `obsolete/` for reference.
@@ -86,7 +86,7 @@ beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to
 
 - **Frontend** — single-file HTML/CSS/JS pages, Leaflet + leaflet.heat for maps, Vue 3 in the standalone digital twin.
 - **AI** — Claude (Anthropic) through small PHP proxies. One shared `config.php` holds the API key and the model alias (`claude-opus-5` by default).
-- **Hosting** — everything in Switzerland: the site at Infomaniak (Geneva), the access database (accounts, requests, NDA signatures, access log) at Supabase (Zurich region). The demo content of the spaces is local to the pages; daily real data (stocks, collections, news) comes from `api/donnees.php`.
+- **Hosting** — everything in Switzerland: the site at Infomaniak (Geneva), the access database (accounts, requests, NDA signatures, access log) at Supabase (Zurich region). The demo content of the spaces is local to the pages; daily real data (blood supply, collections, news) comes from `api/donnees.php`.
 
 ## Deployment
 
