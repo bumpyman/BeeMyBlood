@@ -167,7 +167,7 @@
   }
   window.addEventListener('bmb-lang', traduire);
 
-  fetch('pratiques.json?v=20261222a').then(function(r){ return r.json(); }).then(function(d){
+  fetch('pratiques.json?v=20261222b').then(function(r){ return r.json(); }).then(function(d){
     pratiques = d.pratiques || []; verifie = d.verifie_le || '';
     var m = /[?&]maillon=([^&]+)/.exec(location.search); if(m){ var v = decodeURIComponent(m[1]); if(MAILLONS.indexOf(v) >= 0) maillon = v; }
     try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}
