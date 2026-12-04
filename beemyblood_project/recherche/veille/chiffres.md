@@ -1,0 +1,32 @@
+# Journal de la veille quotidienne des Chiffres clés
+
+Page : https://beemyblood.ch/chiffres/ ; données : `sites/beemyblood.ch/chiffres/chiffres.json`.
+Une entrée par jour. Chaque jour, on reprend les sources dans un ordre tournant, pour ne pas refaire la même recherche.
+
+## 2026-12-04
+
+Premier passage de la veille quotidienne.
+
+### Sources consultées
+- Transfusion CRS Suisse, rapport annuel 2025, page « Approvisionnement national en sang » : version française, puis version anglaise (deux lectures indépendantes).
+- Blutspende SRK Nordwestschweiz : pages « Publikationen » et « Wir stellen uns vor ».
+- HUG : communiqué de publication du rapport annuel 2025, page « Faits, chiffres et dates » (chiffres clés 2025), actualités Don du sang, page de la Journée mondiale du don de sang 2026.
+
+### Chiffres ajoutés
+- Suisse, « Collectes mobiles organisées » : 2120 en 2024 et 2119 en 2025. Source : rapport annuel 2025 de Transfusion CRS Suisse, bloc « Actions de collecte de sang (mobiles) », ligne « Actions mobiles : 2'119 (année précédente : 2’120) ». Version anglaise : « Mobile drives: 2'119 (previous year: 2,120) ». Les deux lectures concordent.
+
+### Chiffres revérifiés, sans changement
+- Suisse : dons prélevés 252 703 (2025) et 260 349 (2024) ; part des dons en collecte mobile 49,7 % et 49,2 % ; localités 1037 et 1041 ; dons par collecte 59,8 et 60,4 ; 2,5 % de la population donne régulièrement ; 700 dons nécessaires chaque jour. Mêmes valeurs dans les deux versions du rapport.
+- Les chiffres des trois planches du haut de la page restent exacts.
+- Les valeurs 2016 à 2023 viennent d’un graphique : non relues ce jour.
+
+### Cherchés, non trouvés
+- Genève : nombre annuel de dons. Le rapport annuel 2025 des HUG (communiqué et chiffres clés 2025) ne donne aucun chiffre sur le don de sang. Les actualités Don du sang ne donnent aucun nombre.
+- Suisse du Nord-Ouest : toujours aucun rapport annuel en ligne. La page « Publikationen » ne liste que des articles de 2021 à 2023.
+- Suisse : nombre de donneurs et de premiers dons. Le rapport national ne les donne pas.
+
+### Repéré, non repris
+- Suisse : taux de perte des concentrés érythrocytaires, 1,19 % en 2025 (1,31 % en 2024), même bloc du rapport national. Le rapport ne donne pas la définition. Le reprendre demanderait un libellé nouveau, avec ses traductions : à décider.
+
+### Pour le prochain passage
+Reprendre la rotation par les services régionaux : Zurich (nombre de donneurs), Suisse centrale, Grisons, puis Swissmedic (rapport d’hémovigilance 2025) et l’OFS. Aucun rapport 2026 n’est attendu avant avril 2027.
