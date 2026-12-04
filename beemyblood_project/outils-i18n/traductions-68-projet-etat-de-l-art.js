@@ -134,4 +134,5 @@ module.exports = {
   "Office fédéral de la santé publique, tarif au 1er janvier 2025": ["Federal Office of Public Health, tariff as of 1 January 2025", "Bundesamt für Gesundheit, Tarif per 1. Januar 2025", "Ufficio federale della sanità pubblica, tariffa al 1° gennaio 2025", "Uffizi federal da sanadad publica, tariffa dal 1. da schaner 2025"],
   "Transfusion CRS Suisse, rapport annuel 2025": ["Swiss Transfusion SRC, annual report 2025", "Blutspende SRK Schweiz, Jahresbericht 2025", "Trasfusione CRS Svizzera, rapporto annuale 2025", "Transfusiun CRS Svizra, rapport annual 2025"],
   "Sources:": ["Sources:", "Quellen:", "Fonti:", "Funtaunas:"],
+  "Du sang compatible plus vite et moins d’opérations ou de traitements reportés.": ["Compatible blood sooner and fewer postponed operations or treatments.", "Schneller verträgliches Blut und weniger verschobene Operationen oder Behandlungen.", "Sangue compatibile più in fretta e meno operazioni o trattamenti rinviati.", "Pli spert sang cumpatibel e damain operaziuns u tractaments spustads."],
 };
