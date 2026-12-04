@@ -42,7 +42,7 @@ module.exports = {
     "Lo schema mostra il percorso degli emoderivati tra le raccolte, il centro trasfusionale, il laboratorio e gli ospedali. I punti in movimento illustrano questi flussi; i contatori provengono dall’agenda del giorno e dal barometro ufficiale.",
     "La schema mussa il viadi dals products dal sang tranter las collectas, il center da transfusiun, il labor e las ospitals. Ils puncts che circuleschan illustreschan quests fluss; ils dumbraders vegnan dals termins dal di e dal barometer uffizial."
   ],
-  "Stocks par groupe": ["Stock by group", "Bestände nach Blutgruppe", "Scorte per gruppo", "Stocks tenor gruppa"],
+  "Stocks par groupe": ["Inventory by group", "Bestände nach Blutgruppe", "Scorte per gruppo", "Stocks tenor gruppa"],
   "Prochaines collectes mobiles": ["Upcoming mobile blood drives", "Nächste mobile Blutspendeaktionen", "Prossime raccolte mobili", "Proximas collectas mobilas"],
   "Aujourd’hui au centre": ["Today at the centre", "Heute im Zentrum", "Oggi al centro", "Oz al center"],
   "dons terminés": ["donations completed", "abgeschlossene Spenden", "donazioni concluse", "donaziuns terminadas"],
@@ -59,7 +59,7 @@ module.exports = {
   "Aucune collecte annoncée.": ["No blood drives announced.", "Keine Blutspendeaktionen angekündigt.", "Nessuna raccolta annunciata.", "Naginas collectas annunziadas."],
   "presse suisse": ["Swiss press", "Schweizer Presse", "stampa svizzera", "pressa svizra"],
   "Aucune actualité.": ["No news.", "Keine Neuigkeiten.", "Nessuna notizia.", "Naginas novitads."],
-  "Démonstration pour l’activité du jour · stocks et collectes réels": ["Demo for today’s activity · real stock and blood drives", "Demo für die Tagesaktivität · echte Bestände und Blutspendeaktionen", "Dimostrazione per l’attività del giorno · scorte e raccolte reali", "Demonstraziun per l’activitad dal di · stocks e collectas reals"],
+  "Démonstration pour l’activité du jour · stocks et collectes réels": ["Demo for today’s activity · real inventory and blood drives", "Demo für die Tagesaktivität · echte Bestände und Blutspendeaktionen", "Dimostrazione per l’attività del giorno · scorte e raccolte reali", "Demonstraziun per l’activitad dal di · stocks e collectas reals"],
   "Aucun don terminé pour l’instant.": ["No donations completed yet.", "Noch keine abgeschlossene Spende.", "Ancora nessuna donazione conclusa.", "Anc nagina donaziun terminada."],
   "bon": ["good", "gut", "buono", "bun"],
   "élevé": ["high", "hoch", "elevato", "aut"],

@@ -81,7 +81,7 @@ module.exports = {
   "Prédire à 14 jours": ["Forecasting 14 days ahead", "14 Tage vorausschauen", "Prevedere a 14 giorni", "Prevair 14 dis ordavant"],
   "jumeau numérique": ["digital twin", "digitaler Zwilling", "gemello digitale", "schumellin digital"],
   "de la chaîne transfusionnelle: stock, saisonnalité, scénarios de crise et de campagne, pour anticiper les pénuries plutôt que les subir.": [
-    "of the blood supply chain: stock, seasonality, crisis and campaign scenarios, to anticipate shortages instead of enduring them.",
+    "of the blood supply chain: supply levels, seasonality, crisis and campaign scenarios, to anticipate shortages instead of enduring them.",
     "der Transfusionskette: Vorrat, Saisonalität, Krisen- und Kampagnenszenarien, um Engpässe vorherzusehen statt sie zu erleiden.",
     "della catena trasfusionale: scorte, stagionalità, scenari di crisi e di campagna, per anticipare le carenze invece di subirle.",
     "da la chadaina da transfusiun: reserva, stagiunalitad, scenaris da crisa e da campagna, per prevesair mancanzas enstagl da las subir."],
@@ -153,7 +153,7 @@ module.exports = {
 
   // ---------------------------------------------------------------- page Récits
   "Proposer un témoignage": ["Share a testimonial", "Erfahrungsbericht einreichen", "Proporre una testimonianza", "Proponer ina perditga"],
-  "Stock de sang": ["Blood stock", "Blutvorrat", "Scorte di sangue", "Reserva da sang"],
+  "Stock de sang": ["Blood supply", "Blutvorrat", "Scorte di sangue", "Reserva da sang"],
   "Baromètre de Transfusion CRS Suisse.": ["Barometer of Swiss Transfusion SRC.", "Barometer der Blutspende SRK Schweiz.", "Barometro di Trasfusione CRS Svizzera.", "Barometer da Transfusiun CRS Svizra."],
   "Élevé": ["High", "Hoch", "Alto", "Aut"],
   "Normal": ["Normal", "Normal", "Normale", "Normal"],
@@ -240,7 +240,7 @@ module.exports = {
     "La naschientscha gieva bain, lura ha cumenzà l'emorragia. Il team ha fatg la transfusiun entaifer paucas minutas. L'autra damaun hai jau tegnì mes figl en bratsch."],
   "Toutes les trois semaines": ["Every three weeks", "Alle drei Wochen", "Ogni tre settimane", "Mintga trais emnas"],
   "Avec ma thalassémie, je reçois deux poches toutes les trois semaines depuis l’enfance. Je planifie mon travail et mes vacances autour de ces rendez-vous. Quand le stock baisse, j’y pense plus que les autres.": [
-    "With my thalassaemia I have received two units every three weeks since childhood. I plan my work and my holidays around these appointments. When the stock drops, I think about it more than others do.",
+    "With my thalassaemia I have received two units every three weeks since childhood. I plan my work and my holidays around these appointments. When the supply drops, I think about it more than others do.",
     "Mit meiner Thalassämie erhalte ich seit der Kindheit alle drei Wochen zwei Beutel. Ich plane Arbeit und Ferien um diese Termine herum. Wenn der Vorrat sinkt, denke ich mehr daran als andere.",
     "Con la mia talassemia ricevo due sacche ogni tre settimane fin dall'infanzia. Organizzo il lavoro e le vacanze attorno a questi appuntamenti. Quando le scorte calano, ci penso più degli altri.",
     "Cun mia talassemia retschaiv jau dapi l'uffanza dus satgs mintga trais emnas. Jau planisesch mia lavur e mias vacanzas enturn quests termins. Cura che la reserva sa sbassa, patratg jau dapli londervi che auters."],
