@@ -114,6 +114,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 @media(max-width:760px){.ea-filtres{grid-template-columns:1fr 1fr}.ea-filtres .ea-champ:first-child{grid-column:1/-1}}
 @media(max-width:420px){.ea-filtres{grid-template-columns:1fr}}
 .val-p{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch;margin:0 0 12px}
+.val-p strong{color:var(--text);font-weight:700}
 .val-h{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;margin:18px 0 10px;color:var(--text)}
 .val-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 16px}
 .val-ligne{background:var(--dark-card);border:1px solid var(--bord);border-radius:16px;box-shadow:var(--ombre);padding:14px 16px;transition:border-color .2s}
@@ -358,7 +359,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223k"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261223l"></script>
 </head>
 <body>
 
@@ -431,7 +432,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="etat-de-l-art">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">Les défis documentés se relèvent <span class="gold">grâce aux <abbr class="bmb-term" data-term="Sciences de l’implémentation" title="Discipline qui étudie comment faire passer dans la pratique courante ce que les études ont montré efficace.">sciences de l’implémentation</abbr></span></h2></summary>
+    <summary><h2 class="stitle">Relever les défis <span class="gold">grâce aux <abbr class="bmb-term" data-term="Sciences de l’implémentation" title="Discipline qui étudie comment faire passer dans la pratique courante ce que les études ont montré efficace.">sciences de l’implémentation</abbr></span></h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
       <p class="ea-chapo">Cet état des lieux des problèmes non résolus est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi.</p>
@@ -462,31 +463,31 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="parcours">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">Chaque personne transfusée serait accompagnée <span class="gold">avant, pendant et après</span></h2></summary>
+    <summary><h2 class="stitle">Chaque personne transfusée accompagnée <span class="gold">avant, pendant et après</span></h2></summary>
     <div class="pbloc-corps">
       <p class="pc-marque">Parcours type, personne fictive</p>
-      <p class="pt-chapo">Une personne a besoin de transfusions régulières, par exemple parce qu’elle vit avec une drépanocytose. Voici les moments où un outil de BeeMyBlood intervient ou interviendra.</p>
+      <p class="pt-chapo">Une personne a besoin de transfusions régulières, par exemple parce qu’elle vit avec une drépanocytose. Voici les moments où BeeMyBlood intervient.</p>
       <ol class="pc-frise">
         <li class="pc-phase">
           <h3 class="pc-titre">Avant la transfusion</h3>
           <ol class="pc-etapes">
             <li class="pc-etape"><p>Elle suit son hémoglobine et prépare sa prochaine transfusion.</p><p class="ea-outil"><a href="../receiver/">Espace receveur·se</a><span class="ea-etat test">Test sur invitation</span></p></li>
             <li class="pc-etape"><p>Son service de transfusion cherche des poches compatibles avec ses anticorps, en Suisse puis en Europe.</p><p class="ea-outil"><a href="../pro/">Recherche de produits sanguins</a><span class="ea-etat proto">Prototype</span></p></li>
-            <li class="pc-etape"><p>Des donneurs trouvent une collecte près de chez eux et voient où le sang manque.</p><p class="ea-outil"><a href="../collectes/">Carte des collectes</a><span class="ea-etat ligne">En ligne</span></p><p class="ea-outil"><a href="../">Baromètre des stocks</a><span class="ea-etat ligne">En ligne</span></p></li>
+            <li class="pc-etape"><p>Des donneurs reçoivent des alertes quand leur type précis de sang manque et trouvent facilement une collecte près de chez eux.</p><p class="ea-outil"><a href="../donor/">Espace donneur·se</a><span class="ea-etat test">Test sur invitation</span></p><p class="ea-outil"><a href="../collectes/">Carte des collectes</a><span class="ea-etat ligne">En ligne</span></p><p class="ea-outil"><a href="../">Baromètre des stocks</a><span class="ea-etat ligne">En ligne</span></p></li>
           </ol>
         </li>
         <li class="pc-phase">
           <h3 class="pc-titre">Pendant la transfusion</h3>
           <ol class="pc-etapes">
             <li class="pc-etape"><p>La transfusion a lieu à l’hôpital.</p></li>
-            <li class="pc-etape"><p>Pendant ce temps, le service de transfusion anticipe les pénuries pour garder du sang compatible disponible.</p><p class="ea-outil"><a href="../pro/">Jumeau numérique</a><span class="ea-etat proto">Prototype</span></p></li>
+            <li class="pc-etape"><p>Pendant ce temps, le service de transfusion anticipe les pénuries en planifiant précisément les futurs lieux et dates de collectes pour garder du sang compatible disponible.</p><p class="ea-outil"><a href="../pro/">Jumeau numérique</a><span class="ea-etat proto">Prototype</span></p></li>
           </ol>
         </li>
         <li class="pc-phase">
           <h3 class="pc-titre">Après la transfusion</h3>
           <ol class="pc-etapes">
-            <li class="pc-etape"><p>Elle note ses symptômes et suit son traitement contre l’excès de fer.</p><p class="ea-outil"><a href="../receiver/">Espace receveur·se</a><span class="ea-etat test">Test sur invitation</span></p></li>
-            <li class="pc-etape"><p>Elle peut raconter son expérience sur le site.</p><p class="ea-outil"><a href="../recits/">Témoignages</a><span class="ea-etat ligne">En ligne</span></p></li>
+            <li class="pc-etape"><p>Elle note ses symptômes et est soutenue dans le suivi de son traitement contre l’excès de fer.</p><p class="ea-outil"><a href="../receiver/">Espace receveur·se</a><span class="ea-etat test">Test sur invitation</span></p></li>
+            <li class="pc-etape"><p>Elle peut raconter son expérience sur le site afin de motiver les donneurs et non-donneurs à venir.</p><p class="ea-outil"><a href="../recits/">Témoignages</a><span class="ea-etat ligne">En ligne</span></p></li>
           </ol>
         </li>
       </ol>
@@ -499,7 +500,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="distinction">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle" id="distinction-titre">Le projet vise à accélérer <span class="gold">la transformation numérique de la chaîne transfusionnelle</span></h2></summary>
+    <summary><h2 class="stitle" id="distinction-titre">Accélérer la <span class="gold">transformation numérique</span> de la chaîne transfusionnelle</h2></summary>
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">La chaîne transfusionnelle est encore peu numérisée.</p>
     <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">Les outils récents s’occupent surtout de la prise de rendez-vous et de la gestion courante des centres de don.</p>
@@ -530,7 +531,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="fonctionnalites" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">La plateforme réunit <span class="gold">17 fonctionnalités innovantes dans 3 espaces</span></h2></summary>
+    <summary><h2 class="stitle"><span class="gold">17 fonctionnalités innovantes</span> réunies dans 3 espaces</h2></summary>
     <div class="pbloc-corps">
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités innovantes.</div>
 
@@ -564,27 +565,28 @@ footer a{color:var(--gold)}
     <summary><h2 class="stitle">Vers des soins efficients <span class="gold">et fondés sur la valeur ajoutée</span></h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous">Transfuser une poche coûte bien plus que la poche elle-même.</p>
-      <p class="val-p">Dans 4 hôpitaux étudiés aux États-Unis et en Europe, une transfusion de globules rouges coûtait en tout 522 à 1183 dollars par poche, soit 3,2 à 4,8 fois le prix d’achat de la poche. Ce coût complet compte chaque étape, le personnel, le matériel et les frais généraux. En Suisse, l’hôpital paie 299.45 CHF par poche depuis 2025. Le coût complet d’une transfusion en Suisse n’est pas publié.</p>
+      <p class="val-p"><strong>Dans 4 hôpitaux étudiés aux États-Unis et en Europe, une transfusion de globules rouges coûtait en tout 522 à 1183 dollars par poche, soit 3,2 à 4,8 fois le prix d’achat de la poche.</strong> Ce coût complet compte chaque étape, le personnel, le matériel et les frais généraux. En Suisse, l’hôpital paie 299.45 CHF par poche depuis 2025. Le coût complet d’une transfusion en Suisse n’est pas publié.</p>
+      <p class="val-p">Une séance d’échange transfusionnel demande plusieurs poches. <strong>Sur le parcours réel décrit plus bas, chaque séance a été facturée environ 2’800 CHF.</strong></p>
       <p class="val-p">La Suisse perd peu de poches, 1,19 % en 2025. L’approvisionnement en sang O négatif pose pourtant problème plusieurs fois par an. Pour les personnes souvent transfusées, trouver du sang compatible peut prendre du temps.</p>
       <p class="val-p">BeeMyBlood veut réduire ces pertes et ces délais. Nous mesurerons les effets avec nos partenaires.</p>
       <h3 class="val-h">Le coût d’un séjour à l’hôpital et d’un arrêt de travail</h3>
-      <p class="val-p">Aux Hôpitaux universitaires de Genève, un séjour standard pour une maladie des globules rouges est rémunéré environ 8’300 CHF en 2026, et un séjour très sévère environ 32’600 CHF. Un an d’arrêt de travail au salaire médian suisse représente environ 84’300 CHF.</p>
+      <p class="val-p">Aux Hôpitaux universitaires de Genève, un séjour standard pour une maladie des globules rouges est rémunéré environ 8’300 CHF en 2026, et un séjour très sévère environ 32’600 CHF. <strong>Un an d’arrêt de travail au salaire médian suisse représente environ 84’300 CHF.</strong></p>
       <p class="val-p">Pour les personnes transfusées régulièrement, les séances planifiées visent à éviter ces séjours et ces arrêts. BeeMyBlood veut que le sang compatible arrive à temps, à chaque séance.</p>
       <h3 class="val-h">Un parcours réel en Suisse</h3>
       <p class="val-p">Une personne vivant avec une drépanocytose travaille en Suisse. Elle suit un programme d’échanges transfusionnels. Ses 8 séances planifiées de 2025 ont été facturées entre 22’421 et 32’484 CHF au total. Elle n’a passé aucune nuit à l’hôpital en 2025, après 30 jours d’hospitalisation en 2024.</p>
-      <p class="val-p">Son salaire annuel est de 127’592 CHF. Une année avec un séjour à l’hôpital et un an d’arrêt de travail représenterait entre 135’906 et 192’838 CHF, forfait hospitalier et salaire compris. Sur ce parcours, le programme permet d’économiser 4 à 9 fois son coût, grâce aux séjours hospitaliers et aux arrêts de travail évités.</p>
+      <p class="val-p">Son salaire annuel est de 127’592 CHF. Une année avec un séjour à l’hôpital et un an d’arrêt de travail représenterait entre 135’906 et 192’838 CHF, forfait hospitalier et salaire compris. <strong>Sur ce parcours, le programme permet d’économiser 4 à 9 fois son coût, grâce aux séjours hospitaliers et aux arrêts de travail évités.</strong></p>
       <p class="val-p">Avec 30 jours d’hôpital et un seul mois d’arrêt au salaire médian suisse, l’année coûterait déjà 47’024 CHF, plus que le programme.</p>
-      <p class="val-p">Ce résultat dépend d’une condition. Du sang compatible doit arriver à temps, à chaque séance. Ce parcours décrit une seule personne et ne représente aucune moyenne.</p>
+      <p class="val-p">Ce résultat dépend d’une condition. <strong>Du sang compatible doit arriver à temps, à chaque séance.</strong></p>
       <h3 class="val-h">Le rôle de BeeMyBlood</h3>
-      <p class="val-p">Dans un centre britannique, 77 % des personnes suivies dans un tel programme pour des crises répétées ont réduit leurs venues aux urgences d’au moins un quart. Le programme suppose que chaque séance ait lieu à la date prévue.</p>
+      <p class="val-p">Dans un centre hospitalier britannique, 77 % des personnes suivies dans un programme régulier d’échanges transfusionnels pour des crises douloureuses répétées ont réussi à réduire leurs admissions aux urgences d’au moins un quart. Pour que ce programme fonctionne efficacement, il faut que chaque séance ait lieu à la date prévue.</p>
       <p class="val-p">Un échange automatisé demande en moyenne 8 à 10 poches compatibles. Environ 3 adultes sur 10 vivant avec une drépanocytose portent des anticorps qui limitent le choix des poches. Les dates et le profil de sang de chaque personne sont connus des semaines à l’avance.</p>
-      <p class="val-p">BeeMyBlood veut relier ce calendrier aux poches en stock et aux donneurs compatibles à inviter. L’outil signalera à temps une séance sans sang prévu.</p>
+      <p class="val-p">BeeMyBlood veut relier ce calendrier aux poches en stock et aux donneurs compatibles à inviter. <strong>L’outil préviendra le service de transfusion à l’avance quand il manque des poches compatibles pour une séance.</strong></p>
       <h3 class="val-h">Comment nous le démontrerons</h3>
-      <p class="val-p">Avec un service de transfusion, nous mesurerons d’abord la situation actuelle sur 12 mois. Nous rejouerons ensuite ces 12 mois avec l’outil, pour vérifier qu’il aurait signalé à temps chaque séance reportée. Puis nous le testerons 9 mois à côté du travail habituel, sans décision automatique.</p>
-      <p class="val-p">Nous compterons les séances tenues à la date prévue, les poches servies au profil demandé et les recherches de donneurs en urgence. L’effet sur les hospitalisations restera à confirmer par un suivi plus long.</p>
+      <p class="val-p">Avec les centres de transfusion, nous mesurerons d’abord la situation actuelle sur 12 mois. Nous rejouerons ensuite ces 12 mois avec l’outil de simulation « Digital Twin » de BeeMyBlood afin de vérifier qu’il aurait signalé à temps chaque séance reportée. Puis nous le testerons 9 mois à côté du travail habituel, sans décision automatique.</p>
+      <p class="val-p">Nous compterons ensuite les séances tenues à la date prévue, les poches servies au profil demandé et les recherches de donneurs en urgence. L’effet sur les hospitalisations restera à confirmer dans une étude de suivi plus longue.</p>
       <h3 class="val-h">Qui paie, avant et après 2028</h3>
-      <p class="val-p">Jusqu’à fin 2027, l’assureur paie les soins sans nuit à l’hôpital, comme une séance de transfusion. Le canton paie au moins 55 % de chaque séjour à l’hôpital. Un séjour évité profite donc d’abord au canton.</p>
-      <p class="val-p">Dès 2028, le canton et l’assureur partageront tous les soins dans la même proportion, au moins 26,9 % pour le canton et au plus 73,1 % pour l’assureur. Ils auront alors le même intérêt à ce que chaque séance ait lieu à temps.</p>
+      <p class="val-p">Jusqu’à fin 2027, l’assureur paie les soins sans nuit à l’hôpital, comme une séance de transfusion. Le canton paie au moins 55 % de chaque séjour à l’hôpital. <strong>Un séjour évité profite donc d’abord au canton.</strong></p>
+      <p class="val-p">Dès 2028, le canton et l’assureur partageront tous les soins dans la même proportion, au moins 26,9 % pour le canton et au plus 73,1 % pour l’assureur. <strong>Ils auront alors le même intérêt à ce que chaque séance ait lieu à temps.</strong></p>
       <h3 class="val-h">La valeur visée pour chaque acteur</h3>
       <p class="vl-legende"><span>Effets visés, à mesurer avec nos partenaires.</span> <span class="vl-moins"><span aria-hidden="true">▼</span> Moins de</span> <span class="vl-plus"><span aria-hidden="true">▲</span> Plus de</span></p>
       <dl class="val-liste" data-pas="2" data-pas-etroit>
