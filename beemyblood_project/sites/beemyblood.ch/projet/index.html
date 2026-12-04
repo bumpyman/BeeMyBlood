@@ -569,7 +569,7 @@ footer a{color:var(--gold)}
       <p class="val-p">BeeMyBlood veut réduire ces pertes et ces délais. Nous mesurerons les effets avec nos partenaires.</p>
       <h3 class="val-h">La valeur visée pour chaque acteur</h3>
       <p class="vl-legende"><span>Effets visés, à mesurer avec nos partenaires.</span> <span class="vl-moins"><span aria-hidden="true">▼</span> Moins de</span> <span class="vl-plus"><span aria-hidden="true">▲</span> Plus de</span></p>
-      <dl class="val-liste">
+      <dl class="val-liste" data-pas="2" data-pas-etroit>
         <div class="val-ligne"><dt>Services de transfusion</dt><dd>Moins de poches détruites sans avoir servi et des donneurs compatibles au bon moment.</dd>
           <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>poches détruites sans avoir servi</li><li>sang rare importé</li><li>transports d’urgence</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>poches livrées aux hôpitaux</li><li>donneurs fidèles et compatibles</li></ul></div></dd></div>
         <div class="val-ligne"><dt>Hôpitaux</dt><dd>Du sang compatible plus vite et moins d’opérations ou de traitements reportés.</dd>
@@ -603,7 +603,7 @@ footer a{color:var(--gold)}
         <li class="gc"><p class="gc-n" data-no-i18n>6</p><p class="gc-t">personnes ont testé l’espace donneur en septembre 2026, dont 2 personnes daltoniennes</p></li>
         <li class="gc"><p class="gc-n" data-no-i18n>5</p><p class="gc-t">travaux de Bachelor à la HEG Genève</p></li>
         <li class="gc"><p class="gc-n" data-no-i18n>2</p><p class="gc-t">articles publiés en 2026, co-signés avec le Centre de transfusion sanguine des HUG, et 1 poster</p></li>
-        <li class="gc"><p class="gc-n" data-no-i18n data-compte="terrain">10</p><p class="gc-t">défis rapportés par le terrain, publiés sans nom avec l’accord des médecins interrogés</p><p class="gc-s"><a href="#etat-de-l-art">Voir les défis</a></p></li>
+        <li class="gc"><p class="gc-n" data-no-i18n data-compte="terrain">10</p><p class="gc-t">défis rapportés par le terrain, publiés sans nom</p><p class="gc-s"><a href="#etat-de-l-art">Voir les défis</a></p></li>
       </ul>
     </div>
     </details>
@@ -954,9 +954,10 @@ document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
    Sans JavaScript, toutes les cartes restent visibles. */
 (function(){
   function T(t){ return (window.bmbT || String)(t); }
-  [].forEach.call(document.querySelectorAll('.feat-grid[data-pas]'), function(g){
+  [].forEach.call(document.querySelectorAll('.feat-grid[data-pas],.val-liste[data-pas]'), function(g){
     var cartes = [].slice.call(g.children), pas = +g.getAttribute('data-pas') || 2, debut = 0;
     if(cartes.length <= pas) return;
+    if(g.hasAttribute('data-pas-etroit') && !(window.matchMedia && window.matchMedia('(max-width:640px)').matches)) return; /* deux par deux sur écran étroit seulement */
     var barre = document.createElement('div'), prec = document.createElement('button'), etat = document.createElement('p'), suiv = document.createElement('button');
     barre.className = 'pager'; barre.setAttribute('data-no-i18n', '');
     prec.type = suiv.type = 'button'; prec.className = suiv.className = 'pager-btn'; etat.className = 'pager-etat'; etat.setAttribute('role', 'status');
