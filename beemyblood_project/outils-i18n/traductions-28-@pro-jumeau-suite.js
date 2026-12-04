@@ -7,7 +7,7 @@ module.exports = {
   "Lire les résultats": ["Read the results", "Ergebnisse lesen", "Leggere i risultati", "Leger ils resultats"],
   "Comment ça marche.": ["How it works.", "So funktioniert es.", "Come funziona.", "Uschia funcziuna quai."],
   "Le jumeau numérique est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d’été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la valeur la plus probable et la fourchette dans laquelle le résultat tombe 8 fois sur 10. Choisissez à droite, puis lancez.": [
-    "The digital twin is a virtual copy of the region’s blood stock. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the most likely value and the range in which the result falls 8 times out of 10. Choose on the right, then run.",
+    "The digital twin is a virtual copy of the region’s blood inventory. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the most likely value and the range in which the result falls 8 times out of 10. Choose on the right, then run.",
     "Der digitale Zwilling ist eine virtuelle Kopie des Blutbestands der Region. Sie stellen ihm eine Frage («Wie viele Beutel sind mit diesem Profil verträglich?» oder «Was geschieht während der Sommerferien?»), er spielt die Situation einige Dutzend Mal mit etwas Zufall durch, wie im echten Leben, und gibt Ihnen dann den wahrscheinlichsten Wert und den Bereich, in dem das Ergebnis 8-mal von 10 liegt. Wählen Sie rechts und starten Sie dann.",
     "Il gemello digitale è una copia virtuale delle scorte di sangue della regione. Gli ponete una domanda («quante sacche compatibili con questo profilo?» o «che cosa succede durante le vacanze estive?»), lui ripete la situazione diverse decine di volte con un po’ di caso, come nella vita reale, poi vi dà il valore più probabile e l’intervallo in cui il risultato cade 8 volte su 10. Scegliete a destra, poi avviate.",
     "Il gemel digital è ina copia virtuala dal stock da sang da la regiun. Vus al faschais ina dumonda («quants satgs cumpatibels cun quest profil?» u «tge capita durant las vacanzas da stad?»), el repeta la situaziun pliras diesch giadas cun in pau cas, sco en la vita reala, e As dat lura la valur la pli probabla e la stresa, en la quala il resultat croda 8 giadas sin 10. Tschernai a dretga e lantschai lura."],
@@ -17,12 +17,12 @@ module.exports = {
     "Le frequenze dei gruppi sanguigni sono medie europee; non descrivono la popolazione reale di ogni quartiere.",
     "Las frequenzas da las gruppas da sang èn medias europeicas; ellas na descrivan betg la populaziun reala da mintga quartier."],
   "Le stock de départ est estimé à partir du nombre de donneurs par quartier (données de démonstration), pas d’un inventaire réel.": [
-    "The starting stock is estimated from the number of donors per neighbourhood (demonstration data), not from a real inventory.",
+    "The starting inventory is estimated from the number of donors per neighbourhood (demonstration data), not from a real inventory.",
     "Der Anfangsbestand wird aus der Anzahl Spenderinnen und Spender pro Quartier geschätzt (Demonstrationsdaten), nicht aus einem realen Inventar.",
     "Le scorte iniziali sono stimate in base al numero di donatori per quartiere (dati dimostrativi), non da un inventario reale.",
     "Il stock da partenza vegn stimà a basa dal dumber da donaturs per quartier (datas da demonstraziun), betg d’in inventari real."],
   "Un scénario mesure l’effet d’un choix, ce n’est pas une prévision météo : la prochaine version branchera les vrais stocks, les programmes opératoires et la saisonnalité.": [
-    "A scenario measures the effect of a choice; it is not a weather forecast: the next version will connect real stocks, surgical schedules and seasonality.",
+    "A scenario measures the effect of a choice; it is not a weather forecast: the next version will connect real inventory, surgical schedules and seasonality.",
     "Ein Szenario misst die Wirkung einer Entscheidung, es ist keine Wettervorhersage: Die nächste Version wird die echten Bestände, die Operationsprogramme und die Saisonalität anbinden.",
     "Uno scenario misura l’effetto di una scelta, non è una previsione meteo: la prossima versione collegherà le scorte reali, i programmi operatori e la stagionalità.",
     "In scenari mesira l’effect d’ina decisiun, el n’è betg in prognosa da l’aura: la proxima versiun vegn a colliar ils stocks reals, ils programs operativs e la stagiunalitad."],
@@ -31,7 +31,7 @@ module.exports = {
   "Le": ["The", "Der", "Il", "Il"],
   "jumeau numérique": ["digital twin", "digitale Zwilling", "gemello digitale", "gemel digital"],
   "est une copie virtuelle du stock de sang de la région. Vous lui posez une question (« combien de poches compatibles avec ce profil ? » ou « que se passe-t-il pendant les vacances d’été ? »), il rejoue la situation plusieurs dizaines de fois avec un peu de hasard, comme dans la vraie vie, puis vous donne la": [
-    "is a virtual copy of the region’s blood stock. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the",
+    "is a virtual copy of the region’s blood inventory. You ask it a question (“how many units are compatible with this profile?” or “what happens during the summer holidays?”), it replays the situation several dozen times with a little randomness, as in real life, then gives you the",
     "ist eine virtuelle Kopie des Blutbestands der Region. Sie stellen ihm eine Frage («Wie viele Beutel sind mit diesem Profil verträglich?» oder «Was geschieht während der Sommerferien?»), er spielt die Situation einige Dutzend Mal mit etwas Zufall durch, wie im echten Leben, und gibt Ihnen dann den",
     "è una copia virtuale delle scorte di sangue della regione. Gli ponete una domanda («quante sacche compatibili con questo profilo?» o «che cosa succede durante le vacanze estive?»), lui ripete la situazione diverse decine di volte con un po’ di caso, come nella vita reale, poi vi dà il",
     "è ina copia virtuala dal stock da sang da la regiun. Vus al faschais ina dumonda («quants satgs cumpatibels cun quest profil?» u «tge capita durant las vacanzas da stad?»), el repeta la situaziun pliras diesch giadas cun in pau cas, sco en la vita reala, e As dat lura la"],
@@ -81,7 +81,7 @@ module.exports = {
   "Élevé": ["High", "Hoch", "Elevato", "Aut"],
   "Date · plage": ["Date · slot", "Datum · Zeitfenster", "Data · fascia", "Data · fanestra"],
   "Poches compatibles": ["Compatible units", "Verträgliche Beutel", "Sacche compatibili", "Satgs cumpatibels"],
-  "Poches en stock": ["Units in stock", "Beutel an Lager", "Sacche in scorta", "Satgs en stock"],
+  "Poches en stock": ["Units in inventory", "Beutel an Lager", "Sacche in scorta", "Satgs en stock"],
   "Poches rares": ["Rare units", "Seltene Beutel", "Sacche rare", "Satgs rars"],
   "Poches compatibles ({0}) par site": ["Compatible units ({0}) by site", "Verträgliche Beutel ({0}) pro Standort", "Sacche compatibili ({0}) per sito", "Satgs cumpatibels ({0}) per lieu"],
   "Poches à phénotype rare par site — scénario « {0} »": ["Units with a rare phenotype by site — scenario “{0}”", "Beutel mit seltenem Phänotyp pro Standort — Szenario «{0}»", "Sacche a fenotipo raro per sito — scenario «{0}»", "Satgs cun fenotip rar per lieu — scenari «{0}»"],
@@ -89,7 +89,7 @@ module.exports = {
   // indicateurs et statut
   "{0} sur la région (valeur la plus probable)": ["{0} in the region (most likely value)", "{0} in der Region (wahrscheinlichster Wert)", "{0} nella regione (valore più probabile)", "{0} en la regiun (valur la pli probabla)"],
   "8 fois sur 10 entre {0} et {1} · {2} simulations": ["8 times out of 10 between {0} and {1} · {2} simulations", "8-mal von 10 zwischen {0} und {1} · {2} Simulationen", "8 volte su 10 tra {0} e {1} · {2} simulazioni", "8 giadas sin 10 tranter {0} e {1} · {2} simulaziuns"],
-  "Jours de besoin couverts par le stock ({0} poches/jour)": ["Days of need covered by stock ({0} units/day)", "Durch den Bestand gedeckte Bedarfstage ({0} Beutel/Tag)", "Giorni di fabbisogno coperti dalle scorte ({0} sacche/giorno)", "Dis da basegn cuvrids dal stock ({0} satgs/di)"],
+  "Jours de besoin couverts par le stock ({0} poches/jour)": ["Days of need covered by inventory ({0} units/day)", "Durch den Bestand gedeckte Bedarfstage ({0} Beutel/Tag)", "Giorni di fabbisogno coperti dalle scorte ({0} sacche/giorno)", "Dis da basegn cuvrids dal stock ({0} satgs/di)"],
   "objectif ≥ {0} jours · critique sous 3 jours": ["target ≥ {0} days · critical below 3 days", "Ziel ≥ {0} Tage · kritisch unter 3 Tagen", "obiettivo ≥ {0} giorni · critico sotto 3 giorni", "finamira ≥ {0} dis · critic sut 3 dis"],
   "Sites en tension": ["Sites under strain", "Standorte unter Spannung", "Siti in tensione", "Lieus en tensiun"],
   "sites avec moins de la moitié du meilleur site": ["sites with less than half of the best site", "Standorte mit weniger als der Hälfte des besten Standorts", "siti con meno della metà del sito migliore", "lieus cun main che la mesadad dal meglier lieu"],
@@ -99,7 +99,7 @@ module.exports = {
   "Chance qu’une poche prise au hasard soit compatible": ["Chance that a randomly chosen unit is compatible", "Wahrscheinlichkeit, dass ein zufällig gewählter Beutel verträglich ist", "Probabilità che una sacca presa a caso sia compatibile", "Schanza ch’in satg tschernì per cas saja cumpatibel"],
   "profil : {0}": ["profile: {0}", "Profil: {0}", "profilo: {0}", "profil: {0}"],
   "Recherche phénotype — {0} — {1} — {2}": ["Phenotype search — {0} — {1} — {2}", "Phänotypsuche — {0} — {1} — {2}", "Ricerca fenotipo — {0} — {1} — {2}", "Tschertga da fenotip — {0} — {1} — {2}"],
-  "Scénario « {0} » (sangs rares {1}, stock total {2}) — {3} — {4}": ["Scenario “{0}” (rare blood {1}, total stock {2}) — {3} — {4}", "Szenario «{0}» (seltenes Blut {1}, Gesamtbestand {2}) — {3} — {4}", "Scenario «{0}» (sangue raro {1}, scorte totali {2}) — {3} — {4}", "Scenari «{0}» (sang rar {1}, stock total {2}) — {3} — {4}"],
+  "Scénario « {0} » (sangs rares {1}, stock total {2}) — {3} — {4}": ["Scenario “{0}” (rare blood {1}, total inventory {2}) — {3} — {4}", "Szenario «{0}» (seltenes Blut {1}, Gesamtbestand {2}) — {3} — {4}", "Scenario «{0}» (sangue raro {1}, scorte totali {2}) — {3} — {4}", "Scenari «{0}» (sang rar {1}, stock total {2}) — {3} — {4}"],
   "simulation": ["simulation", "Simulation", "simulazione", "simulaziun"],
   "· numéro de tirage": ["· seed", "· Ziehungsnummer", "· numero di estrazione", "· numer da tratga"],
   "(le même numéro redonne le même résultat)": ["(the same number gives the same result)", "(dieselbe Nummer ergibt dasselbe Ergebnis)", "(lo stesso numero ridà lo stesso risultato)", "(il medem numer dat il medem resultat)"],
@@ -115,7 +115,7 @@ module.exports = {
     "(stesse estrazioni, numero {0}): i due intervalli si sovrappongono, la differenza è troppo debole per essere attribuita allo scenario piuttosto che al caso delle donazioni.",
     "(medemas tratgas, numer {0}): las duas stresas sa surponan, la differenza è memia flaivla per l’attribuir al scenari empè dal cas da las donaziuns."],
   "(mêmes tirages, numéro {0}) : poches rares {1} → {2}, stock total {3} → {4} (valeurs les plus probables).": [
-    "(same draws, seed {0}): rare units {1} → {2}, total stock {3} → {4} (most likely values).",
+    "(same draws, seed {0}): rare units {1} → {2}, total inventory {3} → {4} (most likely values).",
     "(dieselben Ziehungen, Nummer {0}): seltene Beutel {1} → {2}, Gesamtbestand {3} → {4} (wahrscheinlichste Werte).",
     "(stesse estrazioni, numero {0}): sacche rare {1} → {2}, scorte totali {3} → {4} (valori più probabili).",
     "(medemas tratgas, numer {0}): satgs rars {1} → {2}, stock total {3} → {4} (valurs las pli probablas)."],
@@ -126,7 +126,7 @@ module.exports = {
     ": lanciare una campagna mirata «gruppi rari» o un appello d’urgenza per compensare il calo dei fenotipi rari.",
     ": lantschar ina campagna mirada «gruppas raras» u in appel d’urgenza per cumpensar la diminuziun dals fenotips rars."],
   ": renforcer les collectes mobiles sur les sites en tension avant la baisse de stock.": [
-    ": step up mobile blood drives at sites under strain before stock falls.",
+    ": step up mobile blood drives at sites under strain before inventory falls.",
     ": mobile Blutspendeaktionen an den angespannten Standorten verstärken, bevor der Bestand sinkt.",
     ": rafforzare le raccolte mobili nei siti in tensione prima del calo delle scorte.",
     ": rinforzar las collectas mobilas en ils lieus en tensiun avant che il stock sa reducescha."],
@@ -147,12 +147,12 @@ module.exports = {
     ": {0} sacca/sacche compatibile/i attesa/e nella regione (8 volte su 10 tra {1} e {2}).",
     ": {0} satg(s) cumpatibel(s) spetgà(s) en la regiun (8 giadas sin 10 tranter {1} e {2})."],
   "Sang rare : passer par la recherche de produits sanguins en Suisse et en Europe (onglet Recherche PSL) et le registre des donneurs rares plutôt que par le stock local.": [
-    "Rare blood: use the search for blood products in Switzerland and Europe (Labile blood products search tab) and the rare donor registry rather than the local stock.",
+    "Rare blood: use the search for blood products in Switzerland and Europe (Labile blood products search tab) and the rare donor registry rather than the local inventory.",
     "Seltenes Blut: über die Suche nach Blutprodukten in der Schweiz und in Europa (Register Suche labile Blutprodukte) und das Register seltener Spenderinnen und Spender gehen statt über den lokalen Bestand.",
     "Sangue raro: passare dalla ricerca di emoderivati in Svizzera e in Europa (scheda Ricerca emoderivati labili) e dal registro dei donatori rari piuttosto che dalle scorte locali.",
     "Sang rar: passar tras la tschertga da products dal sang en Svizra ed en l’Europa (tab Tschertga da products dal sang labils) ed il register da donaturs rars empè dal stock local."],
   "Le stock local suffit pour une demande courante ; réservez via l’onglet Recherche PSL.": [
-    "The local stock is sufficient for a routine request; reserve via the Labile blood products search tab.",
+    "The local inventory is sufficient for a routine request; reserve via the Labile blood products search tab.",
     "Der lokale Bestand genügt für eine gewöhnliche Anfrage; reservieren Sie über das Register Suche labile Blutprodukte.",
     "Le scorte locali bastano per una richiesta corrente; prenotate tramite la scheda Ricerca emoderivati labili.",
     "Il stock local basta per ina dumonda currenta; reservai via il tab Tschertga da products dal sang labils."],

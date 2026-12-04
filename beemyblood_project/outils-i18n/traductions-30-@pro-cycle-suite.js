@@ -15,7 +15,7 @@ module.exports = {
   "après relance, sur 90 jours": ["after follow-up, over 90 days", "nach Nachfassen, über 90 Tage", "dopo un sollecito, su 90 giorni", "suenter in contact, durant 90 dis"],
   "Groupes en tension": ["Groups under pressure", "Knappe Blutgruppen", "Gruppi in tensione", "Gruppas en tensiun"],
   "aucun": ["none", "keine", "nessuno", "nagin"],
-  "lus dans les stocks du jour": ["read from today’s stock", "aus den heutigen Beständen gelesen", "letti nelle scorte del giorno", "legids en ils stocks dal di"],
+  "lus dans les stocks du jour": ["read from today’s inventory", "aus den heutigen Beständen gelesen", "letti nelle scorte del giorno", "legids en ils stocks dal di"],
   "· {0} personne(s)": ["· {0} person(s)", "· {0} Person(en)", "· {0} persona/e", "· {0} persuna(s)"],
   "Consigner l’envoi du lot": ["Log the batch send-out", "Versand des Pakets protokollieren", "Registrare l’invio del lotto", "Protocollar la spediziun dal lot"],
   "Voir les destinataires": ["See recipients", "Empfänger anzeigen", "Vedere i destinatari", "Mussar ils destinaturs"],
@@ -118,7 +118,7 @@ module.exports = {
   "Le serveur a répondu : {0}": ["The server replied: {0}", "Der Server antwortete: {0}", "Il server ha risposto: {0}", "Il server ha respundì: {0}"],
   // ---------- écrans intégrés ----------
   "L’écran du centre pour un téléviseur ou un second poste : stocks du baromètre officiel, activité du jour, dons par heure, prochaines collectes et actualités, en alternance avec la carte animée des flux. Il se met à jour toutes les 30 secondes et n’affiche aucun nom.": [
-    "The centre’s screen for a television or a second workstation: official barometer stock, today’s activity, donations per hour, upcoming blood drives and news, alternating with the animated flow map. It refreshes every 30 seconds and shows no names.",
+    "The centre’s screen for a television or a second workstation: official barometer levels, today’s activity, donations per hour, upcoming blood drives and news, alternating with the animated flow map. It refreshes every 30 seconds and shows no names.",
     "Der Bildschirm des Zentrums für einen Fernseher oder einen zweiten Arbeitsplatz: Bestände gemäss offiziellem Barometer, Tagesaktivität, Spenden pro Stunde, nächste Blutspendeaktionen und Neuigkeiten, im Wechsel mit der animierten Karte der Produktflüsse. Er wird alle 30 Sekunden aktualisiert und zeigt keine Namen.",
     "Lo schermo del centro per un televisore o una seconda postazione: scorte del barometro ufficiale, attività del giorno, donazioni all’ora, prossime raccolte e notizie, in alternanza con la mappa animata dei flussi. Si aggiorna ogni 30 secondi e non mostra alcun nome.",
     "Il monitur dal center per in televisiun u ina segunda plazza da lavur: stocks dal barometer uffizial, activitad dal di, donaziuns per ura, proximas collectas e novitads, en alternanza cun la charta animada dals fluss. El vegn actualisà mintga 30 secundas e na mussa nagins nums."

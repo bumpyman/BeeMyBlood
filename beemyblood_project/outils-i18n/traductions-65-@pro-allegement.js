@@ -26,7 +26,7 @@ module.exports = {
     "Afflusso di donazioni per alcuni giorni. La simulazione mostra l’effetto sulla scadenza 5-6 settimane dopo.",
     "Afflussiun da donaziuns durant intgins dis. La simulaziun mussa l’effect sin la scadenza 5 fin 6 emnas pli tard."],
   "Le stock d’un groupe tombe à zéro et ses donneur·se·s répondent peu pendant 2 semaines.": [
-    "One group’s stock falls to zero and its donors respond poorly for 2 weeks.",
+    "One group’s inventory falls to zero and its donors respond poorly for 2 weeks.",
     "Der Bestand einer Blutgruppe fällt auf null, und ihre Spenderinnen und Spender reagieren 2 Wochen lang kaum.",
     "Le scorte di un gruppo scendono a zero e le sue donatrici e i suoi donatori rispondono poco per 2 settimane.",
     "Il stock d’ina gruppa croda sin nulla e sias donaturas e ses donaturs respundan pauc durant 2 emnas."],
@@ -36,7 +36,7 @@ module.exports = {
     "Ogni cifra è la media delle {0} simulazioni, seguita dal suo margine d’incertezza (±). Il valore reale si trova in questo margine 19 volte su 20. Coerenza interna verificata.",
     "Mintga cifra è la media da las {0} simulaziuns, suandada da sia marscha d’incertezza (±). La valur reala sa chatta en questa marscha 19 giadas sin 20. Coerenza interna verifitgada."],
   "La ligne est la valeur la plus probable ; la zone colorée est la fourchette dans laquelle le stock se trouve 8 fois sur 10. Les zones rouge et orange marquent les seuils de couverture. L’axe du temps part d’aujourd’hui, premier jour mesuré, et avance jour par jour.": [
-    "The line is the most likely value; the shaded area is the range in which the stock lies 8 times out of 10. The red and orange zones mark the cover thresholds. The time axis starts today, the first measured day, and advances day by day.",
+    "The line is the most likely value; the shaded area is the range in which the inventory lies 8 times out of 10. The red and orange zones mark the cover thresholds. The time axis starts today, the first measured day, and advances day by day.",
     "Die Linie ist der wahrscheinlichste Wert; die farbige Fläche ist der Bereich, in dem der Bestand 8-mal von 10 liegt. Die roten und orangen Zonen markieren die Reichweitenschwellen. Die Zeitachse beginnt heute, am ersten gemessenen Tag, und schreitet Tag für Tag voran.",
     "La linea è il valore più probabile; la zona colorata è l’intervallo in cui si trovano le scorte 8 volte su 10. Le zone rossa e arancione segnano le soglie di copertura. L’asse del tempo parte da oggi, primo giorno misurato, e avanza giorno per giorno.",
     "La lingia è la valur la pli probabla; la zona colurada è la stresa, en la quala il stock sa chatta 8 giadas sin 10. Las zonas cotschna ed oransch marcan las limitas da cuvrida. L’axa dal temp cumenza oz, l’emprim di mesirà, ed avanza di per di."],

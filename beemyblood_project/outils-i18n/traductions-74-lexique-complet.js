@@ -23,7 +23,7 @@ module.exports = {
     "Differenza, indicada cun ±, enturn in resultat da simulaziun. La valur reala sa chatta en questa marscha nouvdesch giadas sin ventg. Dus resultats, da quals las marschas sa surponan, na sa distinguan betg."],
   "Mise en régime": ["Warm-up period","Einschwingphase","Periodo di riscaldamento","Perioda d’iniziaziun"],
   "Jours simulés avant le début de la mesure, le temps que le stock atteigne un état stable. Ils ne comptent pas dans les résultats.": [
-    "Simulated days before measurement starts, the time it takes for the stock to reach a steady state. They do not count in the results.",
+    "Simulated days before measurement starts, the time it takes for the inventory to reach a steady state. They do not count in the results.",
     "Simulierte Tage vor Beginn der Messung, bis der Bestand einen stabilen Zustand erreicht. Sie zählen nicht zu den Ergebnissen.",
     "Giorni simulati prima dell’inizio della misurazione, il tempo necessario perché le scorte raggiungano uno stato stabile. Non contano nei risultati.",
     "Dis simulads avant l’entschatta da la mesiraziun, il temp ch’i dovra fin che la reserva cuntanscha in stadi stabel. Els na quintan betg en ils resultats."],
@@ -42,7 +42,7 @@ module.exports = {
     "Servir ina empustaziun cun ina gruppa da sang cumpatibla, sch’i manca la gruppa dumandada, per exempel 0 negativ empè d’in’autra gruppa. Tenor il parameter reservada a las empustaziuns vitalas ed urgentas."],
   "Jours de couverture": ["Days of cover","Reichweite in Tagen","Giorni di copertura","Dis da cuvrida"],
   "Nombre de jours pendant lesquels le stock d’un groupe couvre les commandes habituelles. Moins de 3 jours : risque de pénurie ; de 3 à 5 jours : tension.": [
-    "Number of days for which the stock of a blood group covers the usual orders. Under 3 days: risk of shortage; 3 to 5 days: strain.",
+    "Number of days for which the supply of a blood group covers the usual orders. Under 3 days: risk of shortage; 3 to 5 days: strain.",
     "Anzahl Tage, während derer der Bestand einer Blutgruppe die üblichen Bestellungen deckt. Weniger als 3 Tage: Risiko eines Engpasses; 3 bis 5 Tage: angespannte Lage.",
     "Numero di giorni durante i quali le scorte di un gruppo coprono gli ordini abituali. Meno di 3 giorni: rischio di carenza; da 3 a 5 giorni: tensione.",
     "Dumber da dis durant ils quals la reserva d’ina gruppa cuvra las empustaziuns usitadas. Main che 3 dis: ristg da mancanza; da 3 fin 5 dis: tensiun."],
@@ -199,7 +199,7 @@ module.exports = {
     "Transfusiun Interregiunala CRS: il servetsch da transfusiun dals chantuns Berna, Vad e Vallais."],
   "Simulation": ["Simulation","Simulation","Simulazione","Simulaziun"],
   "Calcul qui rejoue une situation (un stock, une collecte) plusieurs fois avec un peu de hasard, pour voir ce qui arrive le plus souvent.": [
-    "Calculation that replays a situation (a stock, a blood drive) several times with a little randomness, to see what happens most often.",
+    "Calculation that replays a situation (an inventory, a blood drive) several times with a little randomness, to see what happens most often.",
     "Berechnung, die eine Situation (einen Bestand, eine Blutspendeaktion) mehrmals mit etwas Zufall durchspielt, um zu sehen, was am häufigsten eintritt.",
     "Calcolo che riproduce una situazione (delle scorte, una raccolta) più volte con un po’ di casualità, per vedere che cosa accade più spesso.",
     "Calcul che reproducescha ina situaziun (ina reserva, ina collecta) pliras giadas cun in pau casualitad, per vesair tge che capita il pli savens."],
@@ -241,7 +241,7 @@ module.exports = {
     "Lieus da collecta, dals quals il resultat è sut la mesadad dal meglier lieu da la regiun."],
   "Jours couverts": ["Days covered","Gedeckte Tage","Giorni coperti","Dis cuverts"],
   "Nombre de jours pendant lesquels le stock estimé couvre le besoin quotidien de la région.": [
-    "Number of days for which the estimated stock covers the region’s daily need.",
+    "Number of days for which the estimated supply covers the region’s daily need.",
     "Anzahl Tage, während derer der geschätzte Bestand den täglichen Bedarf der Region deckt.",
     "Numero di giorni durante i quali le scorte stimate coprono il fabbisogno giornaliero della regione.",
     "Dumber da dis durant ils quals la reserva stimada cuvra il basegn quotidian da la regiun."],
