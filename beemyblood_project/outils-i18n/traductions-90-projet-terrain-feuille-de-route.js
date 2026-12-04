@@ -6,4 +6,5 @@ module.exports = {
   "La plateforme s’étendrait à d’autres établissements du sang, vers l’objectif de 2033.": ["The platform would extend to other blood establishments, towards the 2033 goal.", "Die Plattform würde auf weitere Blutspendeeinrichtungen ausgeweitet, hin zum Ziel 2033.", "La piattaforma si estenderebbe ad altri istituti del sangue, verso l’obiettivo del 2033.", "La plattafurma vegniss extendida ad autras instituziuns dal sang, vers la finamira dal 2033."],
   "Nous cherchons": ["We are looking for", "Wir suchen", "Cerchiamo", "Nus tschertgain"],
   "partenaires, financements et bénévoles": ["partners, funding and volunteers", "Partner, Finanzierung und Freiwillige", "partner, finanziamenti e volontari", "partenaris, finanziaziun e voluntaris"],
+  "Des centres de transfusion ou de don du sang partenaires": ["Partner blood transfusion or blood donation centres", "Partnerzentren für Transfusion oder Blutspende", "Centri trasfusionali o di donazione del sangue partner", "Centers partenaris da transfusiun u da donaziun da sang"],
 };
