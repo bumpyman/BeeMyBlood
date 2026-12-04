@@ -16,7 +16,7 @@ Most digital tools in the blood sector stop at the donor: booking, reminders, re
 |---|---|---|
 | Donors: eligibility, booking, retention | ✔ | ✔ plus gamification, HémoRush™ game, referral |
 | Recipients / patients | — | ✔ dedicated portal: transfusions, iron chelation, rights |
-| Professionals: stocks, maps, mobile-unit routing | partial | ✔ real-time dashboard, 9 Swiss regions |
+| Professionals: blood supply, maps, mobile-unit routing | partial | ✔ real-time dashboard, 9 Swiss regions |
 | Transfusion-specialised AI assistant | — | ✔ three BeeBots aligned with Swiss Red Cross (CRS) directives |
 | Rare phenotypes and European network (EBA) | — | ✔ labile blood product search, Switzerland + EBA |
 | Centre operations: agenda and bookings, reception, e-consent, reminders, audit trail, reporting | ✔ | ✔ in the professional portal, chained audit journal, CRS and SoHO exports |
@@ -30,7 +30,7 @@ The professional portal ships a browser-only digital twin of the regional blood 
 
 ## Centre operations (pro/cycle.js)
 
-An « Opérer » tab group covers the daily donation cycle. Data lives in Supabase (supabase/2026-09-09-cycle-du-don.sql: donors, bookings and waiting list, e-consents, server-side chained audit journal, per-region parameters, anonymous journey events), behind security-definer functions restricted to professional accounts; a demonstration set is seeded the first time a region is opened, and the module falls back to a local demonstration when the server is unreachable. Two large-display pages complete it: « Flux donneurs » (pro/salle/) shows the waiting queue with call codes only, and « Flux CTS » (pro/flux/) shows the official stock barometer, the day's activity, the next collections and the news (RPC cd_flux returns counts and codes, never names). Real bookings are made by redirection to the official tool of each centre (OneDoc for the HUG, Transfusion Interrégionale CRS, blutspende.ch), and the « Réserver » clicks made in the donor space are counted anonymously (cd_evenement) and shown in the agenda. Modules: agenda and bookings (4 beds, 30-minute slots, waiting list, no-show estimate), donor file (eligibility interval per Transfusion CRS rules, consent version, preferred channel), reception (pre-filled questionnaire, e-consent with one-time code, vitals, aptitude decision), reminders (confirmation, next eligibility, lapsed donors, targeted call on groups under tension), chained audit journal with daily closing and CSV exports.
+An « Opérer » tab group covers the daily donation cycle. Data lives in Supabase (supabase/2026-09-09-cycle-du-don.sql: donors, bookings and waiting list, e-consents, server-side chained audit journal, per-region parameters, anonymous journey events), behind security-definer functions restricted to professional accounts; a demonstration set is seeded the first time a region is opened, and the module falls back to a local demonstration when the server is unreachable. Two large-display pages complete it: « Flux donneurs » (pro/salle/) shows the waiting queue with call codes only, and « Flux CTS » (pro/flux/) shows the official blood supply barometer, the day's activity, the next collections and the news (RPC cd_flux returns counts and codes, never names). Real bookings are made by redirection to the official tool of each centre (OneDoc for the HUG, Transfusion Interrégionale CRS, blutspende.ch), and the « Réserver » clicks made in the donor space are counted anonymously (cd_evenement) and shown in the agenda. Modules: agenda and bookings (4 beds, 30-minute slots, waiting list, no-show estimate), donor file (eligibility interval per Transfusion CRS rules, consent version, preferred channel), reception (pre-filled questionnaire, e-consent with one-time code, vitals, aptitude decision), reminders (confirmation, next eligibility, lapsed donors, targeted call on groups under tension), chained audit journal with daily closing and CSV exports.
 
 ## Alpha access (invitation, email login, NDA)
 
@@ -77,7 +77,7 @@ beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to
 ├── connexion/index.html       # single login page, then choice of space
 ├── admin/index.html           # admin: approve requests, spaces, signatures, journal
 ├── api/collectes.php          # full official blood-drive calendar per canton (cached 12 h)
-├── api/donnees.php            # daily data: official stock barometer, collection dates per canton, HUG list, Swiss news (cached 1 h)
+├── api/donnees.php            # daily data: official blood supply barometer, collection dates per canton, HUG list, Swiss news (cached 1 h)
 ├── config.example.php         # copy to config.php and add your Anthropic API key
 └── obsolete/                  # superseded pages kept for reference, unlinked from the site (earlier landing pages, standalone digital twin)
 ```
@@ -109,7 +109,7 @@ Each new row in demandes_acces triggers (via pg_net, see supabase/2026-09-09-not
 
 ### Daily data cache
 
-`api/donnees.php` fetches the official stock barometer, the HUG collection calendar and the news feed, and keeps the result for 1 hour in `api/cache/donnees.json` (created by PHP, git-ignored). After uploading a new `donnees.php`, or whenever you want fresh data right away, open once:
+`api/donnees.php` fetches the official blood supply barometer, the HUG collection calendar and the news feed, and keeps the result for 1 hour in `api/cache/donnees.json` (created by PHP, git-ignored). After uploading a new `donnees.php`, or whenever you want fresh data right away, open once:
 
 ```bash
 curl -s "https://beemyblood.ch/api/donnees.php?force=1" | head -c 300
