@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Project page, field evidence: « défis concrets rapportés par le personnel de terrain que nous n’avons pas trouvés dans les études scientifiques » (wording limited to what was searched); translations (lot 93).
 - Project page, story: fifth sentence completed (donating made easier and more fun, on time and seamlessly), English wording by the author; translations (lot 92).
 - Project page: three documented challenges added on blood and plasma sovereignty (plasma for medicines limited to surplus plasma in Switzerland, Transfusion CRS Suisse 2025; immunoglobulins made from plasma bought on the world market, about 80% of world demand met according to manufacturers surveyed, Federal Office for National Economic Supply 2019; EU regulation 2024/1938 recital 65 on imports from third countries and public plasma collection), each read at its source, with translations; « Accueil » button removed from the header of the project page; ESCF logo cropped to its content so that it shows larger.
 - Project page: three headings reworded by the author (« L’approvisionnement en sang est fragile et chaque transfusion coûte cher », « Chaque personne transfusée accompagnée avant, pendant et après l’intervention », « BeeMyBlood est une invitation à partager la vie »), partners heading « Nous cherchons partenaires, financements et bénévoles »; stray line removed from the bottom of the ESCF logo; translations in four languages (lots 90 and 91).
