@@ -113,6 +113,14 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .alveole.vide .hexa{opacity:.45}
 @media(max-width:760px){.ea-filtres{grid-template-columns:1fr 1fr}.ea-filtres .ea-champ:first-child{grid-column:1/-1}}
 @media(max-width:420px){.ea-filtres{grid-template-columns:1fr}}
+.val-p{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch;margin:0 0 12px}
+.val-h{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;margin:18px 0 10px;color:var(--text)}
+.val-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0 0 16px}
+.val-ligne{background:var(--dark-card);border:1px solid var(--bord);border-radius:16px;box-shadow:var(--ombre);padding:14px 16px;transition:border-color .2s}
+.val-ligne:hover{border-color:var(--gold)}
+.val-ligne dt{font-weight:700;color:var(--gold);font-size:15px;margin-bottom:4px}
+.val-ligne dd{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
+.val-source{font-size:13.5px;color:var(--text-dim);overflow-wrap:anywhere}
 .ea-chapo{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch}
 .ea-legende{margin-top:14px;font-size:14px;color:var(--text-dim);max-width:70ch}
 .ea-legende summary{cursor:pointer;color:var(--gold);font-weight:700}
@@ -293,7 +301,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223a"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261223b"></script>
 </head>
 <body>
 
@@ -439,6 +447,32 @@ footer a{color:var(--gold)}
       <p class="ea-note" style="margin-top:18px">Choisissez une étape pour voir ses défis.</p>
       <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
       <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec-pli" id="valeur">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Vers des soins efficients <span class="gold">et fondés sur la valeur</span></h2></summary>
+    <div class="pbloc-corps">
+      <p class="pbloc-sous">Une poche de sang coûte plus que son prix d’achat.</p>
+      <p class="val-p">Dans 4 hôpitaux étudiés, le coût complet d’une poche de globules rouges atteint 3,2 à 4,8 fois ce prix, une fois comptés les tests, le personnel et le matériel. En Suisse, une poche de globules rouges est facturée 299.45 CHF à l’hôpital depuis 2025.</p>
+      <p class="val-p">La Suisse perd peu de poches, 1,19 % en 2025. L’approvisionnement en sang O négatif pose pourtant problème plusieurs fois par an. Pour les personnes souvent transfusées, trouver du sang compatible peut prendre du temps.</p>
+      <p class="val-p">BeeMyBlood veut réduire ces pertes et ces délais. Nous mesurerons les effets avec nos partenaires.</p>
+      <h3 class="val-h">La valeur visée pour chaque acteur</h3>
+      <dl class="val-liste">
+        <div class="val-ligne"><dt>Services de transfusion</dt><dd>Moins de poches détruites sans avoir servi et des donneurs compatibles au bon moment.</dd></div>
+        <div class="val-ligne"><dt>Hôpitaux</dt><dd>Du sang compatible plus vite et moins d’opérations reportées.</dd></div>
+        <div class="val-ligne"><dt>Patients et proches</dt><dd>Moins d’attente, des soins sûrs et une voix dans la conception de l’outil.</dd></div>
+        <div class="val-ligne"><dt>Donneurs et non-donneurs</dt><dd>Un don utile au bon moment et moins de déplacements inutiles.</dd></div>
+        <div class="val-ligne"><dt>Cantons et assureurs</dt><dd>Moins de complications à financer et un système qui résiste mieux aux pénuries.</dd></div>
+        <div class="val-ligne"><dt>Société</dt><dd>Moins d’absences au travail et un accès plus juste au sang compatible.</dd></div>
+        <div class="val-ligne"><dt>Convivens Lab</dt><dd>Un code libre et des services de mise en place, de formation et d’évaluation par la HEG Genève.</dd></div>
+      </dl>
+      <p class="val-p">La plateforme est co-conçue avec des patients, des donneurs, des non-donneurs, des professionnels de santé et des associations.</p>
+      <p class="val-source"><span>Sources:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/20003061/" target="_blank" rel="noopener" data-no-i18n>Shander et al., Transfusion, 2010</a>; <a href="https://www.bag.admin.ch/dam/fr/sd-web/DY6BhhM2DElF/aenderung-anh.4-alt-1.1.22025.pdf" target="_blank" rel="noopener">Office fédéral de la santé publique, tarif au 1er janvier 2025</a>; <a href="https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang" target="_blank" rel="noopener">Transfusion CRS Suisse, rapport annuel 2025</a>.</p>
     </div>
     </details>
   </div>
