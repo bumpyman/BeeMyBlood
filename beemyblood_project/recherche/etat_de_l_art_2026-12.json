@@ -1,6 +1,6 @@
 {
  "titre": "État des lieux de la chaîne transfusionnelle en Suisse : difficultés documentées et marges d’amélioration",
- "verifie_le": "2026-12-03",
+ "verifie_le": "2026-12-04",
  "statut": "Vérifié source par source le 3 décembre 2026 (voir etat_de_l_art_verification_2026-12.md). Publié sans relecture médicale.",
  "methode": "Chaque constat repose sur une source ouverte et lue le 3 décembre 2026, sauf les défis marqués « origine : terrain », tirés d’entretiens avec des médecins transfusionnistes, publiés sans nom avec leur accord et sans niveau de certitude ; leurs chiffres ne sont publiés que s’ils viennent d’une source publique (champ appui_public). Seuls les faits publiés sont repris. Aucun manque n’est attribué à une institution nommée, sauf quand la source est cette institution elle-même. Le journal de recherche est dans etat_de_l_art_2026-12.md.",
  "valeurs_beemyblood": {
@@ -229,6 +229,20 @@
    "certitude_motif": "Constat d’absence fondé sur une recherche limitée aux sources publiques lues ; le taux de 1,19 % est lui officiel."
   },
   {
+   "id": "4-c",
+   "etape": "4. Préparation des produits sanguins",
+   "constat": "Transfusion CRS Suisse écrit que le plasma destiné à la fabrication de médicaments se limite, en Suisse, au plasma excédentaire, alors que ce marché croît fortement dans le monde.",
+   "portee": "Suisse",
+   "source": {"titre": "Rapport annuel 2025 : Approvisionnement national en sang", "editeur": "Transfusion CRS Suisse", "annee": 2025, "url": "https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang", "page": "Paragraphe sur l’évolution de la demande", "lu_le": "2026-12-04"},
+   "fiches_referentiel": [],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne suit pas le plasma destiné à la fabrication de médicaments."},
+   "confiance": "moyenne",
+   "remarque": "Aucun volume de plasma livré à l’industrie ni part des besoins suisses en immunoglobulines couverte par du plasma suisse n’a été trouvé dans cette page : aucune donnée publique trouvée. Thème : souveraineté en sang et en plasma.",
+   "verification": {"statut": "confirmé", "lu_dans": "Page HTML du rapport annuel lue en entier (texte extrait)", "extrait": "« le marché du plasma pour fractionnement croît avec dynamisme dans le monde tout en restant limité à la préparation de plasma excédentaire en Suisse »", "verifie_le": "2026-12-04", "publiable": true},
+   "certitude": "modérée",
+   "certitude_motif": "Déclaration d’une seule institution, non chiffrée."
+  },
+  {
    "id": "5-a",
    "etape": "5. Stocks, distribution et transport",
    "constat": "L’approvisionnement est resté stable en 2025, avec des pénuries régionales passagères en été et pendant les fêtes, et des tensions répétées sur les globules rouges O négatif.",
@@ -289,6 +303,21 @@
    "verification": {"statut": "corrigé", "lu_dans": "page web PubMed (résumé lu dans le navigateur intégré) ; texte intégral PMC lu par WebFetch pour les années des données ; page web (navigateur intégré, texte de la page) pour la demande 2025", "extrait": "« could eventually cause an increasing shortfall of up to 77,000 RBC units by 2035 »", "verifie_le": "2026-12-03", "publiable": true, "motif": "La phrase porte maintenant son contexte (projection de 2016, demande en baisse depuis). Les « données de 2014 » de la définition ne figurent pas dans la source : l’article utilise des séries 1996-2013 et 2003-2013.", "avant": "Une projection nationale de 2016 prévoyait que la demande en globules rouges pourrait dépasser l’offre, avec un manque possible de 77 000 unités en 2035."},
    "certitude": "très faible",
    "certitude_motif": "Projection ancienne, démentie à ce jour par la baisse de la demande."
+  },
+  {
+   "id": "5-e",
+   "etape": "5. Stocks, distribution et transport",
+   "constat": "Les immunoglobulines sont fabriquées avec du plasma acheté sur le marché mondial. Selon les fabricants interrogés par la Confédération, environ 80 % de la demande mondiale pouvait être couverte, et les quantités étaient attribuées aux pays selon les prix.",
+   "chiffre": {"valeur": 80, "unite": "% de la demande mondiale couverte", "annee": 2018, "definition": "Information des entreprises interrogées pour la première évaluation 2018, publiée en août 2019."},
+   "portee": "Suisse",
+   "source": {"titre": "Bericht über die Versorgungsrisiken mit Immunsera und Immunglobulinen (ATC-Code J06), première évaluation 2018", "editeur": "Office fédéral pour l’approvisionnement économique du pays", "annee": 2019, "url": "https://www.bwl.admin.ch/dam/de/sd-web/-Q-IYjnirKuW/Bericht_Versorgungsrisiken_Immunsera%20und%20Immunglobuline_Aug_19_D.pdf", "page": "Pages 7 et 16", "lu_le": "2026-12-04"},
+   "fiches_referentiel": [],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne suit pas les médicaments fabriqués à partir du plasma."},
+   "confiance": "moyenne",
+   "remarque": "Le chiffre vient des entreprises interrogées et date de 2018 ; le rapport recommande un stock obligatoire préventif. Thème : souveraineté en sang et en plasma.",
+   "verification": {"statut": "confirmé", "lu_dans": "PDF de 19 pages, texte extrait et lu (pages 7 et 16)", "extrait": "« Schon heute könne nur ca. 80% der globalen Nachfrage gedeckt werden und die internationalen Allokationen für die Länder erfolgen anhand der Preissituation der einzelnen Märkte »", "verifie_le": "2026-12-04", "publiable": true},
+   "certitude": "faible",
+   "certitude_motif": "Information des fabricants rapportée par un office fédéral, datée de 2018."
   },
   {
    "id": "6-a",
@@ -567,6 +596,20 @@
    "verification": {"statut": "corrigé", "lu_dans": "PDF des Prescriptions, texte intégral extrait et lu directement (WebFetch ne lisait pas ce PDF) (Article 6, version 1) ; EUR-Lex, texte HTML lu dans le navigateur intégré (art. 62 à 64)", "extrait": "« Les entités SoHO critiques lancent dans les meilleurs délais une alerte approvisionnement »", "verifie_le": "2026-12-03", "publiable": true, "motif": "L’article 64 confie les alertes de pénurie aux établissements (« entités SoHO critiques »), pas aux États membres ; l’absence de publication est reformulée en « pas trouvé ».", "avant": "Le règlement européen demande aux États membres des plans d’urgence nationaux et des alertes de pénurie ; en Suisse, les Prescriptions renvoient à un concept de crise et à un stock stratégique de matériel, dont le contenu n’est pas public."},
    "certitude": "modérée",
    "certitude_motif": "Textes officiels lus directement ; l’absence de détail public repose sur une recherche limitée."
+  },
+  {
+   "id": "T-regl-c",
+   "etape": "Réglementation",
+   "constat": "Le règlement européen de 2024 constate que la pandémie a fait chuter les dons et les importations venant de pays tiers, jusqu’à des pénuries. Il invite les États membres à collecter plus de plasma par des programmes publics et sans but lucratif.",
+   "portee": "International",
+   "source": {"titre": "Règlement (UE) 2024/1938, considérant 65", "editeur": "Journal officiel de l’Union européenne", "annee": 2024, "url": "http://data.europa.eu/eli/reg/2024/1938/oj", "page": "Considérant 65 ; définition de l’autosuffisance européenne à l’article 3", "lu_le": "2026-12-04"},
+   "fiches_referentiel": [],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne mesure pas l’autosuffisance en plasma."},
+   "confiance": "élevée",
+   "remarque": "La part de plasma importée des États-Unis par l’Europe, souvent citée autour de 40 %, n’a pas pu être lue dans une source officielle : non publiée ici. Ne pas suggérer d’obligation suisse découlant du règlement européen. Thème : souveraineté en sang et en plasma.",
+   "verification": {"statut": "confirmé", "lu_dans": "EUR-Lex, texte HTML anglais du règlement (considérant 65 et article 3)", "extrait": "« the pandemic drastically reduced the number of SoHO donors and imports from third countries, putting the Union in a situation of shortages of some SoHO »", "verifie_le": "2026-12-04", "publiable": true},
+   "certitude": "élevée",
+   "certitude_motif": "Texte officiel lu directement."
   },
   {
    "id": "1-terrain-a",
