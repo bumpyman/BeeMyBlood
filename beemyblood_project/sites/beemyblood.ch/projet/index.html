@@ -87,7 +87,7 @@ details.pbloc[open]>summary::after{content:"▴"}
 details.pbloc>summary:hover{background:linear-gradient(var(--tint-strong),var(--tint-strong)),var(--dark-card)}
 details.pbloc:has(>summary:hover){border-color:var(--gold)}
 details.pbloc>summary .stitle .bmb-term{color:inherit;text-decoration-thickness:1.5px}
-details.pbloc>summary .stitle{margin:0;font-size:clamp(22px,3.2vw,30px);color:var(--text)}
+details.pbloc>summary .stitle{margin:0;font-size:clamp(22px,3.2vw,30px);line-height:1.25;color:var(--text)}
 details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);border-radius:15px 15px 0 0}
 .pbloc-corps{padding:20px 22px 24px}
 .pbloc-sous{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.2;margin:0 0 12px}
@@ -121,6 +121,63 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .val-ligne dt{font-weight:700;color:var(--gold);font-size:15px;margin-bottom:4px}
 .val-ligne dd{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
 .val-source{font-size:13.5px;color:var(--text-dim);overflow-wrap:anywhere}
+/* Schéma « moins de / plus de » dans chaque carte de valeur */
+.val-ligne{transition:border-color .2s,background-color .2s,transform .2s}
+.val-ligne:hover{background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-2px)}
+.vl-legende{font-size:14px;color:var(--text-dim);margin:-2px 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.vl-schema{display:grid;gap:8px;margin-top:10px!important;padding-top:10px;border-top:1px solid var(--bord)}
+.vl-k{display:block;font-size:13px;font-weight:700;letter-spacing:.02em}
+.vl-moins .vl-k,.vl-legende .vl-moins{color:var(--gold)}
+.vl-plus .vl-k,.vl-legende .vl-plus{color:var(--ok-text)}
+.vl-schema ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:2px}
+.vl-schema li{font-size:14px;line-height:1.45;color:var(--text);padding-left:14px;position:relative}
+.vl-schema li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}
+/* Gros chiffres : le problème, les preuves du terrain, les chiffres clés */
+.pt-chapo{color:var(--text-dim);font-size:16px;line-height:1.65;max-width:70ch;margin:0 0 14px}
+.pt-h{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;margin:22px 0 10px;color:var(--text)}
+.pt-h:first-child{margin-top:0}
+.gc-grille{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gc-grille.etroite{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gc{background:var(--dark-card);border:1px solid var(--bord);border-radius:16px;box-shadow:var(--ombre);padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,background-color .2s,transform .2s}
+.gc:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-2px)}
+.gc-n{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,46px);font-weight:800;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.gc-grille.etroite .gc-n{font-size:clamp(32px,5vw,40px)}
+@media(max-width:520px){.gc-grille.bande{grid-template-columns:1fr;gap:8px}.gc-grille.bande .gc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 14px}.gc-grille.bande .gc-n{grid-row:1/span 2;text-align:center}.gc-grille.bande .gc-s{padding-top:0;grid-column:2}}
+.gc-n.long{font-size:clamp(30px,3.4vw,36px)}.gc-n.long>span{white-space:nowrap}
+.gc-n small{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;margin-left:4px}
+.gc-t{font-size:15px;line-height:1.5;color:var(--text)}
+.gc-s{margin-top:auto;padding-top:6px;font-size:13.5px;line-height:1.5;color:var(--text-dim);overflow-wrap:anywhere}
+.gc-s a{text-decoration:underline;text-underline-offset:2px}
+.pt-lien{display:inline-block;margin-top:14px;font-size:15px;font-weight:700}
+.pt-lien:focus-visible,.gc-s a:focus-visible,.pc-etape a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+/* Frises : parcours type et feuille de route. Verticales sur téléphone, horizontales sur ordinateur. */
+.pc-marque{display:inline-block;font-size:13px;font-weight:700;color:var(--text-dim);border:1.5px dashed var(--neutral);border-radius:99px;padding:2px 12px;margin:0 0 16px}
+.pc-frise,.pc-etapes,.coche{list-style:none;margin:0;padding:0}
+.pc-frise{display:grid;gap:20px;position:relative;margin-left:8px;padding-left:22px;border-left:3px solid var(--gold)}
+.pc-phase{position:relative;min-width:0}
+.pc-phase::before{content:"";position:absolute;left:-33px;top:5px;width:19px;height:19px;border-radius:50%;background:var(--gold);border:4px solid var(--dark);box-sizing:border-box}
+.pc-titre{font-family:'Playfair Display',serif;font-size:22px;line-height:1.2;color:var(--text);margin:0 0 10px}
+.pc-etapes{display:grid;gap:10px}
+.pc-etape{background:var(--dark-card);border:1px solid var(--bord);border-radius:14px;box-shadow:var(--ombre);padding:12px 14px;transition:border-color .2s,background-color .2s,transform .2s}
+.pc-etape:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-2px)}
+.pc-etape>p:first-child{font-size:15px;line-height:1.5;color:var(--text)}
+.pc-etape .ea-outil{margin-top:8px}
+.fr-annee{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.fr-etat{display:inline-block;margin:6px 0 2px;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 9px;border:1.5px solid}
+.fr-etat.fait{color:var(--ok-text);border-color:var(--ok)}
+.fr-etat.prevu{color:var(--text-dim);border-color:var(--neutral);border-style:dashed}
+@media(min-width:760px){
+  .pc-frise{grid-template-columns:repeat(var(--pc-n,3),minmax(0,1fr));gap:14px;margin:12px 0 0;padding:24px 0 0;border-left:0;border-top:3px solid var(--gold)}
+  .pc-phase::before{left:0;top:-36px}
+}
+/* Liste cochée des réalisations */
+.coche{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 18px}
+.coche li{position:relative;padding:8px 12px 8px 40px;font-size:15px;line-height:1.5;color:var(--text);background:var(--dark-card);border:1px solid var(--bord);border-radius:12px;transition:border-color .2s,background-color .2s}
+.coche li:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card)}
+.coche li::before{content:"✓" / "";position:absolute;left:12px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;font-weight:800;line-height:20px;text-align:center}
+/* Ce dont le projet a besoin */
+.bs-t{font-size:16px;font-weight:700;color:var(--text)}
+@media(prefers-reduced-motion:reduce){.gc,.gc:hover,.pc-etape,.pc-etape:hover,.val-ligne,.val-ligne:hover{transition:none;transform:none}}
 .ea-chapo{color:var(--text-dim);font-size:16px;line-height:1.7;max-width:70ch}
 .ea-legende{margin-top:14px;font-size:14px;color:var(--text-dim);max-width:70ch}
 .ea-legende summary{cursor:pointer;color:var(--gold);font-weight:700}
@@ -301,7 +358,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223g"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261223h"></script>
 </head>
 <body>
 
@@ -340,31 +397,140 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<!-- POURQUOI CE NOM -->
-<section class="sec-pli" id="nom" style="padding-top:24px">
+<!-- LE PROBLÈME EN 3 CHIFFRES -->
+<section class="sec-pli" id="probleme">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">L’approvisionnement en sang reste fragile <span class="gold">et chaque transfusion coûte cher</span></h2></summary>
+    <div class="pbloc-corps">
+      <ul class="gc-grille">
+        <li class="gc">
+          <p class="gc-n">2,5&nbsp;%</p>
+          <p class="gc-t">de la population donne régulièrement son sang en Suisse, soit 1 personne sur 40.</p>
+          <p class="gc-s"><a href="https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang" target="_blank" rel="noopener">Transfusion CRS Suisse, rapport annuel 2025</a></p>
+        </li>
+        <li class="gc">
+          <p class="gc-n">1'519</p>
+          <p class="gc-t">allo-immunisations déclarées en Suisse en 2024.</p>
+          <p class="gc-t">Une allo-immunisation est la fabrication d’anticorps contre le sang reçu. Elle limite ensuite le choix de sang compatible.</p>
+          <p class="gc-s"><a href="https://www.swissmedic.ch/dam/jcr:f4d29730-a270-4494-9194-e0155e7184cb/haemovigilance-jahresbericht-2024_fr.6efbe6447a47f6ffecd3db40ac95b82a.pdf" target="_blank" rel="noopener">Swissmedic, rapport d’hémovigilance 2024</a></p>
+        </li>
+        <li class="gc">
+          <p class="gc-n long"><span>522 à 1'183</span><small>dollars</small></p>
+          <p class="gc-t">par poche, le coût complet d’une transfusion de globules rouges dans 4 hôpitaux étudiés aux États-Unis et en Europe, soit 3,2 à 4,8 fois le prix d’achat de la poche.</p>
+          <p class="gc-t">En Suisse, l’hôpital paie 299.45 CHF par poche depuis 2025.</p>
+          <p class="gc-s"><a href="https://pubmed.ncbi.nlm.nih.gov/20003061/" target="_blank" rel="noopener" data-no-i18n>Shander et al., Transfusion, 2010</a>; <a href="https://www.bag.admin.ch/dam/fr/sd-web/DY6BhhM2DElF/aenderung-anh.4-alt-1.1.22025.pdf" target="_blank" rel="noopener">Office fédéral de la santé publique, tarif au 1er janvier 2025</a></p>
+        </li>
+      </ul>
+      <a class="pt-lien" href="#etat-de-l-art">Voir les défis documentés →</a>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec-pli" id="etat-de-l-art">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Les défis documentés se relèvent <span class="gold">grâce aux <abbr class="bmb-term" data-term="Sciences de l’implémentation" title="Discipline qui étudie comment faire passer dans la pratique courante ce que les études ont montré efficace.">sciences de l’implémentation</abbr></span></h2></summary>
+    <div class="pbloc-corps">
+      <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
+      <p class="ea-chapo">Cet état des lieux des problèmes non résolus est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi.</p>
+      <details class="ea-legende">
+        <summary>Niveaux de preuves: élevé, modéré, faible ou très faible</summary>
+        <p><span class="ea-puce elevee">Certitude élevée</span> <span>donnée nationale complète ou texte officiel récent.</span></p>
+        <p><span class="ea-puce moderee">Certitude modérée</span> <span>donnée officielle partielle, ou fait non chiffré.</span></p>
+        <p><span class="ea-puce faible">Certitude faible</span> <span>une seule étude, une seule région ou des données de plus de 10 ans.</span></p>
+        <p><span class="ea-puce faible">Certitude très faible</span> <span>échantillon non représentatif, projection ancienne ou absence de données publiques.</span></p>
+        <p><span class="ea-puce terrain">Rapporté par le terrain</span> <span>difficulté décrite par des médecins transfusionnistes lors d’entretiens.</span></p>
+      </details>
+      <form class="ea-filtres" id="eaFiltres" role="search" aria-label="Chercher dans les défis" onsubmit="return false">
+        <label class="ea-champ"><span>Chercher dans les défis</span><input type="search" id="eaQ" placeholder="Mot-clé" autocomplete="off"></label>
+        <label class="ea-champ"><span>Niveau de preuve</span><select id="eaNiveau"><option value="">Tous les niveaux</option><option value="élevée">Certitude élevée</option><option value="modérée">Certitude modérée</option><option value="faible">Certitude faible</option><option value="très faible">Certitude très faible</option><option value="terrain">Rapporté par le terrain</option></select></label>
+        <label class="ea-champ"><span>Outil de BeeMyBlood</span><select id="eaOutil"><option value="">Avec ou sans outil</option><option value="ligne">Outil en ligne</option><option value="proto">Prototype ou test</option><option value="aucun">Pas encore d’outil</option></select></label>
+        <button type="button" class="ea-effacer" id="eaEffacer" hidden>Effacer</button>
+      </form>
+      <p class="ea-note" id="eaCompte" role="status" data-no-i18n></p>
+      <p class="ea-note" style="margin-top:18px">Choisissez une étape pour voir ses défis.</p>
+      <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
+      <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- PARCOURS TYPE D'UNE PERSONNE TRANSFUSÉE (personne fictive) -->
+<section class="sec-pli" id="parcours">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Chaque personne transfusée serait accompagnée <span class="gold">avant, pendant et après</span></h2></summary>
+    <div class="pbloc-corps">
+      <p class="pc-marque">Parcours type, personne fictive</p>
+      <p class="pt-chapo">Une personne a besoin de transfusions régulières, par exemple parce qu’elle vit avec une drépanocytose. Voici les moments où un outil de BeeMyBlood intervient ou interviendra.</p>
+      <ol class="pc-frise">
+        <li class="pc-phase">
+          <h3 class="pc-titre">Avant la transfusion</h3>
+          <ol class="pc-etapes">
+            <li class="pc-etape"><p>Elle suit son hémoglobine et prépare sa prochaine transfusion.</p><p class="ea-outil"><a href="../receiver/">Espace receveur·se</a><span class="ea-etat test">Test sur invitation</span></p></li>
+            <li class="pc-etape"><p>Son service de transfusion cherche des poches compatibles avec ses anticorps, en Suisse puis en Europe.</p><p class="ea-outil"><a href="../pro/">Recherche de produits sanguins</a><span class="ea-etat proto">Prototype</span></p></li>
+            <li class="pc-etape"><p>Des donneurs trouvent une collecte près de chez eux et voient où le sang manque.</p><p class="ea-outil"><a href="../collectes/">Carte des collectes</a><span class="ea-etat ligne">En ligne</span></p><p class="ea-outil"><a href="../">Baromètre des stocks</a><span class="ea-etat ligne">En ligne</span></p></li>
+          </ol>
+        </li>
+        <li class="pc-phase">
+          <h3 class="pc-titre">Pendant la transfusion</h3>
+          <ol class="pc-etapes">
+            <li class="pc-etape"><p>La transfusion a lieu à l’hôpital.</p></li>
+            <li class="pc-etape"><p>Pendant ce temps, le service de transfusion anticipe les pénuries pour garder du sang compatible disponible.</p><p class="ea-outil"><a href="../pro/">Jumeau numérique</a><span class="ea-etat proto">Prototype</span></p></li>
+          </ol>
+        </li>
+        <li class="pc-phase">
+          <h3 class="pc-titre">Après la transfusion</h3>
+          <ol class="pc-etapes">
+            <li class="pc-etape"><p>Elle note ses symptômes et suit son traitement contre l’excès de fer.</p><p class="ea-outil"><a href="../receiver/">Espace receveur·se</a><span class="ea-etat test">Test sur invitation</span></p></li>
+            <li class="pc-etape"><p>Elle peut raconter son expérience sur le site.</p><p class="ea-outil"><a href="../recits/">Témoignages</a><span class="ea-etat ligne">En ligne</span></p></li>
+          </ol>
+        </li>
+      </ol>
+      <p class="ea-note" style="margin-top:14px">Les prototypes fonctionnent avec des données fictives.</p>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec-pli" id="distinction">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle">Pourquoi le nom <span class="marque" translate="no" data-no-i18n>Bee<span class="gold">My</span>Blood</span> ?</h2></summary>
+    <summary><h2 class="stitle" id="distinction-titre">Le projet vise à accélérer <span class="gold">la transformation numérique de la chaîne transfusionnelle</span></h2></summary>
     <div class="pbloc-corps">
-    <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
-    <div class="feat-grid" data-pas="2">
-      <div class="feat"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
-      <div class="feat"><div class="feat-icon">🍯</div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
-      <div class="feat"><div class="feat-icon">💉</div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
-      <div class="feat"><div class="feat-icon">💃</div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
-      <div class="feat"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
-      <div class="feat"><div class="feat-icon">✨</div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
+    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">La chaîne transfusionnelle est encore peu numérisée.</p>
+    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">Les outils récents s’occupent surtout de la prise de rendez-vous et de la gestion courante des centres de don.</p>
+    <p class="sdesc reveal reveal-d1" data-sans-lexique>BeeMyBlood vise la transformation numérique de la chaîne entière, du bras du donneur à la veine du patient, avec un code open-source, des standards publics d’échange de données de santé et les exigences suisses de qualité.</p>
+    <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">
+      <table class="cmp">
+        <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col">Applications de prise de rendez-vous et logiciels de gestion des centres de don du sang</th><th scope="col" class="us">BeeMyBlood</th></tr>
+        <tr><td>Donneur·se·s : éligibilité, rendez-vous, fidélisation</td><td>✔</td><td class="us">✔ + gamification, HémoRush™, parrainage</td></tr>
+        <tr><td>Centre : agenda et réservations, accueil, consentement électronique, rappels, journal d'audit, rapports</td><td>✔</td><td class="us">✔ dans le portail professionnel, avec le journal chaîné et les exports Transfusion CRS et SoHO</td></tr>
+        <tr><td>Receveur·se·s et patient·e·s</td><td class="no">—</td><td class="us">✔ espace dédié : transfusions, chélation, droits</td></tr>
+        <tr><td>Professionnel·le·s : stocks, cartographie, itinéraires bus</td><td>partiel</td><td class="us">✔ tableau de bord en temps réel, 9 régions suisses</td></tr>
+        <tr><td>Assistant IA spécialisé transfusion</td><td class="no">—</td><td class="us">✔ trois assistants BeeBot alignés sur les directives de Transfusion CRS Suisse (Croix-Rouge)</td></tr>
+        <tr><td>Sangs rares et réseau européen</td><td class="no">—</td><td class="us">✔ score de rareté, recherche de produits sanguins en Suisse puis dans le réseau européen (EBA), registre national des donneurs rares</td></tr>
+        <tr><td>Jumeau numérique de la chaîne transfusionnelle</td><td class="no">—</td><td class="us">✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios, poste de régulation rejouable</td></tr>
+        <tr><td>Indicateurs d'équité d'accès</td><td class="no">—</td><td class="us">✔ par région et par quartier</td></tr>
+        <tr><td>Modèle</td><td>propriétaire, abonnement</td><td class="us">code source public (BeeOS, licence AGPL-3.0), hébergé en Suisse, standards d'échange hospitaliers (HL7 FHIR), prêt pour le règlement européen du sang (SoHO, 2027)</td></tr>
+        <tr><td>Intégration</td><td>remplacement du système en place</td><td class="us">s’ajoute au logiciel déjà en place, sans le remplacer</td></tr>
+      </table>
     </div>
+    <p class="sdesc reveal reveal-d2" data-sans-lexique style="margin:14px 0 0;font-size:15px">Parmi les applications pour donneurs figurent « Don de sang » de l’Établissement français du sang, NHS Give Blood en Angleterre et Blutspende des services de transfusion de la Croix-Rouge allemande. Elles servent à trouver une collecte et à prendre rendez-vous. Parmi les logiciels des centres figurent ePROGESA, EdgeBlood d’Inlog et la traçabilité par puces RFID de Biolog-id. Le tableau décrit ces deux catégories dans leur ensemble.</p>
+    <p class="sdesc reveal reveal-d3" style="margin:24px 0 0">Porté par un laboratoire de recherche (Convivens Lab, HES-SO) avec les acteurs de terrain (CTS des HUG, SIMED, Transfusion CRS), BeeMyBlood est conçu comme une infrastructure publique de santé numérique.</p>
     </div>
     </details>
   </div>
 </section>
 
 <!-- FONCTIONNALITÉS -->
-<section class="sec-pli" style="background:var(--dark-surface);padding-top:40px">
+<section class="sec-pli" id="fonctionnalites" style="background:var(--dark-surface);padding-top:40px">
   <div class="container">
     <details class="pbloc">
-    <summary><h2 class="stitle"><span class="gold">17 fonctionnalités innovantes</span> réparties sur 3 espaces</h2></summary>
+    <summary><h2 class="stitle">La plateforme réunit <span class="gold">17 fonctionnalités innovantes dans 3 espaces</span></h2></summary>
     <div class="pbloc-corps">
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités innovantes.</div>
 
@@ -392,66 +558,6 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
-<section class="sec-pli" id="distinction">
-  <div class="container">
-    <details class="pbloc">
-    <summary><h2 class="stitle" id="distinction-titre">Accélérer la <span class="gold">transformation numérique</span> de la chaîne transfusionnelle</h2></summary>
-    <div class="pbloc-corps">
-    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">La chaîne transfusionnelle est encore peu numérisée.</p>
-    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">Les outils récents s’occupent surtout de la prise de rendez-vous et de la gestion courante des centres de don.</p>
-    <p class="sdesc reveal reveal-d1" data-sans-lexique>BeeMyBlood vise la transformation numérique de la chaîne entière, du bras du donneur à la veine du patient, avec un code open-source, des standards publics d’échange de données de santé et les exigences suisses de qualité.</p>
-    <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">
-      <table class="cmp">
-        <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col">Applications de prise de rendez-vous et logiciels de gestion des centres de don du sang</th><th scope="col" class="us">BeeMyBlood</th></tr>
-        <tr><td>Donneur·se·s : éligibilité, rendez-vous, fidélisation</td><td>✔</td><td class="us">✔ + gamification, HémoRush™, parrainage</td></tr>
-        <tr><td>Centre : agenda et réservations, accueil, consentement électronique, rappels, journal d'audit, rapports</td><td>✔</td><td class="us">✔ dans le portail professionnel, avec le journal chaîné et les exports Transfusion CRS et SoHO</td></tr>
-        <tr><td>Receveur·se·s et patient·e·s</td><td class="no">—</td><td class="us">✔ espace dédié : transfusions, chélation, droits</td></tr>
-        <tr><td>Professionnel·le·s : stocks, cartographie, itinéraires bus</td><td>partiel</td><td class="us">✔ tableau de bord en temps réel, 9 régions suisses</td></tr>
-        <tr><td>Assistant IA spécialisé transfusion</td><td class="no">—</td><td class="us">✔ trois assistants BeeBot alignés sur les directives de Transfusion CRS Suisse (Croix-Rouge)</td></tr>
-        <tr><td>Sangs rares et réseau européen</td><td class="no">—</td><td class="us">✔ score de rareté, recherche de produits sanguins en Suisse puis dans le réseau européen (EBA), registre national des donneurs rares</td></tr>
-        <tr><td>Jumeau numérique de la chaîne transfusionnelle</td><td class="no">—</td><td class="us">✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios, poste de régulation rejouable</td></tr>
-        <tr><td>Indicateurs d'équité d'accès</td><td class="no">—</td><td class="us">✔ par région et par quartier</td></tr>
-        <tr><td>Modèle</td><td>propriétaire, abonnement</td><td class="us">code source public (BeeOS, licence AGPL-3.0), hébergé en Suisse, standards d'échange hospitaliers (HL7 FHIR), prêt pour le règlement européen du sang (SoHO, 2027)</td></tr>
-        <tr><td>Intégration</td><td>remplacement du système en place</td><td class="us">s’ajoute au logiciel déjà en place, sans le remplacer</td></tr>
-      </table>
-    </div>
-    <p class="sdesc reveal reveal-d2" data-sans-lexique style="margin:14px 0 0;font-size:15px">Parmi les applications pour donneurs figurent « Don de sang » de l’Établissement français du sang, NHS Give Blood en Angleterre et Blutspende des services de transfusion de la Croix-Rouge allemande. Elles servent à trouver une collecte et à prendre rendez-vous. Parmi les logiciels des centres figurent ePROGESA, EdgeBlood d’Inlog et la traçabilité par puces RFID de Biolog-id. Le tableau décrit ces deux catégories dans leur ensemble.</p>
-    <p class="sdesc reveal reveal-d3" style="margin:24px 0 0">Porté par un laboratoire de recherche (Convivens Lab, HES-SO) avec les acteurs de terrain (CTS des HUG, SIMED, Transfusion CRS), BeeMyBlood est conçu comme une infrastructure publique de santé numérique.</p>
-    </div>
-    </details>
-  </div>
-</section>
-
-<section class="sec-pli" id="etat-de-l-art">
-  <div class="container">
-    <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">Relever les défis <span class="gold">grâce aux <abbr class="bmb-term" data-term="Sciences de l’implémentation" title="Discipline qui étudie comment faire passer dans la pratique courante ce que les études ont montré efficace.">sciences de l’implémentation</abbr></span></h2></summary>
-    <div class="pbloc-corps">
-      <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
-      <p class="ea-chapo">Cet état des lieux des problèmes non résolus est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi.</p>
-      <details class="ea-legende">
-        <summary>Niveaux de preuves: élevé, modéré, faible ou très faible</summary>
-        <p><span class="ea-puce elevee">Certitude élevée</span> <span>donnée nationale complète ou texte officiel récent.</span></p>
-        <p><span class="ea-puce moderee">Certitude modérée</span> <span>donnée officielle partielle, ou fait non chiffré.</span></p>
-        <p><span class="ea-puce faible">Certitude faible</span> <span>une seule étude, une seule région ou des données de plus de 10 ans.</span></p>
-        <p><span class="ea-puce faible">Certitude très faible</span> <span>échantillon non représentatif, projection ancienne ou absence de données publiques.</span></p>
-        <p><span class="ea-puce terrain">Rapporté par le terrain</span> <span>difficulté décrite par des médecins transfusionnistes lors d’entretiens.</span></p>
-      </details>
-      <form class="ea-filtres" id="eaFiltres" role="search" aria-label="Chercher dans les défis" onsubmit="return false">
-        <label class="ea-champ"><span>Chercher dans les défis</span><input type="search" id="eaQ" placeholder="Mot-clé" autocomplete="off"></label>
-        <label class="ea-champ"><span>Niveau de preuve</span><select id="eaNiveau"><option value="">Tous les niveaux</option><option value="élevée">Certitude élevée</option><option value="modérée">Certitude modérée</option><option value="faible">Certitude faible</option><option value="très faible">Certitude très faible</option><option value="terrain">Rapporté par le terrain</option></select></label>
-        <label class="ea-champ"><span>Outil de BeeMyBlood</span><select id="eaOutil"><option value="">Avec ou sans outil</option><option value="ligne">Outil en ligne</option><option value="proto">Prototype ou test</option><option value="aucun">Pas encore d’outil</option></select></label>
-        <button type="button" class="ea-effacer" id="eaEffacer" hidden>Effacer</button>
-      </form>
-      <p class="ea-note" id="eaCompte" role="status" data-no-i18n></p>
-      <p class="ea-note" style="margin-top:18px">Choisissez une étape pour voir ses défis.</p>
-      <div class="ea-ruche" id="eaRuche" role="group" aria-label="Étapes de la chaîne transfusionnelle" data-no-i18n></div>
-      <div class="ea-faits" id="eaFaits" aria-live="polite" data-no-i18n></div>
-    </div>
-    </details>
-  </div>
-</section>
-
 <section class="sec-pli" id="valeur">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
@@ -462,17 +568,145 @@ footer a{color:var(--gold)}
       <p class="val-p">La Suisse perd peu de poches, 1,19 % en 2025. L’approvisionnement en sang O négatif pose pourtant problème plusieurs fois par an. Pour les personnes souvent transfusées, trouver du sang compatible peut prendre du temps.</p>
       <p class="val-p">BeeMyBlood veut réduire ces pertes et ces délais. Nous mesurerons les effets avec nos partenaires.</p>
       <h3 class="val-h">La valeur visée pour chaque acteur</h3>
-      <dl class="val-liste">
-        <div class="val-ligne"><dt>Services de transfusion</dt><dd>Moins de poches détruites sans avoir servi et des donneurs compatibles au bon moment.</dd></div>
-        <div class="val-ligne"><dt>Hôpitaux</dt><dd>Du sang compatible plus vite et moins d’opérations ou de traitements reportés.</dd></div>
-        <div class="val-ligne"><dt>Patients et proches</dt><dd>Moins d’attente, des soins sûrs, une meilleure qualité de vie et une voix dans la conception de l’outil.</dd></div>
-        <div class="val-ligne"><dt>Donneurs et non-donneurs</dt><dd>Un don utile au bon moment et moins de déplacements inutiles.</dd></div>
-        <div class="val-ligne"><dt>Cantons et assureurs</dt><dd>Moins de complications à financer et un système qui résiste mieux aux pénuries.</dd></div>
-        <div class="val-ligne"><dt>Société</dt><dd>Moins d’absences au travail ou à l’école et un accès plus juste au sang compatible.</dd></div>
-        <div class="val-ligne"><dt>Convivens Lab</dt><dd>Un code libre. Sur mandat, la HEG Genève l’installe dans un service de transfusion, forme les équipes et évalue les résultats.</dd></div>
+      <p class="vl-legende"><span>Effets visés, à mesurer avec nos partenaires.</span> <span class="vl-moins"><span aria-hidden="true">▼</span> Moins de</span> <span class="vl-plus"><span aria-hidden="true">▲</span> Plus de</span></p>
+      <dl class="val-liste" data-pas="2" data-pas-etroit>
+        <div class="val-ligne"><dt>Services de transfusion</dt><dd>Moins de poches détruites sans avoir servi et des donneurs compatibles au bon moment.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>poches détruites sans avoir servi</li><li>sang rare importé</li><li>transports d’urgence</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>poches livrées aux hôpitaux</li><li>donneurs fidèles et compatibles</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Hôpitaux</dt><dd>Du sang compatible plus vite et moins d’opérations ou de traitements reportés.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>opérations ou traitements reportés</li><li>temps passé à chercher du sang</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>sang compatible livré à temps</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Patients et proches</dt><dd>Moins d’attente, des soins sûrs, une meilleure qualité de vie et une voix dans la conception de l’outil.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>temps d’attente</li><li>jours de travail ou d’école manqués</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>soins sûrs et à temps</li><li>qualité de vie</li><li>participation à la conception de l’outil</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Donneurs et non-donneurs</dt><dd>Un don utile au bon moment et moins de déplacements inutiles.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>déplacements inutiles</li><li>dons au mauvais moment</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>dons utiles au bon moment</li><li>reconnaissance pour la communauté des donneurs</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Cantons et assureurs</dt><dd>Moins de complications à financer et un système qui résiste mieux aux pénuries.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>complications à financer</li><li>séjours prolongés à l’hôpital</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>résistance du système de santé aux pénuries</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Société</dt><dd>Moins d’absences au travail ou à l’école et un accès plus juste au sang compatible.</dd>
+          <dd class="vl-schema"><div class="vl-moins"><span class="vl-k"><span aria-hidden="true">▼</span> Moins de</span><ul><li>jours d’absence au travail ou à l’école</li><li>disparités d’accès au sang compatible</li></ul></div><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>justice dans l’accès au sang compatible</li><li>cohésion</li></ul></div></dd></div>
+        <div class="val-ligne"><dt>Convivens Lab</dt><dd>Un code libre. Sur mandat, la HEG Genève l’installe dans un service de transfusion, forme les équipes et évalue les résultats.</dd>
+          <dd class="vl-schema"><div class="vl-plus"><span class="vl-k"><span aria-hidden="true">▲</span> Plus de</span><ul><li>code libre et partagé</li><li>mandats d’installation, de formation et d’évaluation pour la HEG Genève</li></ul></div></dd></div>
       </dl>
       <p class="val-p">La plateforme est co-conçue avec des patients, des donneurs, des non-donneurs, des professionnels de santé et des associations.</p>
       <p class="val-source"><span>Sources:</span> <a href="https://pubmed.ncbi.nlm.nih.gov/20003061/" target="_blank" rel="noopener" data-no-i18n>Shander et al., Transfusion, 2010</a>; <a href="https://www.bag.admin.ch/dam/fr/sd-web/DY6BhhM2DElF/aenderung-anh.4-alt-1.1.22025.pdf" target="_blank" rel="noopener">Office fédéral de la santé publique, tarif au 1er janvier 2025</a>; <a href="https://jahresbericht2025.blutspende.ch/fr/don-de-sang/approvisionnement-national-en-sang" target="_blank" rel="noopener">Transfusion CRS Suisse, rapport annuel 2025</a>.</p>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- PREUVES DU TERRAIN -->
+<section class="sec-pli" id="preuves">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Le projet s’appuie sur le terrain <span class="gold">et sur la recherche</span></h2></summary>
+    <div class="pbloc-corps">
+      <ul class="gc-grille etroite bande">
+        <li class="gc"><p class="gc-n" data-no-i18n>9</p><p class="gc-t">entretiens avec des professionnels de la transfusion et de l’hôpital, de janvier 2025 à mars 2026</p></li>
+        <li class="gc"><p class="gc-n" data-no-i18n>6</p><p class="gc-t">personnes ont testé l’espace donneur en septembre 2026, dont 2 personnes daltoniennes</p></li>
+        <li class="gc"><p class="gc-n" data-no-i18n>5</p><p class="gc-t">travaux de Bachelor à la HEG Genève</p></li>
+        <li class="gc"><p class="gc-n" data-no-i18n>2</p><p class="gc-t">articles publiés en 2026, co-signés avec le Centre de transfusion sanguine des HUG, et 1 poster</p></li>
+        <li class="gc"><p class="gc-n" data-no-i18n data-compte="terrain">10</p><p class="gc-t">défis rapportés par le terrain, publiés sans nom</p><p class="gc-s"><a href="#etat-de-l-art">Voir les défis</a></p></li>
+      </ul>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- RÉALISATIONS ET CHIFFRES CLÉS -->
+<section class="sec-pli" id="realisations">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Les premiers outils sont en ligne <span class="gold">et le code est public</span></h2></summary>
+    <div class="pbloc-corps">
+      <h3 class="pt-h">Chiffres clés</h3>
+      <ul class="gc-grille etroite">
+        <li class="gc"><p class="gc-n cc-val" data-cible="5" data-no-i18n><span class="sr-only">5</span><span aria-hidden="true">5</span></p><p class="gc-t">langues sur le site</p></li>
+        <li class="gc"><p class="gc-n cc-val" data-cible="17" data-no-i18n><span class="sr-only">17</span><span aria-hidden="true">17</span></p><p class="gc-t">fonctionnalités réparties sur 3 espaces</p></li>
+        <li class="gc"><p class="gc-n cc-val" data-cible="319" data-compte="fiches" data-no-i18n><span class="sr-only">319</span><span aria-hidden="true">319</span></p><p class="gc-t">fiches qui résument les études, dans le Référentiel</p></li>
+        <li class="gc"><p class="gc-n cc-val" data-cible="45" data-compte="defis" data-no-i18n><span class="sr-only">45</span><span aria-hidden="true">45</span></p><p class="gc-t">défis documentés sur la chaîne transfusionnelle</p></li>
+      </ul>
+      <h3 class="pt-h">Réalisations à ce jour</h3>
+      <ul class="coche">
+        <li>Un site public en 5 langues.</li>
+        <li>Un code public sous licence AGPL-3.0, archivé sur Zenodo.</li>
+        <li>3 espaces, pour les donneurs, les receveurs et les professionnels, dont plusieurs outils en prototype.</li>
+        <li>Un Référentiel des études, avec verdict et niveau de preuve, mis à jour chaque jour.</li>
+        <li>Un état des lieux des défis de la chaîne transfusionnelle, dont certains rapportés par le terrain.</li>
+        <li>Une carte des collectes de Suisse romande et un baromètre de l’approvisionnement en sang, alimentés chaque jour par les sources officielles.</li>
+        <li>Une autoévaluation de maturité numérique et un guide de préparation au règlement européen SoHO, pour les services de transfusion.</li>
+        <li>Une déclaration d’accessibilité, niveau AA visé.</li>
+        <li>Un test alpha sur invitation, en cours.</li>
+      </ul>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- FEUILLE DE ROUTE -->
+<section class="sec-pli" id="feuille-de-route">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">D’ici 2033, BeeMyBlood vise à mettre fin <span class="gold">aux pénuries de sang et aux réactions transfusionnelles évitables</span></h2></summary>
+    <div class="pbloc-corps">
+      <p class="pt-chapo">Les étapes à partir de 2027 sont prévues sous réserve de financement.</p>
+      <ol class="pc-frise" style="--pc-n:4">
+        <li class="pc-phase fr-etape">
+          <p class="fr-annee">2025 à 2026</p>
+          <span class="fr-etat fait">Réalisé ou en cours</span>
+          <div class="pc-etape"><p>Co-conception avec 5 groupes, prototypes, site public, Référentiel et test alpha.</p></div>
+        </li>
+        <li class="pc-phase fr-etape">
+          <p class="fr-annee">2027</p>
+          <span class="fr-etat prevu">Prévu</span>
+          <div class="pc-etape"><p>Un accord et une convention de données seraient conclus avec un service de transfusion. Un premier essai de prévision porterait sur des données passées.</p></div>
+        </li>
+        <li class="pc-phase fr-etape">
+          <p class="fr-annee">2027 à 2029</p>
+          <span class="fr-etat prevu">Prévu</span>
+          <div class="pc-etape"><p>La prévision de l’approvisionnement à 14 jours serait calibrée, puis validée pendant 9 mois en conditions réelles. Une étude sur le sang compatible et une coopération internationale suivraient.</p></div>
+        </li>
+        <li class="pc-phase fr-etape">
+          <p class="fr-annee">2030 à 2033</p>
+          <span class="fr-etat prevu">Prévu</span>
+          <div class="pc-etape"><p>La plateforme s’étendrait à d’autres services de transfusion, vers l’objectif de 2033.</p></div>
+        </li>
+      </ol>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- CE DONT LE PROJET A BESOIN -->
+<section class="sec-pli" id="besoins">
+  <div class="container">
+    <details class="pbloc" data-sans-lexique>
+    <summary><h2 class="stitle">Le projet cherche un partenaire, <span class="gold">des financements et des bénévoles</span></h2></summary>
+    <div class="pbloc-corps">
+      <ul class="gc-grille etroite">
+        <li class="gc"><p class="bs-t">Un service de transfusion partenaire</p><p class="gc-t">pour travailler sur des données réelles.</p></li>
+        <li class="gc"><p class="bs-t">Des financements</p><p class="gc-t">pour la phase 2027 à 2029.</p></li>
+        <li class="gc"><p class="bs-t">Des relectures</p><p class="gc-t">des traductions, par des personnes de langue maternelle allemande, italienne, romanche ou anglaise.</p></li>
+        <li class="gc"><p class="bs-t">Des bénévoles</p><p class="gc-t">sur le terrain, pour la technique ou pour faire connaître le projet.</p></li>
+      </ul>
+      <a class="pt-lien" href="#contribuer">Contribuer au projet →</a>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- POURQUOI CE NOM -->
+<section class="sec-pli" id="nom" style="padding-top:24px">
+  <div class="container">
+    <details class="pbloc">
+    <summary><h2 class="stitle">Le nom <span class="marque" translate="no" data-no-i18n>Bee<span class="gold">My</span>Blood</span> <span class="gold">invite à devenir le sang de quelqu’un d’autre</span></h2></summary>
+    <div class="pbloc-corps">
+    <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
+    <div class="feat-grid" data-pas="2">
+      <div class="feat"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
+      <div class="feat"><div class="feat-icon">🍯</div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
+      <div class="feat"><div class="feat-icon">💉</div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
+      <div class="feat"><div class="feat-icon">💃</div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
+      <div class="feat"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
+      <div class="feat"><div class="feat-icon">✨</div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
+    </div>
     </div>
     </details>
   </div>
@@ -720,9 +954,10 @@ document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
    Sans JavaScript, toutes les cartes restent visibles. */
 (function(){
   function T(t){ return (window.bmbT || String)(t); }
-  [].forEach.call(document.querySelectorAll('.feat-grid[data-pas]'), function(g){
+  [].forEach.call(document.querySelectorAll('.feat-grid[data-pas],.val-liste[data-pas]'), function(g){
     var cartes = [].slice.call(g.children), pas = +g.getAttribute('data-pas') || 2, debut = 0;
     if(cartes.length <= pas) return;
+    if(g.hasAttribute('data-pas-etroit') && !(window.matchMedia && window.matchMedia('(max-width:640px)').matches)) return; /* deux par deux sur écran étroit seulement */
     var barre = document.createElement('div'), prec = document.createElement('button'), etat = document.createElement('p'), suiv = document.createElement('button');
     barre.className = 'pager'; barre.setAttribute('data-no-i18n', '');
     prec.type = suiv.type = 'button'; prec.className = suiv.className = 'pager-btn'; etat.className = 'pager-etat'; etat.setAttribute('role', 'status');
@@ -933,6 +1168,50 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }
   }).catch(function(){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; });
+})();
+</script>
+<script>
+/* Chiffres clés : compte progressif à la première ouverture de la partie ; valeur finale d'emblée si l'appareil demande moins d'animations.
+   Le nombre de fiches du Référentiel et celui des défis sont relus dans leurs fichiers publics ; sans eux, la valeur écrite dans la page reste.
+   Le lecteur d'écran lit la valeur finale (span.sr-only) ; le chiffre animé lui est caché. */
+(function(){
+  var calme = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function poser(cle, n){
+    if(!(n > 0)) return;
+    [].forEach.call(document.querySelectorAll('[data-compte="' + cle + '"]'), function(el){
+      if(el.classList.contains('cc-val')){
+        el.setAttribute('data-cible', n);
+        var sr = el.querySelector('.sr-only'), vu = el.querySelector('[aria-hidden]');
+        if(sr) sr.textContent = String(n);
+        if(vu && !el.hasAttribute('data-en-cours')) vu.textContent = String(n);
+      } else el.textContent = String(n);
+    });
+  }
+  fetch('../referentiel/resume.json?v=20261204').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d) poser('fiches', +d.total); }).catch(function(){});
+  fetch('etat-de-l-art.json?v=20261223a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    if(!d || !d.faits) return;
+    poser('defis', d.faits.length);
+    poser('terrain', d.faits.filter(function(f){ return f.or === 'terrain'; }).length);
+  }).catch(function(){});
+  function compter(el){
+    var vu = el.querySelector('[aria-hidden]'); if(!vu) return;
+    if(calme || !window.requestAnimationFrame){ vu.textContent = el.getAttribute('data-cible'); return; }
+    var t0 = null, DUREE = 1200;
+    el.setAttribute('data-en-cours', ''); vu.textContent = '0';
+    function pas(t){
+      if(t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / DUREE), fin = +el.getAttribute('data-cible') || 0;
+      vu.textContent = String(Math.round(fin * (1 - Math.pow(1 - k, 3))));
+      if(k < 1) window.requestAnimationFrame(pas); else el.removeAttribute('data-en-cours');
+    }
+    window.requestAnimationFrame(pas);
+  }
+  var det = document.querySelector('#realisations details'), fait = false;
+  if(det) det.addEventListener('toggle', function(){
+    if(!det.open || fait) return;
+    fait = true;
+    [].forEach.call(det.querySelectorAll('.cc-val'), compter);
+  });
 })();
 </script>
 </body>
