@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- - Espace donneur, accueil : le premier écran part de la question de la personne (« Tu veux donner ton sang? »), dit le bénéfice en une phrase et met en avant « Vérifier si je peux donner », puis « Trouver une collecte » et la réservation sur le site du centre. HémoRush, le guide et la FAQ suivent.
 - - Page projet, anglais : le titre devient « The blood supply is fragile and transfusions are costly ».
 - - Navigation des pages publiques : les liens du menu s'affichent dans l'en-tête dès qu'ils tiennent, dans les cinq langues. Ceux qui ne tiennent pas restent sous « Menu », et le téléphone garde le menu replié.
 - - Espace donneur, page Éligibilité : le tableau des critères d'aptitude indique son document (annexe 7.5 des Prescriptions de Transfusion CRS Suisse, n° 3393), sa version, sa date d'entrée en vigueur et la date de relecture, avec les annexes 7.1 et 7.3 pour les médicaments et les vaccins. Le contrôle du condensé signale tout écart entre la page et les versions suivies.
