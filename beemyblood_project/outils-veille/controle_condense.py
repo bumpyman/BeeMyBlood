@@ -14,6 +14,7 @@ Le script signale aussi :
 - une version « à venir » dont la date est passée (le condensé doit basculer sur elle) ;
 - un document de l'article 7 (annexes 7.x) présent dans l'inventaire mais absent du condensé ;
 - une référence de point qui ne correspond à aucun document déclaré.
+- une page du site qui affiche une version ou une date différente de celle du condensé (attribut data-prescriptions).
 
 Usage :
     python controle_condense.py [--fixer-empreintes]
@@ -33,6 +34,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.normpath(os.path.join(ICI, '..'))
 CONDENSE = os.path.join(RACINE, 'sites', 'beemyblood.ch', 'api', 'condense-prescriptions.json')
 INVENTAIRE = os.path.join(RACINE, 'recherche', 'prescriptions', 'inventaire.json')
+SITE = os.path.join(RACINE, 'sites', 'beemyblood.ch')
 
 
 def date_iso(jjmmaaaa):
@@ -129,7 +131,29 @@ def main():
         refs(s.get('points', []))
     refs(condense.get('a_venir', {}).get('points', []))
 
-    # 5. Ancienneté
+    # 5. Pages qui affichent une version : l'attribut data-prescriptions="clé:version:date …" doit suivre le condensé
+    par_cle = {d['cle']: d for d in cites}
+    for dossier, _, fichiers in os.walk(SITE):
+        if 'obsolete' in dossier.split(os.sep):
+            continue
+        for nom in fichiers:
+            if not nom.endswith('.html'):
+                continue
+            chemin = os.path.join(dossier, nom)
+            with open(chemin, encoding='utf-8') as f:
+                texte = f.read()
+            for bloc in re.findall(r'data-prescriptions="([^"]*)"', texte):
+                for jeton in bloc.split():
+                    cle, version, date = (jeton.split(':') + ['', ''])[:3]
+                    d = par_cle.get(cle)
+                    rel = os.path.relpath(chemin, SITE).replace(os.sep, '/')
+                    if not d:
+                        alertes.append(f'{rel} : affiche le document « {cle} », absent du condensé.')
+                    elif str(d.get('version') or '') != version or d.get('en_vigueur_des') != date:
+                        alertes.append(f'{rel} : affiche {cle} v{version or "?"} dès {date}, le condensé donne '
+                                       f'v{d.get("version") or "?"} dès {d.get("en_vigueur_des")}. Corriger le texte de la page.')
+
+    # 6. Ancienneté
     verifie = condense.get('verifie_le', '')
     releve = inventaire.get('releve_le', '')
     print(f'Condensé vérifié le {verifie} ; inventaire relevé le {releve}.')
