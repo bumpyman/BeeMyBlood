@@ -1064,6 +1064,19 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
 // ===== Accès : attendre acces.js (chargé en différé) avant d'interroger BeeAcces =====
 function bmbQuandAcces(fn){ (function attendre(n){ if(window.BeeAcces) fn(window.BeeAcces); else if(n>0) setTimeout(function(){ attendre(n-1); },200); })(40); }
 var BMB_PAGES_RESERVEES=['tableau-de-bord.html','impact.html','defis.html','flux.html','vr.html','parametres.html'];
+// Statut du projet, affiché dans chaque assistant BeeBot (panneau flottant et page BeeBot) : prototype en version alpha,
+// sans statut de dispositif médical, réservation sur l'outil officiel du centre. Le moteur de traduction suit ces nœuds.
+document.addEventListener('DOMContentLoaded',function(){
+  ['#beebot-panel .beebot-header','.chat-container .chat-head'].forEach(function(sel){
+    var tete=document.querySelector(sel);
+    if(!tete||tete.parentNode.querySelector('.bmb-statut-proto')) return;
+    var n=document.createElement('p');
+    n.className='bmb-statut-proto';
+    n.style.cssText='margin:0;padding:8px 14px;font-size:12.5px;line-height:1.45;color:var(--text-dim);border-bottom:1px solid var(--dark-border)';
+    n.textContent='BeeMyBlood est un prototype de recherche en version alpha, sans statut de dispositif médical. La réservation d’un don se fait sur l’outil officiel de chaque centre de transfusion.';
+    tete.parentNode.insertBefore(n,tete.nextSibling);
+  });
+});
 document.addEventListener('DOMContentLoaded',function(){
   var page=location.pathname.split('/').pop();
   if(BMB_PAGES_RESERVEES.indexOf(page)<0) return;
