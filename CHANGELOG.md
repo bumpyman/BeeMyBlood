@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Liens OneDoc du centre des HUG : adresse actuelle de la page « Don du sang HUG » (l'ancienne redirigeait)
 - Espace donneur et page Collectes : les deux phrases d'accompagnement reprennent le mot du bouton (« ton éligibilité », « votre éligibilité »)
 - Écran d'accès du portail professionnel : la ligne « Portail professionnel · version alpha » ne se répète plus au-dessus du titre
 - Formulaire d'accès : la première phrase dit le bénéfice (recevoir une invitation, tester, donner son avis) ; la procédure de connexion passe sous le bouton d'envoi (P3)
