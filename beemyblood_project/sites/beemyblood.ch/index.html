@@ -90,8 +90,8 @@ details.hbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .hero-sub{font-size:clamp(18px,2.5vw,22px);color:var(--text-dim);max-width:520px;margin:0 auto 28px;animation:fadeUp .6s .15s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:680px;width:100%;animation:fadeUp .6s .25s ease both}
-.portal{padding:36px 24px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
+.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;width:100%;animation:fadeUp .6s .25s ease both}
+.portal{padding:32px 20px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
 .portal:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
 .portal-icon{font-size:40px;margin-bottom:14px}
 .portal h2{font-size:18px;font-weight:700}
@@ -230,7 +230,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="a11y.css?v=20261230a">
-<script src="i18n/i18n.js?v=20261209" data-version="20261223a"></script>
+<script src="i18n/i18n.js?v=20261209" data-version="20261226i"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="BeeMyBlood · La médecine transfusionnelle, augmentée">
 <meta property="og:description" content="Une plateforme ouverte qui relie donneurs, patients et professionnels, du bras du donneur à la veine du patient.">
@@ -263,18 +263,24 @@ footer a{color:var(--gold)}
   <div class="portals">
     <a href="donor/" class="portal">
       <div class="portal-icon">🩸</div>
-      <h2>Je donne</h2>
-      <p>Espace donneur·se</p>
+      <div class="portal-texte">
+      <h2>Je donne mon sang</h2>
+      <p>Vérifier mon éligibilité, trouver une collecte</p>
+      </div>
     </a>
     <a href="receiver/" class="portal">
       <div class="portal-icon">💛</div>
-      <h2>Je reçois</h2>
-      <p>Espace receveur·se</p>
+      <div class="portal-texte">
+      <h2>Je reçois du sang</h2>
+      <p>Comprendre mon parcours et mes droits</p>
+      </div>
     </a>
     <a href="pro/" class="portal">
       <div class="portal-icon">🏥</div>
-      <h2>Je soigne</h2>
-      <p>Espace professionnel</p>
+      <div class="portal-texte">
+      <h2>Je suis professionnel·le de la santé</h2>
+      <p>Demander un accès, essayer les outils</p>
+      </div>
     </a>
   </div>
 </section>

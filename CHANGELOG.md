@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- - Accueil : les trois entrées du premier écran s'intitulent « Je donne mon sang », « Je reçois du sang » et « Je suis professionnel·le de la santé », chacune avec son action en sous-titre.
 - - Espace donneur, carte : la fiche du centre de transfusion des HUG renvoie aux horaires et à la prise de rendez-vous du site des HUG. Les horaires écrits en dur et la mention d'affluence sont retirés.
 - - Réservation : dans l'espace donneur, le bouton du centre des HUG ouvre la page officielle de prise de rendez-vous des HUG. La page publique Collectes se termine par une bande d'action (vérifier son éligibilité, voir les sites officiels des centres).
 - - Page projet : le titre devient « Vers des soins plus efficaces, moins coûteux et axés sur la valeur ajoutée ». L'anglais reste « Towards cost-effective and value-based care ».
