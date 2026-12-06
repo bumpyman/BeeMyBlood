@@ -24,7 +24,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261230a">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261226h" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261227b" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -544,7 +544,7 @@ function initMap(){
     const pts=[
       // === GENÈVE (CTS HUG) ===
       {lat:46.1931,lng:6.1496,name:'Centre de transfusion sanguine HUG',detail:'Rue Gabrielle-Perret-Gentil 6<br><a href="https://www.hug.ch/don-du-sang/donner-mon-sang" target="_blank" rel="noopener" aria-describedby="ext-link-notice">Horaires à jour sur le site des HUG</a><br><a class="popup-btn" href="https://www.hug.ch/don-du-sang/rendez-vous-ligne" onclick="bmbReserver(this.href,&quot;hug&quot;,&quot;geneve&quot;)" target="_blank" rel="noopener" aria-describedby="ext-link-notice">📅 Prendre rendez-vous sur le site des HUG</a>',color:'rgba(179,38,30,.25)',emoji:'🏥'},
-      {lat:46.1993,lng:6.1428,demo:1,name:'Collecte mobile — Uni Dufour',detail:'Rue Charles-Galland 2<br>Auj. 10h–17h · ☕ Café offert<br>Affluence : <span style="color:#0F95F1">calme</span> · 200m de Uni Mail<br><a class="popup-btn" href="https://www.onedoc.ch/fr/infirmier/geneve/pb5bt/centre-de-transfusion-sanguine-1" onclick="bmbReserver(this.href,&quot;onedoc&quot;,&quot;geneve&quot;)" target="_blank" aria-describedby="ext-link-notice">📅 RDV</a>',color:'rgba(242,169,59,.25)',emoji:'🎪'},
+      {lat:46.1993,lng:6.1428,demo:1,name:'Collecte mobile — Uni Dufour',detail:'Rue Charles-Galland 2<br>Auj. 10h–17h · ☕ Café offert<br>Affluence : <span style="color:#0F95F1">calme</span> · 200m de Uni Mail<br><a class="popup-btn" href="https://www.onedoc.ch/fr/hopital/geneve/e1jf/don-du-sang-hug" onclick="bmbReserver(this.href,&quot;onedoc&quot;,&quot;geneve&quot;)" target="_blank" aria-describedby="ext-link-notice">📅 RDV</a>',color:'rgba(242,169,59,.25)',emoji:'🎪'},
       {lat:46.2017,lng:6.1500,demo:1,name:'Collecte — Place du Molard',detail:'Place du Molard, centre-ville<br>Demain 11h–18h · 🎵 Musique',color:'rgba(242,169,59,.25)',emoji:'🎪'},
       {lat:46.1780,lng:6.1395,demo:1,name:'Collecte — Campus HES-SO Battelle',detail:'Route de Drize 7, Carouge<br>Jeudi 10h–16h · 🎓 Étudiants',color:'rgba(242,169,59,.25)',emoji:'🎪'},
       {lat:46.1920,lng:6.1830,demo:1,name:'Clinique des Grangettes',detail:'Chemin des Grangettes 7, Chêne-Bougeries<br>Lun–Ven 8h–16h<br>Affluence : <span style="color:#F2A93B">modéré</span>',color:'rgba(179,38,30,.25)',emoji:'🏥'},
