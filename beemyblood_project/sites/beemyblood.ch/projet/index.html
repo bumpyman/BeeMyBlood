@@ -320,6 +320,24 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .cmp td:first-child{color:var(--text);font-weight:600;width:34%}
 .cmp tr:last-child td{border-bottom:none}
 .cmp .no{color:var(--text-muted)}
+.cmp-lab{display:none}
+/* Fait clé d'une section : une phrase mise en avant */
+.fait-cle{font-family:'Playfair Display',serif;font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.3;color:var(--text);max-width:720px;margin:6px 0 20px;text-wrap:balance}
+.fait-cle span{background:linear-gradient(transparent 62%,rgba(var(--gold-rgb),.32) 62%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em}
+/* Tableau comparatif sur téléphone : une carte par critère, sans défilement horizontal */
+@media(max-width:640px){
+  .cmp-wrap{overflow:visible;border:0;background:none}
+  .cmp{min-width:0;display:block;font-size:15px}
+  .cmp tbody{display:block}
+  .cmp tr{display:block;background:var(--dark-card);border:1px solid rgba(var(--gold-rgb),.14);border-radius:var(--radius);padding:14px 14px 12px;margin-bottom:10px}
+  .cmp tr:first-child{display:none}
+  .cmp td{display:block;padding:0;border:0;width:auto}
+  .cmp td:first-child{width:auto;font-size:16px;line-height:1.35;margin-bottom:10px}
+  .cmp td+td{padding:8px 10px;border-radius:10px;margin-top:6px;background:rgba(127,127,127,.08)}
+  .cmp td.us{background:rgba(var(--gold-rgb),.09)}
+  .cmp-lab{display:block;font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:2px}
+  .cmp td.us .cmp-lab{color:var(--text)}
+}
 footer{padding:28px 24px;text-align:center;border-top:1px solid rgba(var(--gold-rgb),.05);font-size:13px;color:var(--text-muted);line-height:2}
 footer a{color:var(--gold)}
 
@@ -359,7 +377,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261224a"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261224b"></script>
 </head>
 <body>
 
@@ -500,22 +518,22 @@ footer a{color:var(--gold)}
     <details class="pbloc">
     <summary><h2 class="stitle" id="distinction-titre">Accélérer la <span class="gold">transformation numérique</span> de la chaîne transfusionnelle</h2></summary>
     <div class="pbloc-corps">
-    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">La chaîne transfusionnelle est encore peu numérisée.</p>
-    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">Les outils récents s’occupent surtout de la prise de rendez-vous et de la gestion courante des centres de don.</p>
+    <p class="fait-cle reveal reveal-d1" data-sans-lexique><span>La chaîne transfusionnelle est encore peu numérisée.</span></p>
+    <p class="sdesc reveal reveal-d1" data-sans-lexique style="margin-bottom:14px">En effet, les outils récents s’occupent surtout de la prise de rendez-vous et de la gestion courante des centres de don.</p>
     <p class="sdesc reveal reveal-d1" data-sans-lexique>BeeMyBlood vise la transformation numérique de la chaîne entière, du bras du donneur à la veine du patient, avec un code open-source, des standards publics d’échange de données de santé et les exigences suisses de qualité.</p>
     <div class="cmp-wrap reveal reveal-d2" tabindex="0" role="group" aria-labelledby="distinction-titre">
       <table class="cmp">
         <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col">Applications de prise de rendez-vous et logiciels de gestion des centres de don du sang</th><th scope="col" class="us">BeeMyBlood</th></tr>
-        <tr><td>Donneur·se·s : éligibilité, rendez-vous, fidélisation</td><td>✔</td><td class="us">✔ + gamification, HémoRush™, parrainage</td></tr>
-        <tr><td>Centre : agenda et réservations, accueil, consentement électronique, rappels, journal d'audit, rapports</td><td>✔</td><td class="us">✔ dans le portail professionnel, avec le journal chaîné et les exports Transfusion CRS et SoHO</td></tr>
-        <tr><td>Receveur·se·s et patient·e·s</td><td class="no">—</td><td class="us">✔ espace dédié : transfusions, chélation, droits</td></tr>
-        <tr><td>Professionnel·le·s : stocks, cartographie, itinéraires bus</td><td>partiel</td><td class="us">✔ tableau de bord en temps réel, 9 régions suisses</td></tr>
-        <tr><td>Assistant IA spécialisé transfusion</td><td class="no">—</td><td class="us">✔ trois assistants BeeBot alignés sur les directives de Transfusion CRS Suisse (Croix-Rouge)</td></tr>
-        <tr><td>Sangs rares et réseau européen</td><td class="no">—</td><td class="us">✔ score de rareté, recherche de produits sanguins en Suisse puis dans le réseau européen (EBA), registre national des donneurs rares</td></tr>
-        <tr><td>Jumeau numérique de la chaîne transfusionnelle</td><td class="no">—</td><td class="us">✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios, poste de régulation rejouable</td></tr>
-        <tr><td>Indicateurs d'équité d'accès</td><td class="no">—</td><td class="us">✔ par région et par quartier</td></tr>
-        <tr><td>Modèle</td><td>propriétaire, abonnement</td><td class="us">code source public (BeeOS, licence AGPL-3.0), hébergé en Suisse, standards d'échange hospitaliers (HL7 FHIR), prêt pour le règlement européen du sang (SoHO, 2027)</td></tr>
-        <tr><td>Intégration</td><td>remplacement du système en place</td><td class="us">s’ajoute au logiciel déjà en place, sans le remplacer</td></tr>
+        <tr><td>Donneur·se·s : éligibilité, rendez-vous, fidélisation</td><td><span class="cmp-lab">Outils existants</span>✔</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ + gamification, HémoRush™, parrainage</td></tr>
+        <tr><td>Centre : agenda et réservations, accueil, consentement électronique, rappels, journal d'audit, rapports</td><td><span class="cmp-lab">Outils existants</span>✔</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ dans le portail professionnel, avec le journal chaîné et les exports Transfusion CRS et SoHO</td></tr>
+        <tr><td>Receveur·se·s et patient·e·s</td><td class="no"><span class="cmp-lab">Outils existants</span>—</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ espace dédié : transfusions, chélation, droits</td></tr>
+        <tr><td>Professionnel·le·s : stocks, cartographie, itinéraires bus</td><td><span class="cmp-lab">Outils existants</span>partiel</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ tableau de bord en temps réel, 9 régions suisses</td></tr>
+        <tr><td>Assistant IA spécialisé transfusion</td><td class="no"><span class="cmp-lab">Outils existants</span>—</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ trois assistants BeeBot alignés sur les directives de Transfusion CRS Suisse (Croix-Rouge)</td></tr>
+        <tr><td>Sangs rares et réseau européen</td><td class="no"><span class="cmp-lab">Outils existants</span>—</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ score de rareté, recherche de produits sanguins en Suisse puis dans le réseau européen (EBA), registre national des donneurs rares</td></tr>
+        <tr><td>Jumeau numérique de la chaîne transfusionnelle</td><td class="no"><span class="cmp-lab">Outils existants</span>—</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios, poste de régulation rejouable</td></tr>
+        <tr><td>Indicateurs d'équité d'accès</td><td class="no"><span class="cmp-lab">Outils existants</span>—</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>✔ par région et par quartier</td></tr>
+        <tr><td>Modèle</td><td><span class="cmp-lab">Outils existants</span>propriétaire, abonnement</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>code source public (BeeOS, licence AGPL-3.0), hébergé en Suisse, standards d'échange hospitaliers (HL7 FHIR), prêt pour le règlement européen du sang (SoHO, 2027)</td></tr>
+        <tr><td>Intégration</td><td><span class="cmp-lab">Outils existants</span>remplacement du système en place</td><td class="us"><span class="cmp-lab" translate="no" data-no-i18n>BeeMyBlood</span>s’ajoute au logiciel déjà en place, sans le remplacer</td></tr>
       </table>
     </div>
     <p class="sdesc reveal reveal-d2" data-sans-lexique style="margin:14px 0 0;font-size:15px">Parmi les applications pour donneurs figurent « Don de sang » de l’Établissement français du sang, NHS Give Blood en Angleterre et Blutspende des services de transfusion de la Croix-Rouge allemande. Elles servent à trouver une collecte et à prendre rendez-vous. Parmi les logiciels des centres figurent ePROGESA, EdgeBlood d’Inlog et la traçabilité par puces RFID de Biolog-id. Le tableau décrit ces deux catégories dans leur ensemble.</p>
@@ -560,7 +578,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="valeur">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">Vers des soins efficients <span class="gold">et fondés sur la valeur ajoutée</span></h2></summary>
+    <summary><h2 class="stitle">Vers des soins efficients <span class="gold">et axés sur la valeur ajoutée</span></h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous">Transfuser une poche coûte bien plus que la poche elle-même.</p>
       <p class="val-p"><strong>Dans 4 hôpitaux étudiés aux États-Unis et en Europe, une transfusion de globules rouges coûtait en tout 522 à 1183 dollars par poche, soit 3,2 à 4,8 fois le prix d’achat de la poche.</strong> Ce coût complet compte chaque étape, le personnel, le matériel et les frais généraux. En Suisse, l’hôpital paie 299.45 CHF par poche depuis 2025. Le coût complet d’une transfusion en Suisse n’est pas publié.</p>
@@ -614,7 +632,7 @@ footer a{color:var(--gold)}
 <section class="sec-pli" id="preuves">
   <div class="container">
     <details class="pbloc" data-sans-lexique>
-    <summary><h2 class="stitle">Le projet s’appuie sur le terrain <span class="gold">et sur la recherche</span></h2></summary>
+    <summary><h2 class="stitle">Le projet s’appuie sur les expériences de terrain <span class="gold">et sur la recherche</span></h2></summary>
     <div class="pbloc-corps">
       <ul class="gc-grille etroite bande">
         <li class="gc"><p class="gc-n" data-no-i18n>9</p><p class="gc-t">entretiens avec des professionnels de la transfusion et de l’hôpital, de janvier 2025 à mars 2026</p></li>

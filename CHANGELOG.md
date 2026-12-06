@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Page projet : le fait « La chaîne transfusionnelle est encore peu numérisée. » est mis en avant, « En effet, » ouvre la phrase suivante, le tableau comparatif s'affiche en une carte par critère sur téléphone (plus de défilement horizontal), titres de l'auteur « et axés sur la valeur ajoutée » et « Le projet s’appuie sur les expériences de terrain et sur la recherche », cinq langues.
 - Project page: texts dictated by the author. Challenges section: subtitle « Notre état des lieux de la problématique compte 48 problèmes non résolus » (count still computed) and intro « Ces défis sont notre point de départ. Nous les analysons et cherchons ensuite des solutions avec les acteurs de terrain pour les dépasser. » Pathway section: label « Parcours type, personne fictive » removed, intro « Prenons l’exemple d’une personne nécessitant des transfusions régulières pour sa survie. »; translations (lot 95).
 - Professional portal: « Temps réel » removed (the portal shows demonstration data): header label replaced by « Données de démonstration », rare-blood search described as a demonstration, stock monitoring sentence without « en temps réel »; translations (lot 94).
 - Project page, field evidence: « défis concrets rapportés par le personnel de terrain que nous n’avons pas trouvés dans les études scientifiques » (wording limited to what was searched); translations (lot 93).
