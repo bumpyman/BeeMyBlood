@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- - Page projet, anglais : le titre devient « The blood supply is fragile and transfusions are costly ».
 - - Navigation des pages publiques : les liens du menu s'affichent dans l'en-tête dès qu'ils tiennent, dans les cinq langues. Ceux qui ne tiennent pas restent sous « Menu », et le téléphone garde le menu replié.
 - - Espace donneur, page Éligibilité : le tableau des critères d'aptitude indique son document (annexe 7.5 des Prescriptions de Transfusion CRS Suisse, n° 3393), sa version, sa date d'entrée en vigueur et la date de relecture, avec les annexes 7.1 et 7.3 pour les médicaments et les vaccins. Le contrôle du condensé signale tout écart entre la page et les versions suivies.
 - Statut du projet visible aux endroits prévus : « BeeMyBlood est un prototype de recherche en version alpha, sans statut de dispositif médical. La réservation d’un don se fait sur l’outil officiel de chaque centre de transfusion. » figure au formulaire d'accès, sur l'écran d'accès des espaces, dans les assistants BeeBot (donneur, receveur) et à la réservation. Cinq langues.
