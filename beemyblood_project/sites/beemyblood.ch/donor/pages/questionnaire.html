@@ -722,7 +722,7 @@ try{
 document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ var p=window.BeeProfil&&window.BeeProfil.lire(); if(!p) return; var pre=document.getElementById('qh-prenom'), nom=document.getElementById('qh-nom'); if(pre&&!pre.value&&p.prenom) pre.value=p.prenom; if(nom&&!nom.value&&p.nom) nom.value=p.nom; var ddn=document.getElementById('qh-ddn'); if(ddn&&!ddn.value&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(p.naissance||'')) ddn.value=p.naissance; var sx=document.getElementById('qh-sexe'); if(sx&&!sx.value&&p.sexe) sx.value=p.sexe==='H'?'M':'F'; }catch(e){} },500); });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../../acces.js?v=20261226" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
+<script src="../../acces.js?v=20261226b" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
 <script src="../../profil.js?v=20261215" data-espace="donneur" defer></script>
 <script src="../../partage.js?v=0.7.0f" defer></script>
 <script src="../../lexique.js?v=20261223" defer></script>

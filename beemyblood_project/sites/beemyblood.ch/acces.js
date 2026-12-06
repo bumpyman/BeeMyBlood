@@ -75,8 +75,9 @@
       else { wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); wrap.setAttribute('aria-labelledby','bmbaTitre'); }
     }
     if(wrap.style.display !== 'flex') avantEcran = document.activeElement;
+    // la ligne « espace · version alpha » saute quand le titre de l'écran la dit déjà (portail professionnel)
     // le titre de l'écran devient le titre de niveau 1 : c'est le seul contenu lisible tant que l'accès n'est pas ouvert
-    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div><div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>'+html.replace(/<div class="bmba-h">([^]*?)<[/]div>/, '<h1 class="bmba-h" id="bmbaTitre" tabindex="-1">$1</h1>')+'</div>';
+    wrap.innerHTML = '<div class="bmba-box'+(large?' large':'')+'"><div class="bmba-logo">Bee<span>My</span>Blood™</div>'+(/class="bmba-h">Portail professionnel, version alpha</.test(html)?'':'<div class="bmba-sub">'+(LIBELLES[ESPACE]||ESPACE)+' · version alpha</div>')+html.replace(/<div class="bmba-h">([^]*?)<[/]div>/, '<h1 class="bmba-h" id="bmbaTitre" tabindex="-1">$1</h1>')+'</div>';
     wrap.style.display='flex';
     langueEcran();
     isoler(true);
