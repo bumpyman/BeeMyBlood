@@ -359,7 +359,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223s"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261224a"></script>
 </head>
 <body>
 
@@ -434,7 +434,7 @@ footer a{color:var(--gold)}
     <summary><h2 class="stitle">Relever les défis <span class="gold">grâce aux <abbr class="bmb-term" data-term="Sciences de l’implémentation" title="Discipline qui étudie comment faire passer dans la pratique courante ce que les études ont montré efficace.">sciences de l’implémentation</abbr></span></h2></summary>
     <div class="pbloc-corps">
       <p class="pbloc-sous" id="eaTitre" data-no-i18n></p>
-      <p class="ea-chapo">Cet état des lieux des problèmes non résolus est notre point de départ. Nous cherchons ensuite, avec les acteurs de terrain, comment dépasser chaque défi.</p>
+      <p class="ea-chapo">Ces défis sont notre point de départ. Nous les analysons et cherchons ensuite des solutions avec les acteurs de terrain pour les dépasser.</p>
       <details class="ea-legende">
         <summary>Niveaux de preuves: élevé, modéré, faible ou très faible</summary>
         <p><span class="ea-puce elevee">Certitude élevée</span> <span>donnée nationale complète ou texte officiel récent.</span></p>
@@ -464,8 +464,7 @@ footer a{color:var(--gold)}
     <details class="pbloc" data-sans-lexique>
     <summary><h2 class="stitle">Chaque personne transfusée accompagnée <span class="gold">avant, pendant et après l’intervention</span></h2></summary>
     <div class="pbloc-corps">
-      <p class="pc-marque">Parcours type, personne fictive</p>
-      <p class="pt-chapo">Une personne a besoin de transfusions régulières, par exemple parce qu’elle vit avec une drépanocytose. Voici les moments où BeeMyBlood intervient.</p>
+      <p class="pt-chapo">Prenons l’exemple d’une personne nécessitant des transfusions régulières pour sa survie. Voici les moments où BeeMyBlood intervient.</p>
       <ol class="pc-frise">
         <li class="pc-phase">
           <h3 class="pc-titre">Avant la transfusion</h3>
@@ -1169,7 +1168,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     lireFiltres(); if(champQ) champQ.focus();
   });
   function dessiner(){
-    titre.textContent = T('L’état des lieux en ' + data.faits.length + ' défis documentés.');
+    titre.textContent = T('Notre état des lieux de la problématique compte ' + data.faits.length + ' problèmes non résolus');
     ruche.textContent = '';
     data.etapes.forEach(function(e, i){
       var n = data.faits.filter(function(f){ return f.e === e; }).length;
