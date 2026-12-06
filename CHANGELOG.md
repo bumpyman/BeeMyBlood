@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- - Espace donneur, accueil : le bouton principal s'intitule « Vérifier mon éligibilité ».
 - - Espace donneur, accueil : le premier écran part de la question de la personne (« Tu veux donner ton sang? »), dit le bénéfice en une phrase et met en avant « Vérifier si je peux donner », puis « Trouver une collecte » et la réservation sur le site du centre. HémoRush, le guide et la FAQ suivent.
 - - Page projet, anglais : le titre devient « The blood supply is fragile and transfusions are costly ».
 - - Navigation des pages publiques : les liens du menu s'affichent dans l'en-tête dès qu'ils tiennent, dans les cinq langues. Ceux qui ne tiennent pas restent sous « Menu », et le téléphone garde le menu replié.
