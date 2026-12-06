@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace receveur : pastille « Prototype · en développement » en tête de chaque écran, comme dans le portail professionnel
 - Liens OneDoc du centre des HUG : adresse actuelle de la page « Don du sang HUG » (l'ancienne redirigeait)
 - Espace donneur et page Collectes : les deux phrases d'accompagnement reprennent le mot du bouton (« ton éligibilité », « votre éligibilité »)
 - Écran d'accès du portail professionnel : la ligne « Portail professionnel · version alpha » ne se répète plus au-dessus du titre
