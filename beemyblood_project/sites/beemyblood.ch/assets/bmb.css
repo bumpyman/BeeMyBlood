@@ -139,6 +139,18 @@ nav>.bmb-menu:not(:last-child){margin-right:12px}
 nav>span:has(>.bmb-langue){min-width:0;flex-shrink:1}
 nav .bmb-langue{min-width:0;max-width:100%}
 
+/* ===== Bande de fin de page : la dernière action de la page, sur un aplat contrasté dans les deux thèmes =====
+   <section class="bmb-fin"><div><h2>…</h2><p>…</p></div><div class="bmb-fin-actions"><a class="bmb-fin-btn">…</a><a class="bmb-fin-btn bmb-fin-sec">…</a></div></section> */
+.bmb-fin{margin:34px 0 8px;padding:22px 24px;border-radius:14px;background:var(--gold);color:var(--on-gold);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.bmb-fin h2{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.25;margin:0 0 4px;color:inherit}
+.bmb-fin p{margin:0;font-size:15.5px;line-height:1.5;color:inherit;max-width:46ch}
+.bmb-fin-actions{display:flex;flex-wrap:wrap;gap:10px}
+.bmb-fin a.bmb-fin-btn{display:inline-block;padding:10px 18px;border-radius:10px;border:2px solid var(--on-gold);background:var(--on-gold);color:var(--gold);font-family:var(--font-body);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none}
+.bmb-fin a.bmb-fin-btn.bmb-fin-sec{background:none;color:var(--on-gold)}
+.bmb-fin a.bmb-fin-btn:hover{filter:brightness(1.12)}
+.bmb-fin a.bmb-fin-btn:focus-visible{outline:3px solid var(--on-gold);outline-offset:3px}
+@media (max-width:640px){.bmb-fin{padding:18px 16px}.bmb-fin-actions,.bmb-fin a.bmb-fin-btn{width:100%;text-align:center}}
+
 /* ===== Composants : pages qui portent <html class="bmb"> =====
    Les sélecteurs passent par :where() : ils ne pèsent pas plus que ceux d'une page, qui peut donc les ajuster. */
 
