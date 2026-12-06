@@ -1,5 +1,5 @@
 {
-  "titre": "Condensé des Prescriptions de Transfusion CRS Suisse utiles aux donneur·ses",
+  "titre": "Condensé des Prescriptions de Transfusion CRS Suisse utiles aux donneur·ses et aux professionnel·les",
   "note": "Résumé rédigé par BeeMyBlood avec ses propres mots. Ce n'est pas le texte officiel. Source : https://vorschriften.blutspende.ch/fr/downloads/. Relire ce fichier quand la veille hebdomadaire signale un changement d'un document cité (outils-veille/REVISION.md, contrôle : outils-veille/controle_condense.py).",
   "verifie_le": "2026-12-02",
   "inventaire_du": "2026-12-01",
@@ -151,6 +151,32 @@
       "version": "3",
       "en_vigueur_des": "01/02/2026",
       "empreinte": "c08b3fe1ad6a"
+    },
+    {
+      "cle": "DOK128",
+      "numero": "1145",
+      "titre": "Analyses de médecine transfusionnelle chez le patient, recommandations de l'ASMT et de Transfusion CRS Suisse",
+      "version": "14",
+      "en_vigueur_des": "01/02/2026",
+      "empreinte": "0a77fc2fdb7b"
+    },
+    {
+      "cle": "A18",
+      "numero": "3412",
+      "titre": "Article 18 Vigilance",
+      "version": "2",
+      "en_vigueur_des": "01/02/2025",
+      "empreinte": "3db33e5cb3f9",
+      "statut": "en vigueur jusqu'au 31/01/2027"
+    },
+    {
+      "cle": "A18-2027",
+      "numero": "3412",
+      "titre": "Article 18 Vigilance",
+      "version": "3",
+      "en_vigueur_des": "01/02/2027",
+      "empreinte": "4576982d87c3",
+      "statut": "à venir"
     }
   ],
   "sections": [
@@ -508,6 +534,276 @@
           "refs": [
             "A9.3"
           ]
+        }
+      ]
+    },
+    {
+      "id": "pretransfusionnel",
+      "titre": "Analyses prétransfusionnelles",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "L'échantillon destiné aux analyses prétransfusionnelles se prélève au maximum 96 heures avant le début de la transfusion.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 4.3"
+        },
+        {
+          "texte": "Une recherche d'anticorps irréguliers négative reste valide 21 jours chez une personne sans transfusion depuis 4 mois et hors grossesse, sur confirmation visée par le médecin responsable. À défaut, elle reste valide 96 heures.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 4.3"
+        },
+        {
+          "texte": "En présence d'anticorps d'importance clinique, dépistés ou connus, les concentrés érythrocytaires (CE) sont négatifs pour les antigènes concernés et un test de compatibilité est réalisé.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 5.5"
+        },
+        {
+          "texte": "Cette règle vaut aussi pour les anticorps d'importance clinique connus qui ont cessé d'être détectables.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.1.3.1"
+        },
+        {
+          "texte": "Après un premier allo-anticorps, les recommandations conseillent de tenir compte du phénotype RH/KEL1. Avec plusieurs allo-anticorps, elles conseillent un typage antigénique étendu.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.1.3.1"
+        },
+        {
+          "texte": "Après une transfusion de CE, le contrôle de la formation d'allo-anticorps est recommandé, de préférence 6 à 12 semaines plus tard.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 5.7"
+        }
+      ]
+    },
+    {
+      "id": "urgence",
+      "titre": "Urgence et transfusion massive",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "Sans groupe sanguin connu, la transfusion en urgence utilise des CE de groupe O et du plasma de groupe AB.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.3.1"
+        },
+        {
+          "texte": "Avec une seule détermination du groupe, des CE de groupe O et de RH1 identique peuvent être transfusés.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.3.1"
+        },
+        {
+          "texte": "Avec deux déterminations, dont un échantillon de moins de 96 heures, les CE du groupe de la personne peuvent être transfusés si les résultats sont clairs.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.3.1"
+        },
+        {
+          "texte": "Une transfusion massive correspond à plus de 4 CE en une heure chez l'adulte, à plus de 50 % du volume sanguin en 3 heures ou à l'échange du volume sanguin total en 24 heures.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.4.1"
+        },
+        {
+          "texte": "Pour les rapports entre produits, les doses de médicaments et les seuils biologiques, BeeMyBlood s'en remet au protocole de votre établissement.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "drepanocytose",
+      "titre": "Drépanocytose et thalassémie",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "Sans données antérieures, le phénotype étendu se détermine chez les personnes sans transfusion depuis 4 mois, et le génotype étendu dans tous les cas.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "Pour chaque transfusion de CE, les antigènes RhD, C, E, c, e, K, k, Jka, Jkb, Fya, Fyb, S et s devraient être pris en compte à titre préventif. À défaut, le médecin prescripteur est informé du risque d'immunisation.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "Un contrôle de compatibilité est recommandé pour chaque CE, avec ou sans anticorps irréguliers connus.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "L'identification des anticorps irréguliers se répète 10 à 21 jours après chaque transfusion.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "Une crise vaso-occlusive dans les 28 jours après une transfusion, une hausse insuffisante de l'hémoglobine ou une suspicion de réaction transfusionnelle font rechercher une allo-immunisation.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "Pour les personnes vivant avec une thalassémie, les recommandations demandent au moins du sang compatible RH/K.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 9.11"
+        },
+        {
+          "texte": "Pour les volumes, les cibles d'hémoglobine S et les indications du programme d'échanges transfusionnels, BeeMyBlood s'en remet au protocole du service qui suit la personne.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "plaquettes",
+      "titre": "Concentrés plaquettaires",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "Le groupe ABO et RH1 d'un concentré plaquettaire (CP) se choisit selon le groupe de la personne et la disponibilité des produits.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.3"
+        },
+        {
+          "texte": "Pour un CP RH1 positif transfusé à une personne RH1 négatif, une prophylaxie par immunoglobulines anti-RH est à envisager chez les filles et les femmes de moins de 50 ans.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.3"
+        },
+        {
+          "texte": "Une seule détermination du groupe sanguin suffit. En urgence, un CP peut être transfusé sans groupage ABO préalable.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.3"
+        },
+        {
+          "texte": "Les plaquettes inactivées par Intercept se transfusent sans irradiation.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.3"
+        },
+        {
+          "texte": "Un concentré plaquettaire se périme 7 jours après le jour du prélèvement.",
+          "refs": [
+            "A9.2"
+          ]
+        },
+        {
+          "texte": "Pour les seuils transfusionnels, BeeMyBlood s'en remet au protocole de votre établissement.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "rares",
+      "titre": "Phénotypes rares",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "Pour un anticorps absent du tableau des exigences minimales, les recommandations conseillent de s'adresser au laboratoire de référence.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 8.1.3.2"
+        },
+        {
+          "texte": "BeeMyBlood affichera les fréquences des phénotypes rares et les effectifs des registres de donneurs une fois leur source vérifiée.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "id": "vigilance",
+      "titre": "Réactions transfusionnelles et vigilance",
+      "publics": [
+        "pro"
+      ],
+      "repere_pro": true,
+      "lu_le": "2026-12-06",
+      "points": [
+        {
+          "texte": "Une réaction transfusionnelle s'annonce immédiatement au laboratoire qui a réalisé les analyses immunohématologiques et livré les produits.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 10.1.1"
+        },
+        {
+          "texte": "Les produits en cause et les autres produits qui peuvent être concernés sont retirés du stock et mis en quarantaine jusqu'à la fin de l'investigation.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 10.1.1"
+        },
+        {
+          "texte": "La déclaration des événements transfusionnels est une exigence légale de l'hémovigilance (loi sur les produits thérapeutiques, articles 3 et 59). Swissmedic publie la classification et la marche à suivre.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 10"
+        },
+        {
+          "texte": "Un allo-anticorps apparu à la suite d'une transfusion compte comme un effet secondaire à déclarer.",
+          "refs": [
+            "DOK128"
+          ],
+          "passage": "§ 10"
+        },
+        {
+          "texte": "Chez les donneurs, toute complication sévère (degrés 3 et 4) s'annonce à Swissmedic et à Transfusion CRS Suisse immédiatement, ou au plus tard dans les 15 jours.",
+          "refs": [
+            "A18"
+          ],
+          "passage": "Délais d'annonce"
         }
       ]
     }

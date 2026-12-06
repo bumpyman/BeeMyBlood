@@ -18,7 +18,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>BeeMyBlood Pro — Portail Professionnel</title>
-<script src="../i18n/i18n.js?v=20261209" data-version="20261224a" data-espace="pro"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261225a" data-espace="pro"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- heatmap via CSS circles -->
@@ -372,6 +372,14 @@ select option{background:var(--card);color:var(--text)}
 .pro-acc.open .pro-acc-head svg.acc-chev{transform:rotate(180deg)}
 .pro-acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
 .pro-acc.open .pro-acc-body{max-height:3000px}
+button.pro-acc-head{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;min-height:44px}
+button.pro-acc-head:focus-visible{outline:2px solid var(--amber-400);outline-offset:-2px}
+.rep-corps{padding:.25rem 1rem 1rem;font-size:.9rem;color:var(--slate-300);line-height:1.7}
+.rep-liste{margin:.35rem 0 .6rem;padding-left:1.15rem}
+.rep-liste li{margin-bottom:.35rem}
+.rep-pass{color:var(--slate-400);font-size:.85em;white-space:nowrap}
+.rep-src{margin:.4rem 0 0;font-size:.8rem;color:var(--slate-400);line-height:1.55}
+.rep-statut{margin:.75rem 0 0;font-size:.8rem;color:var(--slate-400);line-height:1.55}
 /* BeeBot suggestions — show max 4, scroll */
 #proBotSugg{display:flex;gap:.4rem;padding:.5rem 1rem;overflow-x:auto;flex-wrap:nowrap;border-top:1px solid var(--slate-700);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #proBotSugg::-webkit-scrollbar{display:none}
@@ -1076,17 +1084,17 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
           <svg style="stroke:var(--blue-400)" viewBox="0 0 24 24"><path d="M12 2a2 2 0 012 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 017 7v1H3v-1a7 7 0 017-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 012-2z"/><rect x="1" y="17" width="22" height="4" rx="1"/></svg>
           BeeBot Pro — Assistant IA transfusionnel
         </div>
-        <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1rem">Posez vos questions cliniques : protocoles de compatibilité, phénotypes rares, interprétation des RAI, seuils de stock, guidelines CRS, transfusion massive, drépanocytose…</p>
+        <p style="font-size:.85rem;color:var(--slate-400);margin-bottom:1rem">Posez vos questions sur les analyses prétransfusionnelles, l’urgence, la drépanocytose, les plaquettes, la vigilance ou les critères du don. Chaque réponse cite son document, sa version et sa date.</p>
         <div id="proBotBox" style="background:var(--slate-900);border:1px solid var(--slate-700);border-radius:.75rem;overflow:hidden;display:flex;flex-direction:column;height:520px">
           <div style="padding:.75rem 1rem;background:var(--slate-800);border-bottom:1px solid var(--slate-700);display:flex;align-items:center;gap:.75rem">
             <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue-400),var(--blue-600));display:flex;align-items:center;justify-content:center;font-size:16px">🐝</div>
             <div>
               <div style="font-weight:600;font-size:.9rem"><span translate="no">BeeBot Pro</span> <span style="font-size:.75rem;background:var(--ok-bg);color:var(--ok-text);padding:.1rem .4rem;border-radius:.2rem">IA</span></div>
-              <div id="proBotSite" style="font-size:.75rem;color:var(--ok-text)">● Connecté — Genève</div>
+              <div id="proBotSite" style="font-size:.75rem;color:var(--slate-300)">Prototype de recherche, sans statut de dispositif médical</div>
             </div>
           </div>
           <div id="proBotMsgs" style="flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem">
-            <div class="bot-msg-pro">Bonjour ! 👋 Je suis <b translate="no">BeeBot Pro</b>, votre assistant transfusionnel IA. Je peux vous aider sur les protocoles de compatibilité, les phénotypes rares, l’interprétation des RAI, les seuils de stock critique ou les guidelines CRS.<br><br>Que puis-je faire pour vous ?</div>
+            <div class="bot-msg-pro">👋 Bonjour! Je suis BeeBot Pro, l’assistant du portail professionnel. Je réponds à partir des textes officiels et je cite le document, sa version et sa date. Pour le reste, je vous renvoie au protocole de votre établissement.<br><br>Quelle est votre question?</div>
           </div>
           <div id="proBotSugg">
             <button class="prosg" data-q="RAI positive" onclick="proSg(this)">RAI positive</button>
@@ -1100,7 +1108,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
           </div>
         </div>
         <div style="margin-top:1rem;padding:.75rem 1rem;background:var(--slate-800);border:1px solid var(--slate-700);border-radius:.5rem;font-size:.75rem;color:var(--slate-400)">
-          ⚠️ BeeBot Pro est un outil d’aide à la décision. Il ne remplace pas le jugement clinique. En cas de doute, contactez le médecin du CTS au <b style="color:var(--amber-400)">022 372 39 51</b> ou le labo d’immunohématologie au <b style="color:var(--amber-400)">022 372 39 52</b>.
+          ⚠️ BeeBot Pro est un prototype de recherche, sans statut de dispositif médical. Ses réponses citent leur source et sa date. Le texte officiel et le protocole de votre établissement font foi.
         </div>
       </div>
     </div>
@@ -1163,7 +1171,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
           <a href="https://vorschriften.blutspende.ch/fr/downloads/document_versions/nhnhux3jtwfl2l84ukj-9a/document_file" target="_blank" class="proto-card">
             <div style="font-size:1.5rem;margin-bottom:.5rem">🩸</div>
             <div style="font-weight:700;margin-bottom:.25rem">Critères d’éligibilité au don</div>
-            <div style="font-size:.8rem;color:var(--slate-400)">Mise à jour fév. 2026 (assouplissements)</div>
+            <div style="font-size:.8rem;color:var(--slate-400)">Annexe 7.5, version 3, en vigueur dès le 01.02.2026</div>
             <div style="font-size:.75rem;color:var(--amber-400);margin-top:.5rem">Consulter →</div>
           </a>
           <a href="https://www.swissmedic.ch/fr/product-safety/haemovigilance.html" target="_blank" class="proto-card">
@@ -1180,101 +1188,9 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
           </a>
         </div>
 
-        <!-- Accordions -->
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--amber-400)">⚠️</span><span style="font-weight:700">Rappels cliniques essentiels</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            <b style="color:var(--red-400)">Phénotypage étendu obligatoire</b> pour : patients polytransfusés, personnes vivant avec une drépanocytose ou une thalassémie, femmes en âge de procréer, RAI positive.<br>
-            <b style="color:var(--amber-400)">Antigènes critiques</b> : <span translate="no">Rh (C, c, E, e), Kell (K), Duffy (Fy<sup>a</sup>, Fy<sup>b</sup>), Kidd (Jk<sup>a</sup>, Jk<sup>b</sup>), MNS (S, s)</span>.<br>
-            <b style="color:var(--blue-400)">Validité RAI</b> : 72h (patient transfusé récemment ou femme enceinte), 21 jours sinon.<br>
-            <b style="color:var(--ok-text)">Épreuve de compatibilité</b> : obligatoire pour chaque CE. Temps minimum : 45 min (tube LISS/Coombs).<br>
-            <b style="color:var(--purple-400)">Intervalles de don</b> : CE 3 mois (H) / 4 mois (F), CP 2 semaines, Plasma 2 semaines.
-          </div></div>
-        </div>
-
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--red-400)">🩸</span><span style="font-weight:700">Transfusion massive & urgences vitales</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            <b style="color:var(--red-400)">Urgence vitale immédiate</b> (sans groupe) : CE O− (femmes) ou O+ (hommes >50 ans).<br>
-            <b style="color:var(--amber-400)">Urgence vitale</b> (groupe connu) : CE iso-groupe, compatibilité en parallèle.<br>
-            <b style="color:var(--red-400)">Transfusion massive</b> (>10 CE/24h) : ratio <b>CE:PFC:CP = 4:4:1</b><br>
-            Fibrinogène <1.5 g/L → Haemocomplettan® 2-4g · Acide tranexamique 1g IV dans les 3h · Ca²⁺ ionisé : corriger si <1.0 mmol/L.
-          </div></div>
-        </div>
-
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--purple-400)">🧬</span><span style="font-weight:700">Phénotypes rares en Suisse</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            <b>Duffy négatif Fy(a−b−)</b> : ~30 donneurs en Suisse romande. Fréquent Afrique subsaharienne (~70%), quasi-absent Europe (~0.01%). Critique pour les personnes vivant avec une drépanocytose allo-immunisées anti-Fy<sup>a</sup>.<br>
-            <b translate="no">Bombay (Oh)</b> : <0.0004%, CE Bombay exclusivement. Registre ISBT.<br>
-            <b translate="no">RhNull</b> : <50 individus au monde. Coordination internationale obligatoire.<br>
-            <b>Kidd négatif Jk(a−b−)</b> : ~0.01% Europe. Anti-Jk dangereux (complément in vivo).<br>
-            <b translate="no">Kell (K+)</b> : 9% pop., problème pour K− immunisés. Systématiquement phénotypé.<br><br>
-            Registre cantonal des donneurs rares · Labo immunohémato : <b style="color:var(--amber-400)">022 372 39 52</b>
-          </div></div>
-        </div>
-
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--blue-400)">🔬</span><span style="font-weight:700">Drépanocytose — Protocole transfusionnel</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            CE obligatoirement <b>phénotypés Rh (C,c,E,e) + Kell K−</b>. Idéalement Duffy et Kidd compatibles.<br><br>
-            <div style="padding:.75rem;background:var(--slate-700);border-radius:.5rem;margin-bottom:.75rem">
-            <div style="font-weight:700;margin-bottom:.5rem;color:var(--amber-400)">🩸 Compatibilité ABO — CE pour patients vivant avec une drépanocytose</div>
-            <table style="width:100%;font-size:.8rem;border-collapse:collapse">
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;font-weight:700">Patient</td><td style="padding:4px 8px;font-weight:700">CE compatibles</td><td style="padding:4px 8px;font-weight:700">Notes</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">O+</td><td style="padding:4px 8px">O+ phénotypé, O− si disponible</td><td style="padding:4px 8px;font-size:.75rem">Privilégier donneurs d’origine africaine (Duffy−)</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">O−</td><td style="padding:4px 8px">O− phénotypé uniquement</td><td style="padding:4px 8px;font-size:.75rem">Stock critique — réserver aux urgences</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">A+</td><td style="padding:4px 8px">A+ phénotypé, <b>A− caucasien acceptable</b></td><td style="padding:4px 8px;font-size:.75rem">A− caucasien Duffy+ toléré si pas d’anti-Fy<sup>a</sup></td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">A−</td><td style="padding:4px 8px">A− phénotypé</td><td style="padding:4px 8px;font-size:.75rem">Rare — anticiper les besoins</td></tr>
-            <tr style="border-bottom:1px solid var(--slate-600)"><td style="padding:4px 8px;color:var(--ok-text)">B+</td><td style="padding:4px 8px">B+ phénotypé, B− si disponible</td><td style="padding:4px 8px;font-size:.75rem">Phénotype Duffy négatif très recherché</td></tr>
-            <tr><td style="padding:4px 8px;color:var(--ok-text)">B−</td><td style="padding:4px 8px">B− phénotypé uniquement</td><td style="padding:4px 8px;font-size:.75rem">Extrêmement rare — alerte réseau</td></tr>
-            </table>
-            <div style="margin-top:.5rem;font-size:.75rem;color:var(--slate-400)">⚠️ Tout CE doit être <b>négatif HbS</b>. Éviter CE de donneurs porteurs du trait drépanocytaire.</div>
-            </div>
-            <b>Érythrocytaphérèse</b> : 6-10 CE par séance, objectif HbS <30% post-échange.<br>
-            <b>Transfusion simple</b> : cible Hb 9-10 g/dL, ne pas dépasser 11 g/dL (risque hyperviscosité).<br>
-            <b>Échange transfusionnel</b> : indiqué si HbS >50% ou en préopératoire. Programme chronique si AVC, STA récurrents.<br>
-            RAI : contrôle à <b>72h et 1 mois</b> post-transfusion. <b>Taux d’allo-immunisation élevé</b> (~20-50% des patients SCD).<br><br>
-            <b>Réseau romand :</b> CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire), CHUV → Épalinges (échange transfusionnel limité).<br>
-            <b>Spécialistes :</b> <span translate="no"><b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli (HUG), Dre Mappoura (HUG), Dr Samii (HUG), Dr Cimasoni</span> (péd. HUG), <span translate="no">Prof. Renella</span> (péd. CHUV).
-          </div></div>
-        </div>
-
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--ok-text)">📊</span><span style="font-weight:700">Compatibilité plaquettaire (CP)</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            <span translate="no">ABO</span> <b>préférable mais non obligatoire</b>. Rh : femmes Rh− en âge de procréer → éviter CP Rh+ (ou anti-D 250 UI).<br>
-            Réfractarité → cross-match HLA. DLC : <b>5 jours</b> à 22°C sous agitation.<br>
-            Seuils : <b><10 G/L</b> (prophylactique), <b><50 G/L</b> (invasif), <b><80-100 G/L</b> (neurochirurgie).
-          </div></div>
-        </div>
-
-        <div class="pro-acc">
-          <div class="pro-acc-head" onclick="toggleProAcc(this)">
-            <div style="display:flex;align-items:center;gap:.5rem"><span style="color:var(--amber-400)">📜</span><span style="font-weight:700">Mise à jour fév. 2026 & LPTh</span></div>
-            <svg class="acc-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-          <div class="pro-acc-body"><div style="padding:1rem;font-size:.85rem;color:var(--slate-300);line-height:1.8">
-            <b>Fév. 2026</b> : séjour UK 1980-96 → plus de CID. Transfusion reçue → CIT 4 mois (au lieu de CID). Implants dentaires CH post-1993 → OK.<br>
-            <b>LPTh (1er janv. 2025)</b> : gratuité du don inscrite dans la loi. Interdiction de discrimination (orientation sexuelle).<br>
-            <b>Hémovigilance</b> : déclaration Swissmedic dans les 24h (grade ≥2), 15 jours (grade 1).
-          </div></div>
-        </div>
+        <!-- Repères sourcés : rendus par proRendreReperes() à partir de ../api/condense-prescriptions.json -->
+        <p style="font-size:.85rem;color:var(--slate-300);margin:0 0 .75rem">Repères tirés des textes officiels. Chaque point cite son document, sa version, sa date d’entrée en vigueur et son paragraphe.</p>
+        <div id="proReperes"><p style="font-size:.85rem;color:var(--slate-400)">Repères momentanément indisponibles. Les textes officiels restent accessibles par les liens ci-dessus.</p></div>
       </div>
     </div>
 
@@ -1291,7 +1207,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
 const regions = {
   geneve: {
     name:'Genève',site:'CTS — Hôpitaux Universitaires de Genève (HUG)',
-    doctors:'Dre Sophie Waldvogel (responsable), Dre Ivana Perelli (cheffe de clinique)',
+    doctors:'Équipe médicale CTS HUG',
     pop:515000,donors:12500,activeDonors:8200,newDonors:340,
     need:700,fulfilled:645,gap:55,
     stock:{oNeg:45,oPos:72,aNeg:58,aPos:85,bNeg:32,bPos:65,abNeg:78,abPos:90},
@@ -1317,7 +1233,7 @@ const regions = {
   },
   vaud: {
     name:'Vaud',site:'Transfusion Interrégionale CRS — Épalinges (CHUV)',
-    doctors:'Dre Mathilde Gavillet (hématologie), Prof. Renella (pédiatrie)',
+    doctors:'Équipe médicale TIR CRS',
     pop:850000,donors:22000,activeDonors:15500,newDonors:580,
     need:950,fulfilled:890,gap:60,
     stock:{oNeg:62,oPos:78,aNeg:71,aPos:88,bNeg:45,bPos:72,abNeg:85,abPos:92},
@@ -1333,7 +1249,7 @@ const regions = {
   },
   valais: {
     name:'Valais',site:'Service régional valaisan de transfusion sanguine CRS',
-    doctors:'Dre Giorgia Canellini (médecin responsable)',
+    doctors:'Équipe médicale CRS Valais',
     pop:350000,donors:8500,activeDonors:5800,newDonors:210,
     need:380,fulfilled:340,gap:40,
     stock:{oNeg:55,oPos:68,aNeg:62,aPos:79,bNeg:38,bPos:58,abNeg:72,abPos:85},
@@ -1568,7 +1484,7 @@ function changeRegion(){
   var siteEl=document.getElementById('headerSiteName');
   if(siteEl) siteEl.textContent=r.name; // la région seule : ni établissement ni nom de médecin dans l'en-tête
   var bbSite=document.getElementById('proBotSite');
-  if(bbSite) bbSite.textContent='● Connecté — '+r.name;
+  // l'en-tête de BeeBot Pro garde son statut fixe (prototype de recherche) : aucun état « connecté » à un centre
   var pslSite=document.getElementById('pslSiteName');
   if(pslSite) pslSite.textContent=r.site||r.name;
   renderAll();
@@ -1625,7 +1541,7 @@ function toggleAlerts(){toggleProAcc(document.querySelector('#panel-dashboard .p
 function toggleProAcc(head){
   if(!head)return;
   var acc=head.closest('.pro-acc');
-  if(acc)acc.classList.toggle('open');
+  if(acc){acc.classList.toggle('open');if(head.hasAttribute('aria-expanded'))head.setAttribute('aria-expanded',acc.classList.contains('open')?'true':'false');}
 }
 
 // ========================= KPIs =========================
@@ -2348,32 +2264,26 @@ function renderEquity(){
 }
 
 // ========================= BEEBOT PRO =========================
+// Les réponses locales et le panneau Protocoles viennent du condensé des textes officiels (../api/condense-prescriptions.json).
+// Chaque point y porte son document, sa version, sa date d'entrée en vigueur et son paragraphe. Aucune réponse n'est écrite ici de mémoire.
+// sec : sections du condensé reprises dans la réponse ; txt : position de BeeMyBlood, sans source externe ; docs : liste des textes suivis.
 const proKB=[
-  {keys:['rai positive','rai+','anti-c','anti-e','anti-k','allo-immunis','anticorps irrégulier'],
-   r:'En cas de <b>RAI positive</b>, il faut identifier précisément le(s) anticorps (anti-C, anti-E, anti-K, anti-Fy<sup>a</sup>, anti-Jk<sup>a</sup>…). Le labo réalise un <b>panel d’identification</b> sur 10-15 hématies-tests. Une fois l’anticorps identifié :<br><br>• Sélectionner des CE <b>négatifs pour l’antigène correspondant</b><br>• Réaliser une <b>épreuve de compatibilité au labo</b> (LISS/Coombs, ~45 min)<br>• Multi-immunisation (ex: anti-C + anti-E) → CE C−, E−<br>• <b>Validité RAI</b> : 72h si patient transfusé récemment ou femme enceinte, 21 jours sinon<br><br>⚠️ Anticorps antérieurement détecté mais devenu indétectable → considérer comme <b>toujours présent</b> (mémoire immunologique).'},
-  {keys:['drépanocytaire','drépanocytose','scd','hbs','falciform','échange transfusion','érythrocytaphérèse'],
-   r:'Pour un <b>patient vivant avec une drépanocytose</b> :<br><br>• CE obligatoirement <b>phénotypés</b> : compatibles Rh (C, c, E, e) ET Kell (K−)<br>• Idéalement <b>Duffy et Kidd compatibles</b> (risque allo-immunisation élevé : 20-50%)<br>• Tout CE doit être <b>négatif HbS</b> (exclure donneurs porteurs du trait)<br><br><b>Compatibilité ABO simplifiée :</b><br>• A+ : CE A+ phénotypé, <b>A− caucasien acceptable</b> (si pas d’anti-Fy<sup>a</sup>)<br>• O+ : CE O+ phénotypé, O− si dispo<br>• B+ : CE B+ phénotypé, B− si dispo (Duffy− très recherché)<br>• Groupes négatifs : iso-groupe strict, stock critique<br><br>• <b>Érythrocytaphérèse</b> : 6 à 10 CE phénotypés par séance, objectif HbS <30%<br>• <b>Transfusion simple</b> : cible Hb 9-10 g/dL, ne pas dépasser 11 (hyperviscosité)<br>• RAI à contrôler à 72h et 1 mois post-transfusion<br><br>📍 <b>Réseau romand</b> : CTS HUG (échanges + érythrocytaphérèse), Morges (douleur), Riviera (accès vasculaire). CHUV → Épalinges.<br>Spécialistes : <b>Dre Waldvogel</b> (HUG), <b>Dre Gavillet</b> (CHUV / TIR CRS Épalinges), Dre Perelli, Dre Mappoura, Dr Samii (HUG), Dr Cimasoni (péd. HUG), Prof. Renella (péd. CHUV).'},
-  {keys:['seuil','stock critique','alerte','minimum','commande'],
-   r:'<b>Seuils de stock critique</b> au CTS HUG Genève (CE) :<br><br>• <b>O−</b> : 12 poches (donneur universel, urgences vitales)<br>• <b>O+</b> : 30 poches (groupe le plus transfusé)<br>• <b>A+</b> : 25 poches<br>• <b>B+</b> : 15 poches<br>• Groupes rares (B−, AB−) : 5-8 poches<br><br>Sous le seuil → <b>alerte automatique</b> + commande inter-centres (Berne, Zurich, Lausanne via Transfusion Interrégionale CRS).<br>CP : DLC <b>5 jours max</b> → rotation permanente. PFC congelé : jusqu’à 3 ans.<br><br>Objectif journalier CTS Genève : <b>50-70 dons/jour</b> pour maintenir les stocks.'},
-  {keys:['validité rai','durée rai','72h','21 jours','péremption rai'],
-   r:'<b>Durée de validité de la RAI</b> :<br><br>• <b>72 heures</b> : patients transfusés dans les 3 derniers mois, femmes enceintes, antécédent d’allo-immunisation<br>• <b>21 jours</b> : autres patients<br><br>⚠️ RAI positive antérieure devenue indétectable → considérer l’anticorps comme <b>toujours présent</b>. Sélectionner des CE négatifs pour l’antigène même si la RAI actuelle est négative (mémoire immunologique B).'},
-  {keys:['plaquette','cp','compatibilité plaquette','thrombopénie','réfractaire'],
-   r:'<b>Compatibilité plaquettaire (CP)</b> :<br><br>• ABO <b>préférable mais non obligatoire</b> (faible expression sur plaquettes)<br>• <b>Rh</b> : femmes en âge de procréer Rh− → éviter CP Rh+ (ou administrer anti-D 250 UI)<br>• <b>Réfractarité plaquettaire</b> (inefficacité transfusionnelle) → cross-match HLA, recherche anticorps anti-HLA classe I<br>• DLC : <b>5 jours</b> à 22°C sous agitation permanente. Jamais au réfrigérateur !<br><br>Seuils : <b><10 G/L</b> (prophylactique), <b><50 G/L</b> (geste invasif), <b><80-100 G/L</b> (neurochirurgie/ophtalmo).'},
-  {keys:['duffy','fy','fy(a-b-)','duffy négatif','phénotype rare','rare'],
-   r:'<b>Phénotype Duffy négatif Fy(a−b−)</b> :<br><br>• Fréquent en Afrique subsaharienne (~70%), quasi-absent en Europe (~0.01%)<br>• ~30 donneurs identifiés en Suisse romande<br>• Critique pour patients vivant avec une drépanocytose allo-immunisés anti-Fy<sup>a</sup><br>• Anti-Fy<sup>a</sup> : réaction hémolytique retardée + maladie hémolytique du nouveau-né<br><br><b>Autres phénotypes rares</b> :<br>• <b>Bombay (Oh)</b> : <0.0004%, nécessite CE Bombay exclusivement<br>• <b>RhNull</b> : <50 individus dans le monde, coordination ISBT internationale<br>• <b>Jk(a−b−)</b> : ~0.01%, anticorps anti-Jk dangereux (complément in vivo)<br>• <b>p (Tja−)</b> : extrêmement rare, hémolyse sévère<br><br>Le CTS HUG maintient un <b>registre cantonal des donneurs rares</b>. Labo immunohémato : <b>022 372 39 52</b>.'},
-  {keys:['guideline','crs','protocole','réglementation','swissmedic','loi','directive'],
-   r:'<b>Directives Transfusion CRS Suisse</b> :<br><br>• Référentiel complet : <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">vorschriften.blutspende.ch</a><br>• <b>Intervalles de don</b> : CE 3 mois (H) / 4 mois (F), CP 2 sem., Plasma 2 sem.<br>• <b>Fév. 2026</b> : séjour UK 1980-96 → plus de CID. Transfusion reçue → CIT 4 mois<br>• <b>LPTh (1er janv. 2025)</b> : gratuité du don, interdiction de discrimination<br>• <b>Hémovigilance</b> : déclaration Swissmedic 24h (grade ≥2), 15 jours (grade 1)'},
-  {keys:['urgence','o négatif','transfusion massive','hémorragie','protocole urgence','massive'],
-   r:'<b>Protocole transfusion urgente</b> :<br><br>• <b>Urgence vitale immédiate</b> (sans groupe) : CE O− (femmes) ou O+ (hommes >50 ans)<br>• <b>Urgence vitale</b> (groupe connu, RAI inconnue) : CE iso-groupe, compatibilité en parallèle<br>• <b>Transfusion massive</b> (>10 CE/24h) : ratio <b>CE:PFC:CP = 4:4:1</b><br>• Fibrinogène <1.5 g/L → Haemocomplettan® 2-4g<br>• Acide tranexamique 1g IV dans les 3h<br>• Calcium (citrate) : surveiller Ca²⁺ ionisé, corriger si <1.0 mmol/L<br><br>⚠️ Chaque CE O− en urgence = une poche de moins pour les patients chroniques (drépanocytose, thalassémie). Réserver aux vraies urgences vitales.'},
-  {keys:['groupe rare','registre','isbt','phénotype étendu','banque rare'],
-   r:'<b>Groupes rares et registres</b> en Suisse :<br><br>• <b>Registre national</b> : géré par Transfusion CRS Suisse, inclut ~500 donneurs à phénotype rare<br>• <b>Registre ISBT international</b> : coordination pour les phénotypes extrêmement rares (Bombay, RhNull, p/P1PK)<br>• <b>European Rare Donor Panel</b> : réseau EBA reliant 47 banques de sang européennes<br>• <b>En Suisse romande</b> : le CTS HUG tient un registre cantonal (~30 Duffy négatifs, ~15 Kidd rares)<br><br>Pour demande urgente de sang phénotypé rare :<br>1. Contacter le labo immunohémato CTS : <b>022 372 39 52</b><br>2. Demande inter-centres via Transfusion Interrégionale CRS<br>3. Si introuvable nationalement → activation du réseau ISBT/EBA'}
+  {keys:['rai positive','rai+','anti-c','anti-e','anti-k','allo-immunis','anticorps irrégulier'],sec:['pretransfusionnel']},
+  {keys:['drépanocytose','drépanocytaire','scd','hbs','falciform','échange transfusion','érythrocytaphérèse','thalassémie'],sec:['drepanocytose']},
+  {keys:['seuil','stock critique','alerte','minimum','commande'],txt:'Les seuils de stock affichés dans ce portail sont des valeurs de démonstration. Pour les seuils réels, adressez-vous à votre service de transfusion.'},
+  {keys:['validité rai','durée rai','72h','96h','21 jours','péremption rai'],sec:['pretransfusionnel']},
+  {keys:['plaquette','cp','compatibilité plaquette','thrombopénie','réfractaire'],sec:['plaquettes']},
+  {keys:['duffy','fy','fy(a-b-)','duffy négatif','phénotype rare','rare'],sec:['rares']},
+  {keys:['guideline','crs','protocole','réglementation','swissmedic','loi','directive','hémovigilance'],sec:['vigilance'],docs:true},
+  {keys:['urgence','o négatif','transfusion massive','hémorragie','protocole urgence','massive'],sec:['urgence']},
+  {keys:['groupe rare','registre','isbt','phénotype étendu','banque rare'],sec:['rares']}
 ];
 
 // Mots-clés de la base locale dans la langue choisie, comme dans l'espace donneur (KB_MOTS) : une question posée
 // en anglais, en allemand, en italien ou en romanche trouve la même fiche. Clé : premier mot-clé français de la fiche.
 var PRO_KB_MOTS={
   'rai positive':{en:['antibody screen','positive screen','irregular antibod','alloantibod','alloimmunis','alloimmuniz','anti-c','anti-e','anti-k'],de:['antikorpersuchtest','antikorper','irregulare antikorper','alloimmunisierung','anti-c','anti-e','anti-k'],it:['ricerca anticorpi','anticorpi irregolari','alloimmunizzazione','anti-c','anti-e','anti-k'],rm:['anticorps irregular','alloimmunisaziun','anti-c','anti-e','anti-k']},
-  'drépanocytaire':{en:['sickle','hbs','exchange transfusion','red cell exchange','erythrocytapheresis'],de:['sichelzell','hbs','austauschtransfusion','erythrozytapherese'],it:['drepanocit','falciform','hbs','eritrocitoaferesi','eritroexchange'],rm:['drepanocit','falciform','hbs','eritrocitaferesa','transfusiun da barat']},
+  'drépanocytose':{en:['sickle','hbs','exchange transfusion','red cell exchange','erythrocytapheresis'],de:['sichelzell','hbs','austauschtransfusion','erythrozytapherese'],it:['drepanocit','falciform','hbs','eritrocitoaferesi','eritroexchange'],rm:['drepanocit','falciform','hbs','eritrocitaferesa','transfusiun da barat']},
   'seuil':{en:['threshold','critical stock','alert','minimum stock','order'],de:['schwelle','kritischer bestand','alarm','mindestbestand','bestellung'],it:['soglia','scorta critica','allerta','scorta minima','ordine'],rm:['limita','stock critic','alarm','stock minimal','empustaziun']},
   'validité rai':{en:['screen validity','sample validity','valid for','72 h','72h','21 days'],de:['gultigkeit','gultig','72 h','72h','21 tage'],it:['validita','valido','72 ore','72h','21 giorni'],rm:['validitad','valid','72 uras','72h','21 dis']},
   'plaquette':{en:['platelet','thrombocytopenia','refractor'],de:['thrombozyt','thrombozytopenie','refraktar'],it:['piastrin','trombocitopenia','refrattar'],rm:['trombocit','trombocitopenia','refractar']},
@@ -2398,6 +2308,75 @@ function proKBMatch(q){
   });
   return bestScore>=1?best:null;
 }
+
+// ---- Repères sourcés (condensé des textes officiels) ----
+var proCondense=null;
+var PRO_STATUT='BeeMyBlood est un prototype de recherche, sans statut de dispositif médical. Le texte officiel et le protocole de votre établissement font foi.';
+var PRO_ICONES={pretransfusionnel:'🔬',urgence:'🩸',drepanocytose:'🧬',plaquettes:'📊',rares:'🧩',vigilance:'⚖️'};
+function proEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function proJour(x){ // '01/02/2026' ou '2026-12-06' -> '01.02.2026'
+  var m=String(x||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?m[3]+'.'+m[2]+'.'+m[1]:String(x||'').replace(/\//g,'.');
+}
+function proDocSource(d){ // titre officiel (gardé en français), numéro, version, date d'entrée en vigueur
+  var T=window.bmbT||String;
+  return '<span translate="no" lang="fr">'+proEsc(d.titre)+'</span>, n° '+proEsc(d.numero)+(d.version?', '+T('version')+' '+proEsc(d.version):'')+', '+T('en vigueur dès le')+' '+proJour(d.en_vigueur_des);
+}
+function proSection(id){
+  var r=null;
+  ((proCondense&&proCondense.sections)||[]).forEach(function(x){if(x.id===id)r=x;});
+  return r;
+}
+// Une section : ses points, le paragraphe entre parenthèses, puis la source complète et la date de lecture
+function proSectionHtml(sec){
+  var T=window.bmbT||String,docs={},cites=[],h='<ul class="rep-liste">';
+  proCondense.documents.forEach(function(d){docs[d.cle]=d;});
+  sec.points.forEach(function(pt){
+    (pt.refs||[]).forEach(function(k){if(docs[k]&&cites.indexOf(k)<0)cites.push(k);});
+    h+='<li>'+proEsc(T(pt.texte))+(pt.passage?' <span class="rep-pass" translate="no" lang="fr">('+proEsc(pt.passage)+')</span>':'')+'</li>';
+  });
+  h+='</ul><p class="rep-src">📄 '+cites.map(function(k){return proDocSource(docs[k]);}).join(' · ')+'. '
+    +proEsc(T('Lu à la source par BeeMyBlood le '+proJour(sec.lu_le||proCondense.verifie_le)+'. Le texte officiel fait foi.'))+'</p>';
+  return h;
+}
+function proDocsHtml(){ // textes en vigueur suivis par BeeMyBlood, avec version et date
+  var T=window.bmbT||String,c=proCondense,h='<b>'+proEsc(T('Textes officiels suivis par BeeMyBlood'))+'</b><ul class="rep-liste">';
+  c.documents.forEach(function(d){if(d.statut!=='à venir')h+='<li>'+proDocSource(d)+'</li>';});
+  h+='</ul><p class="rep-src">'+proEsc(T('Liste contrôlée le '+proJour(c.verifie_le)+'.'))
+    +(c.a_venir&&c.a_venir.date?' '+proEsc(T('De nouvelles versions entrent en vigueur le '+proJour(c.a_venir.date)+'.')):'')
+    +' <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" rel="noopener" style="color:var(--amber-400)" translate="no">vorschriften.blutspende.ch</a></p>';
+  return h;
+}
+function proStatutHtml(){return '<p class="rep-statut">'+proEsc((window.bmbT||String)(PRO_STATUT))+'</p>';}
+// Réponse locale de BeeBot Pro pour une fiche de proKB ; null si le condensé n'est pas chargé
+function proReponseLocale(fiche){
+  var T=window.bmbT||String,h='';
+  if(fiche.txt) h+=proEsc(T(fiche.txt));
+  if(fiche.sec||fiche.docs){
+    if(!proCondense) return null;
+    (fiche.sec||[]).forEach(function(id){var x=proSection(id);if(x)h+='<b>'+proEsc(T(x.titre))+'</b>'+proSectionHtml(x);});
+    if(fiche.docs) h+=proDocsHtml();
+  }
+  return h+proStatutHtml();
+}
+function proRendreReperes(){
+  var el=document.getElementById('proReperes'),T=window.bmbT||String;
+  if(!el||!proCondense) return;
+  var ouverts={};
+  el.querySelectorAll('.pro-acc.open').forEach(function(a){ouverts[a.getAttribute('data-rep')]=1;});
+  el.setAttribute('data-no-i18n',''); // textes déjà rendus dans la langue choisie
+  el.innerHTML=proCondense.sections.filter(function(x){return x.repere_pro;}).map(function(x){
+    var o=ouverts[x.id];
+    return '<div class="pro-acc'+(o?' open':'')+'" data-rep="'+proEsc(x.id)+'">'
+      +'<button type="button" class="pro-acc-head" aria-expanded="'+(o?'true':'false')+'" onclick="toggleProAcc(this)">'
+      +'<span style="display:flex;align-items:center;gap:.5rem"><span aria-hidden="true">'+(PRO_ICONES[x.id]||'📄')+'</span><span style="font-weight:700">'+proEsc(T(x.titre))+'</span></span>'
+      +'<svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>'
+      +'<div class="pro-acc-body"><div class="rep-corps">'+proSectionHtml(x)+'</div></div></div>';
+  }).join('')+proStatutHtml();
+}
+fetch('../api/condense-prescriptions.json').then(function(r){if(!r.ok)throw new Error('condensé');return r.json();})
+  .then(function(c){proCondense=c;proRendreReperes();}).catch(function(){});
+if(window.bmbI18n&&bmbI18n.surChangement) bmbI18n.surChangement(proRendreReperes);
 
 // Conversion Markdown simple -> HTML (gras, italique, listes, titres, sauts de ligne)
 function mdToHtml(s){
@@ -2473,9 +2452,9 @@ function proCallAPI(q,qFr){
   .catch(function(){
     proRemoveTyping();
     // Fallback to local KB
-    var match=proKBMatch(qFr||q);
-    if(match) proAddMsg(T(match.r),false);
-    else proAddMsg(T('Question intéressante. Je n’ai pas de réponse spécifique dans ma base de connaissances locale, et l’API n’est pas disponible actuellement.<br><br>Je vous recommande :<br>• <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" style="color:var(--amber-400)">Directives Transfusion CRS Suisse</a><br>• Médecin du CTS HUG : <b>022 372 39 51</b><br>• Labo immunohématologie : <b>022 372 39 52</b>'),false);
+    var match=proKBMatch(qFr||q), rep=match?proReponseLocale(match):null;
+    if(rep) proAddMsg(rep,false);
+    else proAddMsg(proEsc(T('Cette question sort des repères vérifiés par BeeMyBlood, et l’assistant en ligne est indisponible pour le moment.'))+'<br><br>'+proEsc(T('Consultez les Prescriptions de Transfusion CRS Suisse ou le protocole de votre établissement.'))+' <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" rel="noopener" style="color:var(--amber-400)" translate="no">vorschriften.blutspende.ch</a>'+proStatutHtml(),false);
   });
 }
 
