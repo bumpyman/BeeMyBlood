@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- - Page projet : le titre devient « Vers des soins plus efficaces, moins coûteux et axés sur la valeur ajoutée ». L'anglais reste « Towards cost-effective and value-based care ».
 - - Espace donneur, accueil : le bouton principal s'intitule « Vérifier mon éligibilité ».
 - - Espace donneur, accueil : le premier écran part de la question de la personne (« Tu veux donner ton sang? »), dit le bénéfice en une phrase et met en avant « Vérifier si je peux donner », puis « Trouver une collecte » et la réservation sur le site du centre. HémoRush, le guide et la FAQ suivent.
 - - Page projet, anglais : le titre devient « The blood supply is fragile and transfusions are costly ».
