@@ -114,7 +114,7 @@
     if (/fetch|network/i.test(m)) return 'Le serveur est injoignable. Vérifiez votre réseau.';
     return 'Une erreur est survenue : ' + m.slice(0, 140);
   }
-  var pied = '<div class="bmba-foot">Hébergé en Suisse · <a href="'+RACINE+'">Retour à l’accueil</a></div>';
+  var pied = '<div class="bmba-foot">BeeMyBlood est un prototype de recherche en version alpha, sans statut de dispositif médical. La réservation d’un don se fait sur l’outil officiel de chaque centre de transfusion.</div><div class="bmba-foot" style="margin-top:6px">Hébergé en Suisse · <a href="'+RACINE+'">Retour à l’accueil</a></div>';
 
   // ---------- Étape 1 : courriel ----------
   var INTRO = {

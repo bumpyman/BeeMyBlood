@@ -188,7 +188,7 @@ details.bloc>summary h3{font-size:1rem;font-weight:600;margin:0}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223a" data-espace="receiver"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261225b" data-espace="receiver"></script>
 </head><body>
 <!-- ==================== GATE PAGE ==================== -->
 <div id="gate" style="position:fixed;inset:0;z-index:99999;background:var(--dk);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem">
@@ -511,6 +511,7 @@ Le fer absorbé par l'alimentation aggrave la surcharge. Certains aliments inter
 </div>
 <div class="vw" id="v-bot">
 <h2 style="font-family:var(--fd);font-size:1.40rem;margin-bottom:.4rem">🤖 BeeBot Receveur</h2>
+<p class="bmb-statut-proto" style="font-size:.85rem;line-height:1.5;color:var(--tm,inherit);margin:0 0 .7rem">BeeMyBlood est un prototype de recherche en version alpha, sans statut de dispositif médical. La réservation d’un don se fait sur l’outil officiel de chaque centre de transfusion.</p>
 <div class="cd">
 <div class="chb" id="chatBox"><div class="cm cb">Bonjour<span class="bmb-prenom" translate="no"></span> ! Posez-moi vos questions sur les transfusions, la thalassémie, la chélation, vos droits... 💛</div></div>
 <div style="display:flex;gap:.4rem"><input type="text" class="fi" id="chatIn" placeholder="Votre question…" aria-label="Votre question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendChat()" style="flex:1"><button class="btn bp bs2" onclick="sendChat()">Envoyer</button></div>
@@ -829,7 +830,7 @@ document.addEventListener('DOMContentLoaded',function(){[['.nt-plus-b','ntDrop']
 document.addEventListener('DOMContentLoaded',function(){buildHist();buildDroits();buildThk();buildChk();mkCh('chHome',hD)});
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../acces.js?v=20261208" data-espace="receveur" data-racine="../" defer></script>
+<script src="../acces.js?v=20261225" data-espace="receveur" data-racine="../" defer></script>
 <script src="../profil.js?v=20261215" data-espace="receveur" defer></script>
 <script src="mon-suivi.js?v=20261221a" defer></script>
 <script src="../a11y.js?v=20261224" defer></script>

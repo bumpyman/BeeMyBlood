@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261230a">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261223a" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261225b" data-espace="donor"></script>
 <style>
 .qh-page{position:relative;background:#fff;aspect-ratio:595.22/842;width:100%;max-width:900px;margin:0 auto 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);border-radius:4px;overflow:hidden}
 .qh-page img,.qh-page svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
@@ -510,7 +510,7 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=0.7.0m"></script>
+<script src="../assets/app.js?v=0.7.0n"></script>
 <script src="../assets/questionnaire-hug.js?v=0.7.0e"></script>
 <script>
 updateBreadcrumb('questionnaire');
@@ -722,7 +722,7 @@ try{
 document.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ var p=window.BeeProfil&&window.BeeProfil.lire(); if(!p) return; var pre=document.getElementById('qh-prenom'), nom=document.getElementById('qh-nom'); if(pre&&!pre.value&&p.prenom) pre.value=p.prenom; if(nom&&!nom.value&&p.nom) nom.value=p.nom; var ddn=document.getElementById('qh-ddn'); if(ddn&&!ddn.value&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(p.naissance||'')) ddn.value=p.naissance; var sx=document.getElementById('qh-sexe'); if(sx&&!sx.value&&p.sexe) sx.value=p.sexe==='H'?'M':'F'; }catch(e){} },500); });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../../acces.js?v=20261208" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
+<script src="../../acces.js?v=20261225" data-espace="donneur" data-racine="../../" data-public="1" defer></script>
 <script src="../../profil.js?v=20261215" data-espace="donneur" defer></script>
 <script src="../../partage.js?v=0.7.0f" defer></script>
 <script src="../../lexique.js?v=20261223" defer></script>
