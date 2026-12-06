@@ -6,7 +6,7 @@
 module.exports = {
   // Titres des parties repliées
   "L’approvisionnement en sang reste fragile": ["The blood supply remains fragile", "Die Blutversorgung bleibt fragil", "L’approvvigionamento di sangue resta fragile", "Il provediment cun sang resta fragil"],
-  "et chaque transfusion coûte cher": ["and every transfusion is costly", "und jede Transfusion ist teuer", "e ogni trasfusione costa cara", "e mintga transfusiun custa bler"],
+  "et chaque transfusion coûte cher": ["and transfusions are costly", "und jede Transfusion ist teuer", "e ogni trasfusione costa cara", "e mintga transfusiun custa bler"],
   "Les défis documentés se relèvent": ["Documented challenges can be overcome", "Dokumentierte Herausforderungen lassen sich meistern", "Le sfide documentate si superano", "Las sfidas documentadas sa laschan superar"],
   "Chaque personne transfusée serait accompagnée": ["Every person who receives transfusions would be supported", "Jede Person, die Transfusionen erhält, würde begleitet", "Ogni persona trasfusa sarebbe accompagnata", "Mintga persuna che retschaiva transfusiuns vegniss accumpagnada"],
   "avant, pendant et après": ["before, during and after", "vorher, währenddessen und danach", "prima, durante e dopo", "avant, durant e suenter"],
