@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur et page Collectes : les deux phrases d'accompagnement reprennent le mot du bouton (« ton éligibilité », « votre éligibilité »)
 - Écran d'accès du portail professionnel : la ligne « Portail professionnel · version alpha » ne se répète plus au-dessus du titre
 - Formulaire d'accès : la première phrase dit le bénéfice (recevoir une invitation, tester, donner son avis) ; la procédure de connexion passe sous le bouton d'envoi (P3)
 - - Portail professionnel : l'écran d'accès propose d'abord les deux outils ouverts sans compte (maturité numérique, règlement SoHO), puis la demande d'accès alpha et la connexion des personnes déjà invitées.
