@@ -120,21 +120,28 @@
   var INTRO = {
     donneur: 'Le test d’éligibilité, les centres, le guide, HémoRush, la FAQ et BeeBot sont ouverts à tout le monde. Mon profil, les défis, l’impact, le flux du centre et la réalité virtuelle s’ouvrent sur invitation.',
     receveur: 'L’espace receveur·se est en phase de test et s’ouvre sur invitation.',
-    pro: 'Le portail professionnel est en phase de test et s’ouvre sur invitation.',
+    pro: 'Le portail s’ouvre sur invitation. Deux outils s’utilisent dès maintenant, sans compte.',
     admin: 'L’administration est réservée à l’équipe du projet.',
     connexion: 'Saisissez l’adresse avec laquelle votre accès a été approuvé.'
   };
   function ecranCourriel(pre){
     var choix = ESPACE!=='connexion';
     var titre = !choix ? 'Se connecter' : (PUBLIC ? 'Fonction réservée aux testeurs invités' : 'Espace réservé aux testeurs invités');
+    // Portail professionnel : les deux outils ouverts sans compte passent avant la connexion
+    var pro = ESPACE==='pro';
+    if(pro) titre = 'Portail professionnel, version alpha';
+    var essais = !pro ? '' : '<a class="bmba-btn bmba-choix" href="'+RACINE+'pro/maturite/">Évaluer la maturité numérique de mon établissement</a>'
+      +'<a class="bmba-btn bmba-choix" href="'+RACINE+'pro/soho/" data-sans-lexique>Préparer mon établissement au règlement SoHO</a>'
+      +'<a class="bmba-btn sec bmba-choix" href="'+RACINE+'acces/?espace=pro">Demander un accès alpha</a>';
     ecran(etapes(1)+'<div class="bmba-h">'+titre+'</div><p class="bmba-p">'+(INTRO[ESPACE]||INTRO.connexion)+'</p>'
+      +essais
       +(choix?'<div class="bmba-q">Déjà invité·e ?</div>':'')
       +'<input class="bmba-in" id="bmbaEmail" type="email" autocomplete="email" inputmode="email" aria-label="Adresse courriel" aria-describedby="bmbaErr" placeholder="prenom.nom@exemple.ch" value="'+(pre||'')+'">'
       +'<button class="bmba-btn" id="bmbaSend">Recevoir mon code</button>'
       +'<p class="bmba-note">'+(choix?'Même adresse que votre demande. ':'')+'Un code reçu par courriel remplace le mot de passe. Vous restez connecté·e sur cet appareil.</p>'
       +'<div class="bmba-err" id="bmbaErr" role="alert"></div>'
-      +(choix?'<div class="bmba-q">Pas encore invité·e ?</div>':'')
-      +'<a class="bmba-btn sec bmba-choix" href="'+RACINE+'acces/'+(choix?'?espace='+ESPACE:'')+'">Demander un accès</a>'
+      +(choix&&!pro?'<div class="bmba-q">Pas encore invité·e ?</div>':'')
+      +(pro?'':'<a class="bmba-btn sec bmba-choix" href="'+RACINE+'acces/'+(choix?'?espace='+ESPACE:'')+'">Demander un accès</a>')
       +(PUBLIC?'<button class="bmba-btn sec" id="bmbaLibre">Poursuivre la visite</button>':'')+pied);
     var libre=document.getElementById('bmbaLibre'); if(libre) libre.onclick=function(){ attente=null; fermer(); };
     var go = function(){
