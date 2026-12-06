@@ -21,6 +21,7 @@ h1{font-family:'Playfair Display',serif;font-size:26px;line-height:1.2;margin-bo
 h1 span{color:var(--gold)}
 .lead{color:var(--text-dim);font-size:14.5px;margin-bottom:18px}
 .statut-proto{color:var(--text-dim);font-size:13.5px;line-height:1.5;margin:16px 0 12px}
+.apres-envoi{color:var(--text-dim);font-size:13.5px;line-height:1.5;margin:10px 0 0;text-align:center}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
 .step{padding:10px;border-radius:12px;background:rgba(var(--gold-rgb),.05);border:1px solid rgba(var(--gold-rgb),.12);font-size:12.5px;color:var(--text-dim);line-height:1.4}
 .step b{display:block;color:var(--gold-light);font-size:13px;margin-bottom:2px}
@@ -46,14 +47,14 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
 @media(max-width:360px){.roles{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261225b"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261226k"></script>
 </head>
 <body>
 <nav><a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a><details class="bmb-menu"><summary>Menu</summary><div class="bmb-menu-liens"><a href="../recits/">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres clés</a><a href="../reseau/">Réseau</a><a href="../annonces/">Entraide</a><a href="../referentiel/">Référentiel</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a><a href="../projet/faq/">FAQ</a></div></details><a href="../" style="font-size:14px">Accueil</a></nav>
 <main>
   <div class="box" id="box">
     <h1>Demander un accès <span>alpha</span></h1>
-    <p class="lead">BeeMyBlood est en phase de test. L’accès aux espaces se fait sur invitation, après un court accord de confidentialité. Vous vous connectez avec un code reçu par courriel, puis vous restez connecté·e sur votre appareil.</p>
+    <p class="lead">Recevez une invitation pour tester BeeMyBlood et donner votre avis à l’équipe du projet.</p>
     <div class="steps">
       <div class="step"><b>1 · Vous demandez</b>Ce formulaire, une minute.</div>
       <div class="step"><b>2 · Nous approuvons</b>Espace par espace ; vous recevez un courriel de confirmation, en général sous 48 h.</div>
@@ -76,6 +77,7 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
       <textarea id="motif" placeholder="Votre lien avec le don ou la transfusion, ce que vous aimeriez évaluer…"></textarea>
       <p class="statut-proto">BeeMyBlood est un prototype de recherche en version alpha, sans statut de dispositif médical. La réservation d’un don se fait sur l’outil officiel de chaque centre de transfusion.</p>
       <button class="btn" id="btn" type="submit">Envoyer ma demande</button>
+      <p class="apres-envoi">Connexion par code reçu par courriel, après un court accord de confidentialité.</p>
       <div class="err" id="err" role="alert"></div>
     </form>
     <p class="small">Vos nom, courriel, organisation et rôle servent uniquement à gérer l’accès et à documenter le test. Hébergement en Suisse (site chez Infomaniak à Genève, comptes chez Supabase à Zurich), conservation trois ans au plus, suppression sur demande à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> (<a href="../projet/confidentialite/">détails</a>). Déjà invité·e ? <a href="../connexion/">Se connecter</a>.</p>

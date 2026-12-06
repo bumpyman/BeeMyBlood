@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Formulaire d'accès : la première phrase dit le bénéfice (recevoir une invitation, tester, donner son avis) ; la procédure de connexion passe sous le bouton d'envoi (P3)
 - - Portail professionnel : l'écran d'accès propose d'abord les deux outils ouverts sans compte (maturité numérique, règlement SoHO), puis la demande d'accès alpha et la connexion des personnes déjà invitées.
 - - Accueil : les trois entrées du premier écran s'intitulent « Je donne mon sang », « Je reçois du sang » et « Je suis professionnel·le de la santé », chacune avec son action en sous-titre.
 - - Espace donneur, carte : la fiche du centre de transfusion des HUG renvoie aux horaires et à la prise de rendez-vous du site des HUG. Les horaires écrits en dur et la mention d'affluence sont retirés.
