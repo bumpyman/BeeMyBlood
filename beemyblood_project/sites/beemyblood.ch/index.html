@@ -24,7 +24,7 @@
 <meta name="description" content="BeeMyBlood relie les personnes qui donnent leur sang, celles qui en reçoivent et les professionnel·le·s : assistants IA, simulation des stocks, sangs rares, accès équitable. Code ouvert, hébergé en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/bmb.css?v=20261217">
+<link rel="stylesheet" href="assets/bmb.css?v=20261226">
 <script src="assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -386,7 +386,7 @@ footer a{color:var(--gold)}
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script>
 <script src="lexique.js?v=20261223" defer></script>
-<script src="a11y.js?v=20261224" defer></script>
+<script src="a11y.js?v=20261226" defer></script>
 <script>
 /* Lien vers la fiche de l'OMS : version française en français, version anglaise dans les autres langues (l'OMS ne la publie ni en allemand ni en italien). */
 (function(){function maj(){var l=window.bmbLangue||document.documentElement.lang||'fr',fr=(l==='fr');Array.prototype.forEach.call(document.querySelectorAll('a[data-oms]'),function(a){a.href='https://www.who.int/'+(fr?'fr/':'')+'news-room/fact-sheets/detail/blood-safety-and-availability';a.setAttribute('hreflang',fr?'fr':'en');});Array.prototype.forEach.call(document.querySelectorAll('a[data-fedlex]'),function(a){var f=/^(fr|de|it|en|rm)$/.test(l)?l:'fr';a.href='https://www.fedlex.admin.ch/eli/'+a.getAttribute('data-fedlex')+'/'+f;a.setAttribute('hreflang',f);});}window.addEventListener('bmb-lang',maj);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',maj);else maj();})();
