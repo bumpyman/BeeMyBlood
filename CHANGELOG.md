@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur : pastille « Prototype · en développement » en tête de chaque page pour les testeurs invités connectés
 - Espace receveur : pastille « Prototype · en développement » en tête de chaque écran, comme dans le portail professionnel
 - Liens OneDoc du centre des HUG : adresse actuelle de la page « Don du sang HUG » (l'ancienne redirigeait)
 - Espace donneur et page Collectes : les deux phrases d'accompagnement reprennent le mot du bouton (« ton éligibilité », « votre éligibilité »)

@@ -1490,3 +1490,10 @@ body:has(#onboard-modal.show) nav,body:has(.bmbp-ov) nav{z-index:3300}
   [aria-pressed="true"],[aria-current="page"],[aria-selected="true"],.nav-tab.active,.canton-btn.active,.acc-toggle.open{outline:2px solid Highlight;outline-offset:-2px}
   a[href]{text-decoration:underline}
 }
+/* Pastille de statut : visible une fois la personne connectée comme testeur invité (body.bmb-alpha, posé par acces.js) */
+.proto-ligne{display:none;margin:0 auto;max-width:1200px;width:100%;padding:66px 16px 0}
+body.bmb-alpha .proto-ligne{display:block}
+/* la pastille occupe la marge haute de la vue, placée sous la barre fixe : le contenu ne descend pas sur ordinateur */
+body.bmb-alpha .proto-ligne + .view{padding-top:8px!important}
+@media(max-width:640px){.proto-ligne{padding:62px 8px 0}}
+.nb-proto{display:inline-block;padding:1px 9px;border:1px solid var(--gold);border-radius:99px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;color:var(--gold);background:rgba(242,169,59,.12)}
