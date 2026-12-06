@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Professional portal: « Temps réel » removed (the portal shows demonstration data): header label replaced by « Données de démonstration », rare-blood search described as a demonstration, stock monitoring sentence without « en temps réel »; translations (lot 94).
 - Project page, field evidence: « défis concrets rapportés par le personnel de terrain que nous n’avons pas trouvés dans les études scientifiques » (wording limited to what was searched); translations (lot 93).
 - Project page, story: fifth sentence completed (donating made easier and more fun, on time and seamlessly), English wording by the author; translations (lot 92).
 - Project page: three documented challenges added on blood and plasma sovereignty (plasma for medicines limited to surplus plasma in Switzerland, Transfusion CRS Suisse 2025; immunoglobulins made from plasma bought on the world market, about 80% of world demand met according to manufacturers surveyed, Federal Office for National Economic Supply 2019; EU regulation 2024/1938 recital 65 on imports from third countries and public plasma collection), each read at its source, with translations; « Accueil » button removed from the header of the project page; ESCF logo cropped to its content so that it shows larger.
