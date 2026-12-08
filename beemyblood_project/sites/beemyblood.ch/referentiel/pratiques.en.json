@@ -3005,6 +3005,189 @@
    ],
    "resume": "The British Blood Stocks Management Scheme defines the issuable inventory index and gives targets by hospital size, for example 3 to 4 days of O RhD positive for a very large user and 6 to 8 days for a small one; it aims for less than 2.5% of red cells destroyed. In the Netherlands, a national survey of 100 hospitals showed that common indicators were feasible and revealed gaps. The International Society of Blood Transfusion proposes 50 indicators for blood establishments and hospital blood banks, each with its method of calculation.",
    "limites": "Expert opinion and surveys; no trial shows that monitoring indicators on its own reduces destruction."
+  },
+  "Irradiation des plaquettes le jour de la transfusion": {
+   "titre": "Irradiating platelets on the day of transfusion",
+   "en_clair": "Platelets irradiated on the day of transfusion raise the platelet count better than platelets irradiated in advance. This result comes from a single Swiss study in children.",
+   "pourquoi": "Irradiation protects fragile patients from a serious graft-versus-host reaction, but it could reduce the effectiveness of platelets if done too early.",
+   "en_pratique": [
+    "Irradiate apheresis platelet concentrates on the day of transfusion rather than 24 hours or more in advance."
+   ],
+   "resume": "Across 1000 concentrates transfused to 144 children in Bern, platelet recovery at one hour was 27.7% for units irradiated in advance and 35.0% for those irradiated the same day. The latter did about as well as non-irradiated units. In Basel, irradiated platelets and pathogen-inactivated platelets showed comparable effectiveness.",
+   "limites": "Retrospective study from a single paediatric centre, with no measure of bleeding."
+  },
+  "Plan de secours en cas de panne informatique": {
+   "titre": "Backup plan for an IT failure",
+   "en_clair": "A long outage or a cyberattack can deprive the laboratory of its software. A paper plan, prepared and practised, makes it possible to keep ordering, tracking inventory and issuing safely.",
+   "pourquoi": "Without software, compatibility checking, traceability and ordering rest on manual steps that few staff have practised.",
+   "en_pratique": [
+    "Keep paper copies of shortage plans, order forms and daily inventory and destruction forms.",
+    "Bring the inventory of remote refrigerators back to the laboratory and postpone whatever is not urgent.",
+    "If ABO compatibility can no longer be guaranteed, stop routine work and use only the emergency supply.",
+    "Validate the manual procedures and practise them regularly."
+   ],
+   "resume": "The 2026 English guide for transfusion teams devotes two sections to a national power cut and to a cyberattack. The British inventory management guide provides two printable forms for keeping track of inventory and destruction by hand. The 2020 British recommendations ask each team for a plan based on local and national plans, with a debrief after every incident.",
+   "limites": "Guides based on experience of incidents; no comparative study."
+  },
+  "Plasma lyophilisé pour les sites isolés": {
+   "titre": "Freeze-dried plasma for remote sites",
+   "en_clair": "Dried plasma keeps without a freezer and is prepared in a few minutes. It is practical far from hospital, but its effect on survival is not demonstrated.",
+   "pourquoi": "Frozen plasma needs a freezer and thawing time, which delays treatment and leads to thawed units being destroyed for nothing.",
+   "en_pratique": [
+    "Reserve it for places where frozen plasma is hard to keep: rescue helicopter, ambulance, small remote site.",
+    "Follow the reconstitution instructions and transfuse without delay; the provisional British specification provides for 6 months’ storage between 2 and 25 °C and at most 6 hours after reconstitution.",
+    "Record every use and take part in ongoing trials."
+   ],
+   "resume": "A systematic review of 9 studies (606 patients treated) concludes that the data allow neither recommending nor advising against freeze-dried plasma in severe haemorrhage. A meta-analysis of 12 studies in injured patients finds no difference in mortality or number of products transfused compared with frozen plasma. An Australian pilot trial by helicopter showed that the study was feasible: 20 of the 25 eligible patients were included, with no serious adverse event.",
+   "limites": "Almost all studies are small or without a control group; a large trial is lacking."
+  },
+  "Triage des transfusions en pénurie extrême": {
+   "titre": "Transfusion triage in an extreme shortage",
+   "en_clair": "If demand far exceeds the blood available, a framework written in advance helps to decide who should be transfused first, in a fair and transparent way. These frameworks exist in England and Canada; they have not been evaluated in a real situation.",
+   "pourquoi": "Without a prepared rule, the decision falls on the doctor on call, alone, at the worst moment.",
+   "en_pratique": [
+    "Prepare the triage framework with clinicians and ethics specialists, outside any crisis.",
+    "Activate it only when all measures on supply and demand have been exhausted.",
+    "Entrust decisions to a triage team, record them and communicate them.",
+    "Test the framework through shortage simulation exercises."
+   ],
+   "resume": "The English National Blood Transfusion Committee published in 2020 a triage tool for massive haemorrhage during a severe national shortage, adapted from a Canadian framework based on evidence and ethics. Its aim is to save the greatest number of life years. It complements the shortage plans for red cells and platelets. The Canadian committee maintains an equivalent framework for the red phase, with a triage team.",
+   "limites": "Expert opinion; there is no way to predict early which patients will not survive despite transfusion."
+  },
+  "Délivrance électronique sans épreuve au laboratoire": {
+   "titre": "Electronic issue without a laboratory crossmatch",
+   "en_clair": "When the patient’s group is confirmed and the antibody screen is negative, the laboratory software can assign a compatible unit without further testing. The unit stays in inventory until it is needed.",
+   "pourquoi": "Crossmatching units in advance ties them up for a patient who often will not need them.",
+   "en_pratique": [
+    "Reserve this method for patients with no known or detected antibody, whose group matches their history.",
+    "Use validated software that blocks any ABO-incompatible unit, with automated grouping and antibody screening read by barcode.",
+    "Keep a validated manual procedure for breakdowns and for excluded patients.",
+    "Track the ratio of crossmatched units to issued units as an efficiency indicator."
+   ],
+   "resume": "The European guide accepts electronic issue by validated software that never allows ABO-incompatible red cells to be issued; the British recommendation sets the conditions. In one hospital, the new rule brought the ratio of crossmatched to issued units from 1.15 to 1.00, with median issue time lengthened by one minute (14 minutes). In China, in 40,228 crossmatches done in parallel, 6 incompatibilities due to an antibody absent from the reagent red cells were found.",
+   "limites": "Observational evidence; safety depends on the quality of the software and of the antibody screen, to be adapted to the local population."
+  },
+  "Dépistage génétique RHD des donneurs RhD négatif": {
+   "titre": "RHD genetic screening of RhD-negative donors",
+   "en_clair": "Since 2013, Swiss donors classed as RhD negative have also been checked with a genetic test. This test identifies rare donors who in fact carry a very weak D antigen.",
+   "pourquoi": "A unit wrongly labelled RhD negative can cause an RhD-negative recipient to make an anti-D antibody.",
+   "en_pratique": [
+    "Test each new RhD-negative donor once with a genetic test of the RHD gene, in addition to serological reagents.",
+    "Pool the samples in small mixes, of 20 or 24 in the Swiss studies, to limit cost.",
+    "Reclassify as RhD positive donors carrying an expressed variant and correct their record."
+   ],
+   "resume": "In 2012, of 25,370 RhD-negative donors tested in Bern and Zurich, 120 carried the RHD gene (0.47%) and 37 had to be reclassified as RhD positive (0.15%). Three preparatory studies had found 65 carriers among 26,243 donors, 31 of whom were reclassified. Screening still reveals new variants in first-time donors.",
+   "limites": "The studies describe the yield of the test; they do not count the immunisations avoided in recipients."
+  },
+  "Génotypage RHD fœtal avant l’immunoglobuline anti-D": {
+   "titre": "Fetal RHD genotyping before anti-D immunoglobulin",
+   "en_clair": "A blood sample from an RhD-negative pregnant woman reveals the RhD group of the fetus. Anti-D immunoglobulin is then given only to women who need it.",
+   "pourquoi": "Anti-D immunoglobulin is a blood-derived product available in limited quantity, and more than a third of RhD-negative women carry an RhD-negative baby.",
+   "en_pratique": [
+    "Offer the test from the 18th week of pregnancy, as recommended in Switzerland since 2020.",
+    "Reserve anti-D immunoglobulin for women whose fetus is RhD positive.",
+    "Set out in writing what to do with inconclusive results (120 samples out of 7192), often due to a variant of the RHD gene."
+   ],
+   "resume": "In 30 months, 7192 samples were analysed in Bern. Among the 7072 valid results, 64% of fetuses were RhD positive and 36% RhD negative. No false negative was observed, and only one false positive. More than a third of women were therefore able to avoid an unnecessary injection.",
+   "limites": "A single study from one Swiss laboratory, with no published follow-up of immunisations in mothers."
+  },
+  "Plaquettes RhD positif pour receveurs RhD négatif": {
+   "titre": "RhD-positive platelets for RhD-negative recipients",
+   "en_clair": "Giving RhD-positive platelets to an RhD-negative patient rarely causes an anti-D antibody. It can therefore be done when RhD-negative platelets are lacking, while protecting girls and women who may become pregnant.",
+   "pourquoi": "RhD-negative platelets are scarce; requiring them for all RhD-negative patients creates shortages and destroyed units.",
+   "en_pratique": [
+    "Reserve RhD-negative platelets first for girls and women of childbearing potential.",
+    "If an RhD-negative girl or woman receives RhD-positive platelets, offer anti-D immunoglobulin.",
+    "In men and postmenopausal women, accept RhD-positive platelets, generally without immunoglobulin."
+   ],
+   "resume": "A 2024 meta-analysis finds an anti-D antibody in 29 of 1,497 patients followed for at least four weeks, or 1.9%. The risk is about twice as high in women and five times as high with platelets derived from whole blood. An international study in 11 centres had found 7 responses among 485 patients (1.44%).",
+   "limites": "Observational studies; many patients were immunosuppressed, which may lower the measured risk."
+  },
+  "Recherche d’anticorps pendant la grossesse": {
+   "titre": "Antibody screening during pregnancy",
+   "en_clair": "Screening all pregnant women for irregular antibodies, early in pregnancy and again in the third trimester, makes it possible to identify and treat in time babies at risk of anaemia.",
+   "pourquoi": "An antibody in the mother, sometimes arising from an old transfusion, can destroy the red cells of the fetus with no sign in her.",
+   "en_pratique": [
+    "Do an ABO and RhD group and an antibody screen early in pregnancy.",
+    "Repeat the screen at around 28 weeks, before any injection of anti-D immunoglobulin.",
+    "Quantify anti-D and anti-c when present, comparing with the previous sample.",
+    "Order in advance the blood intended for a fetal transfusion: it is prepared on demand and keeps for only 24 hours."
+   ],
+   "resume": "In the Netherlands, first-trimester screening finds 328 women per 100,000 with an antibody other than anti-D; a severe form occurs in 3.7% of exposed fetuses, especially with anti-K and anti-c. This first screen identifies only 75% of severe cases. A second screen in the third trimester in c-negative women found late immunisation in 99 of 62,096 women, with 100% survival; 2,823 women must be screened to find one affected child.",
+   "limites": "Evaluations of national programmes without a control group; the yield of the second screen is low."
+  },
+  "Recherche d’anticorps sous traitement anti-CD38": {
+   "titre": "Antibody screening during anti-CD38 treatment",
+   "en_clair": "Some myeloma treatments, such as daratumumab, distort the tests done before a transfusion. New reagents neutralise the drug in the sample and make the tests readable.",
+   "pourquoi": "Without a solution, the laboratory cannot see a dangerous antibody and the compatible unit arrives late.",
+   "en_pratique": [
+    "In the laboratory, neutralise anti-CD38 in the plasma with a dedicated reagent before the antibody screen and crossmatch.",
+    "Increase the dose of reagent in steps if neutralisation is incomplete.",
+    "Remain cautious about anti-Fya and anti-Fyb antibodies, which were not detected after neutralisation with soluble CD38 in the study."
+   ],
+   "resume": "In a multicentre study led from Zurich, soluble CD38 neutralised the interference in 98.5% of 273 samples. In an evaluation carried out in 28 laboratories in 15 countries, an anti-daratumumab reagent neutralised it in 99.5% of 443 samples, and 96.4% of the antibodies tested for remained detectable, better than with older methods.",
+   "limites": "Laboratory performance studies, one of which has an employee of the manufacturer as first author; no results on issue times or transfusion reactions."
+  },
+  "Test du trait drépanocytaire sur les poches": {
+   "titre": "Testing units for sickle cell trait",
+   "en_clair": "Some countries reserve units tested free of haemoglobin S for patients living with sickle cell disease and for newborns. For children living with sickle cell disease, this test is expensive and changes the outcome of transfusion little.",
+   "pourquoi": "Each additional requirement reduces the number of units usable for patients who are already hard to supply.",
+   "en_pratique": [
+    "Follow the national rule in force for fetal and neonatal transfusions.",
+    "For patients living with sickle cell disease, weigh the requirement against its cost and the delay it adds.",
+    "Use the donor’s computerised history when it is validated, rather than retesting every donation."
+   ],
+   "resume": "The British guide reserves negative donations for fetal transfusion, neonatal exchange transfusion and patients with haemoglobinopathy. In a Canadian blood service, among units tested for children living with sickle cell disease, only one was positive (0.04%), at a cost of 19,385 Canadian dollars; including a positive unit would lose only 1 to 3% of the fall in haemoglobin S during an automated exchange. That service stopped the test in 2019; the 13 sites surveyed had differing practices.",
+   "limites": "A single centre; no data for fetuses and newborns."
+  },
+  "Repérage des dons O à titre élevé": {
+   "titre": "Identifying high-titre group O donations",
+   "en_clair": "Some group O donors have many anti-A or anti-B antibodies in their plasma. Identifying them allows their platelets or plasma to be given to patients of another group with less risk, but the tests differ from one country to another.",
+   "pourquoi": "Being able to issue platelets of another group avoids shortages and destruction; the riskiest units must then be set aside.",
+   "en_pratique": [
+    "Write a testing and issuing rule for plasma-rich products from O donors.",
+    "Label non-high-titre donations and prefer them when the group is not identical.",
+    "Give O platelets to a non-O patient, especially a child, only as a last resort.",
+    "Be aware that the test does not remove all risk."
+   ],
+   "resume": "The British guide requires a negative test at a 1/128 dilution to class a donation as non-high-titre. A review of 6 million donations shows that 14% of O donations in England and 51% in Australia are classed as high-titre; the gap is mainly due to testing methods. The donor’s sex, age and origin also play a part.",
+   "limites": "No common threshold between countries and no study linking screening to fewer reactions."
+  },
+  "Validité de l’échantillon avant transfusion": {
+   "titre": "Validity of the pre-transfusion sample",
+   "en_clair": "Blood taken for pre-transfusion tests is valid for only a few days, because new antibodies may appear. In Switzerland, the limit is 96 hours.",
+   "pourquoi": "A sample that is too old may miss an antibody that appeared after a recent transfusion or pregnancy.",
+   "en_pratique": [
+    "Take the sample no more than 96 hours before the start of the transfusion.",
+    "Extend the validity of a negative antibody screen to 21 days only if a document signed by the doctor confirms no transfusion in the past four months and no pregnancy.",
+    "Keep the patient’s sample and a sample of each issued concentrate for 7 days between 2 and 8 °C."
+   ],
+   "resume": "The Swiss recommendations set the validity of the pre-transfusion sample at 96 hours. After that, any new antibodies must be looked for before each transfusion. The extension to 21 days is reserved for people who have not been transfused for four months and are not pregnant.",
+   "limites": "This is an expert rule; the passage read does not quantify the benefit of one duration over another."
+  },
+  "Clampage retardé du cordon chez le prématuré": {
+   "titre": "Delayed cord clamping in premature babies",
+   "en_clair": "At the birth of a premature baby, waiting at least 30 to 60 seconds before cutting the cord lets blood pass from the placenta to the child. The child dies less often in hospital and less often needs a transfusion.",
+   "pourquoi": "This simple step increases the newborn’s blood volume from birth and reduces their need for transfusion.",
+   "en_pratique": [
+    "Wait at least 30 seconds, and if possible 60 seconds or more, before clamping the cord at a premature birth.",
+    "For a child who needs immediate care, give it with the cord intact when the team is prepared for this; this arrangement is still being studied.",
+    "Monitor bilirubin in the following days, jaundice being a possible effect."
+   ],
+   "resume": "The 2023 individual participant data meta-analysis (48 trials, 6367 children) shows, with high certainty, fewer deaths before discharge when clamping is delayed (odds ratio 0.68; 95% CI 0.51 to 0.91). A meta-analysis of 18 trials (2834 children) finds the proportion of children transfused reduced by 10% (95% CI 6 to 13%); another, in babies under 32 weeks, 49% of children transfused versus 66% after delayed clamping or cord milking. The 2019 Cochrane review concludes the same for mortality (relative risk 0.73).",
+   "limites": "The ideal waiting time remains unknown, children needing immediate resuscitation have been little studied and cord milking has not proved itself."
+  },
+  "Complexe prothrombinique pour lever l’effet des antivitamines K": {
+   "titre": "Prothrombin complex to reverse vitamin K antagonists",
+   "en_clair": "In a patient on a vitamin K antagonist anticoagulant who is bleeding or needs urgent surgery, this concentrate of clotting factors restores clotting much faster than plasma. It also brings much less fluid.",
+   "pourquoi": "When a patient on a vitamin K antagonist bleeds, the speed of correcting clotting matters, and the concentrate saves plasma from donations.",
+   "en_pratique": [
+    "In severe haemorrhage or an urgent procedure on a vitamin K antagonist, give a four-factor prothrombin complex concentrate in preference to plasma.",
+    "Combine it with vitamin K and calculate the dose from the INR and weight, as in the trials.",
+    "Check the INR half an hour after the end of the infusion, the interval used in the trials."
+   ],
+   "resume": "An AABB review (7 studies, 594 patients) concludes that these concentrates correct the INR far more often than plasma, that is about 480 to 580 more patients per 1000 depending on the product, with no additional adverse events. In two trials (202 and 181 patients), the INR was corrected within half an hour in 62% and 55% of patients versus 10% with plasma; stopping of bleeding was as good in one (72% versus 65%) and better in the other (90% versus 75%), with less fluid overload (3% versus 13%). In a trial on brain haemorrhage (50 patients), five deaths from haematoma expansion occurred with plasma and none with the concentrate.",
+   "limites": "The review judges the certainty low; the trials are open-label, of modest size, two of them funded by a manufacturer, and do not demonstrate a survival gain."
   }
  }
 }
