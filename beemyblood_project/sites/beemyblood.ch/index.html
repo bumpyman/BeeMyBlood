@@ -99,6 +99,17 @@ details.hbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;width:100%;animation:fadeUp .6s .25s ease both}
 .portal{padding:32px 20px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
 .portal:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
+/* Lueur qui suit le pointeur sur les trois entrées ; au clavier, elle se place au centre de l'entrée qui a le focus */
+.portal{position:relative;overflow:hidden;--lx:50%;--ly:50%}
+.portal::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(150px circle at var(--lx) var(--ly),rgba(var(--gold-rgb),.24),transparent 72%)}
+.portal:hover::before,.portal:focus-visible::before{opacity:1}
+.portal>*{position:relative;z-index:1}
+/* avec un pointeur, la lueur remplace la teinte uniforme du survol */
+@media (hover:hover){.portal:hover{background:var(--dark-card)}}
+@media (hover:none){.portal::before{display:none}}
+/* Nombre qui compte : chiffres de largeur fixe pendant le décompte, pour que la ligne ne bouge pas */
+.geant-nombre .compte{font-variant-numeric:lining-nums tabular-nums}
+.geant-nombre .compte-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .portal-icon{font-size:40px;margin-bottom:14px}
 .portal h2{font-size:18px;font-weight:700}
 .portal.coming{opacity:.55;pointer-events:none;position:relative}
@@ -470,6 +481,47 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   if(window.MutationObserver) new MutationObserver(function(){ couleur(); dessiner(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   // à l'ouverture, une onde part du logo
   setTimeout(function(){ var t = hero.querySelector('h1'); if(!t) return; var a = t.getBoundingClientRect(), r = hero.getBoundingClientRect(); onde(a.left + a.width / 2 - r.left, a.top + a.height / 2 - r.top); }, 500);
+})();
+</script>
+<script>
+/* Lueur des trois entrées : la position du pointeur dans l'entrée est donnée à la feuille de style (--lx, --ly). */
+(function(){
+  [].forEach.call(document.querySelectorAll('.portals .portal'), function(a){
+    a.addEventListener('pointermove', function(e){
+      if(e.pointerType === 'touch') return;
+      var r = a.getBoundingClientRect();
+      a.style.setProperty('--lx', (e.clientX - r.left) + 'px'); a.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+    });
+    a.addEventListener('pointerleave', function(){ a.style.removeProperty('--lx'); a.style.removeProperty('--ly'); });
+  });
+})();
+/* « 2,5 % » compte de zéro jusqu'à sa valeur quand il arrive à l'écran, une seule fois.
+   Le vrai nombre reste dans la page pour les lecteurs d'écran et la traduction ; le décompte se joue dans un double masqué aux lecteurs d'écran.
+   Avec « réduire les animations », le nombre s'affiche directement. */
+(function(){
+  var vrai = document.querySelector('.geant-nombre span');
+  if(!vrai || !window.IntersectionObserver || !window.requestAnimationFrame) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var vu = new IntersectionObserver(function(entrees){
+    if(!entrees[0].isIntersecting) return;
+    vu.disconnect();
+    var texte = vrai.textContent.trim(), virgule = texte.indexOf('.') < 0 ? ',' : '.', cible = parseFloat(texte.replace(',', '.'));
+    if(isNaN(cible)) return;
+    var decimales = (texte.split(/[.,]/)[1] || '').length;
+    var double = document.createElement('span'); double.className = 'compte'; double.setAttribute('aria-hidden', 'true'); double.setAttribute('data-no-i18n', '');
+    double.textContent = (0).toFixed(decimales).replace('.', virgule);
+    vrai.parentNode.insertBefore(double, vrai); vrai.classList.add('compte-cache');
+    var debut = 0, duree = 1400;
+    function pas(t){
+      if(!debut) debut = t;
+      var k = Math.min((t - debut) / duree, 1), v = cible * (1 - Math.pow(1 - k, 3));
+      virgule = vrai.textContent.indexOf('.') < 0 ? ',' : '.'; // la traduction peut arriver pendant le décompte
+      if(k < 1){ double.textContent = v.toFixed(decimales).replace('.', virgule); requestAnimationFrame(pas); }
+      else { double.parentNode.removeChild(double); vrai.classList.remove('compte-cache'); }
+    }
+    requestAnimationFrame(pas);
+  }, { threshold: 0.6 });
+  vu.observe(vrai.parentNode);
 })();
 </script>
 <script>
