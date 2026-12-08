@@ -1,5 +1,5 @@
 {
- "releve_le": "2026-12-06",
+ "releve_le": "2026-12-08",
  "depuis": "2026-12-04",
  "requetes_rejouees": 261,
  "nouveaux_articles": [
@@ -19,6 +19,23 @@
    ],
    "requetes": [
     "(\"blood donors\"[mh] OR \"blood donation\"[tiab] OR \"blood donor\"[tiab] OR \"blood donors\"[tiab]) AND (group[ti] OR team[ti] OR together[tiab] OR accompan*[tiab] OR \"with a friend\"[tiab] OR \"with friends\"[tiab]) AND (\"group donation\"[tiab] OR \"donate together\"[tiab] OR \"social support\"[tiab] OR accompan*[tiab] OR \"with a friend\"[tiab] OR \"with friends\"[tiab]) AND 2010:2026[dp]"
+   ]
+  },
+  {
+   "pmid": "43144441",
+   "titre": "Defying expiration: plasma rescued from expiring whole blood retains hemostatic function during storage.",
+   "revue": "J Trauma Acute Care Surg",
+   "date": "2026 Dec 2",
+   "premier_auteur": "Moore AN",
+   "types": [
+    "Journal Article"
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43144441/",
+   "maillons": [
+    "Compatibilité / Stocks et logistique"
+   ],
+   "requetes": [
+    "(thawed plasma[tiab] OR liquid plasma[tiab]) AND (wastage[tiab] OR waste[tiab]) AND 2010:2026[dp]"
    ]
   },
   {
@@ -71,6 +88,42 @@
    ],
    "requetes": [
     "\"electronic remote blood issue\" OR \"remote blood issue\" OR \"remote electronic blood release\" OR \"electronic remote issue\""
+   ]
+  },
+  {
+   "pmid": "43145908",
+   "titre": "Global research trends in post-first-line management of immune thrombocytopenia: a bibliometric and visual analysis.",
+   "revue": "Platelets",
+   "date": "2026 Dec",
+   "premier_auteur": "Han M",
+   "types": [
+    "Journal Article",
+    "Review"
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43145908/",
+   "maillons": [
+    "Outils numériques / Usage clinique / Vigilance et qualité"
+   ],
+   "requetes": [
+    "patient blood management AND (World Health Organization[ti] OR WHO[ti] OR global[ti]) AND 2020:2026[dp]"
+   ]
+  },
+  {
+   "pmid": "43151541",
+   "titre": "Patient blood management in placenta accreta spectrum: from antenatal optimisation to postpartum recovery.",
+   "revue": "Front Med (Lausanne)",
+   "date": "2026",
+   "premier_auteur": "Jaworowski A",
+   "types": [
+    "Journal Article",
+    "Review"
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43151541/",
+   "maillons": [
+    "Outils numériques / Usage clinique / Vigilance et qualité"
+   ],
+   "requetes": [
+    "patient blood management[ti] AND (obstetric*[ti] OR postpartum[ti] OR pregnancy[ti]) AND (guideline[pt] OR consensus[ti] OR review[pt])"
    ]
   }
  ],
