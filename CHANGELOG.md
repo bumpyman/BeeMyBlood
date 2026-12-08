@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Accueil : lueur qui suit le pointeur sur les trois entrées, « 2,5 % » qui compte jusqu'à sa valeur
 - Accueil : fond de ruche sous le titre, une grille d'hexagones qui s'éclaire sous le pointeur
 - Accueil : titre du stock dicté par l'auteur, « Stock de sang à Genève au 07.12.2026 »
 - Accueil : titre du stock dicté par l'auteur, « Stock de sang à Genève (dernière màj le 07.12.2026) » ; « aujourd'hui » sort du titre des six régions
