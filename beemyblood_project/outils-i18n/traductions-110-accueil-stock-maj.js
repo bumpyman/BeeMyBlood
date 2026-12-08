@@ -6,6 +6,5 @@ module.exports = {
   "Stock de sang à Zurich": ["Blood supply in Zurich", "Blutvorrat in Zürich", "Scorte di sangue a Zurigo", "Reserva da sang a Turitg"],
   "Stock de sang à Bâle": ["Blood supply in Basel", "Blutvorrat in Basel", "Scorte di sangue a Basilea", "Reserva da sang a Basilea"],
   "Stock de sang en Suisse centrale": ["Blood supply in Central Switzerland", "Blutvorrat in der Zentralschweiz", "Scorte di sangue nella Svizzera centrale", "Reserva da sang en la Svizra centrala"],
-  "Stock de sang aux Grisons": ["Blood supply in Graubünden", "Blutvorrat in Graubünden", "Scorte di sangue nei Grigioni", "Reserva da sang en il Grischun"],
-  "dernière màj le": ["last updated on", "zuletzt aktualisiert am", "ultimo aggiornamento il", "ultima actualisaziun ils"]
+  "Stock de sang aux Grisons": ["Blood supply in Graubünden", "Blutvorrat in Graubünden", "Scorte di sangue nei Grigioni", "Reserva da sang en il Grischun"]
 };
