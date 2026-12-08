@@ -1,12 +1,6 @@
 // Traductions BeeMyBlood, lot 58 : accueil, stock de sang de Genève sous le titre et rappel de l'éligibilité sous les trois cartes.
 module.exports = {
-  "Stock de sang à Genève aujourd’hui": ["Blood supply in Geneva today", "Blutvorrat in Genf heute", "Scorte di sangue a Ginevra oggi", "Reserva da sang a Genevra oz"],
-  "Stock de sang aujourd’hui: Berne, Vaud et Valais": ["Blood supply today: Bern, Vaud and Valais", "Blutvorrat heute: Bern, Waadt und Wallis", "Scorte di sangue oggi: Berna, Vaud e Vallese", "Reserva da sang oz: Berna, Vad e Vallais"],
   "Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.": ["The region where supply is lowest according to the barometer of Swiss Transfusion SRC.", "Region mit dem tiefsten Vorrat gemäss dem Barometer der Blutspende SRK Schweiz.", "Regione con le scorte più basse secondo il barometro di Trasfusione CRS Svizzera.", "Regiun cun la reserva la pli bassa tenor il barometer da Transfusiun CRS Svizra."],
-  "Stock de sang à Zurich aujourd’hui": ["Blood supply in Zurich today", "Blutvorrat in Zürich heute", "Scorte di sangue a Zurigo oggi", "Reserva da sang a Turitg oz"],
-  "Stock de sang à Bâle aujourd’hui": ["Blood supply in Basel today", "Blutvorrat in Basel heute", "Scorte di sangue a Basilea oggi", "Reserva da sang a Basilea oz"],
-  "Stock de sang en Suisse centrale aujourd’hui": ["Blood supply in Central Switzerland today", "Blutvorrat in der Zentralschweiz heute", "Scorte di sangue nella Svizzera centrale oggi", "Reserva da sang en la Svizra centrala oz"],
-  "Stock de sang aux Grisons aujourd’hui": ["Blood supply in Graubünden today", "Blutvorrat in Graubünden heute", "Scorte di sangue nei Grigioni oggi", "Reserva da sang en il Grischun oz"],
   "Nos outils": ["Our tools", "Unsere Werkzeuge", "I nostri strumenti", "Noss utensils"],
   "Pour optimiser la": ["To optimise the", "Zur Optimierung der", "Per ottimizzare la", "Per optimar la"],
   "L’": ["The ", "Der ", "L’", "L’"],
