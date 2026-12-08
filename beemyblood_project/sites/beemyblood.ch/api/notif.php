@@ -3,24 +3,25 @@
 ini_set('display_errors', '0');
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_WARNING & ~E_NOTICE);
 /**
- * BeeMyBlood — courriel à l'équipe quand une demande d'accès est déposée.
- * Appelé par un déclencheur Supabase (pg_net) sur chaque insertion dans demandes_acces,
- * voir supabase/2026-09-09-notification-demandes.sql, et sur chaque candidature de bénévole
- * (type « benevole », supabase/2026-12-02-benevoles-notification.sql). Le déclencheur envoie l'en-tête
- * X-BMB-Secret, qui doit correspondre à 'notif_secret' dans config.php ; le destinataire
- * est 'admin_email' dans config.php.
- * Envoi : par SMTP si 'smtp_user' et 'smtp_pass' sont renseignés dans config.php
- * (compte courriel du domaine, serveur mail.infomaniak.com, port 465), sinon par la
- * fonction mail() de PHP, qu'Infomaniak désactive par défaut (Manager > Hébergement > PHP).
+ * BeeMyBlood — courriel à l'équipe à chaque dépôt : demande d'accès, candidature de bénévole, témoignage,
+ * annonce d'entraide, audit de commune.
+ * Appelé par les déclencheurs Supabase (pg_net) à chaque insertion, voir supabase/2026-09-09-notification-demandes.sql,
+ * supabase/2026-12-02-benevoles-notification.sql et supabase/2026-12-08-courriels-validation.sql. Le déclencheur envoie
+ * l'en-tête X-BMB-Secret, qui doit correspondre à 'notif_secret' dans config.php ; le destinataire est 'admin_email'.
+ * Chaque courriel donne les informations déposées et des boutons (valider, modifier, refuser). Un bouton ouvre la page
+ * de relecture ou d'administration sur l'élément concerné : la décision se prend là, une fois connecté·e. Aucun lien
+ * ne décide à lui seul, pour qu'un filtre de messagerie qui visite les liens ne publie rien.
+ * L'envoi est décrit dans api/_courriel.php.
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+require __DIR__ . '/_courriel.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-$cfg    = file_exists(__DIR__ . '/../config.php') ? require __DIR__ . '/../config.php' : [];
+$cfg    = bmb_cfg();
 $secret = (string)($cfg['notif_secret'] ?? '');
 $to     = (string)($cfg['admin_email'] ?? 'contact@beemyblood.ch');
-$racine = 'https://beemyblood.ch/';
+$racine = BMB_RACINE;
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo '{"erreur":"POST attendu"}'; exit; }
 $recu = (string)($_SERVER['HTTP_X_BMB_SECRET'] ?? '');
@@ -41,7 +42,15 @@ $roles = implode(', ', array_map(function ($r) use ($libelles, $ligne) { $r = $l
 $quand = $ligne($d['cree_le'] ?? date('c'));
 try { $quand = (new DateTime($quand))->setTimezone(new DateTimeZone('Europe/Zurich'))->format('d.m.Y à H\hi'); } catch (Exception $e) {}
 
-if (($d['type'] ?? '') === 'benevole') {
+$type   = (string)($d['type'] ?? 'demande');
+$jour   = function ($v) { $v = bmb_ligne($v); try { return $v !== '' ? (new DateTime($v))->format('d.m.Y') : ''; } catch (Exception $e) { return $v; } };
+$ouiNon = function ($v) { return $v ? 'oui' : 'non'; };
+$attente = isset($d['en_attente']) ? (int)$d['en_attente'] : null;
+$pied   = "Ce message est envoyé automatiquement par beemyblood.ch. Un bouton ouvre la page concernée ; la décision se prend là, une fois connecté·e.";
+$lignes = []; $bloc = ''; $boutons = [];
+$id     = preg_match('/^[0-9a-f-]{36}$/i', (string)($d['id'] ?? '')) ? (string)$d['id'] : '';
+
+if ($type === 'benevole') {
     // Candidature de bénévole (supabase/2026-12-02-benevoles-notification.sql) : codes de rôles stables, libellés en français pour l'équipe
     $rolesBenevole = [
         'temoignages_relire' => 'Relire les témoignages', 'temoignages_accompagner' => 'Aider des personnes à raconter leur histoire',
@@ -58,75 +67,81 @@ if (($d['type'] ?? '') === 'benevole') {
         'autre' => 'Autre',
     ];
     $temps = ['parfois' => 'de temps en temps', 'mensuel' => 'quelques heures par mois', 'regulier' => 'régulièrement'];
-    $liste = implode("\n", array_map(function ($r) use ($rolesBenevole, $ligne) { $r = $ligne($r); return '• ' . ($rolesBenevole[$r] ?? $r) . " ($r)"; }, array_filter($rolesBruts)));
+    $liste = implode("\n", array_map(function ($r) use ($rolesBenevole, $ligne) { $r = $ligne($r); return '• ' . ($rolesBenevole[$r] ?? $r); }, array_filter($rolesBruts)));
     $sujet = '[BeeMyBlood] Bénévolat : ' . ($nom !== '' ? $nom : $email);
-    $corps = "Une personne propose son aide comme bénévole ($quand).\n\n"
-           . "Nom : $nom\n"
-           . "Courriel : $email\n"
-           . "Région : " . $ligne($d['region'] ?? '—') . "\n"
-           . "Langue du site : " . $ligne($d['langue'] ?? 'fr') . "\n"
-           . "Temps disponible : " . ($temps[$d['temps'] ?? ''] ?? '—') . "\n"
-           . "Disponibilités : " . ($ligne($d['disponibilite'] ?? '') ?: '—') . "\n\n"
-           . "Ce qu’elle aimerait faire :\n" . ($liste !== '' ? $liste : '—') . "\n"
-           . (($autre = $ligne($d['autre'] ?? '')) !== '' ? "Autre : $autre\n" : '')
-           . "\nMessage : " . (trim((string)($d['message'] ?? '')) ?: '—') . "\n\n"
-           . "Liste des candidatures : {$racine}admin/ (onglet Bénévoles)\n\n"
-           . "Ce message est envoyé automatiquement par beemyblood.ch.\n";
-} else {
-$sujet = '[BeeMyBlood] Demande d’accès de ' . ($nom !== '' ? $nom : $email) . ($roles !== '' ? ' (' . $roles . ')' : '');
-$corps = "Une nouvelle demande d’accès alpha a été déposée le $quand.\n\n"
-       . "Nom : $nom\n"
-       . "Courriel : $email\n"
-       . "Organisation : " . ($org !== '' ? $org : '—') . "\n"
-       . "Espaces demandés : " . ($roles !== '' ? $roles : '—') . "\n"
-       . "Motif : " . ($motif !== '' ? $motif : '—') . "\n\n"
-       . "Approuver ou refuser la demande : {$racine}admin/\n\n"
-       . "Ce message est envoyé automatiquement par beemyblood.ch.\n";
-}
-
-$smtpUser = (string)($cfg['smtp_user'] ?? '');
-$smtpPass = (string)($cfg['smtp_pass'] ?? '');
-$from     = (string)($cfg['smtp_from'] ?? '') ?: ($smtpUser !== '' ? $smtpUser : 'no-reply@beemyblood.ch');
-$replyTo  = filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : '';
-$sujetEnc = '=?UTF-8?B?' . base64_encode($sujet) . '?=';
-
-// ---------- SMTP minimal (SSL implicite, AUTH LOGIN) ----------
-function bmb_smtp_envoyer(string $host, int $port, string $user, string $pass, string $from, string $to, string $replyTo, string $sujetEnc, string $corps, string &$journal): bool {
-    $journal = '';
-    $fp = @stream_socket_client(($port === 465 ? 'ssl://' : 'tcp://') . $host . ':' . $port, $errno, $errstr, 15);
-    if (!$fp) { $journal = "connexion impossible : $errstr"; return false; }
-    stream_set_timeout($fp, 15);
-    $lire = function () use ($fp) { $r = ''; while (($l = fgets($fp, 1024)) !== false) { $r .= $l; if (preg_match('/^\d{3} /', $l)) break; } return $r; };
-    $dire = function (string $cmd, string $attendu) use ($fp, $lire, &$journal) { fwrite($fp, $cmd . "\r\n"); $r = $lire(); $journal .= trim($r) . "\n"; return str_starts_with($r, $attendu); };
-    $ok = str_starts_with($lire(), '220');
-    $ok = $ok && $dire('EHLO beemyblood.ch', '250');
-    if ($ok && $port !== 465) { $ok = $dire('STARTTLS', '220') && stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT) && $dire('EHLO beemyblood.ch', '250'); }
-    $ok = $ok && $dire('AUTH LOGIN', '334') && $dire(base64_encode($user), '334') && $dire(base64_encode($pass), '235');
-    $ok = $ok && $dire('MAIL FROM:<' . $from . '>', '250') && $dire('RCPT TO:<' . $to . '>', '250') && $dire('DATA', '354');
-    if ($ok) {
-        $msg = "From: BeeMyBlood <$from>\r\nTo: <$to>\r\n" . ($replyTo !== '' ? "Reply-To: <$replyTo>\r\n" : '')
-             . "Subject: $sujetEnc\r\nDate: " . date('r') . "\r\nMessage-ID: <" . bin2hex(random_bytes(8)) . "@beemyblood.ch>\r\n"
-             . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n"
-             . preg_replace('/^\./m', '..', str_replace("\n", "\r\n", $corps));
-        $ok = $dire($msg . "\r\n.", '250');
+    $titre = 'Une personne propose son aide comme bénévole';
+    $intro = "Proposition reçue le $quand.";
+    $lignes = ['Nom' => $nom, 'Courriel' => $email, 'Région' => $ligne($d['region'] ?? ''), 'Langue du site' => $ligne($d['langue'] ?? 'fr'),
+               'Temps disponible' => $temps[$d['temps'] ?? ''] ?? '', 'Disponibilités' => $ligne($d['disponibilite'] ?? ''),
+               'Souhaits' => $liste, 'Autre' => $ligne($d['autre'] ?? '')];
+    $bloc = trim((string)($d['message'] ?? ''));
+    $boutons = [['Voir les bénévoles', $racine . 'admin/?onglet=benevoles', 'plein']];
+} elseif ($type === 'recit') {
+    // Témoignage déposé (supabase/2026-12-08-courriels-validation.sql)
+    $rolesRecit = ['receveur' => 'A reçu du sang', 'proche' => 'Proche', 'donneur' => 'Donne son sang', 'empeche' => 'Ne peut pas donner', 'soignant' => 'Soigne', 'benevole' => 'Bénévole'];
+    $nom = $ligne($d['prenom'] ?? ''); $email = $ligne($d['courriel'] ?? '');
+    $titreRecit = $ligne($d['titre'] ?? '');
+    $sujet = '[BeeMyBlood] Témoignage à relire : ' . ($titreRecit !== '' ? $titreRecit : $nom);
+    $titre = 'Un témoignage attend votre relecture';
+    $intro = "Témoignage déposé le $quand." . ($attente !== null ? ' Témoignages en attente : ' . $attente . '.' : '');
+    $photo = $ligne($d['photo_chemin'] ?? '');
+    $lignes = ['Prénom' => $nom, 'Lien avec le don' => $rolesRecit[$ligne($d['role'] ?? '')] ?? $ligne($d['role'] ?? ''), 'Commune' => $ligne($d['commune'] ?? ''),
+               'Courriel' => $email, 'Titre' => $titreRecit,
+               'Accord de publication' => $ouiNon(!empty($d['accord_publication'])),
+               'Photo' => $photo !== '' ? 'oui, « ' . ($ligne($d['photo_alt'] ?? '') ?: 'sans description') . ' »' : 'non'];
+    if ($photo !== '') {
+        $lignes['Accord pour la photo'] = $ouiNon(!empty($d['accord_photo']));
+        if (array_key_exists('accord_photo_partage', $d)) $lignes['Photo sur les images de partage'] = $ouiNon(!empty($d['accord_photo_partage']));
     }
-    $dire('QUIT', '221');
-    fclose($fp);
-    return $ok;
+    $bloc = trim((string)($d['texte'] ?? ''));
+    $page = $racine . 'recits/relecture/?recit=' . $id;
+    $boutons = [['Publier', $page . '&action=publier', 'plein'], ['Modifier', $page . '&action=modifier', ''], ['Refuser', $page . '&action=refuser', 'refus']];
+    // La photo se trouve dans le dossier public du projet Supabase (même adresse que sur la page de relecture)
+    if ($photo !== '' && preg_match('#^[A-Za-z0-9._/-]+$#', $photo)) $boutons[] = ['Voir la photo', 'https://uyrpozgbfklqfltnduvv.supabase.co/storage/v1/object/public/recits/' . $photo, ''];
+} elseif ($type === 'annonce') {
+    // Annonce d'entraide déposée (supabase/2026-12-08-courriels-validation.sql)
+    $typesAnnonce = ['campagne' => 'Campagne', 'lieu' => 'Lieu', 'benevoles' => 'Bénévoles', 'materiel' => 'Matériel', 'evenement' => 'Événement', 'relais' => 'Relais', 'autre' => 'Autre'];
+    $nom = $ligne($d['organisation'] ?? ''); $email = $ligne($d['courriel'] ?? '');
+    $titreAnnonce = $ligne($d['titre'] ?? '');
+    $sujet = '[BeeMyBlood] Annonce d’entraide à relire : ' . ($titreAnnonce !== '' ? $titreAnnonce : $nom);
+    $titre = 'Une annonce d’entraide attend votre relecture';
+    $intro = "Annonce déposée le $quand." . ($attente !== null ? ' Annonces en attente : ' . $attente . '.' : '');
+    $lignes = ['Organisation' => $nom, 'Courriel de dépôt' => $email, 'Type' => $typesAnnonce[$ligne($d['genre'] ?? '')] ?? $ligne($d['genre'] ?? ''),
+               'Titre' => $titreAnnonce, 'Lieu' => trim($ligne($d['canton'] ?? '') . ' ' . $ligne($d['commune'] ?? '')),
+               'Période' => 'du ' . $jour($d['debut'] ?? '') . ' au ' . $jour($d['fin'] ?? ''),
+               'Lien' => $ligne($d['lien'] ?? ''), 'Contact publié' => $ligne($d['contact'] ?? '') ?: 'aucun, mise en relation par l’équipe'];
+    $bloc = trim((string)($d['texte'] ?? ''));
+    $page = $racine . 'annonces/relecture/?annonce=' . $id;
+    $boutons = [['Publier', $page . '&action=publier', 'plein'], ['Refuser', $page . '&action=refuser', 'refus']];
+} elseif ($type === 'audit') {
+    // Audit de commune envoyé par une personne bénévole (supabase/2026-12-08-courriels-validation.sql) : rien n'est publié
+    $email = $ligne($d['courriel'] ?? ''); $nom = $ligne($d['commune'] ?? '');
+    $sujet = '[BeeMyBlood] Audit reçu : ' . $nom;
+    $titre = 'Un audit de commune est arrivé';
+    $intro = "Relevé reçu le $quand. Rien n’est publié.";
+    $lignes = ['Commune' => trim($nom . ' ' . $ligne($d['canton'] ?? '')), 'Date de la rencontre' => $jour($d['date_rencontre'] ?? ''),
+               'Courriel' => $email, 'Version de la grille' => $ligne($d['version_grille'] ?? '')];
+    $boutons = [['Voir les audits', $racine . 'admin/?onglet=audits', 'plein']];
+} else {
+    // Demande d'accès alpha (supabase/2026-09-09-notification-demandes.sql)
+    $sujet = '[BeeMyBlood] Demande d’accès de ' . ($nom !== '' ? $nom : $email) . ($roles !== '' ? ' (' . $roles . ')' : '');
+    $titre = 'Une demande d’accès attend votre décision';
+    $intro = "Demande déposée le $quand. Après votre approbation, le courriel de confirmation part depuis l’adresse du site, ou depuis la vôtre si vous le préférez.";
+    $lignes = ['Nom' => $nom, 'Courriel' => $email, 'Organisation' => $org, 'Espaces demandés' => $roles];
+    $bloc = $motif;
+    $page = $racine . 'admin/?demande=' . $id;
+    $boutons = [['Approuver', $page . '&action=approuver', 'plein'], ['Choisir les espaces', $page . '&action=modifier', ''], ['Refuser', $page . '&action=refuser', 'refus']];
 }
 
-$journal = '';
-if ($smtpUser !== '' && $smtpPass !== '') {
-    $ok = bmb_smtp_envoyer((string)($cfg['smtp_host'] ?? 'mail.infomaniak.com'), (int)($cfg['smtp_port'] ?? 465), $smtpUser, $smtpPass, $from, $to, $replyTo, $sujetEnc, $corps, $journal);
-    $voie = 'smtp';
-} elseif (function_exists('mail')) {
-    $entetes = "From: BeeMyBlood <$from>\r\n" . ($replyTo !== '' ? "Reply-To: $replyTo\r\n" : '')
-             . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
-    $ok = @mail($to, $sujetEnc, $corps, $entetes);
-    $voie = 'mail';
-} else {
-    $ok = false; $voie = 'aucune';
-    $journal = "La fonction mail() est désactivée sur cet hébergement et aucun compte SMTP n'est renseigné dans config.php (smtp_user, smtp_pass).";
-}
-if (!$ok) { http_response_code(500); }
-echo json_encode(['ok' => (bool)$ok, 'voie' => $voie, 'destinataire' => $ok ? $to : null, 'detail' => $ok ? null : trim($journal)], JSON_UNESCAPED_UNICODE);
+// Version texte : les mêmes informations, un lien par ligne
+$corps = $titre . "\n" . $intro . "\n\n";
+foreach ($lignes as $l => $v) { if ($v !== '' && $v !== null) $corps .= $l . ' : ' . str_replace("\n", "\n  ", $v) . "\n"; }
+if ($bloc !== '') $corps .= "\n" . $bloc . "\n";
+$corps .= "\n";
+foreach ($boutons as $b) { $corps .= $b[0] . ' : ' . $b[1] . "\n"; }
+$corps .= "\n" . $pied . "\n";
+$html = bmb_html($titre, $intro, $lignes, $bloc, $boutons, $pied);
+
+$r = bmb_courriel_envoyer($cfg, $to, $sujet, $corps, $html, $email);
+if (!$r['ok']) { http_response_code(500); }
+echo json_encode(['ok' => $r['ok'], 'voie' => $r['voie'], 'destinataire' => $r['ok'] ? $to : null, 'detail' => $r['detail']], JSON_UNESCAPED_UNICODE);
