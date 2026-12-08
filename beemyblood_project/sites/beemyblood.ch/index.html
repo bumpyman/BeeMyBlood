@@ -53,6 +53,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 32px;display:fl
 .hs-puce.yellow{border-color:var(--bas);color:var(--bas-text);background:var(--bas-bg)}
 .hs-pied{margin-top:8px;font-size:12.5px;color:var(--text-muted)}
 .hs-pied a{font-weight:600;margin-left:6px;white-space:nowrap}
+/* sur téléphone le titre et sa date tiennent sur deux lignes : les marges du bloc se resserrent pour garder les trois entrées à l’écran */
+@media (max-width:480px){.hero-stock{margin-bottom:18px}.hs-ligne{gap:6px 10px}}
 .hero-guide{font-size:15px;color:var(--text-dim);margin:0 auto 14px;animation:fadeUp .6s .2s ease both}
 .luxe-suite{max-width:560px;margin:22px auto 0;font-size:15px;color:var(--text-dim);line-height:1.6;text-align:center;position:relative}
 .luxe-suite a{font-weight:600;white-space:nowrap}
@@ -255,7 +257,7 @@ footer a{color:var(--gold)}
   <h1>🐝 Bee<span class="gold">My</span>Blood<sup style="font-size:.3em;color:var(--text-muted);-webkit-text-fill-color:var(--text-muted)">™</sup></h1>
   <p class="hero-sub">La médecine transfusionnelle, augmentée.</p>
   <div class="hero-stock" id="heroStock" hidden>
-    <p class="hs-ligne"><span class="hs-titre" id="heroStockTitre">Stock de sang à Genève aujourd’hui</span> <span class="hs-groupes" id="heroStockGroupes"></span></p>
+    <p class="hs-ligne"><span class="hs-titre"><span id="heroStockTitre">Stock de sang à Genève aujourd’hui</span><span id="heroStockDate" data-no-i18n></span></span> <span class="hs-groupes" id="heroStockGroupes"></span></p>
     <p class="hs-pied"><span>Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.</span> <a href="collectes/" id="heroStockLien">Où donner →</a></p>
   </div>
 
@@ -417,11 +419,14 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     Object.keys(REGIONS).forEach(function(code){
       var s = d.stocks.filter(function(x){ return x.code === code; })[0]; if(!s) return;
       var g = manques(s); if(!g.length) return;
-      var c = { code:code, g:g, crit:nombre(g, 'critique'), bas:nombre(g, 'bas') };
+      var c = { code:code, g:g, crit:nombre(g, 'critique'), bas:nombre(g, 'bas'), date:s.date };
       if(!choix || c.crit > choix.crit || (c.crit === choix.crit && c.bas > choix.bas)) choix = c;
     });
     if(!choix) return;
     document.getElementById('heroStockTitre').textContent = REGIONS[choix.code];
+    // date du relevé, telle que le baromètre officiel la donne (JJ/MM/AAAA), écrite JJ.MM.AAAA ; rien si elle manque
+    var j = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(choix.date || '');
+    document.getElementById('heroStockDate').textContent = j ? ' (' + j[1] + '.' + j[2] + '.' + j[3] + ')' : '';
     var lien = document.getElementById('heroStockLien');
     if(!ROMANDES[choix.code]){ lien.href = CALENDRIER; lien.target = '_blank'; lien.rel = 'noopener'; }
     document.getElementById('heroStockGroupes').innerHTML = choix.g.map(function(c){ var x = c[0]; return '<span class="hs-puce ' + (x.niveau === 'critique' ? 'red' : 'yellow') + '"><span data-no-i18n>' + esc(x.groupe) + '</span> <small>' + esc(x.libelle) + '</small></span>'; }).join('');
