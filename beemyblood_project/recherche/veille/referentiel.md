@@ -62,3 +62,36 @@ Fichier : `recherche/v4_2026-12-06.json`. Le Référentiel passe de 319 à 320 f
 **Reporté** : Tavares NBF 2026 (PMID 43130278), à l’étape Outils numériques. Lakew G 2026 (PMID 41818222, revue de portée sur la théorie du comportement planifié) : résumé non lu, à examiner une prochaine fois.
 
 **Cherché sans rien trouver** : essai randomisé qui teste une réponse aux croyances de santé des donneurs ; essai qui teste une mesure contre l’abandon à partir des raisons recueillies auprès d’anciens donneurs.
+
+## 2026-12-08 · Sécurité des donneurs
+
+Fichier : `recherche/v4_2026-12-08.json`. Le Référentiel passe de 320 à 324 fiches. Aucun passage le 2026-12-07.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-04, 7 articles nouveaux, 0 référence introuvable. Aucun ne concerne l’étape du jour. À revoir plus tard : Moore 2026 (PMID 43144441, plasma tiré de sang complet proche de la péremption, Stocks et logistique), Clevenger 2026 (PMID 43133992, audit en chirurgie pédiatrique, Usage clinique).
+- PubMed : incidents et sécurité des donneurs 2025:2026 (84 résultats, 60 titres examinés) ; revues, essais et recommandations sur les donneurs 2025:2026 (55 titres) ; aphérèse et citrate, os, protéines 2025:2026 (18 titres).
+- PubMed : jambes sans repos (13 titres), trait drépanocytaire (27), donneurs trans (7), calcium contre les effets du citrate (28).
+- Prescriptions suisses, annexe 7.5 (version 3) : personnes trans, hémoglobinopathies, thalassémie.
+
+**Articles des étudiants** : aucun article de la liste ne porte sur la sécurité des donneurs.
+
+**Fiches ajoutées**
+- Calcium avant un don par aphérèse contre les effets du citrate (Preuves mitigées) : Bolan 2003 (PMID 14507272), Weinstein 2018 (PMID 28653765), Rohilla 2026 (PMID 43078596), Abe 2024 (PMID 39358092), Fujii 2026 (PMID 42947394).
+- Don de sang des personnes porteuses du trait drépanocytaire (Peu étudié) : Padilla 2026 (PMID 41991245), La Raja 2026 (PMID 42660542).
+- Critères de don adaptés aux personnes trans et non binaires (Peu étudié) : Lewin 2026 (PMID 42604787), Leblanc 2026 (PMID 42242929), Haw 2024 (PMID 38373848).
+- Hémoglobine des réticulocytes pour repérer le manque de fer (Peu étudié) : Yanyiam 2026 (PMID 42437696).
+
+**Compléments**
+- Fréquence des dons de plasma et de plaquettes : Haugen 2025 (PMID 40876898), Haugen 2027 (PMID 43110722).
+- Surveillance des donneurs de plasma fréquents : Warner 2025 (PMID 39876826).
+- Repérage des donneurs à risque de malaise : Nakagawa 2026 (PMID 42963138), Kong 2026 (PMID 42957083).
+- Don de plaquettes en cas de fer bas : Sun 2025 (PMID 39689444).
+- Don régulier et santé à long terme : Moghaddasi 2026 (PMID 41588387), Mora-Gonzalez 2026 (PMID 42409112).
+
+**Verdicts à trancher** : aucun. À relire : la phrase en clair de « Don de plaquettes en cas de fer bas » (les donneuses « peuvent continuer à donner ») est nuancée par la méta-analyse de Sun, qui trouve une ferritine plus basse après des dons de plaquettes répétés.
+
+**Reporté** (limite de 5 compléments par jour) : Ngoma 2025 (PMID 39657987, jambes sans repos chez les donneurs), Paalvast 2025 (PMID 41088875, durée du prélèvement et malaises), Giménez-Richarte 2026 (PMID 42970322, score de risque de réaction au citrate). Tavares 2026 (PMID 43130278) reste à traiter à l’étape Outils numériques.
+
+**Cherché sans rien trouver** : étude suivant le fer ou l’hémoglobine de donneurs trans au fil des dons ; règle suisse propre au trait drépanocytaire.
+
+**Constat sur les traductions** : 119 fiches sur 324 n’ont pas de traduction dans les 4 langues (déjà le cas avant ce passage).

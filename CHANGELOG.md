@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Accueil : le titre du stock de sang porte la date du relevé entre parenthèses, telle que le baromètre officiel la donne
 - Espace donneur : pastille « Prototype · en développement » en tête de chaque page pour les testeurs invités connectés
 - Espace receveur : pastille « Prototype · en développement » en tête de chaque écran, comme dans le portail professionnel
 - Liens OneDoc du centre des HUG : adresse actuelle de la page « Don du sang HUG » (l'ancienne redirigeait)
