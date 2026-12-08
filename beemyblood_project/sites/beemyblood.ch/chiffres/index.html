@@ -133,7 +133,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
 @media(max-width:640px){details.bloc>summary{padding:12px 14px}.bloc-corps{padding:8px 12px 14px}#dispo,#tabLoc,#tabTous{min-width:620px}.outils label{flex-basis:100%}.grille{grid-template-columns:1fr}.outils select,.outils input[type=search]{width:100%;min-width:0}h2.titre{font-size:23px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261223a" data-espace="chiffres"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261223b" data-espace="chiffres"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chiffres clés · BeeMyBlood">
 <meta property="og:description" content="Les chiffres publics du don de sang en Suisse, par région et par groupe de population.">
@@ -411,7 +411,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   var D = null, svc = {}, ordre = [];
   var THEMES = { dons:'Dons', donneurs:'Donneurs', nouveaux:'Premiers dons et nouveaux donneurs', age:'Âge', age_sexe:'Âge et sexe', lieux:'Lieux de collecte', localites:'Par localité', part:'Part de la population', population:'Rapporté à la population', besoins:'Besoins' };
   var CLES = { ch:['ch-dons-2025','ch-regulier-2025','ch-mobile-2025'], zh:['zh-dons-2025','zh-mobile-2025','zh-horscanton-2025'], tir:['tir-sc-2025','tir-reguliers-2025','tir-nouveaux-2025'],
-    fr:['fr-dons-2025','fr-actifs-2025','fr-premiers-2025'], nej:['nej-sc-2025','nej-actifs-2025','nej-nouveaux-2025'], ge:['ge-var-2024','ge-hug-2026','ge-besoin-sang-2026','ge-besoin-nouveaux-2025'],
+    fr:['fr-dons-2025','fr-actifs-2025','fr-premiers-2025'], nej:['nej-sc-2025','nej-actifs-2025','nej-nouveaux-2025'], ge:['ge-prelevees-2025','ge-var-2024','ge-besoin-sang-2026','ge-besoin-nouveaux-2025'],
     gr:['gr-dons-2025','gr-actifs-2025','gr-sc-equipes-2025'], sg:['sg-prel-2025','sg-donneurs-2025','sg-premiers-2025'], zs:['zs-sc-2025','zs-actifs-2025','zs-premiers-2025'],
     ti:['ti-dons-2025','ti-actifs-2025','ti-nouveaux-2025'], nw:['nw-pop','nw-lieux'] };
 
@@ -466,7 +466,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   function regions(){
     $('services').innerHTML = cartesRegions().map(function(s){
       var cles = (CLES[s.id] || []).map(par).filter(Boolean);
-      var aDons = s.publie.indexOf('dons') >= 0 && s.id !== 'ge';
+      var aDons = s.publie.indexOf('dons') >= 0;
       var dr = (DRAPEAUX[s.id] || []).map(function(c){ return '<img src="drapeaux/' + c + '.svg" alt="" width="22" height="22" loading="lazy">'; }).join('');
       return '<li class="service"><h3>' + (dr ? '<span class="drapeaux" aria-hidden="true">' + dr + '</span>' : '') + esc(s.nom) + '</h3><p class="qui" data-no-i18n>' + esc(s.service) + '</p><p class="perim">' + esc(s.perimetre) + '</p>'
         + (cles.length ? '<ul class="cles">' + cles.map(function(c){ return '<li><b>' + esc(valeur(c)) + '</b><br><span>' + esc(c.indicateur) + '</span> · <span data-no-i18n>' + esc(c.annee) + '</span></li>'; }).join('') + '</ul>' : '')
@@ -477,7 +477,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
       var cs = D.chiffres.filter(function(c){ return c.service === s.id && c.type !== 'enquête'; });
       if(k === 'age') return cs.some(function(c){ return c.theme === 'age' || c.theme === 'age_sexe'; });
       if(k === 'sexe') return cs.some(function(c){ return /Femmes|Hommes/.test(c.groupe); });
-      if(k === 'dons') return cs.some(function(c){ return c.theme === 'dons' && c.unite === 'dons' && c.valeur > 0; });
+      if(k === 'dons') return cs.some(function(c){ return c.theme === 'dons' && (c.unite === 'dons' || c.unite === 'poches') && c.valeur > 0; });
       return cs.some(function(c){ return c.theme === k; });
     }
     tableau('dispo', [{t:'Région'}].concat(COLS.map(function(c){ return {t:c[1]}; })), D.services.map(function(s){
@@ -637,7 +637,7 @@ details.sous>summary h3.sous{margin:0;font-size:18px}
   $('suite').addEventListener('click', function(){ limite += 10; tous(); });
   window.addEventListener('bmb-lang', function(){ if(D) tout(); });
 
-  fetch('chiffres.json?v=20261219b').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  fetch('chiffres.json?v=20261219c').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     D = d; ordre = D.services.map(function(s){ return s.id; });
     D.services.forEach(function(s){ svc[s.id] = s; });
     preparerSeries(); filtresInit(); tout();
