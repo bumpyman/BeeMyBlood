@@ -1,6 +1,6 @@
 {
  "titre": "Chiffres publics du don de sang en Suisse, par région et par groupe de population",
- "verifie_le": "2026-12-04",
+ "verifie_le": "2026-12-08",
  "licence_population": "Source : OFS, STATPOP (OPEN-BY)",
  "services": [
   {
@@ -6295,6 +6295,28 @@
    "localite": "SR Ceneri (armée)"
   },
   {
+   "id": "ge-prelevees-2025",
+   "service": "ge",
+   "region": "Genève",
+   "groupe": "Toutes les personnes",
+   "theme": "dons",
+   "indicateur": "Poches de sang prélevées",
+   "valeur": 12500,
+   "unite": "poches",
+   "annee": 2025,
+   "perimetre": "Canton de Genève",
+   "definition": "Poches de sang prélevées à Genève chaque année (« seulement 12 500 »). Valeur arrondie par la source.",
+   "type": "publié",
+   "source": {
+    "titre": "Soutien au don du sang : documentation à l’attention des entreprises et institutions genevoises",
+    "editeur": "Hôpitaux universitaires de Genève",
+    "url": "https://www.hug.ch/sites/interhug/files/2025-11/donsang_entreprises_web.pdf",
+    "page": "Page 3"
+   },
+   "verifie_le": "2026-12-08",
+   "note": "La brochure ne donne pas d’année de référence ; année du document."
+  },
+  {
    "id": "ge-var-2023",
    "service": "ge",
    "region": "Genève",
@@ -6422,6 +6444,28 @@
    },
    "verifie_le": "2026-12-03",
    "note": "Année de consultation de la page."
+  },
+  {
+   "id": "ge-utilisees-2025",
+   "service": "ge",
+   "region": "Genève",
+   "groupe": "Toutes les personnes",
+   "theme": "besoins",
+   "indicateur": "Poches de sang utilisées chaque année",
+   "valeur": 15000,
+   "unite": "poches",
+   "annee": 2025,
+   "perimetre": "Canton de Genève",
+   "definition": "Poches de sang utilisées chaque année (« plus de 15 000 ») : la valeur est un minimum.",
+   "type": "publié",
+   "source": {
+    "titre": "Soutien au don du sang : documentation à l’attention des entreprises et institutions genevoises",
+    "editeur": "Hôpitaux universitaires de Genève",
+    "url": "https://www.hug.ch/sites/interhug/files/2025-11/donsang_entreprises_web.pdf",
+    "page": "Page 3"
+   },
+   "verifie_le": "2026-12-08",
+   "note": "La brochure ne donne pas d’année de référence ; année du document."
   },
   {
    "id": "nw-pop",
@@ -6724,11 +6768,6 @@
    "element": "Zurich : 14 % des personnes venues donner écartées en 2025",
    "source": "https://www.blutspendezurich.ch/fileadmin/downloads/Geschaeftsberichte/BSZ-GB2025.pdf",
    "raison": "Hors du sujet de la page (aptitude au don)."
-  },
-  {
-   "element": "Genève : nombre annuel de dons",
-   "source": "https://www.hug.ch/don-du-sang/centre-transfusion-sanguine",
-   "raison": "Aucun nombre absolu publié ; seules des variations sont données."
   },
   {
    "element": "Suisse du Nord-Ouest : dons, donneurs et nouveaux donneurs",

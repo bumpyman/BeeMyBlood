@@ -51,3 +51,25 @@ Aucun changement de `chiffres.json` : pas de demande de fusion ouverte. Ce journ
 
 ### Pour le prochain passage
 Suisse centrale, Grisons, Saint-Gall (rapports 2025 déjà repris), puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
+
+## 2026-12-08
+
+### Sources consultées
+- HUG : brochure « Soutien au don du sang » pour les entreprises (PDF, liée depuis la page « Soutenir le don de sang », mise à jour le 28 octobre 2026), ancienne version de 2021, page « Centre de transfusion sanguine » (mise à jour le 5 octobre 2026), pages « Don du sang », baromètre, actualité du 10 juin 2025.
+- Recherche web : communiqués de fin 2026 (aucun nouveau nombre de dons trouvé), rapport de Suisse du Nord-Ouest (toujours introuvable).
+
+### Chiffres ajoutés
+- Genève, « Poches de sang prélevées » : 12 500 (année du document, 2025). Avant : non publié, entrée retirée de `ecartes`. Brochure, page 3 : « seulement 12’500 sont prélevées sur Genève ». Deux lectures concordantes (pypdf puis pdf.js, en mémoire).
+- Genève, « Poches de sang utilisées chaque année » : 15 000 (« plus de 15’000 »), même page.
+- La carte de Genève n’affiche plus « Aucun nombre annuel de dons publié en ligne ».
+- La brochure ne donne pas d’année de référence. La version de 2021 disait 19 000 utilisées et 14 400 prélevées : les valeurs ont bien été actualisées.
+
+### Revérifiés, sans changement
+- Genève : 60 poches de sang et 20 poches de plaquettes par jour, 70 % des dons aux HUG. La planche du haut (60 poches par jour) reste exacte.
+
+### Repéré, non repris
+- Même brochure : « 3’000 nouveaux donneurs » à recruter chaque année. Texte identique à la version de 2021, et la page 4 liste d’anciens critères d’aptitude : valeur peut-être périmée.
+- HUG, 10 juin 2025 : 50 dons nécessaires chaque jour à Genève ; page du Centre de transfusion : 60 poches par jour. Mesures et dates différentes ; l’affichage (60) ne change pas.
+
+### Pour le prochain passage
+Suisse centrale, Grisons, Saint-Gall (nouveautés sur leurs pages), puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
