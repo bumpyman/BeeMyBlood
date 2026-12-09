@@ -73,3 +73,28 @@ Suisse centrale, Grisons, Saint-Gall (rapports 2025 déjà repris), puis OFS (ST
 
 ### Pour le prochain passage
 Suisse centrale, Grisons, Saint-Gall (nouveautés sur leurs pages), puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
+
+## 2026-12-09
+
+### Sources consultées
+- Suisse centrale : accueil et page « Über uns » de bsd-luzern.ch. Seul document : le rapport annuel 2025, déjà repris.
+- Grisons : accueil et page « Jahresberichte » (rapports 2022 à 2025). Rapport 2023 lu en mémoire (pypdf), page 9.
+- Saint-Gall : accueil et actualités (appel aux dons du 3 décembre 2026, aucun chiffre).
+- Suisse du Nord-Ouest : page « Publikationen » (rien après 2023) et page « Fusion ».
+
+### Chiffres revérifiés, sans changement
+- Suisse du Nord-Ouest, « Population approvisionnée » : environ 1,5 million (« rund 1,5 Millionen Menschen »). Même page : 7 lieux fixes et 185 « Lieux de prélèvement mobiles ». Deux lectures concordantes (navigateur, puis page brute lue en mémoire). `verifie_le` passe au 9 décembre 2026.
+
+### Chiffres ajoutés ou corrigés
+- Aucun.
+
+### Cherchés, non trouvés
+- Grisons : total des dons de 2022 et 2023. Le rapport 2023 dit seulement « über 6000 Blutspenden ». Ses graphiques donnent des valeurs sans année lisible avec certitude.
+- Suisse du Nord-Ouest : toujours aucun rapport annuel ni nombre de dons.
+
+### Repéré, non repris
+- Grisons, rapport 2023, page 9 : « Versorgungsgrad » en concentrés érythrocytaires de 99,8 % (2020), 98,3 % (2021), 97,2 % (2022), 98,6 % (2023). Pour les plaquettes : 95,3 %, 87,9 %, 85,3 %, 94,4 %. Tableau daté, lu une fois. La page n’a pas cet indicateur (celui de Zurich est écarté) : un libellé nouveau et ses quatre traductions seraient nécessaires, à décider.
+- Grisons, rapport 2023 : les graphiques des prélèvements de sang complet semblent donner d’autres valeurs que le rapport 2025 pour 2022 et 2023 (5820 et 6035 affichés). L’attribution des valeurs aux années n’est pas lisible : rien n’est changé.
+
+### Pour le prochain passage
+Transfusion CRS Suisse (pages du site national), Vaud-Berne-Valais, Fribourg, Neuchâtel-Jura, Tessin. Puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
