@@ -98,3 +98,37 @@ Suisse centrale, Grisons, Saint-Gall (nouveautés sur leurs pages), puis OFS (ST
 
 ### Pour le prochain passage
 Transfusion CRS Suisse (pages du site national), Vaud-Berne-Valais, Fribourg, Neuchâtel-Jura, Tessin. Puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
+
+## 2026-12-11
+
+### Sources consultées
+- Transfusion interrégionale CRS (Berne, Vaud, Valais) : rapport de gestion 2025, page « Chiffres clés », version française puis version allemande (« Kennzahlen », geschaeftsbericht2025.itransfusion.ch).
+- Neuchâtel, Jura, Jura bernois : rapport d’activité 2025 du SRNJTS (PDF lu en mémoire), deux lectures (pypdf, puis nouveau téléchargement et extraction en mode mise en page), pages 3 à 5 du rapport.
+- Fribourg : rapport annuel 2025 de Transfusion CRS Fribourg (PDF lu en mémoire), deux lectures, pages 7, 8 et 13 du rapport.
+- Suisse italienne : pages « Donazioni » et « Donatori » de rendiconto.donatori.ch, lues en mémoire puis dans le navigateur.
+- Transfusion CRS Suisse : page « Approvisionnement national en sang » du rapport annuel 2025.
+- Rapports 2026 : aucun n’est en ligne (Transfusion CRS Suisse, Transfusion interrégionale, Fribourg, Neuchâtel-Jura).
+
+### Chiffres revérifiés, sans changement
+- Berne, Vaud, Valais : les 16 valeurs de 2024 et 2025 (sang complet au centre, en collecte mobile et total, aphérèse, nouveaux donneurs, donneurs réguliers, âge moyen, dons par personne). Même définition des donneurs réguliers dans les deux langues. En allemand, les nouveaux donneurs sont des « Erstspendende ».
+- Neuchâtel, Jura, Jura bernois : donneurs actifs et nouveaux donneurs 2022 à 2025, sang complet total et en équipe mobile 2022 à 2025, prélèvements par localité 2024 et 2025.
+- Fribourg : dons 2024 et 2025, série du sang complet 2016 à 2025 (centre, collectes externes, total), donneurs actifs, premiers dons, moins de 20 ans et plus de 70 ans par sexe, 57 % des dons en collecte mobile, 26 lieux visités.
+- Suisse italienne : dons par lieu et total 2022 à 2025, prélèvements par localité en 2025 (33 lignes), nouveaux donneurs 2022 à 2025, donneurs actifs et âge moyen 2025 par sexe.
+- Suisse : 252 703 dons, 49,7 %, 1037 localités, 2119 collectes mobiles, 59,8 dons par collecte. Les trois planches du haut restent exactes.
+- `verifie_le` passe au 11 décembre 2026 pour ces 215 chiffres et pour le fichier.
+
+### Chiffres ajoutés ou corrigés
+- Aucun.
+
+### Cherchés, non trouvés
+- Berne, Vaud, Valais : répartition par sexe et par localité. La page « Chiffres clés » ne la donne pas.
+- Neuchâtel, Jura, Jura bernois : âge et sexe des donneurs. Le rapport ne les donne pas.
+- Fribourg : prélèvements par localité. Le rapport donne seulement 26 lieux et 57 collectes externes.
+- Suisse : nombre de donneurs et de premiers dons. Le rapport national ne les donne toujours pas.
+
+### Repéré, non repris
+- Neuchâtel, Jura, Jura bernois : le tableau des collectes mobiles (page 4) totalise 4560 prélèvements en 2024 et 4135 en 2025. Le tableau du sang total (page 5) donne 4149 et 3735 pour l’équipe mobile. L’écart vient sans doute d’autres prélèvements comptés en collecte, le rapport ne l’explique pas. La page affiche la valeur du sang total, sans changement.
+- Berne, Vaud, Valais : refus et contre-indications (16,6 % des dons en 2025) et besoins en produits (77 724 concentrés érythrocytaires). Hors du sujet de la page.
+
+### Pour le prochain passage
+Zurich, Genève (HUG), Swissmedic (hémovigilance), puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
