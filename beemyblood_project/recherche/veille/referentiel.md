@@ -95,3 +95,41 @@ Fichier : `recherche/v4_2026-12-08.json`. Le Référentiel passe de 320 à 324 f
 **Cherché sans rien trouver** : étude suivant le fer ou l’hémoglobine de donneurs trans au fil des dons ; règle suisse propre au trait drépanocytaire.
 
 **Constat sur les traductions** : 119 fiches sur 324 n’ont pas de traduction dans les 4 langues (déjà le cas avant ce passage).
+
+## 2026-12-11 · Collecte
+
+Fichier : `recherche/v4_2026-12-11.json`. Le Référentiel passe de 324 à 328 fiches. Aucun passage les 2026-12-09 et 2026-12-10.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-08, 10 articles nouveaux, 0 référence introuvable. Retenus : Bao 2026 et Setia 2026 (RFID, compléments), Sun 2026 (apprentissage automatique et SMS de recrutement, complément). À revoir : Fantinato 2026 (PMID 43160100, choc hémorragique avant l’hôpital à Genève), pour l’étape Usage clinique. Écartés : fiche d’étude générale sur la sécurité des produits sanguins, calcium ionisé en chirurgie cardiaque, gestion du sang dans le placenta accreta (revue narrative), cas clinique, neuroendocrinologie, biologie cellulaire.
+- PubMed : simulation et files d’attente en collecte 2010:2026 (21 titres) ; bus de collecte, lieux, tournées et cartographie 2010:2026 (30 titres) ; don à domicile 2015:2026 (7 titres).
+- OpenAlex, Semantic Scholar et Crossref : résumés des articles absents de PubMed.
+
+**Articles des étudiants traités** (étape Collecte)
+- Using geographic information system (GIS) technology to evaluate a hospital-based mobile blood donation program (Ruby et al., 2025) : nouvelle fiche.
+- Selective vehicle routing for a mobile blood donation system (Şahinyazan et al., 2015) : nouvelle fiche.
+- Re-design of a blood supply chain organization with mobile units (Karadağ et al., 2021) : nouvelle fiche.
+- Blood donation drive management: a discrete event simulation-based approach for enhanced operational efficiency (Singh et al., 2024) : nouvelle fiche.
+- A three-stage matheuristic for home blood donation appointment reservation and collection routing (Doneda et al., 2024) : nouvelle fiche.
+- A novel capacity sharing mechanism to collaborative activities in the blood collection process during the COVID-19 outbreak (Ghatreh Samani, Hosseini-Motlagh, 2021) : complément.
+- Blood Link: a blood donation web application with geo spatial route scheduling and transformer based recommendation systems (Shanmughapriya et al., 2025) : complément.
+- Non traités, résumé inaccessible (site de l’éditeur bloqué, aucun résumé dans OpenAlex, Semantic Scholar ni Crossref) : Dynamic optimization of blood collection strategies from different potential donors using rolling horizon planning approach under uncertainty (Hosseini-Motlagh et al., 2024) ; A non-clustered approach to platelet collection routing problem (Talebi Khameneh et al., 2023).
+
+**Fiches ajoutées**
+- Cartographie des collectes avec un système d’information géographique (Collecte, Peu étudié) : Ruby 2025 (PMID 40654231), Halbout 2015 (PMID 26068884).
+- Tournées des bus de collecte calculées par optimisation (Collecte, Peu étudié) : Şahinyazan 2015 (DOI 10.1016/j.ejor.2015.03.007, résumé lu dans Semantic Scholar), Karadağ 2021 (PMID 33619428).
+- Simulation du déroulement d’une collecte (Collecte, Peu étudié) : Singh 2024 (DOI 10.1108/JBSE-08-2024-0005, résumé lu dans OpenAlex), Testik 2012 (PMID 20703678), Doneda 2021 (PMID 33955579).
+- Prélèvement au domicile du donneur (Collecte, Peu étudié) : Doneda 2024 (DOI 10.1007/s10696-023-09518-6, résumé lu dans OpenAlex).
+
+**Compléments**
+- Sites fixes et collectes mobiles : Sachdev 2024 (PMID 39822684), Charpentier 2013 (PMID 23597586).
+- Entraide entre services régionaux de transfusion : Ghatreh Samani 2021 (PMID 34413713).
+- Suivi des poches par étiquettes RFID : Bao 2026 (PMID 43163739), Setia 2026 (PMID 43166888).
+- Prédiction du retour des donneurs : Sun 2026 (PMID 43160700).
+- Applications mobiles pour donneurs : Shanmughapriya 2025 (DOI 10.1109/ICCCT63501.2025.11018940).
+
+**Verdicts à trancher** : aucun.
+
+**Reporté** : Fantinato 2026 (PMID 43160100), à l’étape Usage clinique. Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 (reportés le 2026-12-08) et Tavares 2026 (étape Outils numériques) restent à traiter.
+
+**Cherché sans rien trouver** : étude mesurant les dons gagnés après le choix de nouveaux lieux de collecte par cartographie ; application sur le terrain d’une tournée de bus de collecte calculée par optimisation ; étude sur la sécurité ou l’acceptation du prélèvement à domicile.

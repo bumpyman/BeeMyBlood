@@ -1,6 +1,6 @@
 {
  "langue": "en",
- "source_verifie_le": "2026-12-08",
+ "source_verifie_le": "2026-12-11",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Reminders and follow-ups by phone or post",
@@ -3973,6 +3973,58 @@
    ],
    "resume": "The Council of Europe good practice guidelines require software, hardware and backups to be validated before use, kept validated and protected against any unauthorised change, with risk management over the whole life cycle. AABB core standards require validation evidence to be kept and a backup system to be tested at defined intervals. In the United Kingdom, the 2026 SCRIPT requirements demand for clinical software a separate test environment, a complete audit trail and a disaster recovery process.",
    "limites": "Regulatory requirements and expert opinion, with no study of the effect of validation on errors; the ISBT guideline on this subject (2022) could not be read."
+  },
+  "Cartographie des collectes avec un système d’information géographique": {
+   "titre": "Mapping blood drives with a geographic information system",
+   "en_clair": "Mapping software places past blood drives, donations collected and the population on a map. It shows nearby towns where no mobile drive has ever gone. Its effect on the number of donations has not been measured.",
+   "pourquoi": "Mobile drives provide a large share of whole blood, and their locations are often chosen from past years’ experience.",
+   "en_pratique": [
+    "Map the drives of recent years, with the number of donations per town.",
+    "Add the adult population of each town to spot nearby towns never visited.",
+    "Combine the service’s data with public population data.",
+    "Then compare donations collected at new locations with those at the usual ones."
+   ],
+   "resume": "In a hospital-based program in Massachusetts, 455 mobile drives held at 189 locations collected 16,009 whole blood donations between 2021 and 2023. The map showed 17 towns within 24 km (15 miles) of the centre never visited by the bloodmobile, each with 3,000 to 53,000 adults. It also showed 33 towns in the state, over 700,000 adults in total, near a facility of the hospital network. In France, the Établissement français du sang, whose mobile drives provide 80% of whole blood, introduced such maps by combining its data with those of IGN and INSEE.",
+   "limites": "Descriptive studies, with no measure of donations gained at new locations. The French article presents examples of use without figures."
+  },
+  "Tournées des bus de collecte calculées par optimisation": {
+   "titre": "Bloodmobile routes computed by optimisation",
+   "en_clair": "A mathematical model chooses the bloodmobile stops, the length of each stop and the order of the routes. On real data from Turkey, such a model gives routes at least 25% more efficient than the current organisation. None of these studies follows donations after a real change.",
+   "pourquoi": "Bloodmobile travel and the daily return of bags to the centre limit the number of places visited and weigh on costs.",
+   "en_pratique": [
+    "List possible locations with the expected number of donations and the length of the stop.",
+    "Consider a shuttle that brings the bags back to the centre each day, so the bloodmobile can continue its route.",
+    "Plan fixed centres and bloodmobiles together.",
+    "Compare donations collected and kilometres driven before and after the change."
+   ],
+   "resume": "A Turkish team designed bloodmobile routes in which a shuttle collects the bags each day and brings them to the depot before they spoil. The bloodmobile no longer needs to return every evening. The model chooses the stops and their length by weighing the blood collected against travel costs. It was tested on past drives of the Turkish Red Crescent in Ankara and on data from Istanbul. Another model plans fixed centres and mobile units together in eastern Anatolia. Compared with the region’s organisation, it offers solutions at least 25% more efficient, by its own distance criteria.",
+   "limites": "Models tested on data, with no application followed in the field. Gains depend on the criteria chosen by the authors. Only the abstracts were read."
+  },
+  "Simulation du déroulement d’une collecte": {
+   "titre": "Simulating how a blood drive runs",
+   "en_clair": "A computer model reproduces donor arrivals and each station of the drive, from registration to collection. A change can be tested in it before being applied. In an Indian study, the changes adopted cut the time each donor spent by more than half.",
+   "pourquoi": "An understaffed station creates a queue, and a long wait discourages donors from returning.",
+   "en_pratique": [
+    "Record arrival times and the length of each station over several drives.",
+    "Find the station that creates the queue, often the medical interview.",
+    "Test online registration before the drive and a different staff allocation in the model.",
+    "Match staffing to peak hours, which vary by day and hour."
+   ],
+   "resume": "In India, 58 drives were observed and then simulated. The changes adopted (digital registration, combined health checks, staff allocated differently) brought the average donor time from 1.79 to 0.79 hours and the length of a drive from 7.98 to 4.85 hours. The wait before the medical interview fell from 45.23 to 0.60 minutes. In Turkey, analysis of arrivals at a university hospital donation centre was used to compute, hour by hour, the staff needed to meet a target waiting time. In Italy, a model of a collection centre compares several organisations by cost and quality of service for donors, staff and management.",
+   "limites": "Each study covers a single service. The Indian study compares before and after, without a control group. No study measures the effect on donor return."
+  },
+  "Prélèvement au domicile du donneur": {
+   "titre": "Blood collection at the donor’s home",
+   "en_clair": "A collection vehicle goes to donors’ homes at times agreed with them. A tool offers the time slots and computes the routes. This organisation has only been tested on a computer, with data from an Italian service.",
+   "pourquoi": "Home donation brings the service closer to donors, provided the production of bags stays steady from one day to the next.",
+   "en_pratique": [
+    "Offer donors a list of time slots as soon as they request an appointment.",
+    "Spread appointments so the number of bags stays stable from day to day.",
+    "Compute routes that respect the time windows agreed with each donor.",
+    "Measure donations, costs and donor safety before any extension."
+   ],
+   "resume": "An Italian team proposes a three-step tool. It creates donation slots, allocates them as requests come in according to adjustable criteria, then computes vehicle routes within the agreed windows. The aims are to balance the production of bags between days and to reduce the kilometres driven. Tested on real data from an Italian service, the tool gives good solutions quickly, according to the authors.",
+   "limites": "A single modelling study. No data on the safety of home collection, its acceptance by donors or its real cost."
   }
  }
 }

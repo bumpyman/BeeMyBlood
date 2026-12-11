@@ -1,6 +1,6 @@
 {
  "langue": "rm",
- "source_verifie_le": "2026-12-08",
+ "source_verifie_le": "2026-12-11",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Regurdanzas e novs avis per telefon u per posta",
@@ -3973,6 +3973,58 @@
    ],
    "resume": "Las directivas da buna pratca dal Cussegl da l’Europa pretendan che software, material e copias da segirezza vegnian validads avant il diever, mantegnids validads e protegids cunter mintga midada betg autorisada, cun ina gestiun dal ristg sur l’entir ciclus da vita. Las normas fundamentalas da l’AABB pretendan da conservar las cumprovas da validaziun e da testar in sistem da reserva en intervals definids. En il Reginavel Unì pretendan las exigenzas SCRIPT dal 2026 per software clinica in ambient da test separà, ina traccia d’audit cumpletta ed in process da restauraziun suenter ina catastrofa.",
    "limites": "Pretensiuns da regulaziun ed avis d’experts, senza studi davart l’effect da la validaziun sin ils sbagls; la directiva da l’ISBT davart quest tema (2022) n’ha betg pudì vegnir legida."
+  },
+  "Cartographie des collectes avec un système d’information géographique": {
+   "titre": "Cartografia da las collectas cun in sistem d’infurmaziun geografic",
+   "en_clair": "Ina software da cartografia mussa sin ina charta las collectas passadas, las donaziuns ramassadas e la populaziun. Ella mussa las vischnancas vischinas, nua che nagina collecta mobila n’è anc mai stada. Ses effect sin il dumber da donaziuns n’è betg vegnì mesirà.",
+   "pourquoi": "Las collectas mobilas furneschan ina gronda part dal sang entir, e la tscherna da lur lieus sa basa savens sin l’experientscha dals onns passads.",
+   "en_pratique": [
+    "Mussar sin ina charta las collectas dals ultims onns, cun il dumber da donaziuns per vischnanca.",
+    "Agiuntar la populaziun creschida da mintga vischnanca per chattar vischnancas vischinas mai visitadas.",
+    "Cumbinar las datas dal servetsch cun las datas publicas da la populaziun.",
+    "Cumparegliar silsuenter las donaziuns en ils novs lieus cun quellas dals lieus usitads."
+   ],
+   "resume": "En in program d’ospital en il Massachusetts han 455 collectas mobilas en 189 lieus ramassà 16 009 donaziuns da sang entir tranter il 2021 ed il 2023. La charta ha mussà 17 vischnancas a main che 24 km (15 miglias) dal center, mai visitadas dal bus da collecta, mintgina cun 3000 fin 53 000 creschids. Ella ha er mussà 33 vischnancas dal stadi, cun total passa 700 000 creschids, datiers d’in institut da la rait d’ospitals. En Frantscha ha l’Établissement français du sang, che furnescha cun sias collectas mobilas 80 % dal sang entir, introducì talas chartas e cumbinà sias datas cun quellas da l’IGN e da l’INSEE.",
+   "limites": "Studis descriptivs, senza mesirar las donaziuns gudagnadas en ils novs lieus. L’artitgel franzos preschenta exempels d’applicaziun senza cifras."
+  },
+  "Tournées des bus de collecte calculées par optimisation": {
+   "titre": "Turas dals bus da collecta calculadas cun optimaziun",
+   "en_clair": "In model matematic tscherna las fermadas dals bus da collecta, la durada da mintga fermada e l’urden da las turas. Cun datas realas da la Tirchia dat in tal model rutas almain 25 % pli efficazias che l’organisaziun existenta. Nagin da quests studis na suonda las donaziuns suenter ina midada reala.",
+   "pourquoi": "Ils viadis dals bus da collecta ed il return quotidian dals satgets al center limiteschan il dumber da lieus visitads e chargian ils custs.",
+   "en_pratique": [
+    "Far ina glista dals lieus pussaivels cun il dumber da donaziuns spetgadas e la durada da la fermada.",
+    "Examinar ina navetta che porta mintga di ils satgets al center, per ch’il bus possia cuntinuar sia tura.",
+    "Planisar ensemen ils centers fixs ed ils bus da collecta.",
+    "Cumparegliar las donaziuns ramassadas ed ils kilometers avant e suenter la midada."
+   ],
+   "resume": "In team tirc ha concepì turas da bus da collecta, en las qualas ina navetta va mintga di a prender ils satgets e als porta al deposit avant ch’els van a mal. Il bus na sto betg pli turnar mintga saira. Il model tscherna las fermadas e lur durada e pondera il sang ramassà cunter ils custs dals viadis. El è vegnì testà cun collectas passadas da la Mesaglina cotschna tirca ad Ankara e cun datas dad Istanbul. In auter model planisescha ensemen centers fixs ed unitads mobilas en l’Anatolia da l’ost. Cumpareglià cun l’organisaziun da la regiun, porscha el soluziuns almain 25 % pli efficazias, tenor ses agens criteris da distanza.",
+   "limites": "Models testads cun datas, senza applicaziun accumpagnada en la pratica. Ils gudogns dependan dals criteris tschernids dals auturs. Mo ils resumaziuns èn vegnids legids."
+  },
+  "Simulation du déroulement d’une collecte": {
+   "titre": "Simulaziun dal decurs d’ina collecta",
+   "en_clair": "In model d’computer reproducescha l’arrivada dals donaturs e mintga post da la collecta, da l’annunzia fin al prelevament. Ins po testar en il model ina midada avant che l’applitgar. En in studi indic han las midadas tschernidas reducì per dapli che la mesadad il temp che mintga donatur passenta.",
+   "pourquoi": "In post cun memia pauc persunal fa ina cua, ed in lung temp da spetga dismetta ils donaturs da turnar.",
+   "en_pratique": [
+    "Registrar las uras d’arrivada e la durada da mintga post durant pliras collectas.",
+    "Chattar il post che fa la cua, savens il discurs medicinal.",
+    "Testar en il model l’annunzia online avant la collecta ed ina autra repartiziun dal persunal.",
+    "Adattar il persunal a las uras da grond affluss, che varieschan tenor il di e l’ura."
+   ],
+   "resume": "En l’India èn 58 collectas vegnidas observadas e lura simuladas. Las midadas tschernidas (annunzia digitala, controllas da sanadad unidas, persunal repartì autramain) han reducì il temp mesaun d’in donatur da 1,79 sin 0,79 uras e la durada d’ina collecta da 7,98 sin 4,85 uras. Il temp da spetga avant il discurs medicinal è sa reducì da 45,23 sin 0,60 minutas. En la Tirchia ha l’analisa da las arrivadas al center da donaziun d’in ospital universitar servì a calcular, ura per ura, il persunal necessari per tegnair in temp da spetga fixà. En l’Italia cumparegliescha in model d’in center da collecta pliras organisaziuns tenor ils custs e la qualitad dal servetsch per donaturs, persunal e direcziun.",
+   "limites": "Mintga studi pertutga in sulet servetsch. Il studi indic cumparegliescha avant e suenter, senza gruppa da controlla. Nagin studi na mesira l’effect sin il return dals donaturs."
+  },
+  "Prélèvement au domicile du donneur": {
+   "titre": "Prelevament a chasa dal donatur",
+   "en_clair": "In vehichel da collecta va a chasa dals donaturs, ad uras fixadas cun els. In instrument propona las fanestras da temp e calcula las turas. Questa organisaziun è vegnida testada mo sin il computer, cun las datas d’in servetsch talian.",
+   "pourquoi": "La donaziun a chasa maina il servetsch pli datiers dals donaturs, sch’la producziun da satgets resta regulara d’in di a l’auter.",
+   "en_pratique": [
+    "Porscher al donatur ina glista da fanestras da temp gia cun sia dumonda d’in termin.",
+    "Repartir ils termins uschia ch’il dumber da satgets resta stabil d’in di a l’auter.",
+    "Calcular las turas e respectar las fanestras da temp fixadas cun mintga donatur.",
+    "Mesirar las donaziuns, ils custs e la segirezza dals donaturs avant mintga extensiun."
+   ],
+   "resume": "In team talian propona in instrument en trais pass. El creescha las fanestras da donaziun, las attribuescha tenor las dumondas cun criteris adattabels e calcula lura las turas dals vehichels entaifer las fanestras fixadas. Las finamiras èn d’egualisar la producziun da satgets tranter ils dis e da reducir ils kilometers. Testà cun datas realas d’in servetsch talian, dat l’instrument tenor ils auturs bunas soluziuns en curt temp.",
+   "limites": "In sulet studi da modellaziun. Naginas datas davart la segirezza dal prelevament a chasa, l’acceptanza tar ils donaturs u ils custs reals."
   }
  }
 }
