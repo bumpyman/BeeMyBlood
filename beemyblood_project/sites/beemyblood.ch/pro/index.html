@@ -24,7 +24,7 @@
 <!-- heatmap via CSS circles -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261226b">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261231b">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -69,7 +69,7 @@ input,select{font-family:inherit;outline:none}
 .header{background:rgba(var(--dark-rgb),.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--slate-700);padding:.75rem 1.5rem;position:sticky;top:0;z-index:100}
 .header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .header-left{display:flex;align-items:center;gap:1rem}
-.header-logo{font-size:22px;display:flex;align-items:center}
+.header-logo{font-size:26px;display:flex;align-items:center}
 .header-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-left:auto}
 .live-dot{width:8px;height:8px;background:var(--ok);border-radius:50%;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
@@ -594,7 +594,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
 <div id="loginPage" translate="no" data-no-i18n>
   <div class="login-box">
     <div style="text-align:center;margin-bottom:28px">
-      <div class="login-logo">🏥</div>
+      <div class="login-logo"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214b#stethoscope"></use></svg></div>
       <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:4px">Bee<span style="color:var(--logo-my)">My</span>Blood™ <span style="font-size:12px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--on-gold);padding:3px 10px;border-radius:6px;font-weight:700;vertical-align:middle;margin-left:4px;font-family:'DM Sans',sans-serif">PRO</span></div>
       <p style="color:var(--dim);font-size:14px;margin-top:6px">Accès réservé aux professionnel·le·s de santé</p>
     </div>
@@ -633,7 +633,7 @@ details.pro-repli>summary>*{margin:0!important;font-size:inherit;font-weight:inh
     <div class="header-inner">
       <div class="header-left">
         <div style="display:flex;align-items:center;gap:.5rem">
-          <div class="header-logo">🏥</div>
+          <div class="header-logo"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214b#stethoscope"></use></svg></div>
           <div>
             <h1 style="margin:0;font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;line-height:1.2"><span translate="no">Bee<span style="color:var(--logo-my)">My</span>Blood™</span> <span translate="no" style="font-size:.75rem;background:linear-gradient(135deg,var(--amber-400),var(--amber-600));color:var(--slate-900);padding:.15rem .5rem;border-radius:.25rem;font-weight:700;vertical-align:middle;margin-left:.25rem;font-family:'DM Sans',sans-serif">PRO</span><span class="sr-only"> · Portail professionnel</span></h1>
             <div><span style="display:inline-block;margin:2px 0;padding:1px 9px;border:1px solid var(--warn);border-radius:99px;font-size:.75rem;font-weight:700;color:var(--warn-text);background:var(--warn-bg)">Prototype · en développement</span></div>

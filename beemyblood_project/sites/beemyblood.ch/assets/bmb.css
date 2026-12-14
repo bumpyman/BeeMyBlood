@@ -326,3 +326,7 @@ html.bmb .lien-carte :is(.bmb-term,button,details){position:relative;z-index:1}
   .rayon-case:hover,.rayon-case:focus-visible{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.rayon-case{transition:none}.rayon-case:hover,.rayon-case:focus-visible{transform:none}}
+
+/* Pictogramme dessiné posé dans une ligne de texte ou un bouton (assets/pictos.svg) */
+.picto-l{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;margin-right:.35em;flex:none}
+.picto-seul{margin-right:0}
