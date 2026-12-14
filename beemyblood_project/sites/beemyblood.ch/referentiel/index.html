@@ -160,7 +160,7 @@
   function traduire(){
     var l = window.bmbLangue || 'fr';
     if(l === 'fr'){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); return; }
-    fetch('pratiques.' + l + '.json?v=20261208').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    fetch('pratiques.' + l + '.json?v=20261214').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if(d && d.fiches){ trad = d.fiches; tradLangue = l; } else { trad = {}; tradLangue = 'fr'; }
       dater(); dessiner();
     }).catch(function(){ trad = {}; tradLangue = 'fr'; dater(); dessiner(); });
