@@ -16,9 +16,9 @@
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/bmb.css?v=20261226b">
 <script src="../assets/theme.js?v=20261206"></script>
-<link rel="stylesheet" href="recits.css?v=20261224">
+<link rel="stylesheet" href="recits.css?v=20261231a">
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261231h"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261231i"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Témoignages · BeeMyBlood">
 <meta property="og:description" content="Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.">
@@ -65,6 +65,7 @@
         <div class="recit-lieu" id="rLieu"></div>
         <h2 id="rTitre"></h2>
         <p class="recit-texte" id="rTexte"></p>
+        <p class="recit-trad" id="rTrad" hidden></p>
         <p class="recit-qui" id="rQui"></p>
         <div class="recit-actions">
           <button class="btn" type="button" id="rPartager">Partager</button>
@@ -216,6 +217,7 @@
       <h4 class="apercu-titre">Aperçu de ce qui sera public</h4>
       <div class="apercu" id="apercu"></div>
       <label class="coche"><input type="checkbox" id="fAccord"><span>J’accepte la publication de mon témoignage sur BeeMyBlood.</span></label>
+      <p class="aide">Votre témoignage pourra être traduit dans les autres langues du site.</p>
       <details class="regles">
         <summary>Publication et retrait</summary>
         <p>L’équipe de modérateur·rice·s relit chaque témoignage et vous écrit avant de le publier. Votre courriel sert à cet échange et reste privé. La photo est réduite sur votre appareil avant l’envoi, sans ses données de localisation. Un message à <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> suffit pour retirer votre témoignage.</p>
@@ -272,7 +274,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="partage.js?v=0.7.0f"></script>
-<script src="recits.js?v=20261213c"></script>
+<script src="recits.js?v=20261231a"></script>
 <script src="../a11y.js?v=20261226" defer></script>
 </body>
 </html>
