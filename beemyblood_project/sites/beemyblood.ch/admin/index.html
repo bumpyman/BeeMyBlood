@@ -46,6 +46,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
 @media(max-width:640px){td,th{padding:6px 5px}}
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
+<script src="../i18n/i18n.js?v=20261209" data-version="20261231h"></script>
 </head>
 <body>
 <nav><a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™ <span class="badge">admin</span></a><span class="muted" id="qui"></span></nav>
@@ -82,11 +83,12 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
 <script src="../acces.js?v=20261226b" data-espace="admin" data-racine="../" defer></script>
 <script>
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function dt(s){ return s ? new Date(s).toLocaleString('fr-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : ''; }
+function T(s){ return window.bmbT ? window.bmbT(s) : s; }
+function dt(s){ return s ? new Date(s).toLocaleString(window.bmbLocale||'fr-CH',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}) : ''; }
 var ROLES={donneur:'Donneur·se',receveur:'Receveur·se',pro:'Professionnel·le',admin:'Admin',developpeur:'Développeur (tout)'};
 var URLS={donneur:'https://beemyblood.ch/donor/',receveur:'https://beemyblood.ch/receiver/',pro:'https://beemyblood.ch/pro/'};
 function rolesDe(d){ return (d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:(d.roles&&d.roles.length?d.roles:(d.role?[d.role]:[])); }
-function libRoles(r){ return (r||[]).map(function(x){return ROLES[x]||x;}).join(', '); }
+function libRoles(r){ return (r||[]).map(function(x){return '<span>'+(ROLES[x]||x)+'</span>';}).join(', '); }
 var sb, codes={};
 var PANNEAUX=['demandes','acces','signatures','journal','recits','annonces','audits','benevoles'];
 function ouvrirOnglet(nom){ if(PANNEAUX.indexOf(nom)<0) return; document.querySelectorAll('.tab').forEach(function(x){ var on=x.dataset.t===nom; x.classList.toggle('on',on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); PANNEAUX.forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==nom); }); }
@@ -119,20 +121,20 @@ function tracer(id, voie){ return sb.rpc('admin_confirmation_envoyee',{p_id:id,p
 function ouvrirBrouillon(d){ tracer(d.id,'personnel').then(chargerDemandes); location.href=lienCourriel(d); }
 // Envoie depuis l'adresse du site ; si l'envoi échoue, ouvre le brouillon pour que la confirmation parte quand même
 function envoyerDuSite(d, forcer){
-  dire('Envoi du courriel de confirmation à '+d.email+'…');
+  dire(T('Envoi du courriel de confirmation à '+d.email+'…'));
   return jeton().then(function(j){ return fetch('../api/confirmation.php',{method:'POST',headers:{'Content-Type':'application/json','X-BMB-Jeton':j},body:JSON.stringify({id:d.id,forcer:!!forcer})}); })
     .then(function(r){ return r.json().then(function(x){ x.http=r.status; return x; }); })
     .then(function(x){
-      if(x.ok){ dire('Courriel de confirmation envoyé à '+x.destinataire+' depuis '+x.expediteur+'.'+(x.copie?' Une copie arrive à '+x.copie+'.':''),'ok'); if(!x.trace) return; return chargerDemandes(); }
-      if(x.deja){ dire('Le courriel de confirmation est déjà parti le '+dt(x.envoye_le)+'. Utilisez « Renvoyer » pour l’envoyer une nouvelle fois.','non'); return; }
+      if(x.ok){ dire(T('Courriel de confirmation envoyé à '+x.destinataire+' depuis '+x.expediteur+'.')+(x.copie?' '+T('Une copie arrive à '+x.copie+'.'):''),'ok'); if(!x.trace) return; return chargerDemandes(); }
+      if(x.deja){ dire(T('Le courriel de confirmation est déjà parti le '+dt(x.envoye_le)+'.')+' '+T('Utilisez « Renvoyer » pour l’envoyer une nouvelle fois.'),'non'); return; }
       throw new Error(x.erreur+(x.detail?' ('+String(x.detail).split('\n').pop()+')':''));
     }).catch(function(ex){
-      dire('L’envoi depuis '+envoi.expediteur+' a échoué : '+ex.message+'. Votre logiciel de courriel s’ouvre avec le message prêt.','non');
+      dire(T('L’envoi depuis '+envoi.expediteur+' a échoué.')+' '+ex.message+'. '+T('Votre logiciel de courriel s’ouvre avec le message prêt.'),'non');
       ouvrirBrouillon(d);
     });
 }
 function confirmer(d){ return voieChoisie()==='site' ? envoyerDuSite(d,false) : (dire('Votre logiciel de courriel s’ouvre avec le message prêt pour '+d.email+'.','ok'), ouvrirBrouillon(d)); }
-function traceEnvoi(d){ return d.confirmation_envoyee_le ? (d.confirmation_voie==='personnel' ? 'Brouillon ouvert le ' : 'Courriel envoyé par le site le ')+dt(d.confirmation_envoyee_le)+' · ' : ''; }
+function traceEnvoi(d){ return d.confirmation_envoyee_le ? '<span>'+(d.confirmation_voie==='personnel' ? 'Brouillon ouvert le ' : 'Courriel envoyé par le site le ')+dt(d.confirmation_envoyee_le)+'</span> · ' : ''; }
 // Un courriel de notification ouvre cette page sur une demande précise : la ligne est mise en avant et le bouton correspondant reçoit le focus.
 // Rien n'est décidé à l'ouverture. La liste se dessine deux fois au départ (demandes, puis état de l'envoi) : le focus est reposé jusqu'au second dessin.
 function viserDemande(){
@@ -164,9 +166,9 @@ function dessinerDemandes(){
         var code=codes[d.id];
         var cases = ['donneur','receveur','pro','developpeur'].map(function(x){ return '<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;font-size:12px"><input type="checkbox" data-role="'+x+'" '+((d.roles||[]).indexOf(x)>=0?'checked':'')+'> '+ROLES[x]+'</label>'; }).join('');
         var act = d.statut==='en_attente' ? '<div style="margin-bottom:6px">'+cases+'</div>'+choix+'<button class="b p" data-a="ok" data-id="'+d.id+'">Approuver les espaces cochés</button> <button class="b d" data-a="non" data-id="'+d.id+'">Refuser</button>'
-                : d.statut==='approuvee' ? '<div class="mail">Ouvert jusqu’au '+dt(d.code_expire_le)+' · '+traceEnvoi(d)+(envoi.pret?'<button class="b" data-a="envoyer" data-id="'+d.id+'">✉️ '+(d.confirmation_envoyee_le?'Renvoyer':'Envoyer')+' depuis '+esc(envoi.expediteur)+'</button> · ':'')+'<a href="'+lienCourriel(d)+'" data-brouillon="'+d.id+'">✉️ Écrire depuis mon adresse</a> · <button class="b d" data-a="non" data-id="'+d.id+'">Annuler l’approbation</button></div><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Met à jour les espaces et prolonge de 30 jours">Mettre à jour</button>'
-                : d.statut==='activee' ? '<span class="muted">compte actif · '+libRoles(d.roles_approuves)+'</span><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Modifie les espaces du compte">Mettre à jour</button>' : '<span class="muted">'+esc(d.note_admin||'')+'</span>';
-        return '<tr data-demande="'+esc(d.id)+'"><td class="muted">'+dt(d.cree_le)+'</td><td>'+esc(d.nom)+'</td><td>'+esc(d.email)+'</td><td>'+libRoles(d.roles&&d.roles.length?d.roles:[d.role])+(d.roles_approuves&&d.statut!=='en_attente'?'<br><span class="muted">approuvé : '+libRoles(d.roles_approuves)+'</span>':'')+'</td><td><b>'+esc(d.organisation||'')+'</b><br><span class="muted">'+esc(d.motif||'')+'</span></td><td><span class="st '+d.statut+'">'+d.statut.replace('_',' ')+'</span></td><td>'+act+'</td></tr>';
+                : d.statut==='approuvee' ? '<div class="mail"><span>Ouvert jusqu’au '+dt(d.code_expire_le)+'</span> · '+traceEnvoi(d)+(envoi.pret?'<button class="b" data-a="envoyer" data-id="'+d.id+'">✉️ '+(d.confirmation_envoyee_le?'Renvoyer':'Envoyer')+' depuis '+esc(envoi.expediteur)+'</button> · ':'')+'<a href="'+lienCourriel(d)+'" data-brouillon="'+d.id+'">✉️ Écrire depuis mon adresse</a> · <button class="b d" data-a="non" data-id="'+d.id+'">Annuler l’approbation</button></div><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Met à jour les espaces et prolonge de 30 jours">Mettre à jour</button>'
+                : d.statut==='activee' ? '<span class="muted"><span>compte actif</span> · '+libRoles(d.roles_approuves)+'</span><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Modifie les espaces du compte">Mettre à jour</button>' : '<span class="muted">'+esc(d.note_admin||'')+'</span>';
+        return '<tr data-demande="'+esc(d.id)+'"><td class="muted">'+dt(d.cree_le)+'</td><td>'+esc(d.nom)+'</td><td>'+esc(d.email)+'</td><td>'+libRoles(d.roles&&d.roles.length?d.roles:[d.role])+(d.roles_approuves&&d.statut!=='en_attente'?'<br><span class="muted"><span>approuvé :</span> '+libRoles(d.roles_approuves)+'</span>':'')+'</td><td><b>'+esc(d.organisation||'')+'</b><br><span class="muted">'+esc(d.motif||'')+'</span></td><td><span class="st '+d.statut+'">'+({en_attente:'En attente',approuvee:'Approuvée',activee:'Activée',refusee:'Refusée'}[d.statut]||d.statut.replace('_',' '))+'</span></td><td>'+act+'</td></tr>';
       }).join('')+'</table>' : '<p class="muted">Aucune demande pour le moment.</p>';
     viserDemande();
 }
@@ -184,11 +186,11 @@ document.getElementById('demandes').addEventListener('click', function(e){
   var id=b.dataset.id; b.disabled=true;
   if(b.dataset.a==='envoyer'){
     var d0=demandes.filter(function(x){return x.id===id;})[0];
-    if(!d0 || (d0.confirmation_envoyee_le && !confirm('Un courriel de confirmation est déjà parti le '+dt(d0.confirmation_envoyee_le)+'. L’envoyer une nouvelle fois à '+d0.email+' ?'))){ b.disabled=false; return; }
+    if(!d0 || (d0.confirmation_envoyee_le && !confirm(T('Un courriel de confirmation est déjà parti le '+dt(d0.confirmation_envoyee_le)+'.')+' '+T('L’envoyer une nouvelle fois à '+d0.email+' ?')))){ b.disabled=false; return; }
     envoyerDuSite(d0, !!d0.confirmation_envoyee_le).then(function(){ b.disabled=false; });
   } else if(b.dataset.a==='ok'){
     var roles=[].slice.call(b.closest('td').querySelectorAll('input[data-role]:checked')).map(function(i){return i.dataset.role;});
-    if(!roles.length){ alert('Cochez au moins un espace.'); b.disabled=false; return; }
+    if(!roles.length){ alert(T('Cochez au moins un espace.')); b.disabled=false; return; }
     var avant=demandes.filter(function(x){return x.id===id;})[0]||{};
     sb.rpc('admin_approuver',{p_id:id,p_roles:roles,p_jours:30}).then(function(r){
       if(r.error) throw r.error;
@@ -199,7 +201,7 @@ document.getElementById('demandes').addEventListener('click', function(e){
       return chargerDemandes().then(function(){ return confirmer(d); });
     }).catch(function(ex){ alert(ex.message); b.disabled=false; });
   } else {
-    var note=prompt('Motif du refus (facultatif, visible dans la liste) :','');
+    var note=prompt(T('Motif du refus (facultatif, visible dans la liste) :'),'');
     if(note===null){ b.disabled=false; return; }
     sb.rpc('admin_refuser',{p_id:id,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerDemandes(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
   }
@@ -209,9 +211,9 @@ document.getElementById('demandes').addEventListener('click', function(e){ var a
 document.getElementById('acces').addEventListener('click', function(e){
   var b=e.target.closest('button[data-a="retirer"]'); if(!b) return;
   var email=b.dataset.email;
-  if(!confirm('Retirer l’accès de '+email+' ? Le compte est supprimé et ses demandes passent en « refusée ». La personne pourra redemander un accès.')) return;
+  if(!confirm(T('Retirer l’accès de '+email+' ?')+' '+T('Le compte est supprimé et ses demandes passent en « refusée ». La personne pourra redemander un accès.'))) return;
   b.disabled=true;
-  sb.rpc('admin_retirer_acces',{p_email:email,p_note:'Accès retiré par l’administration'}).then(function(r){ if(r.error) throw r.error; chargerDemandes(); chargerTableau(); }).catch(function(ex){ alert(/auto_retrait/.test(ex.message)?'Vous ne pouvez pas retirer votre propre accès.':ex.message); b.disabled=false; });
+  sb.rpc('admin_retirer_acces',{p_email:email,p_note:'Accès retiré par l’administration'}).then(function(r){ if(r.error) throw r.error; chargerDemandes(); chargerTableau(); }).catch(function(ex){ alert(/auto_retrait/.test(ex.message)?T('Vous ne pouvez pas retirer votre propre accès.'):ex.message); b.disabled=false; });
 });
 document.getElementById('refresh').onclick=function(){ chargerDemandes(); chargerTableau(); };
 var STATUTS_RECIT={en_attente:'En attente',publie:'Publié',refuse:'Refusé',retire:'Retiré'};
@@ -233,7 +235,7 @@ function chargerRecits(){
 }
 document.getElementById('recits').addEventListener('click', function(e){
   var b=e.target.closest('button[data-r]'); if(!b) return;
-  var note = b.dataset.r==='publie' ? '' : (prompt('Motif (facultatif, non publié) :')||'');
+  var note = b.dataset.r==='publie' ? '' : (prompt(T('Motif (facultatif, non publié) :'))||'');
   b.disabled=true;
   sb.rpc('recit_decider',{p_id:b.dataset.id,p_statut:b.dataset.r,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerRecits(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
 });
@@ -246,11 +248,11 @@ function chargerRelecteurs(){
 }
 document.getElementById('relAjouter').addEventListener('click', function(){
   var e=document.getElementById('relEmail'), n=document.getElementById('relNom');
-  sb.rpc('admin_relecteur_ajouter',{p_email:e.value,p_nom:n.value}).then(function(r){ if(r.error) throw r.error; e.value=''; n.value=''; chargerRelecteurs(); }).catch(function(ex){ alert(ex.message==='courriel_invalide'?'Vérifiez l’adresse de courriel.':ex.message); });
+  sb.rpc('admin_relecteur_ajouter',{p_email:e.value,p_nom:n.value}).then(function(r){ if(r.error) throw r.error; e.value=''; n.value=''; chargerRelecteurs(); }).catch(function(ex){ alert(ex.message==='courriel_invalide'?T('Vérifiez l’adresse de courriel.'):ex.message); });
 });
 document.getElementById('relecteurs').addEventListener('click', function(e){
   var b=e.target.closest('button[data-rel]'); if(!b) return;
-  if(!confirm('Retirer '+b.dataset.rel+' de la relecture ?')) return;
+  if(!confirm(T('Retirer '+b.dataset.rel+' de la relecture ?'))) return;
   sb.rpc('admin_relecteur_retirer',{p_email:b.dataset.rel}).then(function(r){ if(r.error) throw r.error; chargerRelecteurs(); }).catch(function(ex){ alert(ex.message); });
 });
 var TYPES_ANNONCE={campagne:'Campagne commune',lieu:'Lieu de collecte',benevoles:'Bénévoles',materiel:'Matériel',evenement:'Stand lors d’un événement',relais:'Relais d’un appel au don',autre:'Autre'};
@@ -271,7 +273,7 @@ function chargerAnnonces(){
 }
 document.getElementById('annonces').addEventListener('click', function(e){
   var b=e.target.closest('button[data-an]'); if(!b) return;
-  var note = b.dataset.an==='publie' ? '' : (prompt('Motif (facultatif, non publié) :')||'');
+  var note = b.dataset.an==='publie' ? '' : (prompt(T('Motif (facultatif, non publié) :'))||'');
   b.disabled=true;
   sb.rpc('annonce_decider',{p_id:b.dataset.id,p_statut:b.dataset.an,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerAnnonces(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
 });
@@ -340,7 +342,7 @@ document.getElementById('bvFiltre').innerHTML='<option value="">Tous les rôles<
 function dessinerBenevoles(){
   var role=document.getElementById('bvFiltre').value, statut=document.getElementById('bvStatutFiltre').value;
   var rows=benevoles.filter(function(x){ return (!role||(x.roles||[]).indexOf(role)>=0)&&(!statut||x.statut===statut); });
-  document.getElementById('benevoles').innerHTML = rows.length ? '<table><tr><th>Reçu le</th><th>Personne</th><th>Ce qu’elle aimerait faire</th><th>Disponibilité et message</th><th>Statut et note</th><th><span class="sr-only">Actions</span></th></tr>'
+  document.getElementById('benevoles').innerHTML = rows.length ? '<table><tr><th>Reçu le</th><th>Personne</th><th>Souhaits</th><th>Disponibilité et message</th><th>Statut et note</th><th><span class="sr-only">Actions</span></th></tr>'
     + rows.map(function(x){
       var act=(x.statut!=='contacte'?'<button class="b p" data-bv="contacte" data-id="'+esc(x.id)+'">Marquer contacté</button> ':'')
         +(x.statut!=='archive'?'<button class="b" data-bv="archive" data-id="'+esc(x.id)+'">Archiver</button> ':'')
@@ -363,7 +365,7 @@ document.getElementById('benevoles').addEventListener('click', function(e){
   var n=e.target.closest('button[data-bvnote]');
   if(n){
     var x=benevoles.filter(function(b){ return b.id===n.dataset.bvnote; })[0]; if(!x) return;
-    var note=prompt('Note pour l’équipe (non publiée) :', x.note||''); if(note===null) return;
+    var note=prompt(T('Note pour l’équipe (non publiée) :'), x.note||''); if(note===null) return;
     n.disabled=true;
     sb.rpc('admin_benevole_classer',{p_id:x.id,p_statut:x.statut,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerBenevoles(); }).catch(function(ex){ alert(ex.message); n.disabled=false; });
     return;

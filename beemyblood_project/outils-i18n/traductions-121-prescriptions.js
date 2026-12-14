@@ -1,7 +1,7 @@
 // Traductions BeeMyBlood, lot 121 : page Prescriptions (résumé des Prescriptions de Transfusion CRS Suisse lu par BeeBot), et lien du menu. Le contenu du résumé reste en français.
 module.exports = {
-  "Prescriptions": ["Prescriptions", "Vorschriften", "Prescrizioni", "Prescripziuns"],
-  "Prescriptions · BeeMyBlood™": ["Prescriptions · BeeMyBlood™", "Vorschriften · BeeMyBlood™", "Prescrizioni · BeeMyBlood™", "Prescripziuns · BeeMyBlood™"],
+  "Prescriptions": ["Regulations", "Vorschriften", "Prescrizioni", "Prescripziuns"],
+  "Prescriptions · BeeMyBlood™": ["Regulations · BeeMyBlood™", "Vorschriften · BeeMyBlood™", "Prescrizioni · BeeMyBlood™", "Prescripziuns · BeeMyBlood™"],
   "Les règles du don de sang en Suisse, résumées à partir des textes officiels de Transfusion CRS Suisse. BeeBot répond à partir de ce résumé.": ["The rules for blood donation in Switzerland, summarised from the official texts of Swiss Transfusion SRC. BeeBot answers from this summary.", "Die Regeln der Blutspende in der Schweiz, zusammengefasst aus den offiziellen Texten von Blutspende SRK Schweiz. BeeBot antwortet auf Grundlage dieser Zusammenfassung.", "Le regole della donazione di sangue in Svizzera, riassunte dai testi ufficiali di Trasfusione CRS Svizzera. BeeBot risponde partendo da questo riassunto.", "Las reglas da la donaziun da sang en Svizra, resumadas dals texts uffizials da Transfusiun CRS Svizra. BeeBot respunda sin basa da quest resumaziun."],
   "Le résumé est rédigé en français.": ["The summary is written in French.", "Die Zusammenfassung ist auf Französisch verfasst.", "Il riassunto è redatto in francese.", "La resumaziun è scritta en franzos."],
   "Par ex. tatouage": ["E.g. tattoo", "Z. B. Tattoo", "Per es. tatuaggio", "P. ex. tatuasch"],
