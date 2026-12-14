@@ -98,24 +98,42 @@ details.hbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .hero-sub{font-size:clamp(18px,2.5vw,22px);color:var(--text-dim);max-width:520px;margin:0 auto 28px;animation:fadeUp .6s .15s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;width:100%;animation:fadeUp .6s .25s ease both}
-.portal{padding:32px 20px;border-radius:var(--radius);border:1.5px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);text-align:center;transition:all .3s;cursor:pointer;text-decoration:none;color:var(--text);display:block}
-.portal:hover{border-color:var(--gold);background:linear-gradient(var(--tint),var(--tint)),var(--dark-card);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3);color:var(--text)}
-/* Lueur qui suit le pointeur sur les trois entrées ; au clavier, elle se place au centre de l'entrée qui a le focus */
-.portal{position:relative;overflow:hidden;--lx:50%;--ly:50%}
-.portal::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(150px circle at var(--lx) var(--ly),rgba(var(--gold-rgb),.24),transparent 72%)}
-.portal:hover::before,.portal:focus-visible::before{opacity:1}
-.portal>*{position:relative;z-index:1}
-/* avec un pointeur, la lueur remplace la teinte uniforme du survol */
-@media (hover:hover){.portal:hover{background:var(--dark-card)}}
-@media (hover:none){.portal::before{display:none}}
+/* Les trois entrées : trois cellules de ruche côte à côte. Le lien garde une boîte rectangulaire, pour le contour du focus ;
+   la cellule est dessinée par deux calques découpés en hexagone, le bord puis le fond. La lueur qui suit le pointeur
+   vit dans le calque du fond ; au clavier, elle se place au centre de l'entrée qui a le focus. */
+@property --lueur{syntax:'<number>';inherits:true;initial-value:0}
+.portals{--hexa:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;grid-template-columns:repeat(3,minmax(0,268px));justify-content:center;gap:10px;width:100%;animation:fadeUp .6s .25s ease both}
+.portal{position:relative;aspect-ratio:1/1.1547;padding:0 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--text);cursor:pointer;filter:drop-shadow(0 8px 12px rgba(0,0,0,.16));transition:transform .25s,--lueur .25s;--lx:50%;--ly:50%}
+.portal::after,.portal::before,.portal-icon::after,.portal-icon::before{content:'';position:absolute;clip-path:var(--hexa);pointer-events:none}
+.portal::after{inset:0;z-index:0;background:var(--bord);transition:background .2s}
+.portal::before{inset:2px;z-index:1;background:radial-gradient(170px circle at var(--lx) var(--ly),rgba(var(--gold-rgb),calc(.26*var(--lueur))),transparent 72%),var(--dark-card)}
+.portal>*{position:relative;z-index:2}
+.portal:hover,.portal:focus-visible{transform:translateY(-4px);color:var(--text);--lueur:1}
+.portal:hover::after,.portal:focus-visible::after,.portal:hover .portal-icon::after,.portal:focus-visible .portal-icon::after{background:var(--gold)}
+.portal:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+.portal-icon::after,.portal-icon::before{display:none}
+@media(prefers-reduced-motion:reduce){.portal{transition:none}.portal:hover,.portal:focus-visible{transform:none}}
 /* Nombre qui compte : chiffres de largeur fixe pendant le décompte, pour que la ligne ne bouge pas */
 .geant-nombre .compte{font-variant-numeric:lining-nums tabular-nums}
 .geant-nombre .compte-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.portal-icon{font-size:40px;margin-bottom:14px}
-.portal h2{font-size:18px;font-weight:700}
+.portal-icon{width:68px;height:68px;margin-bottom:8px}.portal-icon svg{display:block;width:100%;height:100%;position:relative;z-index:2}
+.portal h2{font-size:18px;font-weight:700;line-height:1.25}
 .portal.coming{opacity:.55;pointer-events:none;position:relative}
 .portal.coming .coming-badge{display:block;margin-top:10px;font-size:13px;padding:4px 12px;border-radius:8px;background:rgba(var(--gold-rgb),.08);border:1px solid rgba(var(--gold-rgb),.15);color:var(--text-muted);font-weight:500}
+@media(max-width:860px){.portal{padding:0 22px}.portal h2{font-size:16px}.portal-icon{width:56px;height:56px;margin-bottom:6px}}
+@media(max-width:720px){
+  .portals{grid-template-columns:minmax(0,420px);gap:2px}
+  .portal{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;gap:14px;text-align:left;padding:4px 10px 4px 4px;filter:none}
+  .portal::after,.portal::before{display:none}
+  .portal:hover,.portal:focus-visible{transform:none}
+  .portal-icon{flex:none;width:72px;height:83px;margin:0;display:grid;place-items:center;filter:drop-shadow(0 5px 8px rgba(0,0,0,.16))}
+  .portal-icon::after,.portal-icon::before{display:block}
+  .portal-icon::after{inset:0;z-index:0;background:var(--bord);transition:background .2s}
+  .portal-icon::before{inset:2px;z-index:1;background:var(--dark-card)}
+  .portal-icon svg{width:42px;height:42px}
+  .portal h2{font-size:17px}
+  .portal p{margin-top:2px}
+}
 
 .cta-projet{display:block;max-width:560px;width:100%;margin:0 auto;padding:20px 28px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(var(--gold-rgb),.08),rgba(var(--gold-rgb),.03));border:2px solid rgba(var(--gold-rgb),.25);text-decoration:none;color:var(--text);transition:all .35s;animation:fadeUp .6s .3s ease both;position:relative;overflow:hidden;cursor:pointer}
 .cta-projet::after{content:'';position:absolute;top:0;right:0;width:200px;height:100%;background:linear-gradient(90deg,transparent,rgba(var(--gold-rgb),.04));pointer-events:none}
@@ -234,14 +252,8 @@ footer a{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.alveole .hexa,.alveole .hexa b,.ef-outils a{transition:none}}
 @media(max-width:640px){
   nav{padding:12px 16px}.nav-links a{display:none}.nav-brand{font-size:17px}nav .nav-don{font-size:0;padding:5px 9px}nav .nav-don::before{content:"💛";font-size:15px}
-  .portals{grid-template-columns:1fr;max-width:320px}
   .mission-grid{grid-template-columns:repeat(2,1fr)}
   .why-grid{grid-template-columns:1fr}
-  .portals{grid-template-columns:1fr;max-width:420px;gap:10px}
-  .portal{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px}
-  .portal-icon{font-size:30px;margin:0;line-height:1}
-  .portal h2{font-size:17px}
-  .portal p{margin-top:2px}
   .hero{padding:96px 18px 36px}
   .luxe-grid{grid-template-columns:1fr}
   .block{padding:28px 18px 40px}
@@ -282,21 +294,21 @@ footer a{color:var(--gold)}
   <p class="hero-guide">Quel est votre lien avec le don du sang?</p>
   <div class="portals">
     <a href="donor/" class="portal">
-      <div class="portal-icon">🩸</div>
+      <div class="portal-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M32 7C32 7 13 28 13 40a19 19 0 0 0 38 0C51 28 32 7 32 7Z" stroke="#FFFAF0" stroke-width="11"/><path d="M32 7C32 7 13 28 13 40a19 19 0 0 0 38 0C51 28 32 7 32 7Z" fill="#DF4940" stroke="#2C1C10" stroke-width="5"/><path d="M22 39c0 5 3 9 7 10" stroke="#fff" stroke-width="4"/></svg></div>
       <div class="portal-texte">
       <h2>Je donne mon sang</h2>
       <p>Vérifier mon éligibilité, trouver une collecte</p>
       </div>
     </a>
     <a href="receiver/" class="portal">
-      <div class="portal-icon">💛</div>
+      <div class="portal-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M32 55C13 42 7 32 7 23A12.5 12.5 0 0 1 32 19A12.5 12.5 0 0 1 57 23C57 32 51 42 32 55Z" stroke="#FFFAF0" stroke-width="11"/><path d="M32 55C13 42 7 32 7 23A12.5 12.5 0 0 1 32 19A12.5 12.5 0 0 1 57 23C57 32 51 42 32 55Z" fill="#F5B40E" stroke="#2C1C10" stroke-width="5"/><path d="M16 24c0-4 3-7 7-7" stroke="#fff" stroke-width="4"/></svg></div>
       <div class="portal-texte">
       <h2>Je reçois du sang</h2>
       <p>Comprendre mon parcours et mes droits</p>
       </div>
     </a>
     <a href="pro/" class="portal">
-      <div class="portal-icon">🏥</div>
+      <div class="portal-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9v15a12 12 0 0 0 24 0V9M31 36v7a10 10 0 0 0 20 0v-3" stroke="#FFFAF0" stroke-width="11"/><circle cx="51" cy="33" r="7" stroke="#FFFAF0" stroke-width="6"/><path d="M19 9v15a12 12 0 0 0 24 0V9M31 36v7a10 10 0 0 0 20 0v-3" stroke="#2C1C10" stroke-width="5"/><circle cx="51" cy="33" r="7" fill="#F5B40E" stroke="#2C1C10" stroke-width="5"/><circle cx="19" cy="9" r="4" fill="#DF4940" stroke="#2C1C10" stroke-width="3"/><circle cx="43" cy="9" r="4" fill="#DF4940" stroke="#2C1C10" stroke-width="3"/></svg></div>
       <div class="portal-texte">
       <h2>Je suis professionnel·le de la santé</h2>
       <p>Demander un accès, essayer les outils</p>
