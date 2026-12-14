@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261231c">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261231e" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261231f" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -178,6 +178,12 @@
 .patients-row.appel .pat:not(.matched){border-color:var(--gold);animation:hrSecoue .45s ease}
 @keyframes hrSecoue{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .pat.matched{opacity:.55}.pat.matched .pat-hint{display:none}.pat-ok{font-size:14px;font-weight:700;color:var(--green);margin-top:4px}
+.pat-barre{height:7px;border-radius:4px;background:rgba(127,127,127,.28);margin-top:8px;overflow:hidden}
+.pat-barre i{display:block;height:100%;width:100%;background:var(--green);border-radius:4px;transition:width .2s linear}
+.pat.presse .pat-barre i{background:var(--red-soft)}
+.pat.perdu{border-color:var(--red-soft)!important;background:rgba(179,38,30,.08)}
+.pat.perdu .pat-barre,.pat.matched .pat-barre{display:none}
+.pat-ko{font-size:14px;font-weight:700;color:var(--red-soft);margin-top:4px}
 #hr-main{position:absolute;left:0;top:0;z-index:60;font-size:46px;line-height:1;pointer-events:none;transition:transform .7s ease,opacity .3s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
 #hr-main span{display:block;transition:transform .15s ease}
 #hr-main.tape span{transform:scale(.78) translateY(-6px)}
@@ -209,7 +215,7 @@
         <span style="color:var(--gold);font-size:16px;animation:bounceBtn 1.5s ease-in-out infinite;display:inline-block">↓</span><br>
         <span style="font-size:15px;font-weight:700" class="hr-rule-text">🩸 Donne la <strong style="color:var(--green-soft)">poche</strong> compatible</span>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);text-align:center">⚠️ <strong style="color:var(--red-soft)">Mauvaise poche = patient bloqué</strong></div>
+      <div style="font-size:12px;color:var(--text-muted);text-align:center">⚠️ <strong style="color:var(--red-soft)">Mauvaise poche? Touches-en une autre</strong></div>
 
       <!-- SCORING — inline -->
       <div style="display:flex;gap:16px;justify-content:center;font-size:14px;color:var(--text-dim);margin-bottom:4px">
@@ -496,7 +502,7 @@
           <strong style="color:var(--gold)">1️⃣</strong> Touche un <strong style="color:var(--blue)">patient</strong> 🏥 pour le sélectionner<br>
           <strong style="color:var(--gold)">2️⃣</strong> Touche ensuite une <strong style="color:var(--green)">poche</strong> 🩸 compatible<br><br>
           <span style="color:var(--text-muted)">Un simple clic (ou tap) suffit — <strong>pas besoin de glisser-déposer</strong> !</span><br><br>
-          ⚠️ <strong style="color:var(--red-soft)">Attention :</strong> une mauvaise poche bloque le patient, réfléchis avant de valider.
+          ⚠️ <strong style="color:var(--red-soft)">Mauvaise poche?</strong> Touches-en une autre. En Rush et en Vagues, une erreur coûte du temps. En Survie, elle coûte une vie.
         </div>
       </div>
     </div>
@@ -713,6 +719,47 @@ const QUIZ_QUESTIONS=[
 
 let gScore=0,gCombo=1,gMaxCombo=1,gSaved=0,gTime=120,gInterval=null,gRunning=false;
 let gSelPat=null,gMode=1,gLives=3,gWave=1,gQuizIdx=0,gQuizCorrect=0,gRoundCount=0,gPaused=false;
+let gQuiz=[],gQuizFige=false,gSuite=null,gPatTic=null,gPatT=0;
+// ===== Difficulté =====
+// Rush et Survie : chaque patient attend un temps limité (barre sous sa carte), plus court s'il est urgent.
+// En Survie ce temps raccourcit à chaque série. Une mauvaise poche coûte 5 secondes en Rush, 3 en Vagues, une vie en Survie.
+function hrAttente(urgent){
+  if(gMode===0) return urgent?12:20;
+  if(gMode===2){ const base=Math.max(12,24-gRoundCount*2); return urgent?Math.max(8,Math.round(base*0.6)):base; }
+  return 0;
+}
+function hrMelange(t){ const a=t.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+// Une seule suite à la fois (nouvelle série ou impasse), annulée quand la partie s'arrête
+function hrSuite(fn,ms){ if(gSuite)return; gSuite=setTimeout(function(){ gSuite=null; if(gRunning)fn(); },ms); }
+function hrTicPatients(){
+  const now=Date.now(),dt=now-gPatT; gPatT=now;
+  if(!gRunning||gPaused||(gMode!==0&&gMode!==2))return;
+  document.querySelectorAll('#g-patients .pat:not(.matched)').forEach(function(el){
+    if(!el.dataset.total||!gRunning)return;
+    const reste=Number(el.dataset.reste)-dt; el.dataset.reste=reste;
+    const b=el.querySelector('.pat-barre i'); if(b)b.style.width=Math.max(0,100*reste/Number(el.dataset.total))+'%';
+    el.classList.toggle('presse',reste<Number(el.dataset.total)*0.35);
+    if(reste<=0)hrPatientPerdu(el);
+  });
+}
+function hrPatientPerdu(el){
+  const need=el.dataset.need;
+  el.classList.add('matched','perdu'); el.classList.remove('selected','urgent','presse');
+  const m=document.createElement('div'); m.className='pat-ko'; m.textContent='⏱️ Trop tard'; el.appendChild(m);
+  if(gSelPat===el){ gSelPat=null; document.querySelectorAll('.pouch').forEach(function(p){ p.classList.remove('compatible','incompatible','refusee'); }); }
+  gCombo=1;
+  if(gMode===2){
+    gLives--;updLives();
+    showGFB('ko','💔 Le patient '+need+' a attendu trop longtemps. 1 vie perdue');
+    if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
+  } else {
+    showGFB('ko','⏱️ Le patient '+need+' a attendu trop longtemps');
+  }
+  if(navigator.vibrate)navigator.vibrate([80,40,80]);
+  updHUD(); if(window.hrEtape)hrEtape();
+  if(document.querySelectorAll('.pat:not(.matched)').length===0) hrSuite(spawnRound,900);
+  else if(checkStuck()) hrSuite(handleStuck,800);
+}
 // Pause : le chronomètre s'arrête et le plateau n'est plus accessible tant que la partie n'est pas reprise
 function setPause(oui){
   gPaused=!!oui;
@@ -749,6 +796,9 @@ function startGame(){
   }
   setPause(false);
   gScore=0;gCombo=1;gMaxCombo=1;gSaved=0;gSelPat=null;gRunning=true;gLives=3;gWave=1;gQuizIdx=0;gQuizCorrect=0;gRoundCount=0;
+  clearTimeout(gSuite);gSuite=null;gQuizFige=false;
+  // Quiz : questions et réponses mélangées à chaque partie
+  gQuiz=hrMelange(QUIZ_QUESTIONS).map(function(q){ const o=hrMelange([0,1,2,3]); return {q:q.q,opts:o.map(function(i){return q.opts[i];}),answer:o.indexOf(q.answer)}; });
 
   // Mode setup
   const titles=['⚡ Rush — 2 min chrono','📚 Apprentissage — sans pression','❤️ Survie — 3 vies','🧠 Quiz — compatibilités','🌊 Vagues — difficulté croissante'];
@@ -762,8 +812,8 @@ function startGame(){
   if(gMode===0){gTime=120;timerBox.style.display='';livesBox.style.display='none';if(waveBox)waveBox.style.display='none';}
   else if(gMode===1){gTime=9999;timerBox.style.display='none';livesBox.style.display='none';if(waveBox)waveBox.style.display='none';}
   else if(gMode===2){gTime=9999;timerBox.style.display='none';livesBox.style.display='';if(waveBox)waveBox.style.display='none';updLives();}
-  else if(gMode===3){gTime=9999;timerBox.style.display='none';livesBox.style.display='none';if(waveBox)waveBox.style.display='none';}
-  else if(gMode===4){gTime=30;timerBox.style.display='';livesBox.style.display='none';if(waveBox)waveBox.style.display='';}
+  else if(gMode===3){gTime=15;timerBox.style.display='';livesBox.style.display='none';if(waveBox)waveBox.style.display='none';}
+  else if(gMode===4){gTime=30;timerBox.style.display='';livesBox.style.display='';if(waveBox)waveBox.style.display='';updLives();}
 
   updHUD();
 
@@ -772,16 +822,27 @@ function startGame(){
   hrFocus('#g-patients .pat,#g-pouches .quiz-opt');
 
   if(gInterval)clearInterval(gInterval);
-  if(gMode!==1 && gMode!==2 && gMode!==3){
+  if(gMode===0||gMode===3||gMode===4){
     gInterval=setInterval(()=>{
-      if(gPaused)return;
+      if(gPaused||!gRunning)return;
+      // Quiz : 15 secondes par question, le compte s'arrête pendant l'affichage de la réponse
+      if(gMode===3){ if(gQuizFige)return; gTime--;updTimer(); if(gTime<=0)answerQuiz(-1,null); return; }
       gTime--;updTimer();
       if(gTime<=0){
-        if(gMode===4){gWave++;gTime=Math.max(15,30-gWave*2);updTimer();spawnRound();if(document.getElementById('hud-wave-box'))document.getElementById('g-wave').textContent=gWave;}
+        if(gMode===4){
+          // Vagues : une vague inachevée coûte une vie
+          if(document.querySelectorAll('.pat:not(.matched)').length>0){
+            gLives--;updLives();gCombo=1;showGFB('ko','🌊 Vague inachevée. 1 vie perdue');
+            if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
+          }
+          clearTimeout(gSuite);gSuite=null;
+          gWave++;gTime=Math.max(15,30-gWave*2);updTimer();spawnRound();if(document.getElementById('hud-wave-box'))document.getElementById('g-wave').textContent=gWave;
+        }
         else{clearInterval(gInterval);gRunning=false;endGame();}
       }
     },1000);
   }
+  clearInterval(gPatTic);gPatT=Date.now();gPatTic=setInterval(hrTicPatients,200);
 }
 
 function updHUD(){
@@ -792,11 +853,11 @@ function updHUD(){
   updTimer();
 }
 function updTimer(){
-  if(gMode===1||gMode===2||gMode===3)return;
-  const m=Math.floor(gTime/60),s=gTime%60;
+  if(gMode===1||gMode===2)return;
+  const m=Math.floor(Math.max(0,gTime)/60),s=Math.max(0,gTime)%60;
   const t=document.getElementById('g-timer');
   t.textContent=m+':'+String(s).padStart(2,'0');
-  t.className='hud-val hud-timer'+(gTime<=15?' warning':'');
+  t.className='hud-val hud-timer'+(gTime<=(gMode===3?5:15)?' warning':'');
 }
 function updLives(){
   document.getElementById('g-lives').textContent='❤️'.repeat(gLives)+'🖤'.repeat(Math.max(0,3-gLives));
@@ -804,6 +865,7 @@ function updLives(){
 
 function quitGame(){
   gRunning=false;setPause(false);hrFocus('#hr-jouer');hrCalmer('game-start');
+  clearTimeout(gSuite);gSuite=null;clearInterval(gPatTic);
   if(gInterval)clearInterval(gInterval);
   document.getElementById('game-wrap').classList.remove('gameover');
   const gw=document.getElementById('game-wrap');
@@ -823,6 +885,7 @@ function quitGame(){
 }
 
 function endGame(){
+  clearTimeout(gSuite);gSuite=null;clearInterval(gPatTic);
   document.getElementById('game-wrap').classList.remove('running');
   document.getElementById('game-wrap').classList.add('gameover');
   document.getElementById('game-hud').style.display='none';
@@ -840,7 +903,7 @@ function endGame(){
   } else {
     msg=gSaved>=8?'🌟 Héros de la transfusion !':gSaved>=4?'💪 Bien joué !':'🎓 Entraîne-toi encore !';
   }
-  document.getElementById('go-title').textContent=gMode===2&&gLives<=0?'Game Over !':'Temps écoulé !';
+  document.getElementById('go-title').textContent=(gMode===2||gMode===4)&&gLives<=0?'Game Over !':gMode===3?'Quiz terminé !':'Temps écoulé !';
   document.getElementById('go-icon').textContent=icon;
   document.getElementById('final-msg').textContent=msg;
   const facts=['O- est le donneur universel de globules rouges — essentiel en urgence quand le groupe du patient est inconnu.',
@@ -878,11 +941,12 @@ function spawnRound(){
   if(gMode===1){
     instrEl.innerHTML='👆 Touche un <strong>patient</strong>, puis donne-lui la <strong>poche</strong> compatible';
   } else {
-    instrEl.innerHTML='👆 <strong>Patient</strong> d\'abord → puis <strong>poche</strong> compatible &nbsp;⚠️ Mauvais choix = blocage !';
+    instrEl.innerHTML='👆 <strong>Patient</strong> d\'abord → puis <strong>poche</strong> compatible &nbsp;<span>'+(gMode===2?'⚠️ Mauvaise poche = 1 vie perdue':gMode===4?'⚠️ Mauvaise poche = 3 secondes perdues':'⚠️ Mauvaise poche = 5 secondes perdues')+'</span>';
   }
 
   // Number of patients scales with wave in mode 4
-  const nP=gMode===4?Math.min(2+gWave,5):gMode===1?2:3+Math.floor(Math.random()*2);
+  // Le nombre de patients monte avec les séries (Rush, Survie) ; en Apprentissage, un troisième patient arrive après huit patients soignés
+  const nP=gMode===4?Math.min(2+gWave,5):gMode===1?(gSaved>=8?3:2):gMode===0?Math.min(3+Math.floor((gRoundCount-1)/2),5):Math.min(3+Math.floor((gRoundCount-1)/3),5);
   const usedGroups=[];
   for(let i=0;i<nP;i++){
     const g=GROUPS[Math.floor(Math.random()*GROUPS.length)];usedGroups.push(g);
@@ -897,7 +961,8 @@ function spawnRound(){
 
     el.innerHTML=(urg?'<div class="pat-urg">🚨 URGENT</div>':'')+
       '<div class="pat-emoji">'+p.emoji+'</div><div class="pat-need" style="color:var(--'+(urg?'orange':'blue')+')">'+g+'</div><div class="pat-lbl">'+p.lbl+'</div>'+
-      (gMode===1?'<div class="pat-hint">Accepte : '+donorStr+'</div>':'');
+      (gMode===1?'<div class="pat-hint">Accepte : '+donorStr+'</div>':'')+(hrAttente(urg)?'<div class="pat-barre" aria-hidden="true"><i></i></div>':'');
+    if(hrAttente(urg)){el.dataset.total=hrAttente(urg)*1000;el.dataset.reste=el.dataset.total;}
     el.classList.add('card-pop');el.style.animationDelay=(i*0.08)+'s';
     pEl.appendChild(el);
   }
@@ -928,13 +993,18 @@ function spawnRound(){
     }
   } else {
     // NORMAL ROUND: guaranteed solution + distractors
+    // Hors Apprentissage, la poche O- (donneur universel) devient rare : elle résoudrait presque toutes les séries
+    const rareO=gMode!==1;
     usedGroups.forEach(need=>{
-      const donors=GROUPS.filter(d=>COMPAT[d]&&COMPAT[d].includes(need));
+      let donors=GROUPS.filter(d=>COMPAT[d]&&COMPAT[d].includes(need));
+      if(rareO&&donors.length>1)donors=donors.filter(d=>d!=='O-');
       pouchGroups.push(donors[Math.floor(Math.random()*donors.length)]);
     });
-    const target=gMode===1?4:6;
+    const target=gMode===1?nP+2:Math.max(6,nP+2);
     while(pouchGroups.length<target){
-      pouchGroups.push(GROUPS[Math.floor(Math.random()*GROUPS.length)]);
+      let g=GROUPS[Math.floor(Math.random()*GROUPS.length)];
+      if(rareO&&g==='O-'&&Math.random()<0.8)g=GROUPS[1+Math.floor(Math.random()*(GROUPS.length-1))];
+      pouchGroups.push(g);
     }
   }
   pouchGroups.sort(()=>Math.random()-.5);
@@ -972,7 +1042,7 @@ function selectPat(el){
   const need=el.dataset.need;
   document.querySelectorAll('.pouch:not(.used)').forEach(p=>{
     p.classList.remove('compatible','incompatible');
-    if(gMode===1){
+    if(gMode===1&&gSaved<4){
       const canDonate=COMPAT[p.dataset.type]&&COMPAT[p.dataset.type].includes(need);
       p.classList.toggle('compatible',canDonate);
       p.classList.toggle('incompatible',!canDonate);
@@ -1009,11 +1079,11 @@ function handleStuck(){
     gLives--;updLives();
     showGFB('ko','💀 Impasse ! '+remaining+' patient'+(remaining>1?'s':'')+' sans poche compatible — 1 vie perdue');
     if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
-    setTimeout(spawnRound,1200);
+    hrSuite(spawnRound,1200);
   } else if(gMode===1){
     // Apprentissage: gentle skip
     showGFB('ko','🔄 Impasse ! Plus de poche compatible pour '+(remaining>1?remaining+' patients':'le patient restant')+' — nouvelle série…');
-    setTimeout(spawnRound,1500);
+    hrSuite(spawnRound,1500);
   } else {
     // Rush / Vagues: combo reset + skip
     gCombo=1;
@@ -1023,7 +1093,7 @@ function handleStuck(){
       gWave++;gTime=Math.max(15,30-gWave*2);updTimer();
       if(document.getElementById('g-wave'))document.getElementById('g-wave').textContent=gWave;
     }
-    setTimeout(spawnRound,1200);
+    hrSuite(spawnRound,1200);
   }
   if(navigator.vibrate)navigator.vibrate([100,50,100]);
 }
@@ -1045,6 +1115,7 @@ function matchPouch(el){
 
     const tip=pouchType==='O-'?' O- = donneur universel !':pouchType===need?' Match parfait !':' Compatible via la règle ABO/Rh';
     showGFB('ok','✅ +'+pts+' pts !  '+pouchType+' → '+need+'.'+tip);
+    if(gMode===1&&gSaved===4)showGFB('ok','🎓 Bravo. Les aides ✓ et ✗ s’arrêtent, les autres modes sont ouverts');
 
     if(navigator.vibrate)navigator.vibrate([50,30,50]);
 
@@ -1065,15 +1136,17 @@ function matchPouch(el){
         gWave++;gTime=Math.max(15,30-gWave*2);updTimer();
         if(document.getElementById('g-wave'))document.getElementById('g-wave').textContent=gWave;
       }
-      setTimeout(spawnRound,gMode===1?1200:700);
+      hrSuite(spawnRound,gMode===1?1200:700);
     } else if(checkStuck()){
-      setTimeout(handleStuck,800);
+      hrSuite(handleStuck,800);
     }
   } else {
     // FAIL
     gCombo=1;
+    const pen=gMode===0?5:gMode===4?3:0;
+    if(pen){gTime=Math.max(0,gTime-pen);updTimer();}
     spawnParticles(el,false);
-    spawnScorePopup(el,'✗');
+    spawnScorePopup(el,pen?'−'+pen+' s':'✗');
 
     if(gMode===2){
       gLives--;updLives();
@@ -1104,11 +1177,12 @@ function spawnScorePopup(el,text){
 
 // ===== QUIZ MODE =====
 function spawnQuiz(){
-  if(gQuizIdx>=QUIZ_QUESTIONS.length){gRunning=false;endGame();return;}
-  const q=QUIZ_QUESTIONS[gQuizIdx];
+  if(gQuizIdx>=gQuiz.length){gRunning=false;endGame();return;}
+  const q=gQuiz[gQuizIdx];
+  gTime=15;gQuizFige=false;updTimer();
   const pEl=document.getElementById('g-patients'),bEl=document.getElementById('g-pouches');
   pEl.innerHTML='';bEl.innerHTML='';
-  document.getElementById('g-instruction').innerHTML='🧠 Question '+(gQuizIdx+1)+'/'+QUIZ_QUESTIONS.length;
+  document.getElementById('g-instruction').innerHTML='🧠 Question '+(gQuizIdx+1)+'/'+gQuiz.length;
 
   pEl.innerHTML='<div class="quiz-q">'+q.q+'</div>';
   const optWrap=document.createElement('div');optWrap.className='quiz-opts';
@@ -1120,17 +1194,18 @@ function spawnQuiz(){
   bEl.appendChild(optWrap);
 }
 function answerQuiz(idx,btn){
-  if(!gRunning)return;
-  const q=QUIZ_QUESTIONS[gQuizIdx];
+  if(!gRunning||gQuizFige)return;
+  gQuizFige=true;
+  const q=gQuiz[gQuizIdx];
   document.querySelectorAll('.quiz-opt').forEach(o=>o.style.pointerEvents='none');
   if(idx===q.answer){
     btn.classList.add('correct');gScore+=150*gCombo;gCombo=Math.min(gCombo+1,10);gMaxCombo=Math.max(gMaxCombo,gCombo);gQuizCorrect++;
     showGFB('ok','✅ Correct ! +'+150*(gCombo-1)+' pts');
   } else {
-    btn.classList.add('wrong');
+    if(btn)btn.classList.add('wrong');
     document.querySelectorAll('.quiz-opt')[q.answer].classList.add('correct');
     gCombo=1;
-    showGFB('ko','❌ La bonne réponse était : '+q.opts[q.answer]);
+    showGFB('ko',idx<0?'⏱️ Temps écoulé. La bonne réponse était '+q.opts[q.answer]:'❌ La bonne réponse était : '+q.opts[q.answer]);
   }
   gQuizIdx++;updHUD();
   setTimeout(()=>{if(gRunning)spawnQuiz();},1500);
@@ -1318,6 +1393,7 @@ groups.forEach(recv=>{
     attendre(1000,function(){ taper(); soin(pats[1],poches[2]); main.style.opacity='0'; dire('🎮 À toi de jouer');
     attendre(1300,function(){ hrDemoFin(); }); }); }); }); }); }); }); }); }); }); });
   }
+  window.hrEtape=etape;
   etape();
 })();
 </script>
