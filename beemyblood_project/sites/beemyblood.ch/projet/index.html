@@ -379,7 +379,7 @@ footer a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="../a11y.css?v=20261230a">
-<script src="../i18n/i18n.js?v=20261209" data-version="20261226f"></script>
+<script src="../i18n/i18n.js?v=20261209" data-version="20261226g"></script>
 </head>
 <body>
 
@@ -433,7 +433,7 @@ footer a{color:var(--gold)}
           <p class="gc-n">1'506</p>
           <p class="gc-t">allo-immunisations déclarées en Suisse en 2025.</p>
           <p class="gc-t">Une allo-immunisation est la fabrication d’anticorps contre le sang reçu. Elle limite ensuite le choix de sang compatible.</p>
-          <p class="gc-s"><a href="https://www.swissmedic.ch/fr/product-safety/haemovigilance/haemovigilance-forms" target="_blank" rel="noopener">Swissmedic, rapport d’hémovigilance 2025</a></p>
+          <p class="gc-s"><a href="https://www.swissmedic.ch/dam/jcr:1fa5988d-9d5f-4a6a-8a51-b256ab40bc7a/Haemovigilance%20Jahresbericht%202025_de.eedf2b0c8fa16143d36a0fc14bcef6d8.pdf" target="_blank" rel="noopener">Swissmedic, rapport d’hémovigilance 2025 (en allemand)</a></p>
         </li>
         <li class="gc">
           <p class="gc-n long"><span>522 à 1'183</span><small>dollars</small></p>
@@ -1201,7 +1201,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     afficher();
   }
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('etat-de-l-art.json?v=20261214b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261214c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }
@@ -1226,7 +1226,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     });
   }
   fetch('../referentiel/resume.json?v=20261204').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d) poser('fiches', +d.total); }).catch(function(){});
-  fetch('etat-de-l-art.json?v=20261214b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261214c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits) return;
     poser('defis', d.faits.length);
     poser('terrain', d.faits.filter(function(f){ return f.or === 'terrain'; }).length);
