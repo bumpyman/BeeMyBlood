@@ -1,6 +1,6 @@
 {
  "langue": "en",
- "source_verifie_le": "2026-12-11",
+ "source_verifie_le": "2026-12-14",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Reminders and follow-ups by phone or post",
@@ -4025,6 +4025,69 @@
    ],
    "resume": "An Italian team proposes a three-step tool. It creates donation slots, allocates them as requests come in according to adjustable criteria, then computes vehicle routes within the agreed windows. The aims are to balance the production of bags between days and to reduce the kilometres driven. Tested on real data from an Italian service, the tool gives good solutions quickly, according to the authors.",
    "limites": "A single modelling study. No data on the safety of home collection, its acceptance by donors or its real cost."
+  },
+  "Emplacement des centres de don et des dépôts calculé par optimisation": {
+   "titre": "Siting donation centres and depots by optimisation",
+   "en_clair": "A mathematical model chooses where to place donation centres, fixed or mobile, and how to deliver to hospitals. It seeks the best balance between cost and on-time deliveries in sufficient quantity. These models have been tested on real data, never in the field.",
+   "pourquoi": "Where centres and depots are placed sets distances, delivery times and transport costs for years.",
+   "en_pratique": [
+    "Gather data on donations, hospital demand and travel times.",
+    "Compare several siting scenarios before opening or closing a site.",
+    "Include in the model the failure of a site or a road.",
+    "Measure delivery times and bags discarded unused after any change."
+   ],
+   "resume": "In Türkiye, a model with two objectives places fixed and mobile donation centres in a city. The first objective lowers set-up and transport costs, the second ensures on-time deliveries in sufficient quantity. Tested with real traffic and donation data, it finds locations that limit delays and returned bags. In Canada, a team proposes a model that decides sites, inventory and routes together in an emergency, taking into account network disruptions and shelf life. In a case study, its version that is robust to uncertainty gives clearly lower costs and delivery times.",
+   "limites": "Modelling studies, with no figures in the abstracts for the Turkish model. No real change of location has been followed."
+  },
+  "Plan tactique de la chaîne guidé par la prévision de la demande": {
+   "titre": "Tactical planning of the supply chain guided by demand forecasts",
+   "en_clair": "A tool forecasts demand for each blood product in each region. A second model derives from it, for the coming months, the plan for collection, processing, storage and delivery. On data from Portugal, this plan costs 16% less than the past organisation, with no bag discarded in the calculation.",
+   "pourquoi": "Setting collection and production targets from forecast demand avoids both shortages and bags discarded unused.",
+   "en_pratique": [
+    "Forecast demand by product and by region from past data.",
+    "Set each month the collection, processing and delivery targets of each centre.",
+    "Redo the plan at regular intervals with the most recent data.",
+    "Then compare the plan with the bags actually issued and discarded."
+   ],
+   "resume": "A Portuguese team built the Blood-TAC tool. A machine learning model (XGBoost) forecasts demand for several blood products and locations. An optimisation model then manages collection, processing, storage and distribution together across a network of centres, with a plan that is redone over time. Applied to the Portuguese blood supply chain, the tool lowers costs by 16% compared with the network’s past activity. It meets demand and brings discarded bags down to zero in the computed plan.",
+   "limites": "A single modelling study. The results are those of the computed plan, not of a real implementation."
+  },
+  "Prévision du stock disponible à partir des rendez-vous des donneurs": {
+   "titre": "Forecasting available inventory from donor appointments",
+   "en_clair": "A model forecasts each day the number of whole blood bags that will enter inventory, group by group. It starts from donor appointments and adds the day of the week, holidays and influenza. In a Czech centre, the average error ranges from 6.5% for group A positive to 26% for group AB negative.",
+   "pourquoi": "Knowing a few days ahead how many bags of each group will arrive makes it possible to call donors before a shortage.",
+   "en_pratique": [
+    "Count the donors booked each day, group by group.",
+    "Take public holidays, school holidays and the day of the week into account.",
+    "Compare the forecast with a simple rule based on appointments alone.",
+    "Measure the error separately for rare groups."
+   ],
+   "resume": "In a Czech transfusion centre, regression models forecast the daily number of whole blood bags in inventory for each ABO and RhD group. They were built on 2021 to 2024 and tested on 2025. The normalised average error ranged from 6.49% for group A positive to 26.26% for group AB negative. Donor appointments were the most useful variable. The day of the week and holidays improved the forecast a little, influenza very little. The models did better than a forecast based on appointments alone.",
+   "limites": "A single centre. No measurement of the effect of these forecasts on shortages or discarded bags."
+  },
+  "Plaquettes préparées à partir de 3 dons en cas de manque": {
+   "titre": "Platelets prepared from 3 donations during shortages",
+   "en_clair": "A bag of platelets can be prepared by pooling the platelets from several whole blood donations. In Wales, bags made from 3 donations met British contingency standards and European standards for 7 days. Their use in patients has not yet been studied.",
+   "pourquoi": "Platelets keep for only a few days, and a service must know how to keep preparing them when donations run short.",
+   "en_pratique": [
+    "Include the preparation of platelets from 3 donations in the crisis plan.",
+    "Validate this method of preparation before it is needed.",
+    "Check the platelet content of each bag throughout storage."
+   ],
+   "resume": "The Welsh Blood Service prepared 16 platelet bags by pooling the layers of platelets and white cells (buffy coats) from 3 donations of compatible ABO groups, in a storage solution. The bags were kept for 7 days at 20 to 24 °C with agitation. They contained on average 247 billion platelets. All met the British contingency threshold (150 billion) and the usual European threshold (200 billion). The usual British threshold (240 billion) was met by only 62.5% of bags after the bacterial testing sample on day 2. Clotting measured in the laboratory remained good.",
+   "limites": "Laboratory study of 16 bags, with no patient transfused."
+  },
+  "Plasma récupéré du sang total arrivé en fin de conservation": {
+   "titre": "Plasma recovered from whole blood at the end of its storage",
+   "en_clair": "An unused bag of whole blood can be separated to keep its plasma. In the laboratory, this plasma clots as well as ordinary plasma, even after 21 more days. This method could reduce bags discarded unused, but it has not been tested in patients.",
+   "pourquoi": "Whole blood for severely injured people keeps for a short time, and every bag not used in time is discarded.",
+   "en_pratique": [
+    "Identify whole blood bags that are reaching the end of their storage.",
+    "Assess, with the authorities, separating the plasma from these bags.",
+    "Monitor the quality of the plasma obtained during its storage."
+   ],
+   "resume": "In the United States, a team kept whole blood for 21 days before separating its plasma, frozen or liquid. This plasma was then stored for 21 more days, 42 days in all, and compared with plasma prepared straight away. Its ability to clot was similar. Frozen, it even produced more thrombin on day 21 (154 vs 77 nM) and on day 42 (250 vs 115 nM). The main clotting factors did not change. It contained more microvesicles and slightly increased inflammation in blood vessel cells.",
+   "limites": "Laboratory study, with no patients. This method of preparation must be allowed by each country’s rules."
   }
  }
 }
