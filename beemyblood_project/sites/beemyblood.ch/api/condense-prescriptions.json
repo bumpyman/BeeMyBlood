@@ -177,6 +177,130 @@
       "en_vigueur_des": "01/02/2027",
       "empreinte": "4576982d87c3",
       "statut": "à venir"
+    },
+    {
+      "cle": "A6",
+      "numero": "3399",
+      "titre": "Article 6 Gestion de crise",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "2027d92d1d1f"
+    },
+    {
+      "cle": "A7.7",
+      "numero": "3391",
+      "titre": "Annexe 7.7 Formulaire d'information",
+      "version": "3",
+      "en_vigueur_des": "01/02/2026",
+      "empreinte": "8fd786f8eff6"
+    },
+    {
+      "cle": "A8.3",
+      "numero": "3383",
+      "titre": "Annexe 8.3 Hépatite E (VHE)",
+      "version": "2",
+      "en_vigueur_des": "01/07/2025",
+      "empreinte": "ecd1b4560052"
+    },
+    {
+      "cle": "A8.4",
+      "numero": "3382",
+      "titre": "Annexe 8.4 Analyses sélectives",
+      "version": "4",
+      "en_vigueur_des": "01/07/2026",
+      "empreinte": "2e90b3ffed9a",
+      "statut": "en vigueur jusqu'au 31/01/2027"
+    },
+    {
+      "cle": "A8.4-2027",
+      "numero": "3382",
+      "titre": "Annexe 8.4 Analyses sélectives",
+      "version": "5",
+      "en_vigueur_des": "01/02/2027",
+      "empreinte": "a97d3b2375cd",
+      "statut": "à venir"
+    },
+    {
+      "cle": "A8.5",
+      "numero": "3381",
+      "titre": "Annexe 8.5 Tests non significatifs pour la libération",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "c55195893574"
+    },
+    {
+      "cle": "A10",
+      "numero": "3376",
+      "titre": "Article 10 Stockage, transport, distribution et reprise",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "246311019bf7"
+    },
+    {
+      "cle": "A18.1",
+      "numero": "3413",
+      "titre": "Annexe 18.1 Procédure de look back lié à un donneur",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "f9c616875381"
+    },
+    {
+      "cle": "A18.2",
+      "numero": "3415",
+      "titre": "Annexe 18.2 Procédure de look back lié à un receveur",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "2c7f37e6ccf2"
+    },
+    {
+      "cle": "A18.3",
+      "numero": "3414",
+      "titre": "Annexe 18.3 Degrés de gravité des effets indésirables chez les donneurs",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "6f5dd6878c4b",
+      "statut": "en vigueur jusqu'au 31/01/2027"
+    },
+    {
+      "cle": "A18.3-2027",
+      "numero": "3414",
+      "titre": "Annexe 18.3 Effets indésirables chez les donneurs, définitions",
+      "version": "2",
+      "en_vigueur_des": "01/02/2027",
+      "empreinte": "85ff5a1e9bb3",
+      "statut": "à venir"
+    },
+    {
+      "cle": "A18.4",
+      "numero": "3416",
+      "titre": "Annexe 18.4 Évaluation du statut infectieux d'un donneur ou d'un receveur",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "491c9f35ec25"
+    },
+    {
+      "cle": "A18.5",
+      "numero": "3417",
+      "titre": "Annexe 18.5 Effets indésirables chez les donneurs, définition et codage",
+      "version": "1",
+      "en_vigueur_des": "01/07/2024",
+      "empreinte": "397589669680"
+    },
+    {
+      "cle": "HBO",
+      "numero": "3616",
+      "titre": "Hépatite B occulte chez les donneurs et donneuses de sang, lettre aux médecins de famille",
+      "version": "2",
+      "en_vigueur_des": "01/04/2026",
+      "empreinte": "c57d19a1036c"
+    },
+    {
+      "cle": "CONS",
+      "numero": "3334",
+      "titre": "Consentement général, modèle d'information sur la recherche avec les données et les échantillons",
+      "version": "2",
+      "en_vigueur_des": "01/08/2024",
+      "empreinte": "356b10c5a40e"
     }
   ],
   "sections": [
@@ -487,6 +611,156 @@
       ]
     },
     {
+      "titre": "Information avant le don",
+      "publics": [
+        "donneur",
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Un don de sang total prélève près de 500 ml au pli du coude, en une dizaine de minutes. Une personne en bonne santé le supporte en général bien.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Le questionnaire, l'entretien, la tension et l'hémoglobine servent à éviter un don qui ferait courir un risque prévisible à la personne.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Effets possibles : malaise dû à une baisse de tension, bleu ou irritation d'un nerf au point de piqûre. Ils sont le plus souvent légers et brefs. Une complication sévère reste possible mais exceptionnelle, par exemple une gêne durable du bras.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Le formulaire d'information liste les situations qui écartent du don. Pour toujours : un test positif pour le VIH, l'hépatite B ou C ou la syphilis, une drogue injectée, même autrefois.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Pour un temps : rapport sexuel contre de l'argent, de la drogue ou des médicaments ; infection sexuellement transmissible dans les 12 derniers mois ; nouveau ou nouvelle partenaire dans les 4 derniers mois ; plus de deux partenaires en 4 mois ; séjour à l'étranger dans les 6 derniers mois ; examen ou soin médical ou esthétique, ou produit sanguin reçu ; PEP ou PrEP dans les 4 derniers mois ; rapport dans les 4 à 12 derniers mois avec une personne concernée par l'une de ces situations. Ces règles valent pour les rapports protégés ou non.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Une infection très récente peut échapper aux tests. C'est pourquoi des réponses sincères au questionnaire protègent les patient·es.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Chacun·e peut renoncer au don à tout moment, avant, pendant ou après, sans donner de raison. On peut aussi refuser l'utilisation de son sang tant qu'il n'a pas été transfusé.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Les données du don sont couvertes par le secret médical. Seuls un code et les caractéristiques du groupe sanguin accompagnent le produit vers l'hôpital. Les maladies à déclaration obligatoire sont annoncées aux autorités.",
+          "refs": [
+            "A7.7"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Après le don",
+      "publics": [
+        "donneur",
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Attendre au moins 12 heures avant une activité, un loisir ou un métier qui pourrait mettre en danger la personne ou d'autres personnes.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Prévenir vite le centre de transfusion si la personne ou un proche tombe malade dans les jours qui suivent, si une réponse au questionnaire était inexacte, ou si une complication survient.",
+          "refs": [
+            "A7.7"
+          ]
+        },
+        {
+          "texte": "Si un test du don est positif, la personne en est informée et son sang n'est pas transfusé.",
+          "refs": [
+            "A7.7"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Effets indésirables chez les donneur·ses",
+      "publics": [
+        "donneur",
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Les plus courants : bleu au point de piqûre, douleur ou irritation d'un nerf, malaise vagal (faiblesse, vertiges, pâleur, sueurs, nausées, parfois une brève perte de connaissance).",
+          "refs": [
+            "A18.5"
+          ]
+        },
+        {
+          "texte": "Pendant un don par aphérèse (plasma, plaquettes), le produit anticoagulant peut donner des fourmillements autour de la bouche et au bout des doigts, des bouffées de chaleur ou un goût métallique.",
+          "refs": [
+            "A18.5"
+          ]
+        },
+        {
+          "texte": "Quatre degrés de gravité. Degré 1, léger : guérit seul et vite. Degré 2, modéré : gêne plus forte ou plus longue, parfois une perfusion ou un traitement. Degré 3, sévère : soins pour éviter une séquelle ou sauver la vie, urgences ou hospitalisation, ou gêne de plus d'un an. Degré 4 : décès.",
+          "refs": [
+            "A18.3"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Recherche : consentement général",
+      "publics": [
+        "donneur",
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Les centres peuvent demander l'accord des donneur·ses pour utiliser en recherche leurs données et le reste de leurs échantillons. Transfusion CRS Suisse publie un modèle de ce formulaire ; chaque centre utilise le sien.",
+          "refs": [
+            "CONS"
+          ]
+        },
+        {
+          "texte": "L'accord est libre et n'a aucun effet sur le don. Il vaut sans limite de durée et se retire à tout moment, sans raison à donner.",
+          "refs": [
+            "CONS"
+          ]
+        },
+        {
+          "texte": "En recherche, les données et les échantillons sont codés ou anonymisés. Après l'anonymisation, le retrait n'est plus possible et aucun résultat ne peut être rendu à la personne.",
+          "refs": [
+            "CONS"
+          ]
+        },
+        {
+          "texte": "Chaque projet doit être autorisé par une commission d'éthique. Il peut être public ou privé, en Suisse ou à l'étranger, et comprendre des analyses génétiques. À l'étranger, la protection des données doit être au moins équivalente à celle de la Suisse.",
+          "refs": [
+            "CONS"
+          ]
+        },
+        {
+          "texte": "Dans de rares cas, un résultat utile pour la santé est découvert : la personne est alors informée, sauf si elle a demandé à ne pas l'être. La participation ne coûte rien et le centre ne peut en tirer aucun profit.",
+          "refs": [
+            "CONS"
+          ]
+        }
+      ]
+    },
+    {
       "titre": "Analyses du don",
       "publics": [
         "donneur",
@@ -504,6 +778,43 @@
           "texte": "Recherche d'anticorps irréguliers : chez les nouveaux donneur·ses, après une grossesse ou une transfusion.",
           "refs": [
             "A8"
+          ]
+        },
+        {
+          "texte": "Paludisme et maladie de Chagas : test seulement dans certaines situations, par exemple après un séjour. Chagas confirmé : exclusion définitive. Paludisme : exclusion de 3 ans si la confirmation n'est pas négative, puis nouveau test ; exclusion définitive si elle est positive. Sans test possible, la personne est écartée.",
+          "refs": [
+            "A8.4"
+          ]
+        },
+        {
+          "texte": "CMV : pas recherché à chaque don. Les produits issus d'un don sans anticorps anti-CMV sont dits « CMV négatif ». Le centre n'a pas à informer la personne de ce résultat.",
+          "refs": [
+            "A8.4"
+          ]
+        },
+        {
+          "texte": "Virus du Nil occidental, dengue, chikungunya, Zika : un test devient systématique quand les cas contractés en Suisse dépassent un seuil. Sinon, les centres peuvent tester en saison les voyageur·ses qui reviennent d'une zone à risque.",
+          "refs": [
+            "A8.4"
+          ]
+        },
+        {
+          "texte": "Hépatite E positive : les dons des 3 mois précédents font l'objet d'un look back. Hépatite A ou parvovirus B19 positif : le don est détruit et les hôpitaux sont prévenus ; pour le B19, les dons des 12 dernières semaines sont aussi détruits ou rappelés.",
+          "refs": [
+            "A8.3",
+            "A8.5"
+          ]
+        },
+        {
+          "texte": "Hépatite B occulte : de l'ADN du virus est trouvé sans l'antigène HBs. La personne est écartée du don, car ce virus peut passer par la transfusion. Pour elle, le résultat a en général peu de conséquences. Transfusion CRS Suisse conseille un bilan unique du foie chez le médecin de famille, surtout en cas de traitement qui affaiblit l'immunité.",
+          "refs": [
+            "HBO"
+          ]
+        },
+        {
+          "texte": "Le groupe ABO, le Rhésus et d'autres groupes utiles en transfusion sont aussi déterminés, au besoin par une analyse génétique.",
+          "refs": [
+            "A7.7"
           ]
         }
       ]
@@ -533,6 +844,103 @@
           "texte": "Plasma frais congelé : à −25 °C ou moins, jusqu'à 2 ans.",
           "refs": [
             "A9.3"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Stockage, transport et reprise",
+      "publics": [
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Sang total avant préparation : au moins 1 heure, puis au plus 24 heures entre 20 et 24 °C ou 48 heures entre 2 et 6 °C.",
+          "refs": [
+            "A10"
+          ],
+          "passage": "§ 10.1.1.2"
+        },
+        {
+          "texte": "Le transport suit les conditions des annexes de l'article 9. La température est surveillée et toute la chaîne, du prélèvement à la livraison, est contrôlée et documentée.",
+          "refs": [
+            "A10"
+          ],
+          "passage": "§ 10.2.1"
+        },
+        {
+          "texte": "Chaque livraison est enregistrée pour pouvoir rappeler un produit à tout moment. Les produits sont contrôlés à l'œil avant la livraison et ne vont qu'à des client·es qui remplissent les conditions légales.",
+          "refs": [
+            "A10"
+          ],
+          "passage": "§ 10.3.1"
+        },
+        {
+          "texte": "Un produit livré ne se reprend pas, en principe. Exception possible par contrat ou après une analyse des risques, si la qualité, la sécurité, le stockage et le transport ont été respectés à tout moment. La reprise est documentée.",
+          "refs": [
+            "A10"
+          ],
+          "passage": "§ 10.4"
+        }
+      ]
+    },
+    {
+      "titre": "Approvisionnement en cas de crise",
+      "publics": [
+        "donneur",
+        "pro",
+        "receveur"
+      ],
+      "points": [
+        {
+          "texte": "En cas de crise, Transfusion CRS Suisse applique son concept de crise. Un contrat avec les services régionaux règle la couverture des besoins du pays.",
+          "refs": [
+            "A6"
+          ]
+        },
+        {
+          "texte": "Une convention avec l'Office fédéral pour l'approvisionnement économique du pays oblige les services régionaux à garder un stock stratégique de poches et de matériel pour fabriquer les produits sanguins.",
+          "refs": [
+            "A6"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Look back et statut infectieux",
+      "publics": [
+        "pro"
+      ],
+      "points": [
+        {
+          "texte": "Look back lié à un donneur : après une infection confirmée chez un donneur, le service régional l'annonce dans les 15 jours, contrôle et reteste le donneur, puis informe l'hôpital. L'hôpital identifie les patient·es qui ont reçu ses dons et répond. Le service rend le formulaire de clôture dans les 90 jours.",
+          "refs": [
+            "A18.1"
+          ]
+        },
+        {
+          "texte": "Pour un test VIH, hépatite B, hépatite C ou syphilis confirmé positif, un formulaire sur le risque d'exposition part en plus dans les 60 jours.",
+          "refs": [
+            "A18.1"
+          ]
+        },
+        {
+          "texte": "Look back lié à un receveur : l'hôpital annonce au service régional une infection qui pourrait venir d'une transfusion. Le service contrôle et reteste les donneurs concernés et rend le formulaire dans les 90 jours.",
+          "refs": [
+            "A18.2"
+          ]
+        },
+        {
+          "texte": "Sans réponse, deux rappels suivent, à 90 jours puis 30 jours plus tard. Swissmedic peut engager une mesure juridique s'il n'a aucun résultat 180 jours après le lancement.",
+          "refs": [
+            "A18.1",
+            "A18.2"
+          ]
+        },
+        {
+          "texte": "Pour le VIH, l'hépatite B et l'hépatite C, une infection chez un receveur compte dans l'évaluation si ses signes, une séroconversion ou le virus apparaissent dans les 6 mois après les produits sanguins.",
+          "refs": [
+            "A18.4"
           ]
         }
       ]
@@ -865,6 +1273,12 @@
         "texte": "Laboratoire : après un résultat douteux non spécifique pour la syphilis, retour au registre après de nouveaux contrôles, au plus tôt un an plus tard.",
         "refs": [
           "A8-2027"
+        ]
+      },
+      {
+        "texte": "Effets indésirables chez les donneur·ses : l'annexe 18.3 réunit les définitions et le codage. Malaise vagal : des soins ambulatoires aux urgences comptent en degré 2, une hospitalisation en degré 3.",
+        "refs": [
+          "A18.3-2027"
         ]
       }
     ]
