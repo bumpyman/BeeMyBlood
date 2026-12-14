@@ -133,3 +133,42 @@ Fichier : `recherche/v4_2026-12-11.json`. Le Référentiel passe de 324 à 328 f
 **Reporté** : Fantinato 2026 (PMID 43160100), à l’étape Usage clinique. Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 (reportés le 2026-12-08) et Tavares 2026 (étape Outils numériques) restent à traiter.
 
 **Cherché sans rien trouver** : étude mesurant les dons gagnés après le choix de nouveaux lieux de collecte par cartographie ; application sur le terrain d’une tournée de bus de collecte calculée par optimisation ; étude sur la sécurité ou l’acceptation du prélèvement à domicile.
+
+## 2026-12-14 · Stocks et logistique
+
+Fichier : `recherche/v4_2026-12-14.json`. Le Référentiel passe de 328 à 333 fiches. Aucun passage les 2026-12-12 et 2026-12-13.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-11, 6 articles nouveaux, 0 référence introuvable. Aucun ne concerne l’étape du jour. À revoir : Manis 2026 (PMID 43171229, transfusion avant greffe chez les personnes drépanocytaires immunisées), pour l’étape Compatibilité ; Mo 2026 (PMID 43171179, patients qui refusent la transfusion), pour l’étape Usage clinique. Écartés : chirurgie robotique, méthémoglobinémie, lymphome de Hodgkin, qualité des maternités.
+- PubMed : chaîne d’approvisionnement, stock et gestion des stocks de sang 2025:2026 (82 résultats, 60 titres examinés) ; revues, recommandations et essais sur la destruction, les stocks et la chaîne 2024:2026 (7 titres).
+- OpenAlex, Semantic Scholar et Crossref : résumés des articles absents de PubMed.
+
+**Articles des étudiants traités** (étape Stocks et logistique)
+- Tactical planning in blood supply chain: an integrated demand forecasting and optimization approach (Meneses et al., 2026) : nouvelle fiche.
+- Multi-objective location-distribution optimization in blood supply chain: an application in Türkiye (Altunoglu, Batur Sir, 2024) : nouvelle fiche.
+- A flexible robust model for blood supply chain network design problem (Khalilpourazari, Hashemi Doulabi, 2023) : nouvelle fiche, avec la précédente.
+- A blood supply chain optimization model to determine optimal collected blood and vehicle routing considering demand shortage (Anthara et al., 2023) : complément.
+- Blood supply chain configuration and optimization under the COVID-19 using benders decomposition based heuristic algorithm (Abdolazimi et al., 2025) : complément.
+- Non traités, résumé inaccessible (page de l’éditeur réservée aux abonnés, aucun résumé dans OpenAlex, Semantic Scholar ni Crossref) : Blood supply chain management: robust optimization, disruption risk, and blood group compatibility (Hosseini-Motlagh et al., 2020) ; A robust location-allocation model for optimizing a multi-echelon blood supply chain network under uncertainty (Asadpour Ahmadchali et al., 2024).
+
+**Fiches ajoutées**
+- Emplacement des centres de don et des dépôts calculé par optimisation (Stocks et logistique, Peu étudié) : Altunoglu 2024 (PMID 39543531), Khalilpourazari 2023 (PMID 35474752).
+- Plan tactique de la chaîne guidé par la prévision de la demande (Stocks et logistique, Peu étudié) : Meneses 2026 (DOI 10.1016/j.tre.2025.104429, résumé lu dans OpenAlex).
+- Prévision du stock disponible à partir des rendez-vous des donneurs (Stocks et logistique, Peu étudié) : Dankova 2026 (PMID 42957183).
+- Plaquettes préparées à partir de 3 dons en cas de manque (Stocks et logistique, Peu étudié) : Cahillane 2026 (PMID 42863851).
+- Plasma récupéré du sang total arrivé en fin de conservation (Stocks et logistique, Peu étudié) : Moore 2026 (PMID 43144441), reporté du 2026-12-08.
+
+**Compléments**
+- Préparation de l’approvisionnement à une pandémie : Abdolazimi 2025 (DOI 10.1080/00207543.2023.2263088).
+- Tournées des bus de collecte calculées par optimisation : Anthara 2023 (DOI 10.1109/IEEM58616.2023.10406386).
+- Gestion active du stock de plaquettes : Lizoń 2026 (PMID 42702218).
+- Bon usage des concentrés O RhD négatif : Alswied 2026 (PMID 42855701).
+- Plan de pénurie par phases : Garkisch 2026 (PMID 42624820, revue systématique), Divkolaye 2026 (PMID 42833349).
+
+**Traductions** : les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher** : aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour) : Jochumsen 2026 (PMID 41999095, sang total de groupe A à côté du sang total O, pour « Programme de sang total O à faible titre ») ; Karp 2026 (PMID 41968474, globules RhD positif aux patients RhD négatif en limitation de soins) ; Mithi 2026 (PMID 42744354, projet qualité contre la destruction au Malawi) ; Kasperska-Dębowska 2026 (PMID 42549641, freins à l’intelligence artificielle dans la gestion des stocks) ; Amorim 2026 (PMID 42989706, prospective stratégique). Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
+
+**Cherché sans rien trouver** : étude qui suit un changement réel d’emplacement de centre ou de dépôt calculé par un modèle ; étude chez des patients transfusés avec du plasma récupéré de sang total ou avec des plaquettes préparées à partir de 3 dons.

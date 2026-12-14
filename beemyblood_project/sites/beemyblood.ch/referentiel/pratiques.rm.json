@@ -1,6 +1,6 @@
 {
  "langue": "rm",
- "source_verifie_le": "2026-12-11",
+ "source_verifie_le": "2026-12-14",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Regurdanzas e novs avis per telefon u per posta",
@@ -4025,6 +4025,69 @@
    ],
    "resume": "In team talian propona in instrument en trais pass. El creescha las fanestras da donaziun, las attribuescha tenor las dumondas cun criteris adattabels e calcula lura las turas dals vehichels entaifer las fanestras fixadas. Las finamiras èn d’egualisar la producziun da satgets tranter ils dis e da reducir ils kilometers. Testà cun datas realas d’in servetsch talian, dat l’instrument tenor ils auturs bunas soluziuns en curt temp.",
    "limites": "In sulet studi da modellaziun. Naginas datas davart la segirezza dal prelevament a chasa, l’acceptanza tar ils donaturs u ils custs reals."
+  },
+  "Emplacement des centres de don et des dépôts calculé par optimisation": {
+   "titre": "Lieus dals centers da donaziun e dals depots calculads cun optimaziun",
+   "en_clair": "In model matematic tscherna nua plazzar ils centers da donaziun, fixs u mobils, e co furnir ils ospitals. El tschertga il meglier equiliber tranter ils custs e furniziuns a temp en quantitad suffizienta. Quests models èn vegnids testads cun datas realas, mai sin il terren.",
+   "pourquoi": "Il lieu dals centers e dals depots fixescha per onns las distanzas, ils temps da furniziun ed ils custs dal transport.",
+   "en_pratique": [
+    "Rimnar las datas davart las donaziuns, il basegn dals ospitals ed ils temps da viadi.",
+    "Cumparegliar plirs scenaris da lieu avant che avrir u serrar in lieu.",
+    "Prevair en il model la panna d’in lieu u d’ina via.",
+    "Mesirar ils temps da furniziun ed ils satgets destruids senza avair servì suenter mintga midada."
+   ],
+   "resume": "En la Tirchia plazza in model cun duas finamiras centers da donaziun fixs e mobils en ina citad. L’emprima finamira reducescha ils custs d’installaziun e da transport, la segunda garantescha furniziuns a temp en quantitad suffizienta. Testà cun datas realas dal traffic e da las donaziuns, chatta el lieus che limiteschan ils retards ed ils satgets returnads. En il Canada propona in team in model che decida ensemen ils lieus, las reservas e las turas en cas d’urgenza, resguardond las pannas da la rait e la durada da conservaziun. En in studi da cas dat sia versiun robusta envers l’intschertezza custs e temps da furniziun bler pli bass.",
+   "limites": "Studis da modellaziun, senza resultats en cifras en ils resumes per il model tirc. Nagina midada reala dal lieu n’è vegnida observada."
+  },
+  "Plan tactique de la chaîne guidé par la prévision de la demande": {
+   "titre": "Planisaziun tactica da la chadaina guidada da la prognosa dal basegn",
+   "en_clair": "In instrument prevesa il basegn da mintga product da sang en mintga regiun. In segund model deducescha da quai, per ils proxims mais, il plan da collecta, preparaziun, magasinaziun e furniziun. Cun las datas dal Portugal custa quest plan 16 % main che l’organisaziun passada, senza satgets destruids en il calcul.",
+   "pourquoi": "Fixar las finamiras da collecta e da producziun a basa dal basegn previs evita tant la mancanza sco ils satgets destruids senza avair servì.",
+   "en_pratique": [
+    "Prevair il basegn per product e per regiun a basa da las datas passadas.",
+    "Fixar mintga mais las finamiras da collecta, preparaziun e furniziun da mintga center.",
+    "Far danovamain il plan a intervals regulars cun las datas las pli novas.",
+    "Cumparegliar lura il plan cun ils satgets propi furnids e destruids."
+   ],
+   "resume": "In team portugais ha construì l’instrument Blood-TAC. In model d’emprender automatic (XGBoost) prevesa il basegn da plirs products da sang e da plirs lieus. In model d’optimaziun maina lura ensemen la collecta, la preparaziun, la magasinaziun e la distribuziun en ina rait da centers, cun in plan che vegn fatg danovamain cun il temp. Applitgà a la chadaina da transfusiun portugaisa reducescha l’instrument ils custs per 16 % cumpareglià cun l’activitad passada da la rait. El cuvra il basegn e reducescha ils satgets destruids a nulla en il plan calculà.",
+   "limites": "In sulet studi da modellaziun. Ils resultats èn quels dal plan calculà, betg d’ina realisaziun reala."
+  },
+  "Prévision du stock disponible à partir des rendez-vous des donneurs": {
+   "titre": "Prognosa da la reserva disponibla a basa dals termins dals donaturs",
+   "en_clair": "In model prevesa mintga di il dumber da satgets da sang entir che vegnan en la reserva, gruppa per gruppa. El parta dals termins dals donaturs e resguarda il di da l’emna, las vacanzas e la grippa. En in center tschec va l’errur media da 6,5 % per la gruppa A positiva fin 26 % per la gruppa AB negativa.",
+   "pourquoi": "Savair in pèr dis ordavant quants satgets da mintga gruppa arrivan permetta da clamar donaturs avant la mancanza.",
+   "en_pratique": [
+    "Dumbrar mintga di ils donaturs annunziads, gruppa per gruppa.",
+    "Resguardar ils dis da festa, las vacanzas da scola ed il di da l’emna.",
+    "Cumparegliar la prognosa cun ina regla simpla che sa basa mo sin ils termins.",
+    "Mesirar l’errur separadamain per las gruppas raras."
+   ],
+   "resume": "En in center da transfusiun tschec han models da regressiun prevesì il dumber dal di da satgets da sang entir en la reserva per mintga gruppa AB0 e RhD. Els èn vegnids construids cun ils onns 2021 fin 2024 e testads cun il 2025. L’errur media normalisada era tranter 6,49 % per la gruppa A positiva e 26,26 % per la gruppa AB negativa. Ils termins dals donaturs eran la variabla la pli nizzaivla. Il di da l’emna e las vacanzas meglieravan in pau la prognosa, la grippa fitg pauc. Ils models eran meglers ch’ina prognosa che sa basa mo sin ils termins.",
+   "limites": "In sulet center. Nagina mesiraziun da l’effect da questas prognosas sin las mancanzas u sin ils satgets destruids."
+  },
+  "Plaquettes préparées à partir de 3 dons en cas de manque": {
+   "titre": "Plachettas preparadas da 3 donaziuns en cas da mancanza",
+   "en_clair": "In satget da plachettas po vegnir preparà cun unir las plachettas da pliras donaziuns da sang entir. En il Wales han satgets fatgs cun 3 donaziuns respectà durant 7 dis las normas britannicas d’urgenza e las normas europeicas. Lur utilisaziun tar ils pazients n’è anc betg vegnida studegiada.",
+   "pourquoi": "Las plachettas sa tegnan mo paucs dis, ed in servetsch sto savair co cuntinuar a las preparar, cura che las donaziuns mancan.",
+   "en_pratique": [
+    "Prevair en il plan da crisa la preparaziun da plachettas da 3 donaziuns.",
+    "Validar quest moda da preparaziun avant ch’ins ha basegn da quella.",
+    "Controllar la quantitad da plachettas da mintga satget durant l’entira conservaziun."
+   ],
+   "resume": "Il servetsch da transfusiun dal Wales ha preparà 16 satgets da plachettas cun unir las cuntradas da plachettas e da globuls alvs (buffy coats) da 3 donaziuns da gruppas AB0 cumpatiblas, en ina soluziun da conservaziun. Ils satgets èn vegnids tegnids 7 dis tar 20 fin 24 °C en moviment. Els cuntegnevan en media 247 milliardas plachettas. Tuts respectavan il limit britannic d’urgenza (150 milliardas) ed il limit europeic usità (200 milliardas). Il limit britannic usità (240 milliardas) cuntanschevan mo pli 62,5 % dals satgets suenter la prova per la controlla bacteriala il 2. di. La coagulaziun mesirada en il labor restava buna.",
+   "limites": "Studi da labor cun 16 satgets, senza pazients transfundids."
+  },
+  "Plasma récupéré du sang total arrivé en fin de conservation": {
+   "titre": "Plasma recuperà dal sang entir a la fin da sia conservaziun",
+   "en_clair": "In satget da sang entir betg utilisà po vegnir separà per tegnair ses plasma. En il labor coagulescha quest plasma tuttina bain sco in plasma ordinari, er suenter ulteriurs 21 dis. Questa metoda pudess reducir ils satgets destruids senza avair servì, ma ella n’è betg vegnida testada tar pazients.",
+   "pourquoi": "Il sang entir per persunas grevamain blessadas sa tegna be curt temp, e mintga satget betg utilisà a temp vegn destruì.",
+   "en_pratique": [
+    "Identifitgar ils satgets da sang entir che arrivan a la fin da lur conservaziun.",
+    "Examinar cun las autoritads la separaziun dal plasma da quests satgets.",
+    "Survegliar la qualitad dal plasma uschia obtegnì durant sia conservaziun."
+   ],
+   "resume": "En ils Stadis Unids ha in team tegnì sang entir 21 dis avant che separar ses plasma, congelà u liquid. Quest plasma è lura vegnì conservà ulteriurs 21 dis, 42 dis en tut, e cumparegllà cun in plasma preparà immediatamain. Sia capacitad da coagular era sumeglianta. Congelà produceva el schizunt dapli trombina il 21. di (154 cunter 77 nM) ed il 42. di (250 cunter 115 nM). Ils facturs da coagulaziun principals na midavan betg. El cuntegneva dapli microvesiclas ed augmentava in pau l’inflammaziun da las cellas dals vasculs.",
+   "limites": "Studi da labor, senza pazients. Questa moda da preparaziun sto vegnir permessa da las reglas da mintga pajais."
   }
  }
 }
