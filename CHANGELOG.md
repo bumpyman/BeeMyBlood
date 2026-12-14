@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur, page Éligibilité : des pictogrammes dessinés remplacent les émojis des boutons, des encadrés et des dix rubriques de critères
 - HémoRush™ : démonstration automatique des deux gestes au premier lancement du mode Apprentissage (bouton « Voir la démonstration »), étape en cours mise en avant, réaction quand une poche est touchée avant un patient, marque « Soigné » sur le patient traité
 - Espace donneur : des pictogrammes dessinés remplacent les émojis des surtitres et du fil d'Ariane sur les 17 pages
 - Espace donneur : des pictogrammes dessinés remplacent les émojis de la navigation (menu sur téléphone, onglets, paramètres, notifications, connexion) sur les 17 pages
