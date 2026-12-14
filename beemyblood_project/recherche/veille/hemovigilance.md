@@ -63,8 +63,4 @@ Constats changés :
 - Après : Une correction d’identité qui n’est pas reportée dans tous les systèmes informatiques peut rompre la traçabilité d’une transfusion, selon un cas décrit par Swissmedic en 2024.
 - Passage non retrouvé dans le rapport 2025 : source 2024 conservée, année dite dans la phrase.
 
-Non fait, à décider :
-
-- `sites/beemyblood.ch/projet/etat-de-l-art.json` n'est pas régénéré (script `outils-veille/publier_etat_de_l_art.py`).
-- La page projet affiche encore « 1'519 allo-immunisations déclarées en Suisse en 2024 » (2025 : 1'506).
-- Les traductions des phrases changées sont périmées dans `etat_de_l_art_2026-12.traductions.json` ; elles s'afficheraient en français.
+Publié sur la page projet le 2026-12-14, à la demande de l'utilisateur : données régénérées, carte des allo-immunisations passée à 1'506 (2025), traductions refaites.
