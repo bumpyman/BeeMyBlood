@@ -94,3 +94,7 @@ Les 25 repères professionnels qui citent ce document renvoient aux § 4.3, 5.5,
 - La version anglaise est passée de 8 à 10. Une version 9 n'a pas été vue par la veille.
 - `veille_collectes.py` (REVISION.md, section 1, point 7) n'a pas été lancé : la tâche planifiée ne le demande pas.
 - Aucun texte du site n'a été modifié. Les corrections ci-dessus attendent la validation de David-Zacharie Issom.
+
+## Suite donnée
+
+Le 14 décembre 2026, David-Zacharie Issom a validé les corrections. Elles sont appliquées dans les cinq fichiers du Référentiel, dans `recherche/v3_suisse.json` et dans le condensé : version 15, date du 10/12/2026, empreinte recalculée, relecture datée du jour. La fiche porte une entrée de révision datée du 14 décembre 2026. `controle_condense.py` ne signale plus d'alerte.
