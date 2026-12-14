@@ -288,7 +288,7 @@ footer a{color:var(--gold)}
   <p class="hero-sub">La médecine transfusionnelle, augmentée.</p>
   <div class="hero-stock" id="heroStock" hidden>
     <p class="hs-ligne"><span class="hs-titre"><span id="heroStockTitre">Stock de sang à Genève</span> <span id="heroStockDate" data-no-i18n></span></span> <span class="hs-groupes" id="heroStockGroupes"></span></p>
-    <p class="hs-pied"><span>Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.</span> <a href="collectes/" id="heroStockLien">Où donner →</a></p>
+    <p class="hs-pied"><span>Région où le stock est le plus bas selon le baromètre de Transfusion CRS Suisse.</span> <a href="donor/pages/centres.html" id="heroStockLien">Où donner →</a></p>
   </div>
 
   <p class="hero-guide">Quel est votre lien avec le don du sang?</p>
@@ -545,8 +545,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   // Toutes les régions du baromètre (la ligne « Suisse entière » n’est pas une région).
   var REGIONS = { geneve:'Stock de sang à Genève', irb:'Stock de sang: Berne, Vaud et Valais', zuerich:'Stock de sang à Zurich',
     basel:'Stock de sang à Bâle', zentralschweiz:'Stock de sang en Suisse centrale', graubuenden:'Stock de sang aux Grisons' };
-  // « Où donner » : la carte des collectes couvre la Suisse romande ; ailleurs, le calendrier officiel.
-  var ROMANDES = { geneve:1, irb:1 }, CALENDRIER = 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang';
+  // « Où donner » mène à la page des centres de l'espace donneur, quelle que soit la région (lien dicté par l'auteur).
   var rang = { critique:0, bas:1 };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function manques(s){ return (s.groupes || []).map(function(x, i){ return [x, i]; }).filter(function(c){ return rang[c[0].niveau] != null; }).sort(function(a, b){ return (rang[a[0].niveau] - rang[b[0].niveau]) || (a[1] - b[1]); }); }
@@ -567,8 +566,6 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     // avec une date, le titre se termine par « au » et la date suit ; sans date, le titre reste seul
     document.getElementById('heroStockTitre').textContent = REGIONS[choix.code] + (j ? ' au' : '');
     document.getElementById('heroStockDate').textContent = j ? j[1] + '.' + j[2] + '.' + j[3] : '';
-    var lien = document.getElementById('heroStockLien');
-    if(!ROMANDES[choix.code]){ lien.href = CALENDRIER; lien.target = '_blank'; lien.rel = 'noopener'; }
     document.getElementById('heroStockGroupes').innerHTML = choix.g.map(function(c){ var x = c[0]; return '<span class="hs-puce ' + (x.niveau === 'critique' ? 'red' : 'yellow') + '"><span data-no-i18n>' + esc(x.groupe) + '</span> <small>' + esc(x.libelle) + '</small></span>'; }).join('');
     document.getElementById('heroStock').hidden = false;
   }).catch(function(){});
