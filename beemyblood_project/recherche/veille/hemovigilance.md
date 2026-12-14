@@ -64,3 +64,5 @@ Constats changés :
 - Passage non retrouvé dans le rapport 2025 : source 2024 conservée, année dite dans la phrase.
 
 Publié sur la page projet le 2026-12-14, à la demande de l'utilisateur : données régénérées, carte des allo-immunisations passée à 1'506 (2025), traductions refaites.
+
+2026-12-14 : l'adresse directe du rapport 2025 répond 401 (mot de passe « Swissmedic Archiv »), alors qu'elle répondait 200 le 8 décembre. Le site pointe vers la page officielle des rapports (https://www.swissmedic.ch/fr/product-safety/haemovigilance/haemovigilance-forms), qui renvoie encore à ce fichier. À retester au prochain passage et remettre l'adresse directe dès qu'elle répond : <https://www.swissmedic.services/smc-20231130/dam/swissmedic/fr/dokumente/marktueberwachung/haemovigilance/haemovigilance_jahresbericht_2025.pdf.download.pdf/He%CC%81movigilance%20Rapport%20annuel%202025.pdf>
