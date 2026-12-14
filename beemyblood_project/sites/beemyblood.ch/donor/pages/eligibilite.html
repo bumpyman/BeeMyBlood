@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261231c">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261231b" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261231c" data-espace="donor"></script>
 </head>
 <body data-vouvoiement>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -54,12 +54,12 @@
 
 <header>
 <nav>
-  <a href="../../" class="nav-home-btn" title="Retour à l'accueil BeeMyBlood™"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#maison"></use></svg></a>
-  <a class="nav-brand" href="../index.html"><span class="bee"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#goutte"></use></svg></span> <span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span></a>
+  <a href="../../" class="nav-home-btn" title="Retour à l'accueil BeeMyBlood™"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#maison"></use></svg></a>
+  <a class="nav-brand" href="../index.html"><span class="bee"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#goutte"></use></svg></span> <span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span></a>
   <div class="nav-tabs" id="nav-tabs">
     <a class="nav-tab" href="../index.html" data-prio="4">Accueil</a>
     <a class="nav-tab" href="centres.html" data-prio="7">Collectes</a>
-    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug" data-prio="6"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#calendrier"></use></svg>Prendre rendez-vous</a>
+    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug" data-prio="6"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#calendrier"></use></svg>Prendre rendez-vous</a>
     <a class="nav-tab active" href="eligibilite.html" aria-current="page" data-prio="5">Éligibilité</a>
     <div class="nav-group" data-menu="nav-group-menu-espace" data-prio="3">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'espace')">Mon espace ▾</button>
@@ -67,7 +67,7 @@
     <div class="nav-group" data-menu="nav-group-menu-decouvrir" data-prio="2">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'decouvrir')">Découvrir ▾</button>
     </div>
-    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')" data-prio="1" aria-label="Paramètres"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#engrenage"></use></svg></a>
+    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')" data-prio="1" aria-label="Paramètres"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#engrenage"></use></svg></a>
     <button class="nav-overflow-btn" id="nav-overflow-btn" onclick="toggleOverflowMenu(event)">⋯ Plus</button>
   </div>
   <div class="nav-right">
@@ -76,25 +76,25 @@
       <div class="hamburger-label">Plus</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
-      <div class="nav-notif" onclick="toggleNotif(event)" style="position:relative"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#cloche"></use></svg><div class="nav-notif-dot" id="notif-dot" style="display:none"></div>
+      <div class="nav-notif" onclick="toggleNotif(event)" style="position:relative"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#cloche"></use></svg><div class="nav-notif-dot" id="notif-dot" style="display:none"></div>
       <div class="notif-dropdown" id="notif-dd">
         <div class="notif-head"><span class="notif-head-title">Notifications</span><span style="font-size:14px;color:var(--gold);cursor:pointer" onclick="event.stopPropagation();markAllRead()">Tout marquer comme lu</span></div>
         <div id="notif-reel" data-reel></div>
-        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#goutte"></use></svg></span><div class="ni-body"><div class="ni-title">Stock B+ en baisse — votre don compte</div><div class="ni-sub">Le stock de votre groupe B+ est à 42% aux HUG. Votre prochain don le 14 avril ferait une vraie différence.</div><div class="ni-time">Il y a 2h</div></div></a>
-        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="impact.html" onclick="bmbGuard(event,'impact.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#coeur"></use></svg></span><div class="ni-body"><div class="ni-title">Votre don #3 a sauvé une vie</div><div class="ni-sub">Votre poche du 14 janv. a été transfusée à un patient en chirurgie cardiaque aux HUG. Merci Amine.</div><div class="ni-time">Il y a 3 jours</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="centres.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#chapiteau"></use></svg></span><div class="ni-body"><div class="ni-title">Collecte demain près de chez vous</div><div class="ni-sub">Place du Molard, 11h-18h. À 500m de chez vous. Musique & collations premium !</div><div class="ni-time">Hier</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="hemorush.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#coupe"></use></svg></span><div class="ni-body"><div class="ni-title">Défi HémoRush™ de la semaine</div><div class="ni-sub">Y.T. vous défie ! Score à battre : 2'840. Relevez-vous le défi ?</div><div class="ni-time">Lundi</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Votre phénotype Duffy négatif vous place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
+        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#goutte"></use></svg></span><div class="ni-body"><div class="ni-title">Stock B+ en baisse — votre don compte</div><div class="ni-sub">Le stock de votre groupe B+ est à 42% aux HUG. Votre prochain don le 14 avril ferait une vraie différence.</div><div class="ni-time">Il y a 2h</div></div></a>
+        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="impact.html" onclick="bmbGuard(event,'impact.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg></span><div class="ni-body"><div class="ni-title">Votre don #3 a sauvé une vie</div><div class="ni-sub">Votre poche du 14 janv. a été transfusée à un patient en chirurgie cardiaque aux HUG. Merci Amine.</div><div class="ni-time">Il y a 3 jours</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="centres.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#chapiteau"></use></svg></span><div class="ni-body"><div class="ni-title">Collecte demain près de chez vous</div><div class="ni-sub">Place du Molard, 11h-18h. À 500m de chez vous. Musique & collations premium !</div><div class="ni-time">Hier</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="hemorush.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coupe"></use></svg></span><div class="ni-body"><div class="ni-title">Défi HémoRush™ de la semaine</div><div class="ni-sub">Y.T. vous défie ! Score à battre : 2'840. Relevez-vous le défi ?</div><div class="ni-time">Lundi</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Votre phénotype Duffy négatif vous place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
       </div>
       </div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Notifs</span>
     </div>
     <a class="mob-settings-btn" style="display:none;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="parametres.html" onclick="bmbGuard(event,'parametres.html')">
-      <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#engrenage"></use></svg></div>
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#engrenage"></use></svg></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Param.</span>
     </a>
     <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')">
-      <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#personne"></use></svg></span></div>
+      <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#personne"></use></svg></span></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
     </a>
   </div>
@@ -102,63 +102,63 @@
 </header>
 <div class="nav-overflow-menu" id="nav-overflow-menu"></div>
 <div class="nav-group-menu" id="nav-group-menu-espace">
-  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#carte"></use></svg>Mon profil</a>
-  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#coeur"></use></svg>À quoi sert mon don</a>
-  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#epees"></use></svg>Défis et parrainage</a>
-  <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#ecran"></use></svg>Flux CTS</a>
-  <a class="nav-tab" href="actualites.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#journal"></use></svg>Actualités</a>
+  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#carte"></use></svg>Mon profil</a>
+  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg>À quoi sert mon don</a>
+  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epees"></use></svg>Défis et parrainage</a>
+  <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#ecran"></use></svg>Flux CTS</a>
+  <a class="nav-tab" href="actualites.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#journal"></use></svg>Actualités</a>
 </div>
 <div class="nav-group-menu" id="nav-group-menu-decouvrir">
-  <a class="nav-tab" href="hemorush.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#manette"></use></svg>HémoRush™</a>
-  <a class="nav-tab" href="guide.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#livre"></use></svg>Guide</a>
-  <a class="nav-tab" href="videos.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#lecture"></use></svg>Vidéos</a>
-  <a class="nav-tab bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#casque"></use></svg>VR</a>
+  <a class="nav-tab" href="hemorush.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#manette"></use></svg>HémoRush™</a>
+  <a class="nav-tab" href="guide.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#livre"></use></svg>Guide</a>
+  <a class="nav-tab" href="videos.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#lecture"></use></svg>Vidéos</a>
+  <a class="nav-tab bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#casque"></use></svg>VR</a>
   <a class="nav-tab" href="beebot.html"><img class="picto-img" src="../../assets/abeille.png?v=20261214" alt="" width="360" height="301">BeeBot™</a>
-  <a class="nav-tab" href="faq.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#question"></use></svg>FAQ</a>
-  <a class="nav-tab" href="contact.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#enveloppe"></use></svg>Contact</a>
+  <a class="nav-tab" href="faq.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#question"></use></svg>FAQ</a>
+  <a class="nav-tab" href="contact.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#enveloppe"></use></svg>Contact</a>
 </div>
 
 <!-- MOBILE MENU -->
 <div class="mob-menu" id="mob-menu">
   <div class="mob-section-label">Navigation</div>
   <div class="mob-menu-grid">
-    <a class="mob-item" href="../index.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#maison"></use></svg></div><div class="mob-item-label">Accueil</div></a>
-    <a class="mob-item" href="centres.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#epingle"></use></svg></div><div class="mob-item-label">Collectes</div></a>
-    <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#calendrier"></use></svg></div><div class="mob-item-label">Prendre rendez-vous</div></a>
-    <a class="mob-item active" href="eligibilite.html" aria-current="page"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#coche"></use></svg></div><div class="mob-item-label">Éligibilité</div></a>
+    <a class="mob-item" href="../index.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#maison"></use></svg></div><div class="mob-item-label">Accueil</div></a>
+    <a class="mob-item" href="centres.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epingle"></use></svg></div><div class="mob-item-label">Collectes</div></a>
+    <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#calendrier"></use></svg></div><div class="mob-item-label">Prendre rendez-vous</div></a>
+    <a class="mob-item active" href="eligibilite.html" aria-current="page"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coche"></use></svg></div><div class="mob-item-label">Éligibilité</div></a>
   </div>
   <div class="mob-section-label">Mon espace</div>
   <div class="mob-menu-grid">
-    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#carte"></use></svg></div><div class="mob-item-label">Mon profil</div></a>
-    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#coeur"></use></svg></div><div class="mob-item-label">À quoi sert mon don</div></a>
-    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#epees"></use></svg></div><div class="mob-item-label">Défis et parrainage</div></a>
-    <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#ecran"></use></svg></div><div class="mob-item-label">Flux CTS</div></a>
-    <a class="mob-item" href="actualites.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#journal"></use></svg></div><div class="mob-item-label">Actualités</div></a>
+    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#carte"></use></svg></div><div class="mob-item-label">Mon profil</div></a>
+    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg></div><div class="mob-item-label">À quoi sert mon don</div></a>
+    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epees"></use></svg></div><div class="mob-item-label">Défis et parrainage</div></a>
+    <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#ecran"></use></svg></div><div class="mob-item-label">Flux CTS</div></a>
+    <a class="mob-item" href="actualites.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#journal"></use></svg></div><div class="mob-item-label">Actualités</div></a>
   </div>
   <div class="mob-section-label">Découvrir</div>
   <div class="mob-menu-grid">
-    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#manette"></use></svg></div><div class="mob-item-label">HémoRush™</div></a>
-    <a class="mob-item" href="guide.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#livre"></use></svg></div><div class="mob-item-label">Guide</div></a>
-    <a class="mob-item" href="videos.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#lecture"></use></svg></div><div class="mob-item-label">Vidéos</div></a>
-    <a class="mob-item bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#casque"></use></svg></div><div class="mob-item-label">VR</div></a>
+    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#manette"></use></svg></div><div class="mob-item-label">HémoRush™</div></a>
+    <a class="mob-item" href="guide.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#livre"></use></svg></div><div class="mob-item-label">Guide</div></a>
+    <a class="mob-item" href="videos.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#lecture"></use></svg></div><div class="mob-item-label">Vidéos</div></a>
+    <a class="mob-item bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#casque"></use></svg></div><div class="mob-item-label">VR</div></a>
     <a class="mob-item" href="beebot.html"><div class="mob-item-icon"><img class="picto-img picto-seul" src="../../assets/abeille.png?v=20261214" alt="" width="360" height="301"></div><div class="mob-item-label">BeeBot™</div></a>
-    <a class="mob-item" href="faq.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#question"></use></svg></div><div class="mob-item-label">FAQ</div></a>
-    <a class="mob-item" href="contact.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215a#enveloppe"></use></svg></div><div class="mob-item-label">Contact</div></a>
+    <a class="mob-item" href="faq.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#question"></use></svg></div><div class="mob-item-label">FAQ</div></a>
+    <a class="mob-item" href="contact.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#enveloppe"></use></svg></div><div class="mob-item-label">Contact</div></a>
   </div>
 </div>
 
 
 <div id="breadcrumb-bar" style="display:none;position:fixed;top:56px;left:0;right:0;z-index:900;backdrop-filter:blur(8px);padding:6px 20px;font-size:12px" class="bc-bar">
-  <a href="../index.html" style="cursor:pointer;color:var(--gold);text-decoration:none">🏠 Accueil</a> <span style="margin:0 4px;color:var(--text-muted)">›</span> <span id="bc-current">Test d’éligibilité</span>
+  <a href="../index.html" style="cursor:pointer;color:var(--gold);text-decoration:none"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#maison"></use></svg>Accueil</a> <span style="margin:0 4px;color:var(--text-muted)">›</span> <span id="bc-current">Test d’éligibilité</span>
 </div>
 <main id="contenu" tabindex="-1">
 <p class="proto-ligne"><span class="nb-proto">Prototype · en développement</span></p>
 <div class="view active" id="v-eligibilite">
-  <div class="sec-header"><div class="sec-label">✅ Test d’éligibilité</div><h1 class="sec-title">Vérifier mon éligibilité</h1><div class="sec-sub">Test rapide en 8 questions · 30 secondes · Résultat immédiat</div></div>
+  <div class="sec-header"><div class="sec-label"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coche"></use></svg>Test d’éligibilité</div><h1 class="sec-title">Vérifier mon éligibilité</h1><div class="sec-sub">Test rapide en 8 questions · 30 secondes · Résultat immédiat</div></div>
   <div class="elig-card" id="elig-card"></div>
   <!-- Form generated here -->
   <div id="form-area" style="display:none;margin-top:24px">
-    <div class="sec-header"><div class="sec-label">📄 Formulaire pré-rempli</div><div class="sec-title">Questionnaire médical de pré-don</div><div class="sec-sub">Imprimez-le et apportez-le au centre.</div></div>
+    <div class="sec-header"><div class="sec-label"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#liste"></use></svg>Formulaire pré-rempli</div><div class="sec-title">Questionnaire médical de pré-don</div><div class="sec-sub">Imprimez-le et apportez-le au centre.</div></div>
     <div class="form-preview" id="form-preview"></div>
     <div style="text-align:center;margin-top:16px">
       <button class="btn btn-gold" onclick="window.print()">🖨️ Imprimer le formulaire</button>
