@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur : des pictogrammes dessinés remplacent les émojis de la navigation (menu sur téléphone, onglets, paramètres, notifications, connexion) sur les 17 pages
 - Espaces donneur, receveur et professionnel : des pictogrammes dessinés remplacent les émojis de l'écran d'entrée (boutons, indicateurs, logos) et de la barre de navigation de l'espace donneur
 - Espace donneur, « Où donner » : les dates de collecte couvrent les 26 cantons (sélecteur de canton), et le lien « Où donner » de l'accueil ouvre le canton du service régional affiché
 - Accueil, page projet, formulaire d'accès : des pictogrammes dessinés dans le style de l'abeille et des cellules de ruche remplacent les cartes à émoji
