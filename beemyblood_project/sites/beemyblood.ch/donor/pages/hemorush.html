@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261231c">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261231c" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261231d" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -164,6 +164,25 @@
     <div class="fs-btn" style="z-index:15" onclick="toggleFS(document.getElementById('game-wrap'))">⛶</div>
     <div class="particles" id="particles"></div>
 
+<style>
+/* Guidage des deux gestes (patient, puis poche) et démonstration automatique */
+#hr-demo-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:6px 10px;margin-bottom:4px;border:2px dashed var(--gold);border-radius:var(--radius-sm);font-size:15px;font-weight:700;color:var(--gold);flex-shrink:0}
+#hr-demo-bar[hidden]{display:none}
+.game-wrap #g-instruction.guide{font-size:17px;padding:8px 10px;background:rgba(242,169,59,.14);border:1px solid rgba(242,169,59,.4)}
+.game-row-label{transition:opacity .2s ease}
+.game-zone.attend-patient #hr-lbl-pat,.game-zone.attend-poche #hr-lbl-poc{align-self:center;padding:2px 16px;border-radius:999px;background:rgba(242,169,59,.16);box-shadow:0 0 0 2px var(--gold)}
+.game-zone.attend-patient #hr-lbl-poc,.game-zone.attend-poche #hr-lbl-pat{opacity:.55}
+.game-wrap.guide .game-zone.attend-patient .pouches-row{opacity:.5}
+.game-zone.attend-poche #hr-fleche{opacity:1!important;animation:bounceBtn 1s ease-in-out infinite}
+.pouch.refusee{border-color:var(--red-soft)!important;background:rgba(179,38,30,.1);animation:hrSecoue .4s ease}
+.patients-row.appel .pat:not(.matched){border-color:var(--gold);animation:hrSecoue .45s ease}
+@keyframes hrSecoue{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.pat.matched{opacity:.55}.pat.matched .pat-hint{display:none}.pat-ok{font-size:14px;font-weight:700;color:var(--green);margin-top:4px}
+#hr-main{position:absolute;left:0;top:0;z-index:60;font-size:46px;line-height:1;pointer-events:none;transition:transform .7s ease,opacity .3s ease;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+#hr-main span{display:block;transition:transform .15s ease}
+#hr-main.tape span{transform:scale(.78) translateY(-6px)}
+@media(max-width:640px){#hr-main{font-size:38px}.game-wrap #g-instruction.guide{font-size:15px}}
+</style>
     <!-- START OVERLAY -->
     <style>.calme-anim,.calme-anim *{animation:none!important}</style>
     <div class="game-start-overlay" id="game-start">
@@ -200,7 +219,7 @@
       </div>
 
       <button class="btn btn-gold" id="hr-jouer" style="font-size:20px;padding:14px 44px;animation:bounceBtn 1.5s ease-in-out infinite;box-shadow:0 0 20px rgba(242,169,59,.3)" onclick="startGame()">▶ JOUER</button>
-      <button class="btn btn-outline btn-sm" style="font-size:13px;margin-top:2px" onclick="showHrTuto()">❓ Revoir le tutoriel</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px"><button class="btn btn-outline btn-sm" type="button" style="font-size:13px" onclick="hrDemoVoir()">Voir la démonstration</button><button class="btn btn-outline btn-sm" style="font-size:13px" onclick="showHrTuto()">❓ Revoir le tutoriel</button></div>
     </div>
 
     <!-- GAME OVER -->
@@ -229,15 +248,18 @@
       <div class="hud-box"><button type="button" onclick="quitGame()" style="background:rgba(179,38,30,.12);border:1px solid rgba(179,38,30,.4);color:var(--red-soft);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;transition:all .2s" onmouseover="this.style.background='rgba(179,38,30,.25)';this.style.borderColor='var(--red-soft)'" onmouseout="this.style.background='rgba(179,38,30,.12)';this.style.borderColor='rgba(179,38,30,.4)'">✕ Quitter</button></div>
     </div>
 
+    <!-- DÉMONSTRATION -->
+    <div id="hr-demo-bar" hidden><span>Démonstration du jeu</span><button class="btn btn-outline btn-sm" type="button" style="font-size:13px" onclick="hrDemoFin()">Passer la démonstration</button></div>
+
     <!-- INSTRUCTION BANNER -->
     <div id="g-instruction" role="status" style="text-align:center;padding:4px 8px;margin-bottom:3px;background:rgba(242,169,59,.06);border-radius:var(--radius-sm);font-size:14px;font-weight:600;color:var(--gold);display:none;flex-shrink:0"></div>
 
     <!-- GAME ZONE -->
     <div class="game-zone" id="game-zone" style="display:none">
-      <div class="game-row-label">🛏️ Patients</div>
+      <div class="game-row-label" id="hr-lbl-pat">🛏️ Patients</div>
       <div class="patients-row" id="g-patients"></div>
-      <div style="text-align:center;font-size:18px;margin:1px 0;opacity:.3">⬇️</div>
-      <div class="game-row-label">🩸 Poches</div>
+      <div id="hr-fleche" aria-hidden="true" style="text-align:center;font-size:18px;margin:1px 0;opacity:.3">⬇️</div>
+      <div class="game-row-label" id="hr-lbl-poc">🩸 Poches</div>
       <div class="pouches-row" id="g-pouches"></div>
     </div>
     <div class="game-fb" id="g-fb" role="status"></div>
@@ -1157,6 +1179,146 @@ groups.forEach(recv=>{
   window.selMode=function(m,el){ if(m!==1&&!appris()){ var n=document.getElementById('hr-verrou-note'); if(n){ n.style.color='var(--gold)'; n.style.fontWeight='700'; } return; } choisir(m,el); };
   window.spawnRound=function(){ if(gMode===1&&gSaved>=4&&!appris()){ try{ localStorage.setItem(CLE,'1'); }catch(e){} maj(); } return manche.apply(this,arguments); };
   maj();
+})();
+// ===== Guidage des deux gestes et démonstration automatique =====
+// Le jeu demande deux gestes : toucher un patient, puis une poche. Le plateau indique l'étape en cours,
+// réagit quand une poche est touchée sans patient choisi, et une démonstration joue les gestes toute seule
+// au premier lancement du mode Apprentissage (bouton « Voir la démonstration » pour la revoir).
+(function(){
+  var CLE='bmb-hemorush-demo-vue';
+  var zone=document.getElementById('game-zone'), wrap=document.getElementById('game-wrap'), instr=document.getElementById('g-instruction'), barre=document.getElementById('hr-demo-bar');
+  var demo=false, forcer=false, minuteries=[], main=null;
+  function vue(){ try{ return localStorage.getItem(CLE)==='1'; }catch(e){ return true; } }
+  function etape(){
+    var jeu=gRunning&&gMode!==3&&!demo;
+    zone.classList.toggle('attend-patient',jeu&&!gSelPat);
+    zone.classList.toggle('attend-poche',jeu&&!!gSelPat);
+    wrap.classList.toggle('guide',gMode===1);
+    instr.classList.toggle('guide',gMode===1||demo);
+  }
+  function restants(){ return document.querySelectorAll('#g-patients .pat:not(.matched)').length; }
+  function soigne(pat){ pat.classList.remove('selected'); if(!pat.querySelector('.pat-ok')){ var m=document.createElement('div'); m.className='pat-ok'; m.textContent='✅ Soigné'; pat.appendChild(m); } }
+
+  var choisir=window.selectPat, donner=window.matchPouch, manche=window.spawnRound, lancer=window.startGame, quitter=window.quitGame, finir=window.endGame;
+  window.selectPat=function(el){
+    if(demo) return;
+    document.querySelectorAll('.pouch.refusee').forEach(function(p){ p.classList.remove('refusee'); });
+    choisir(el); etape();
+  };
+  window.matchPouch=function(el){
+    if(demo) return;
+    if(gRunning&&!gSelPat&&!el.classList.contains('used')){
+      // Poche touchée avant tout patient : le jeu le dit et montre la rangée des patients
+      var rang=document.getElementById('g-patients');
+      rang.classList.remove('appel'); void rang.offsetWidth; rang.classList.add('appel');
+      setTimeout(function(){ rang.classList.remove('appel'); },500);
+      instr.textContent='👆 Touche d’abord un patient, en haut';
+      showGFB('ko','👆 Touche d’abord un patient, en haut');
+      return;
+    }
+    var patient=gSelPat, libre=!el.classList.contains('used');
+    donner(el);
+    if(patient&&libre&&gRunning){
+      if(el.classList.contains('used')){
+        soigne(patient);
+        if(restants()>0) instr.textContent='✅ Patient soigné. Touche le patient suivant';
+      } else {
+        el.classList.remove('refusee'); void el.offsetWidth; el.classList.add('refusee');
+      }
+    }
+    etape();
+  };
+  window.spawnRound=function(){ if(demo) return; var r=manche.apply(this,arguments); etape(); return r; };
+  window.quitGame=function(){ arreter(); var r=quitter.apply(this,arguments); etape(); return r; };
+  window.endGame=function(){ var r=finir.apply(this,arguments); etape(); return r; };
+  window.startGame=function(){
+    arreter();
+    var r=lancer.apply(this,arguments);
+    if(gMode===1&&(forcer||!vue())) jouerDemo();
+    forcer=false; etape();
+    return r;
+  };
+  window.hrDemoVoir=function(){
+    var carte=document.querySelector('.mode-card'); if(carte) selMode(1,carte);
+    forcer=true; startGame();
+  };
+  window.hrDemoFin=function(){
+    if(!demo) return;
+    arreter();
+    try{ localStorage.setItem(CLE,'1'); }catch(e){}
+    gRoundCount=0; gSelPat=null;
+    spawnRound();
+    hrFocus('#g-patients .pat');
+  };
+
+  function arreter(){
+    minuteries.forEach(clearTimeout); minuteries=[];
+    if(main){ main.remove(); main=null; }
+    if(demo){ demo=false; zone.removeAttribute('inert'); }
+    barre.hidden=true;
+  }
+  // Attend la durée demandée, en comptant seulement le temps hors pause
+  function attendre(ms,suite){
+    var t=setTimeout(function tic(){
+      if(!demo) return;
+      if(gPaused){ minuteries.push(setTimeout(tic,300)); return; }
+      zone.setAttribute('inert','');
+      suite();
+    },ms);
+    minuteries.push(t);
+  }
+  function viser(el){
+    var r=el.getBoundingClientRect(), w=wrap.getBoundingClientRect();
+    main.style.opacity='1';
+    main.style.transform='translate('+Math.round(r.left-w.left+r.width/2-main.offsetWidth/2)+'px,'+Math.round(r.top-w.top+r.height*0.55)+'px)';
+  }
+  function taper(){ main.classList.add('tape'); minuteries.push(setTimeout(function(){ if(main) main.classList.remove('tape'); },260)); }
+  function dire(texte){ instr.style.display='block'; instr.textContent=texte; }
+
+  function jouerDemo(){
+    demo=true; gSelPat=null;
+    barre.hidden=false; zone.setAttribute('inert','');
+    var pEl=document.getElementById('g-patients'), bEl=document.getElementById('g-pouches');
+    pEl.innerHTML=''; bEl.innerHTML='';
+    document.querySelectorAll('#game-wrap .round-banner').forEach(function(b){ b.remove(); });
+    var PATS=[{g:'A+',e:'🤒',l:'Anémie sévère'},{g:'O-',e:'🤕',l:'Accident route'}], POCHES=['B+','A+','O-','AB+'];
+    var pats=PATS.map(function(p){
+      var el=document.createElement('div'); el.className='pat'; el.dataset.need=p.g;
+      var accepte=GROUPS.filter(function(d){ return COMPAT[d].includes(p.g); }).join(', ');
+      el.innerHTML='<div class="pat-emoji">'+p.e+'</div><div class="pat-need" style="color:var(--blue)">'+p.g+'</div><div class="pat-lbl">'+p.l+'</div><div class="pat-hint">Accepte : '+accepte+'</div>';
+      pEl.appendChild(el); return el;
+    });
+    var exp=new Date(Date.now()+38*864e5), expStr=String(exp.getDate()).padStart(2,'0')+'/'+String(exp.getMonth()+1).padStart(2,'0');
+    var poches=POCHES.map(function(g){
+      var el=document.createElement('div'); el.className='pouch'; el.dataset.type=g;
+      el.innerHTML='<div class="pouch-type">'+g+'</div><div class="pouch-sub">Exp. '+expStr+'</div>';
+      bEl.appendChild(el); return el;
+    });
+    main=document.createElement('div'); main.id='hr-main'; main.setAttribute('aria-hidden','true'); main.innerHTML='<span>👆</span>'; main.style.opacity='0';
+    wrap.appendChild(main);
+    function choix(pat){
+      pats.forEach(function(p){ p.classList.remove('selected'); }); pat.classList.add('selected');
+      poches.forEach(function(p){ if(p.classList.contains('used')) return; var ok=COMPAT[p.dataset.type].includes(pat.dataset.need); p.classList.remove('refusee'); p.classList.toggle('compatible',ok); p.classList.toggle('incompatible',!ok); });
+    }
+    function soin(pat,poche){
+      pat.classList.add('matched'); soigne(pat); poche.classList.add('used');
+      poches.forEach(function(p){ p.classList.remove('compatible','incompatible','refusee'); });
+      spawnParticles(poche,true);
+    }
+    dire('1. Touche un patient');
+    attendre(800,function(){ viser(pats[0]);
+    attendre(1000,function(){ taper(); choix(pats[0]); dire('2. Touche une poche compatible, en bas');
+    attendre(1300,function(){ viser(poches[0]);
+    attendre(1000,function(){ taper(); poches[0].classList.add('refusee'); dire('❌ Poche incompatible. Touche une autre poche');
+    attendre(1700,function(){ viser(poches[1]);
+    attendre(1000,function(){ taper(); soin(pats[0],poches[1]); dire('✅ Patient soigné. La poche est utilisée');
+    attendre(1500,function(){ dire('3. Passe au patient suivant'); viser(pats[1]);
+    attendre(1100,function(){ taper(); choix(pats[1]); dire('4. Touche une autre poche compatible');
+    attendre(1200,function(){ viser(poches[2]);
+    attendre(1000,function(){ taper(); soin(pats[1],poches[2]); main.style.opacity='0'; dire('🎮 À toi de jouer');
+    attendre(1300,function(){ hrDemoFin(); }); }); }); }); }); }); }); }); }); }); });
+  }
+  etape();
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
