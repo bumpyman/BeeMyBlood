@@ -154,3 +154,7 @@ Zurich, Genève (HUG), Swissmedic (hémovigilance), puis OFS (STATPOP fin août 
 
 ### Pour le prochain passage
 Swissmedic (réessayer le lien du rapport 2025), Transfusion CRS Suisse (communiqués de fin d’année), Suisse centrale, Saint-Gall. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
+
+## 2026-12-14 (hémovigilance)
+
+- Ajout de 29 chiffres nationaux : produits sanguins livrés 2021 à 2025 (rapport d’hémovigilance 2025 de Swissmedic, version allemande, tableau 1), effets secondaires chez les personnes qui donnent (chapitres 2.2 et tableau 20), taux de perte des globules rouges 2024 et 2025 (Transfusion CRS Suisse).
