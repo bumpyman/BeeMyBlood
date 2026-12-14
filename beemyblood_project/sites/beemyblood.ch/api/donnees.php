@@ -60,6 +60,31 @@ function bmb_get($url, $timeout = 12) {
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     return ($body !== false && $code >= 200 && $code < 300) ? $body : null;
 }
+// Lit plusieurs pages en parallèle, par lots : [clé => url] donne [clé => contenu ou null].
+function bmb_get_lot($urls, $parLot = 6, $timeout = 12) {
+    global $UA;
+    $res = [];
+    foreach (array_chunk($urls, $parLot, true) as $lot) {
+        $mh = curl_multi_init(); $chs = [];
+        foreach ($lot as $k => $url) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 4,
+                CURLOPT_TIMEOUT => $timeout, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_USERAGENT => $UA,
+                CURLOPT_SSL_VERIFYPEER => true, CURLOPT_HTTPHEADER => ['Accept-Language: fr-CH,fr;q=0.9'],
+            ]);
+            curl_multi_add_handle($mh, $ch); $chs[$k] = $ch;
+        }
+        do { $etat = curl_multi_exec($mh, $actifs); if ($actifs) curl_multi_select($mh, 1.0); } while ($actifs && $etat === CURLM_OK);
+        foreach ($chs as $k => $ch) {
+            $body = curl_multi_getcontent($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $res[$k] = ($body !== null && $body !== '' && $code >= 200 && $code < 300) ? $body : null;
+            curl_multi_remove_handle($mh, $ch); curl_close($ch);
+        }
+        curl_multi_close($mh);
+    }
+    return $res;
+}
 function bmb_texte($html) {
     return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 }
@@ -117,12 +142,36 @@ if ($html) {
 // ---------- 2b. collectes par canton : liste nationale de Transfusion CRS Suisse (blutspende.ch) ----------
 // La recherche « dates de collecte » du site national accepte une requête GET par canton et rend une liste HTML :
 // centres (RDV) puis collectes mobiles, chacune en <li class="blutspendetermine"> (jour, date, type, lieu, horaire, lien).
-$CANTONS = ['GE' => 'Genève', 'VD' => 'Vaud', 'VS' => 'Valais', 'BE' => 'Berne', 'FR' => 'Fribourg', 'NE' => 'Neuchâtel', 'JU' => 'Jura'];
+// Les 26 cantons : la recherche officielle répond pour chacun (vérifié le 14.12.2026).
+$CANTONS = ['GE' => 'Genève', 'VD' => 'Vaud', 'VS' => 'Valais', 'BE' => 'Berne', 'FR' => 'Fribourg', 'NE' => 'Neuchâtel', 'JU' => 'Jura',
+    'AG' => 'Argovie', 'AI' => 'Appenzell Rhodes-Intérieures', 'AR' => 'Appenzell Rhodes-Extérieures', 'BL' => 'Bâle-Campagne', 'BS' => 'Bâle-Ville',
+    'GL' => 'Glaris', 'GR' => 'Grisons', 'LU' => 'Lucerne', 'NW' => 'Nidwald', 'OW' => 'Obwald', 'SG' => 'Saint-Gall', 'SH' => 'Schaffhouse',
+    'SO' => 'Soleure', 'SZ' => 'Schwytz', 'TG' => 'Thurgovie', 'TI' => 'Tessin', 'UR' => 'Uri', 'ZG' => 'Zoug', 'ZH' => 'Zurich'];
 $MOIS = ['janvier'=>1,'février'=>2,'mars'=>3,'avril'=>4,'mai'=>5,'juin'=>6,'juillet'=>7,'août'=>8,'septembre'=>9,'octobre'=>10,'novembre'=>11,'décembre'=>12];
 $cantons = [];
+// Les dates par canton ont leur propre cache : chaque canton se relit toutes les 6 heures.
+// Une mise à jour lit six cantons au plus, trois pages à la fois, les plus anciens d'abord : la source officielle n'est jamais sollicitée en masse
+// et la mise à jour horaire reste courte. Un canton injoignable garde ses dernières dates connues.
+$CACHE_CANTONS = __DIR__ . '/cache/cantons.json';
+$anciens = is_file($CACHE_CANTONS) ? json_decode((string) @file_get_contents($CACHE_CANTONS), true) : null;
+if (!is_array($anciens)) $anciens = [];
+$aLire = [];
 foreach ($CANTONS as $code => $nom) {
-    $url = 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang/liste-des-horaires?location_search_form%5Bcanton_id%5D=' . $code . '&location_search_form%5Bradius%5D=25&location_search_form%5Bterm%5D=';
-    $page = bmb_get($url, 12);
+    $lu = isset($anciens[$code]['lu']) ? (int) $anciens[$code]['lu'] : 0;
+    if ($FORCE || time() - $lu >= 6 * 3600) $aLire[$code] = max($lu, isset($anciens[$code]['essai']) ? (int) $anciens[$code]['essai'] : 0);
+    if (isset($anciens[$code])) $cantons[$code] = $anciens[$code];
+}
+asort($aLire);
+$urlsCantons = [];
+foreach (array_slice(array_keys($aLire), 0, 6) as $code) {
+    $urlsCantons[$code] = 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang/liste-des-horaires?location_search_form%5Bcanton_id%5D=' . $code . '&location_search_form%5Bradius%5D=25&location_search_form%5Bterm%5D=';
+}
+$pagesCantons = $urlsCantons ? bmb_get_lot($urlsCantons, 3, 8) : [];
+foreach ($urlsCantons as $code => $url) {
+    $nom = $CANTONS[$code];
+    if (!isset($cantons[$code])) $cantons[$code] = ['nom' => $nom, 'items' => [], 'url' => 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang', 'lu' => 0];
+    $cantons[$code]['essai'] = time();
+    $page = isset($pagesCantons[$code]) ? $pagesCantons[$code] : null;
     if (!$page) { $erreurs[] = 'collectes:' . $code . ':fetch'; continue; }
     $posMobile = strpos($page, 'id="mobile_venue_appointments"');
     $items = [];
@@ -143,10 +192,17 @@ foreach ($CANTONS as $code => $nom) {
             if (!empty($it['date']) && !empty($it['localite'])) $items[] = $it;
         }
     }
-    if (!$items) { $erreurs[] = 'collectes:' . $code . ':parse'; }
+    if (!$items) { $erreurs[] = 'collectes:' . $code . ':parse'; continue; }
     // collectes mobiles d'abord, puis créneaux des centres ; 12 par canton au plus
     usort($items, function ($a, $b) { if ($a['mobile'] !== $b['mobile']) return $a['mobile'] ? -1 : 1; return strcmp((string) ($a['date_iso'] ?? ''), (string) ($b['date_iso'] ?? '')); });
-    $cantons[$code] = ['nom' => $nom, 'items' => array_slice($items, 0, 12), 'url' => 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang'];
+    $cantons[$code] = ['nom' => $nom, 'items' => array_slice($items, 0, 12), 'url' => 'https://www.blutspende.ch/fr/dates-de-collecte-de-sang', 'lu' => time(), 'essai' => time()];
+}
+if ($urlsCantons && $cantons) { if (!is_dir(dirname($CACHE_CANTONS))) @mkdir(dirname($CACHE_CANTONS), 0755, true); @file_put_contents($CACHE_CANTONS, json_encode($cantons, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX); }
+// les dates passées sortent de la liste, y compris dans des données gardées d'une lecture précédente
+$aujourdhui = date('Y-m-d');
+foreach ($cantons as $code => $c) {
+    $cantons[$code]['items'] = array_values(array_filter($c['items'] ?? [], function ($x) use ($aujourdhui) { return empty($x['date_iso']) || $x['date_iso'] >= $aujourdhui; }));
+    unset($cantons[$code]['lu'], $cantons[$code]['essai']);
 }
 
 // ---------- 3. actualités (Google Actualités, Suisse, français) ----------
