@@ -132,3 +132,25 @@ Transfusion CRS Suisse (pages du site national), Vaud-Berne-Valais, Fribourg, Ne
 
 ### Pour le prochain passage
 Zurich, Genève (HUG), Swissmedic (hémovigilance), puis OFS (STATPOP fin août 2027). Aucun rapport 2026 attendu avant avril 2027.
+
+## 2026-12-14
+
+### Sources consultées
+- Zurich : rapport de gestion 2025 (pages 7 et 21) et rapport 2024 (pages 7 et 21), lus en mémoire, deux lectures (pypdf en mode simple, puis en mode mise en page). Aucun rapport 2026 (BSZ-GB2026.pdf : 404).
+- Genève (HUG) : page « Centre de transfusion sanguine » (mise à jour le 5 octobre 2026), lue en mémoire puis dans le navigateur.
+- Swissmedic : le site a été refondu, l’ancienne page « Hémovigilance » renvoie 404. Nouvelle page : swissmedic.ch/fr/product-safety/haemovigilance/haemovigilance-forms. Le rapport annuel d’hémovigilance 2025 y est annoncé (13 octobre 2026). Son lien pointe vers un serveur protégé (erreur 401) et l’adresse publique habituelle renvoie 404 : rapport non lu.
+
+### Chiffres revérifiés, sans changement
+- Zurich : 49 478 dons (2025) et 50 876 (2024), 69 % et 67 % des prélèvements en collecte mobile, 24 % des dons hors du canton, 421 collectes mobiles, 160 communes (2025).
+- Genève : 60 poches de sang et 20 poches de plaquettes nécessaires chaque jour, 70 % des dons faits aux HUG. La planche du haut (60 poches par jour) reste exacte.
+- `verifie_le` passe au 14 décembre 2026 pour ces 10 chiffres et pour le fichier.
+
+### Chiffres ajoutés ou corrigés
+- Aucun.
+
+### Cherchés, non trouvés
+- Zurich : degré d’autosuffisance par année (toujours écarté, figure sans valeurs attribuables).
+- Swissmedic : rapport d’hémovigilance 2025 inaccessible (lien cassé). La page n’affiche aucun chiffre de Swissmedic.
+
+### Pour le prochain passage
+Swissmedic (réessayer le lien du rapport 2025), Transfusion CRS Suisse (communiqués de fin d’année), Suisse centrale, Saint-Gall. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
