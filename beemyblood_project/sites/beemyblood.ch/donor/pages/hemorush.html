@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('bmb-demo')==='1')document.documentElement.classList.add('bmb-demo')}catch(e){}</script>
 <link rel="stylesheet" href="../assets/styles.css?v=20261231c">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261231f" data-espace="donor"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261231g" data-espace="donor"></script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
@@ -178,6 +178,19 @@
 .patients-row.appel .pat:not(.matched){border-color:var(--gold);animation:hrSecoue .45s ease}
 @keyframes hrSecoue{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .pat.matched{opacity:.55}.pat.matched .pat-hint{display:none}.pat-ok{font-size:14px;font-weight:700;color:var(--green);margin-top:4px}
+#hr-arret{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:16px;background:rgba(20,14,8,.66);border-radius:inherit}
+#hr-arret .hr-arret-carte{margin-top:110px;background:var(--dark-card);border:2px solid var(--red-soft);border-radius:16px;padding:20px 18px;max-width:340px;width:100%;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.4);color:var(--text)}
+#hr-arret h3{font-family:var(--font-display);font-size:21px;margin:0 0 10px;color:var(--text)}
+#hr-arret p{font-size:15px;line-height:1.45;margin:0 0 8px;color:var(--text)}
+#hr-arret .hr-arret-lignes p{font-weight:700}
+#hr-arret .hr-arret-conseil{background:rgba(242,169,59,.14);border-radius:10px;padding:8px 10px}
+#hr-arret .hr-arret-note{font-size:13px;color:var(--text-dim)}
+#hr-arret button{margin-top:6px;min-height:44px;min-width:180px;font-size:16px}
+body.light-mode #hr-arret .hr-arret-carte{background:#fff}
+.quiz-suite{text-align:center;margin-top:14px}
+.quiz-suite p{font-size:15px;font-weight:700;color:var(--red-soft);margin:0 0 10px}
+.quiz-suite button{min-height:44px;min-width:180px;font-size:16px}
+.quiz-src{font-size:12px;color:var(--text-muted);text-align:center;margin-top:12px}
 .pat-barre{height:7px;border-radius:4px;background:rgba(127,127,127,.28);margin-top:8px;overflow:hidden}
 .pat-barre i{display:block;height:100%;width:100%;background:var(--green);border-radius:4px;transition:width .2s linear}
 .pat.presse .pat-barre i{background:var(--red-soft)}
@@ -710,11 +723,37 @@ const QUIZ_QUESTIONS=[
   {q:'Un patient A+ peut recevoir du...',opts:['B+','O+','AB-','B-'],answer:1},
   {q:'Un patient O- peut UNIQUEMENT recevoir du...',opts:['O+','O-','A-','AB-'],answer:1},
   {q:'Le sang B- peut donner à...',opts:['B- et B+ seulement','B-, B+, AB-, AB+','Tous les groupes','B- seulement'],answer:1},
-  {q:'Combien de groupes sanguins ABO existe-t-il ?',opts:['4','6','8','10'],answer:2},
+  {q:'Combien de combinaisons de groupes sanguins ABO et Rhésus existe-t-il?',opts:['4','6','8','10'],answer:2},
   {q:'Un patient AB- peut recevoir du...',opts:['AB+ aussi','O-, A-, B-, AB-','O- seulement','Tous'],answer:1},
   {q:'La règle Rh dit que...',opts:['Rh+ donne à Rh-','Rh- donne à Rh- et Rh+','Rh n\'a pas d\'importance','Rh- ne donne qu\'à Rh-'],answer:1},
   {q:'Un patient B+ peut recevoir de...',opts:['B+, B-, O+, O-','B+ seulement','Tous les groupes','B+ et O+'],answer:0},
-  {q:'Quel est le groupe le plus rare en Suisse ?',opts:['AB-','O-','B-','A-'],answer:0}
+  {q:'Quel est le groupe le plus rare en Suisse ?',opts:['AB-','O-','B+','A-'],answer:0,src:1},
+  // Questions difficiles, vérifiées contre la table COMPAT du jeu (globules rouges, ABO et Rhésus D)
+  {q:'Une poche A+ convient à combien de groupes de patients?',opts:['1','2','4','8'],answer:1},
+  {q:'Une poche O+ convient à combien de groupes de patients?',opts:['2','4','6','8'],answer:1},
+  {q:'Un patient B- peut recevoir combien de groupes de poches?',opts:['1','2','4','8'],answer:1},
+  {q:'Un patient A+ peut recevoir combien de groupes de poches?',opts:['2','4','6','8'],answer:1},
+  {q:'Un patient AB- peut recevoir combien de groupes de poches?',opts:['2','4','6','8'],answer:1},
+  {q:'Quelle poche convient à la fois à un patient A- et à un patient B-?',opts:['O+','O-','AB-','A-'],answer:1},
+  {q:'Trois patients A+, B+ et O+ attendent. Quelle poche convient aux trois?',opts:['O+','A+','AB+','B-'],answer:0},
+  {q:'Deux patients A- et O+ attendent. Quelle poche convient aux deux?',opts:['O+','A-','O-','B-'],answer:2},
+  {q:'Quelle poche un patient A+ doit-il refuser?',opts:['A-','O+','AB+','O-'],answer:2},
+  {q:'Quel patient doit refuser une poche O+?',opts:['A+','AB+','B-','O+'],answer:2},
+  {q:'Quelle poche peut soigner un patient AB-?',opts:['AB+','O+','B-','A+'],answer:2},
+  {q:'Une poche AB- peut soigner...',opts:['AB- seulement','AB- et AB+','A-, B- et AB-','Tous les groupes'],answer:1},
+  {q:'Il reste une poche B+. Quels patients peut-elle soigner?',opts:['B+ et AB+','B+ et B-','B+, B-, AB+ et AB-','B+ seulement'],answer:0},
+  {q:'Parmi ces poches, laquelle convient au plus grand nombre de patients?',opts:['A+','O+','B+','AB-'],answer:1},
+  {q:'Quel patient accepte une poche A- et refuse une poche A+?',opts:['A+','AB+','AB-','O-'],answer:2},
+  // Questions tirées de la page « Groupes sanguins » de Transfusion CRS Suisse, lue le 14.12.2026
+  // (https://www.blutspende.ch/fr/donnees-sur-le-sang/groupes-sanguins) : A+ 38%, A- 7%, B+ 8%, B- 1%, AB+ 4%, AB- 1%, O+ 35%, O- 6% ;
+  // « En Suisse, 85% de la population est de Rhésus positif » ; antigène D ; tableau d'hérédité (O et AB : A ou B ; A et B : A, B, O ou AB ; AB et AB : A, B ou AB)
+  {q:'En Suisse, quel groupe sanguin est le plus fréquent?',opts:['O+','A+','B+','O-'],answer:1,src:1},
+  {q:'En Suisse, quelle part de la population est de Rhésus positif?',opts:['55%','70%','85%','95%'],answer:2,src:1},
+  {q:'En Suisse, quelle part de la population est du groupe O-?',opts:['1%','6%','15%','35%'],answer:1,src:1},
+  {q:'Quel antigène porte le sang de Rhésus positif?',opts:['Antigène A','Antigène B','Antigène D','Antigène O'],answer:2,src:1},
+  {q:'Une mère du groupe O et un père du groupe AB. Quel groupe leur enfant peut-il avoir?',opts:['O ou AB','A ou B','AB seulement','A, B, AB ou O'],answer:1,src:1},
+  {q:'Une mère du groupe A et un père du groupe B. Quel groupe leur enfant peut-il avoir?',opts:['A ou B','AB seulement','A, B ou AB','A, B, AB ou O'],answer:3,src:1},
+  {q:'Deux parents du groupe AB. Quel groupe est exclu pour leur enfant?',opts:['A','B','AB','O'],answer:3,src:1}
 ];
 
 let gScore=0,gCombo=1,gMaxCombo=1,gSaved=0,gTime=120,gInterval=null,gRunning=false;
@@ -722,15 +761,60 @@ let gSelPat=null,gMode=1,gLives=3,gWave=1,gQuizIdx=0,gQuizCorrect=0,gRoundCount=
 let gQuiz=[],gQuizFige=false,gSuite=null,gPatTic=null,gPatT=0;
 // ===== Difficulté =====
 // Rush et Survie : chaque patient attend un temps limité (barre sous sa carte), plus court s'il est urgent.
-// En Survie ce temps raccourcit à chaque série. Une mauvaise poche coûte 5 secondes en Rush, 3 en Vagues, une vie en Survie.
+// Ce temps raccourcit à chaque série (Rush : 18 s puis 1 s de moins par série, plancher 13 s ; Survie : 20 s puis 2 s de moins, plancher 11 s).
+// En Rush, un patient perdu coûte aussi 5 secondes. Une mauvaise poche coûte 5 secondes en Rush, 3 en Vagues, une vie en Survie.
 function hrAttente(urgent){
-  if(gMode===0) return urgent?12:20;
-  if(gMode===2){ const base=Math.max(12,24-gRoundCount*2); return urgent?Math.max(8,Math.round(base*0.6)):base; }
+  if(gMode===0){ const base=Math.max(13,19-gRoundCount); return urgent?Math.round(base*0.55):base; }
+  if(gMode===2){ const base=Math.max(11,22-gRoundCount*2); return urgent?Math.max(7,Math.round(base*0.6)):base; }
   return 0;
 }
 function hrMelange(t){ const a=t.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
 // Une seule suite à la fois (nouvelle série ou impasse), annulée quand la partie s'arrête
-function hrSuite(fn,ms){ if(gSuite)return; gSuite=setTimeout(function(){ gSuite=null; if(gRunning)fn(); },ms); }
+// Une suite programmée attend la fermeture du panneau d'arrêt
+function hrSuite(fn,ms){ if(gSuite)return; gSuite=setTimeout(function tic(){ if(gArret){gSuite=setTimeout(tic,150);return;} gSuite=null; if(gRunning)fn(); },ms); }
+// ===== Arrêt après une perte =====
+// Le jeu se fige (chrono et attente des patients), dit ce qui s'est passé et attend que le joueur touche le bouton.
+let gArret=false,gArretApres=null;
+function hrArretLigne(parent,cls,txt){ const p=document.createElement('p'); if(cls)p.className=cls; p.textContent=txt; parent.appendChild(p); return p; }
+function hrArretVies(c){
+  const v=c.querySelector('.hr-arret-vies'); if(!v)return;
+  const avecVies=gMode===2||gMode===4; v.hidden=!avecVies; if(!avecVies)return;
+  v.textContent=gLives<=0?'Tu n’as plus de vie.':gLives===1?'Il te reste 1 vie':'Il te reste '+gLives+' vies';
+}
+function hrArret(o){
+  const wrap=document.getElementById('game-wrap'); let p=document.getElementById('hr-arret');
+  if(gArret&&p){
+    // Une deuxième perte au même instant s'ajoute au panneau ouvert
+    const l=p.querySelector('.hr-arret-lignes'); (o.lignes||[]).forEach(function(t){ hrArretLigne(l,'',t); });
+    if(o.fin){ p.querySelector('h3').textContent=o.titre; p.querySelector('button').textContent=o.bouton; gArretApres=o.apres; const cs=p.querySelector('.hr-arret-conseil'); if(cs)cs.remove(); const n=p.querySelector('.hr-arret-note'); if(n)n.remove(); }
+    hrArretVies(p); return;
+  }
+  gArret=true; gArretApres=o.apres||null; gPaused=true;
+  [...wrap.children].forEach(function(e){ e.setAttribute('inert',''); });
+  p=document.createElement('div'); p.id='hr-arret'; p.setAttribute('role','alertdialog'); p.setAttribute('aria-modal','true'); p.setAttribute('aria-labelledby','hr-arret-titre');
+  const c=document.createElement('div'); c.className='hr-arret-carte';
+  const h=document.createElement('h3'); h.id='hr-arret-titre'; h.textContent=o.titre; c.appendChild(h);
+  const l=document.createElement('div'); l.className='hr-arret-lignes'; (o.lignes||[]).forEach(function(t){ hrArretLigne(l,'',t); }); c.appendChild(l);
+  hrArretLigne(c,'hr-arret-vies','');
+  if(o.conseil&&!o.fin)hrArretLigne(c,'hr-arret-conseil',o.conseil);
+  if(!o.fin)hrArretLigne(c,'hr-arret-note','Le chrono est arrêté pendant ce message.');
+  const b=document.createElement('button'); b.type='button'; b.className='btn btn-gold'; b.textContent=o.bouton||'Continuer'; b.onclick=function(){ hrArretFermer(true); }; c.appendChild(b);
+  p.appendChild(c); wrap.appendChild(p); hrArretVies(p);
+  setTimeout(function(){ if(document.getElementById('hr-arret')){ try{c.scrollIntoView({block:'center'});}catch(e){} b.focus(); } },60);
+}
+function hrArretFermer(suite){
+  const p=document.getElementById('hr-arret'); if(p)p.remove();
+  if(!gArret)return;
+  gArret=false; gPaused=false; gPatT=Date.now();
+  [...document.getElementById('game-wrap').children].forEach(function(e){ e.removeAttribute('inert'); });
+  const z=document.getElementById('game-zone'); if(z)z.style.opacity='';
+  const a=gArretApres; gArretApres=null; if(suite&&a)a();
+}
+// Dernière vie perdue : le panneau donne la raison, puis mène au score
+function hrPartiePerdue(ligne){
+  clearInterval(gInterval);gRunning=false;
+  hrArret({titre:'💔 Partie terminée',lignes:[ligne],bouton:'Voir mon score',fin:true,apres:endGame});
+}
 function hrTicPatients(){
   const now=Date.now(),dt=now-gPatT; gPatT=now;
   if(!gRunning||gPaused||(gMode!==0&&gMode!==2))return;
@@ -748,12 +832,18 @@ function hrPatientPerdu(el){
   const m=document.createElement('div'); m.className='pat-ko'; m.textContent='⏱️ Trop tard'; el.appendChild(m);
   if(gSelPat===el){ gSelPat=null; document.querySelectorAll('.pouch').forEach(function(p){ p.classList.remove('compatible','incompatible','refusee'); }); }
   gCombo=1;
+  const cPat='Regarde la barre sous chaque patient. Soigne d’abord celui dont la barre est la plus courte.';
   if(gMode===2){
     gLives--;updLives();
-    showGFB('ko','💔 Le patient '+need+' a attendu trop longtemps. 1 vie perdue');
-    if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
+    const m='💔 Le patient '+need+' a attendu trop longtemps. 1 vie perdue';
+    showGFB('ko',m);
+    if(gLives<=0){hrPartiePerdue(m);return;}
+    hrArret({titre:'⏱️ Patient perdu',lignes:[m],conseil:cPat});
   } else {
-    showGFB('ko','⏱️ Le patient '+need+' a attendu trop longtemps');
+    gTime=Math.max(0,gTime-5);updTimer();
+    const m='⏱️ Le patient '+need+' a attendu trop longtemps. 5 secondes perdues';
+    showGFB('ko',m);
+    hrArret({titre:'⏱️ Patient perdu',lignes:[m],conseil:cPat});
   }
   if(navigator.vibrate)navigator.vibrate([80,40,80]);
   updHUD(); if(window.hrEtape)hrEtape();
@@ -796,9 +886,9 @@ function startGame(){
   }
   setPause(false);
   gScore=0;gCombo=1;gMaxCombo=1;gSaved=0;gSelPat=null;gRunning=true;gLives=3;gWave=1;gQuizIdx=0;gQuizCorrect=0;gRoundCount=0;
-  clearTimeout(gSuite);gSuite=null;gQuizFige=false;
+  clearTimeout(gSuite);gSuite=null;gQuizFige=false;hrArretFermer(false);
   // Quiz : questions et réponses mélangées à chaque partie
-  gQuiz=hrMelange(QUIZ_QUESTIONS).map(function(q){ const o=hrMelange([0,1,2,3]); return {q:q.q,opts:o.map(function(i){return q.opts[i];}),answer:o.indexOf(q.answer)}; });
+  gQuiz=hrMelange(QUIZ_QUESTIONS).slice(0,10).map(function(q){ const o=hrMelange([0,1,2,3]); return {q:q.q,src:q.src,opts:o.map(function(i){return q.opts[i];}),answer:o.indexOf(q.answer)}; });
 
   // Mode setup
   const titles=['⚡ Rush — 2 min chrono','📚 Apprentissage — sans pression','❤️ Survie — 3 vies','🧠 Quiz — compatibilités','🌊 Vagues — difficulté croissante'];
@@ -833,7 +923,8 @@ function startGame(){
           // Vagues : une vague inachevée coûte une vie
           if(document.querySelectorAll('.pat:not(.matched)').length>0){
             gLives--;updLives();gCombo=1;showGFB('ko','🌊 Vague inachevée. 1 vie perdue');
-            if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
+            if(gLives<=0){hrPartiePerdue('🌊 Vague inachevée. 1 vie perdue');return;}
+            hrArret({titre:'🌊 Vague inachevée',lignes:['🌊 Vague inachevée. 1 vie perdue','Le temps de la vague est écoulé avant le dernier patient. La vague suivante commence.'],conseil:'Soigne d’abord les patients les plus simples, puis garde les poches O- pour les autres.'});
           }
           clearTimeout(gSuite);gSuite=null;
           gWave++;gTime=Math.max(15,30-gWave*2);updTimer();spawnRound();if(document.getElementById('hud-wave-box'))document.getElementById('g-wave').textContent=gWave;
@@ -864,6 +955,7 @@ function updLives(){
 }
 
 function quitGame(){
+  hrArretFermer(false);
   gRunning=false;setPause(false);hrFocus('#hr-jouer');hrCalmer('game-start');
   clearTimeout(gSuite);gSuite=null;clearInterval(gPatTic);
   if(gInterval)clearInterval(gInterval);
@@ -885,13 +977,14 @@ function quitGame(){
 }
 
 function endGame(){
+  hrArretFermer(false);
   clearTimeout(gSuite);gSuite=null;clearInterval(gPatTic);
   document.getElementById('game-wrap').classList.remove('running');
   document.getElementById('game-wrap').classList.add('gameover');
   document.getElementById('game-hud').style.display='none';
   document.getElementById('game-zone').style.display='none';
   document.getElementById('final-score').textContent=gScore.toLocaleString();
-  document.getElementById('final-patients').textContent=gMode===3?gQuizCorrect+'/'+Math.min(gQuizIdx+1,QUIZ_QUESTIONS.length):gSaved;
+  document.getElementById('final-patients').textContent=gMode===3?gQuizCorrect+'/'+Math.min(gQuizIdx+1,gQuiz.length):gSaved;
   document.getElementById('final-combo').textContent=gMaxCombo;
   let msg='',icon='🏆';
   if(gMode===3){
@@ -911,7 +1004,7 @@ function endGame(){
     'En Suisse, seuls 2% des donneurs sont AB-. Chaque don AB- est pr\u00e9cieux.',
     'Ton corps reconstitue le volume de sang donn\u00e9 (450ml) en 24-48h. Les globules rouges, en 4-6 semaines.',
     'Un don est séparé en globules rouges, plaquettes et plasma : il peut aider jusqu\'à trois personnes.',
-    'Une personne vivant avec une dr\u00e9panocytose peut avoir besoin de 40 transfusions par an.',
+    'Une personne vivant avec une dr\u00e9panocytose peut recevoir de 50 à 100 poches de sang par an. Chaque poche vient d’un don.',
     '53% des Suisses jouent aux jeux vid\u00e9o. Les HUG utilisent cet univers pour recruter les 18-30 ans.',
     'Il faut environ 700 dons de sang par jour en Suisse. Chaque don compte !',
     'Comme disent les HUG : chaque don, c\'est un bonus de vie offert. \ud83c\udfae'];
@@ -946,7 +1039,7 @@ function spawnRound(){
 
   // Number of patients scales with wave in mode 4
   // Le nombre de patients monte avec les séries (Rush, Survie) ; en Apprentissage, un troisième patient arrive après huit patients soignés
-  const nP=gMode===4?Math.min(2+gWave,5):gMode===1?(gSaved>=8?3:2):gMode===0?Math.min(3+Math.floor((gRoundCount-1)/2),5):Math.min(3+Math.floor((gRoundCount-1)/3),5);
+  const nP=gMode===4?Math.min(2+gWave,5):gMode===1?(gSaved>=8?3:2):gMode===0?Math.min(3+Math.floor(gRoundCount/2),5):Math.min(3+Math.floor((gRoundCount-1)/2),5);
   const usedGroups=[];
   for(let i=0;i<nP;i++){
     const g=GROUPS[Math.floor(Math.random()*GROUPS.length)];usedGroups.push(g);
@@ -1069,6 +1162,8 @@ function checkStuck(){
   return false;
 }
 
+const hrImpasseTxt='Aucune poche restante ne convient aux patients qui attendent. Une nouvelle série arrive.';
+const hrImpasseConseil='Garde les poches O- pour les patients qui acceptent peu de groupes.';
 function handleStuck(){
   gSelPat=null;
   document.querySelectorAll('.pouch').forEach(p=>p.classList.remove('compatible','incompatible'));
@@ -1077,17 +1172,21 @@ function handleStuck(){
   if(gMode===2){
     // Survie: lose a life
     gLives--;updLives();
-    showGFB('ko','💀 Impasse ! '+remaining+' patient'+(remaining>1?'s':'')+' sans poche compatible — 1 vie perdue');
-    if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
+    const m='💀 Impasse ! '+remaining+' patient'+(remaining>1?'s':'')+' sans poche compatible — 1 vie perdue';
+    showGFB('ko',m);
+    if(gLives<=0){hrPartiePerdue(m);return;}
+    hrArret({titre:'💀 Impasse',lignes:[m,hrImpasseTxt],conseil:hrImpasseConseil});
     hrSuite(spawnRound,1200);
   } else if(gMode===1){
     // Apprentissage: gentle skip
     showGFB('ko','🔄 Impasse ! Plus de poche compatible pour '+(remaining>1?remaining+' patients':'le patient restant')+' — nouvelle série…');
+    hrArret({titre:'💀 Impasse',lignes:[hrImpasseTxt],conseil:hrImpasseConseil});
     hrSuite(spawnRound,1500);
   } else {
     // Rush / Vagues: combo reset + skip
     gCombo=1;
     showGFB('ko','💀 Impasse ! Plus de poche compatible — série suivante');
+    hrArret({titre:'💀 Impasse',lignes:[hrImpasseTxt],conseil:hrImpasseConseil});
     document.getElementById('g-instruction').innerHTML='⚠️ <strong>Impasse</strong> — nouvelle série…';
     if(gMode===4){
       gWave++;gTime=Math.max(15,30-gWave*2);updTimer();
@@ -1148,13 +1247,13 @@ function matchPouch(el){
     spawnParticles(el,false);
     spawnScorePopup(el,pen?'−'+pen+' s':'✗');
 
-    if(gMode===2){
-      gLives--;updLives();
-      if(gLives<=0){clearInterval(gInterval);gRunning=false;endGame();return;}
-    }
-
     const tip=need.includes('-')&&pouchType.includes('+')?' Rappel : Rh- ne reçoit que du Rh- !':' '+pouchType+' peut donner à : '+COMPAT[pouchType].join(', ');
     showGFB('ko','❌ '+pouchType+' ≠ '+need+'.'+tip);
+    if(gMode===2){
+      gLives--;updLives();
+      if(gLives<=0){updHUD();hrPartiePerdue('❌ '+pouchType+' ≠ '+need+'.'+tip);return;}
+      hrArret({titre:'❌ Mauvaise poche',lignes:['❌ '+pouchType+' ≠ '+need+'.'+tip,'Tu perds une vie.'],conseil:'Vérifie la lettre et le signe du groupe avant de toucher une poche.'});
+    }
     document.getElementById('g-instruction').innerHTML='⚠️ Mauvaise poche ! <strong>'+need+'</strong> attend toujours — essaie une autre poche';
 
     if(navigator.vibrate)navigator.vibrate(200);
@@ -1192,6 +1291,7 @@ function spawnQuiz(){
     optWrap.appendChild(btn);
   });
   bEl.appendChild(optWrap);
+  if(q.src){const so=document.createElement('div');so.className='quiz-src';so.textContent='Source: Transfusion CRS Suisse, page «Groupes sanguins»';bEl.appendChild(so);}
 }
 function answerQuiz(idx,btn){
   if(!gRunning||gQuizFige)return;
@@ -1208,7 +1308,13 @@ function answerQuiz(idx,btn){
     showGFB('ko',idx<0?'⏱️ Temps écoulé. La bonne réponse était '+q.opts[q.answer]:'❌ La bonne réponse était : '+q.opts[q.answer]);
   }
   gQuizIdx++;updHUD();
-  setTimeout(()=>{if(gRunning)spawnQuiz();},1500);
+  if(idx===q.answer){ setTimeout(()=>{if(gRunning)spawnQuiz();},1500); return; }
+  const su=document.createElement('div');su.className='quiz-suite';
+  const sp=document.createElement('p');sp.textContent=idx<0?'⏱️ Temps écoulé. La bonne réponse était '+q.opts[q.answer]:'❌ La bonne réponse était : '+q.opts[q.answer];su.appendChild(sp);
+  const sb=document.createElement('button');sb.type='button';sb.className='btn btn-gold';sb.textContent=gQuizIdx>=gQuiz.length?'Voir mon score':'Question suivante';
+  sb.onclick=function(){if(gRunning)spawnQuiz();};su.appendChild(sb);
+  const zq=document.getElementById('g-pouches'),src=zq.querySelector('.quiz-src');zq.insertBefore(su,src);
+  setTimeout(function(){sb.focus();},60);
 }
 
 function showGFB(type,msg){
