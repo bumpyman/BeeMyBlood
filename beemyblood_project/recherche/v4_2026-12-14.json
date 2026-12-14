@@ -1,0 +1,225 @@
+{
+ "verifie_le": "2026-12-14",
+ "origine": "veille quotidienne, étape Stocks et logistique 2026-12-14",
+ "nouvelles_fiches": [
+  {
+   "titre": "Emplacement des centres de don et des dépôts calculé par optimisation",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un modèle mathématique choisit où placer les centres de don, fixes ou mobiles, et comment livrer les hôpitaux. Il cherche le meilleur équilibre entre le coût et des livraisons à l’heure, en quantité suffisante. Ces modèles ont été testés sur des données réelles, jamais sur le terrain.",
+   "cle": 1,
+   "pourquoi": "L’emplacement des centres et des dépôts fixe pour des années les distances, les délais de livraison et le coût du transport.",
+   "en_pratique": [
+    "Réunir les données de dons, de demande des hôpitaux et de temps de trajet.",
+    "Comparer plusieurs scénarios d’emplacement avant d’ouvrir ou de fermer un site.",
+    "Prévoir dans le modèle la panne d’un site ou d’une route.",
+    "Mesurer les délais de livraison et les poches détruites après tout changement."
+   ],
+   "resume": "En Turquie, un modèle à deux objectifs place des centres de don fixes et mobiles dans une ville. Le premier objectif réduit le coût d’installation et de transport, le second assure des livraisons à temps et en quantité suffisante. Testé avec des données réelles de trafic et de dons, il trouve des emplacements qui limitent les retards et les retours de poches. Au Canada, une équipe propose un modèle qui décide à la fois des sites, des stocks et des tournées en cas d’urgence, en tenant compte des pannes du réseau et de la durée de conservation. Dans un cas d’étude, sa version robuste à l’incertitude donne des coûts et des délais de livraison nettement plus bas.",
+   "limites": "Études de modélisation, sans résultat chiffré dans les résumés pour le modèle turc. Aucun changement réel d’emplacement n’a été suivi.",
+   "references": [
+    {
+     "citation": "Altunoglu B, Batur Sir GD, BMC Public Health, 2024;24(1):3181",
+     "pmid": "39543531",
+     "doi": "10.1186/s12889-024-20647-x",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39543531/",
+     "type": "étude"
+    },
+    {
+     "citation": "Khalilpourazari S, Hashemi Doulabi H, Ann Oper Res, 2023;328:701-726 (en ligne 2022)",
+     "pmid": "35474752",
+     "doi": "10.1007/s10479-022-04673-9",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35474752/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["localisation", "emplacement", "réseau", "centres de don", "dépôts", "optimisation", "recherche opérationnelle"]
+  },
+  {
+   "titre": "Plan tactique de la chaîne guidé par la prévision de la demande",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un outil prévoit la demande de chaque produit sanguin dans chaque région. Un second modèle en tire, pour les mois suivants, le plan de collecte, de préparation, de stockage et de livraison. Sur les données du Portugal, ce plan coûte 16 % de moins que l’organisation passée, sans poche détruite dans le calcul.",
+   "cle": 2,
+   "pourquoi": "Fixer les objectifs de collecte et de production à partir de la demande prévue évite à la fois le manque et les poches détruites sans avoir servi.",
+   "en_pratique": [
+    "Prévoir la demande par produit et par région à partir des données passées.",
+    "Fixer chaque mois les objectifs de collecte, de préparation et de livraison de chaque centre.",
+    "Refaire le plan à intervalles réguliers avec les données les plus récentes.",
+    "Comparer ensuite le plan aux poches réellement délivrées et détruites."
+   ],
+   "resume": "Une équipe portugaise a construit l’outil Blood-TAC. Un modèle d’apprentissage automatique (XGBoost) prévoit la demande de plusieurs produits sanguins et de plusieurs lieux. Un modèle d’optimisation gère ensuite ensemble la collecte, la préparation, le stockage et la distribution dans un réseau de centres, avec un plan refait au fil du temps. Appliqué à la chaîne transfusionnelle portugaise, l’outil réduit les coûts de 16 % par rapport à l’activité passée du réseau. Il couvre la demande et ramène à zéro les poches détruites dans le plan calculé.",
+   "limites": "Une seule étude de modélisation. Les résultats sont ceux du plan calculé, pas d’une mise en place réelle.",
+   "references": [
+    {
+     "citation": "Meneses MF, Santos D, Barbosa-Póvoa A, Transp Res Part E, 2026;205:104429",
+     "pmid": "",
+     "doi": "10.1016/j.tre.2025.104429",
+     "url": "https://doi.org/10.1016/j.tre.2025.104429",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["planification tactique", "prévision", "XGBoost", "optimisation", "Portugal", "Blood-TAC", "horizon glissant"]
+  },
+  {
+   "titre": "Prévision du stock disponible à partir des rendez-vous des donneurs",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un modèle prévoit chaque jour le nombre de poches de sang total qui entreront en stock, groupe par groupe. Il part des rendez-vous des donneurs et ajoute le jour de la semaine, les vacances et la grippe. Dans un centre tchèque, l’erreur moyenne va de 6,5 % pour le groupe A positif à 26 % pour le groupe AB négatif.",
+   "cle": 2,
+   "pourquoi": "Savoir quelques jours à l’avance combien de poches de chaque groupe arriveront permet d’appeler des donneurs avant le manque.",
+   "en_pratique": [
+    "Compter chaque jour les donneurs inscrits, groupe par groupe.",
+    "Tenir compte des jours fériés, des vacances scolaires et du jour de la semaine.",
+    "Comparer la prévision à une règle simple fondée sur les seuls rendez-vous.",
+    "Mesurer l’erreur à part pour les groupes rares."
+   ],
+   "resume": "Dans un centre de transfusion tchèque, des modèles de régression ont prévu le nombre quotidien de poches de sang total en stock pour chaque groupe ABO et RhD. Ils ont été construits sur 2021 à 2024 et testés sur 2025. L’erreur moyenne normalisée allait de 6,49 % pour le groupe A positif à 26,26 % pour le groupe AB négatif. Les rendez-vous des donneurs étaient la variable la plus utile. Le jour de la semaine et les vacances amélioraient un peu la prévision, la grippe très peu. Les modèles faisaient mieux qu’une prévision fondée sur les seuls rendez-vous.",
+   "limites": "Un seul centre. Aucune mesure de l’effet de ces prévisions sur les manques ou sur les poches détruites.",
+   "references": [
+    {
+     "citation": "Dankova M et al., Vox Sang, 2026",
+     "pmid": "42957183",
+     "doi": "10.1111/vox.70406",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42957183/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["prévision", "stock", "rendez-vous", "régression", "Tchéquie", "groupes sanguins"]
+  },
+  {
+   "titre": "Plaquettes préparées à partir de 3 dons en cas de manque",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Une poche de plaquettes peut être préparée en réunissant les plaquettes de plusieurs dons de sang total. Au pays de Galles, des poches faites avec 3 dons ont respecté les normes de secours britanniques et les normes européennes pendant 7 jours. Leur usage auprès des patients n’a pas encore été étudié.",
+   "cle": 1,
+   "pourquoi": "Les plaquettes se gardent quelques jours seulement, et un service doit savoir comment continuer à en préparer quand les dons manquent.",
+   "en_pratique": [
+    "Prévoir dans le plan de crise la préparation de plaquettes à partir de 3 dons.",
+    "Valider ce mode de préparation avant d’en avoir besoin.",
+    "Contrôler la quantité de plaquettes de chaque poche tout au long de la conservation."
+   ],
+   "resume": "Le service gallois de transfusion a préparé 16 poches de plaquettes en réunissant les couches de plaquettes et de globules blancs (couches leucoplaquettaires) de 3 dons de groupes ABO compatibles, dans une solution de conservation. Les poches ont été gardées 7 jours à 20 à 24 °C sous agitation. Elles contenaient en moyenne 247 milliards de plaquettes. Toutes respectaient le seuil britannique de secours (150 milliards) et le seuil européen habituel (200 milliards). Le seuil britannique habituel (240 milliards) n’était plus atteint que par 62,5 % des poches après le prélèvement de contrôle bactérien du 2e jour. La coagulation mesurée au laboratoire restait bonne.",
+   "limites": "Étude de laboratoire sur 16 poches, sans patient transfusé.",
+   "references": [
+    {
+     "citation": "Cahillane M et al., Vox Sang, 2026",
+     "pmid": "42863851",
+     "doi": "10.1111/vox.70387",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42863851/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["plaquettes", "couche leucoplaquettaire", "buffy coat", "pool", "plan de crise", "pays de Galles", "EDQM"]
+  },
+  {
+   "titre": "Plasma récupéré du sang total arrivé en fin de conservation",
+   "maillon": "Stocks et logistique",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Une poche de sang total non utilisée peut être séparée pour en garder le plasma. Au laboratoire, ce plasma coagule aussi bien qu’un plasma ordinaire, même après 21 jours de plus. Cette méthode pourrait réduire les poches détruites sans avoir servi, mais elle n’a pas été testée chez des patients.",
+   "cle": 1,
+   "pourquoi": "Le sang total pour les blessés graves se garde peu de temps, et chaque poche non utilisée à temps est détruite.",
+   "en_pratique": [
+    "Repérer les poches de sang total qui arrivent en fin de conservation.",
+    "Évaluer, avec les autorités, la séparation du plasma de ces poches.",
+    "Suivre la qualité du plasma ainsi obtenu pendant sa conservation."
+   ],
+   "resume": "Aux États-Unis, une équipe a gardé du sang total 21 jours avant d’en séparer le plasma, congelé ou liquide. Ce plasma a ensuite été conservé 21 jours de plus, soit 42 jours en tout, et comparé à un plasma préparé tout de suite. Sa capacité à coaguler était semblable. Congelé, il produisait même davantage de thrombine au 21e jour (154 contre 77 nM) et au 42e jour (250 contre 115 nM). Les facteurs de coagulation principaux ne changeaient pas. Il contenait plus de microvésicules et activait un peu plus l’inflammation des cellules des vaisseaux.",
+   "limites": "Étude de laboratoire, sans patient. Ce mode de préparation doit être autorisé par les règles de chaque pays.",
+   "references": [
+    {
+     "citation": "Moore AN et al., J Trauma Acute Care Surg, 2026",
+     "pmid": "43144441",
+     "doi": "10.1097/TA.0000000000005254",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43144441/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["sang total", "plasma", "péremption", "récupération", "traumatologie", "poches détruites"]
+  }
+ ],
+ "complements": [
+  {
+   "titre_fiche": "Préparation de l’approvisionnement à une pandémie",
+   "references_a_ajouter": [
+    {
+     "citation": "Abdolazimi O et al., Int J Prod Res, 2025;63(2):571-593",
+     "pmid": "",
+     "doi": "10.1080/00207543.2023.2263088",
+     "url": "https://doi.org/10.1080/00207543.2023.2263088",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Un modèle de réseau conçu pour la pandémie de COVID-19 tient compte à la fois du manque de dons et de la courte conservation des produits. Il a été appliqué à un cas réel, sans mise en place sur le terrain.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Tournées des bus de collecte calculées par optimisation",
+   "references_a_ajouter": [
+    {
+     "citation": "Anthara IMA et al., IEEE IEEM, 2023:717-721",
+     "pmid": "",
+     "doi": "10.1109/IEEM58616.2023.10406386",
+     "url": "https://doi.org/10.1109/IEEM58616.2023.10406386",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Un modèle relie les donneurs, le centre, les bus de collecte et les hôpitaux. Il calcule la tournée des bus et prévoit des navettes qui ramènent chaque jour les poches au centre. Il tient compte des manques à l’hôpital. Le résumé ne donne aucun résultat chiffré.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Gestion active du stock de plaquettes",
+   "references_a_ajouter": [
+    {
+     "citation": "Lizoń A et al., Vox Sang, 2026",
+     "pmid": "42702218",
+     "doi": "10.1111/vox.70366",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42702218/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Dans un centre régional polonais, un tableur tient compte du stock, des niveaux visés et des groupes ABO et fait servir les plaquettes AB à tous les groupes. De 2015 à 2025, les plaquettes transfusées sont passées de 8306 à 13 971 par an, et la part de poches périmées de 1,86 % à 0,04 %.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Bon usage des concentrés O RhD négatif",
+   "references_a_ajouter": [
+    {
+     "citation": "Alswied A, Flegel WA, J Transl Med, 2026;24(1):1276",
+     "pmid": "42855701",
+     "doi": "10.1186/s12967-026-08704-y",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42855701/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Dans une grande base de données américaine de 378 855 transfusions de globules rouges, 54,5 % des poches O RhD négatif ont été données à des patients d’un autre groupe. 41 % des poches O RhD négatif ont été transfusées plus de 35 jours après le don, contre 18,7 % pour les autres groupes.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Plan de pénurie par phases",
+   "references_a_ajouter": [
+    {
+     "citation": "Garkisch M, Popp S, Vox Sang, 2026;121(10):1553-1564",
+     "pmid": "42624820",
+     "doi": "10.1111/vox.70337",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42624820/",
+     "type": "revue systématique"
+    },
+    {
+     "citation": "Divkolaye NSH et al., Transfus Clin Biol, 2026",
+     "pmid": "42833349",
+     "doi": "10.1016/j.tracli.2026.09.009",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42833349/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Une revue systématique de 142 publications parues de 2010 à 2025 réunit les leçons des crises vécues par les services de transfusion, en 6 domaines, dont la coordination, la conception de la chaîne et la communication. En Iran, pendant 39 jours de conflit armé en 2026, les dons de sang total ont augmenté de 12,5 % et les envois de globules rouges entre provinces de 97,9 %. Le stock national est passé de 5,4 à 7,8 jours de réserve.",
+   "verdict_propose": null
+  }
+ ]
+}

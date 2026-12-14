@@ -1,6 +1,6 @@
 {
  "langue": "it",
- "source_verifie_le": "2026-12-11",
+ "source_verifie_le": "2026-12-14",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Promemoria e solleciti per telefono o per posta",
@@ -4025,6 +4025,69 @@
    ],
    "resume": "Un gruppo italiano propone uno strumento in tre fasi. Crea le fasce di donazione, le assegna man mano che arrivano le richieste secondo criteri regolabili, poi calcola i percorsi dei veicoli nelle fasce concordate. Gli obiettivi sono equilibrare la produzione di sacche tra i giorni e ridurre i chilometri percorsi. Testato sui dati reali di un servizio italiano, lo strumento dà buone soluzioni in poco tempo, secondo gli autori.",
    "limites": "Un solo studio di modellizzazione. Nessun dato sulla sicurezza del prelievo a domicilio, sulla sua accettazione da parte dei donatori o sul suo costo reale."
+  },
+  "Emplacement des centres de don et des dépôts calculé par optimisation": {
+   "titre": "Ubicazione dei centri di donazione e dei depositi calcolata con l’ottimizzazione",
+   "en_clair": "Un modello matematico sceglie dove collocare i centri di donazione, fissi o mobili, e come rifornire gli ospedali. Cerca il miglior equilibrio tra il costo e consegne puntuali in quantità sufficiente. Questi modelli sono stati testati su dati reali, mai sul campo.",
+   "pourquoi": "L’ubicazione di centri e depositi fissa per anni le distanze, i tempi di consegna e il costo del trasporto.",
+   "en_pratique": [
+    "Raccogliere i dati sulle donazioni, sulla domanda degli ospedali e sui tempi di percorrenza.",
+    "Confrontare più scenari di ubicazione prima di aprire o chiudere un sito.",
+    "Prevedere nel modello il guasto di un sito o di una strada.",
+    "Misurare i tempi di consegna e le sacche eliminate senza essere state usate dopo ogni cambiamento."
+   ],
+   "resume": "In Turchia, un modello con due obiettivi colloca centri di donazione fissi e mobili in una città. Il primo obiettivo riduce il costo di installazione e di trasporto, il secondo garantisce consegne puntuali in quantità sufficiente. Testato con dati reali di traffico e di donazioni, trova ubicazioni che limitano i ritardi e i resi di sacche. In Canada, un gruppo propone un modello che decide insieme siti, scorte e giri in caso di emergenza, tenendo conto dei guasti della rete e della durata di conservazione. In un caso di studio, la sua versione robusta all’incertezza dà costi e tempi di consegna nettamente più bassi.",
+   "limites": "Studi di modellizzazione, senza risultati numerici negli abstract per il modello turco. Nessun cambiamento reale di ubicazione è stato seguito."
+  },
+  "Plan tactique de la chaîne guidé par la prévision de la demande": {
+   "titre": "Pianificazione tattica della catena guidata dalla previsione della domanda",
+   "en_clair": "Uno strumento prevede la domanda di ogni emocomponente in ogni regione. Un secondo modello ne ricava, per i mesi seguenti, il piano di raccolta, lavorazione, conservazione e consegna. Sui dati del Portogallo, questo piano costa il 16 % in meno dell’organizzazione passata, senza sacche eliminate nel calcolo.",
+   "pourquoi": "Fissare gli obiettivi di raccolta e di produzione a partire dalla domanda prevista evita sia la carenza sia le sacche eliminate senza essere state usate.",
+   "en_pratique": [
+    "Prevedere la domanda per prodotto e per regione a partire dai dati passati.",
+    "Fissare ogni mese gli obiettivi di raccolta, lavorazione e consegna di ogni centro.",
+    "Rifare il piano a intervalli regolari con i dati più recenti.",
+    "Confrontare poi il piano con le sacche realmente consegnate ed eliminate."
+   ],
+   "resume": "Un gruppo portoghese ha costruito lo strumento Blood-TAC. Un modello di apprendimento automatico (XGBoost) prevede la domanda di più emocomponenti e di più luoghi. Un modello di ottimizzazione gestisce poi insieme raccolta, lavorazione, conservazione e distribuzione in una rete di centri, con un piano rifatto nel tempo. Applicato alla catena trasfusionale portoghese, lo strumento riduce i costi del 16 % rispetto all’attività passata della rete. Copre la domanda e porta a zero le sacche eliminate nel piano calcolato.",
+   "limites": "Un solo studio di modellizzazione. I risultati sono quelli del piano calcolato, non di un’attuazione reale."
+  },
+  "Prévision du stock disponible à partir des rendez-vous des donneurs": {
+   "titre": "Previsione delle scorte disponibili a partire dagli appuntamenti dei donatori",
+   "en_clair": "Un modello prevede ogni giorno il numero di sacche di sangue intero che entreranno nelle scorte, gruppo per gruppo. Parte dagli appuntamenti dei donatori e aggiunge il giorno della settimana, le vacanze e l’influenza. In un centro ceco, l’errore medio va dal 6,5 % per il gruppo A positivo al 26 % per il gruppo AB negativo.",
+   "pourquoi": "Sapere qualche giorno prima quante sacche di ogni gruppo arriveranno permette di chiamare i donatori prima della carenza.",
+   "en_pratique": [
+    "Contare ogni giorno i donatori iscritti, gruppo per gruppo.",
+    "Tenere conto dei giorni festivi, delle vacanze scolastiche e del giorno della settimana.",
+    "Confrontare la previsione con una regola semplice basata sui soli appuntamenti.",
+    "Misurare l’errore separatamente per i gruppi rari."
+   ],
+   "resume": "In un centro trasfusionale ceco, modelli di regressione hanno previsto il numero giornaliero di sacche di sangue intero in scorta per ogni gruppo AB0 e RhD. Sono stati costruiti sugli anni dal 2021 al 2024 e testati sul 2025. L’errore medio normalizzato andava dal 6,49 % per il gruppo A positivo al 26,26 % per il gruppo AB negativo. Gli appuntamenti dei donatori erano la variabile più utile. Il giorno della settimana e le vacanze miglioravano un po’ la previsione, l’influenza molto poco. I modelli facevano meglio di una previsione basata sui soli appuntamenti.",
+   "limites": "Un solo centro. Nessuna misura dell’effetto di queste previsioni sulle carenze o sulle sacche eliminate."
+  },
+  "Plaquettes préparées à partir de 3 dons en cas de manque": {
+   "titre": "Piastrine preparate da 3 donazioni in caso di carenza",
+   "en_clair": "Una sacca di piastrine può essere preparata riunendo le piastrine di più donazioni di sangue intero. In Galles, sacche fatte con 3 donazioni hanno rispettato per 7 giorni le norme britanniche di emergenza e le norme europee. Il loro uso nei pazienti non è ancora stato studiato.",
+   "pourquoi": "Le piastrine si conservano solo pochi giorni, e un servizio deve sapere come continuare a prepararle quando le donazioni mancano.",
+   "en_pratique": [
+    "Prevedere nel piano di crisi la preparazione di piastrine da 3 donazioni.",
+    "Validare questo metodo di preparazione prima di averne bisogno.",
+    "Controllare la quantità di piastrine di ogni sacca per tutta la conservazione."
+   ],
+   "resume": "Il servizio trasfusionale gallese ha preparato 16 sacche di piastrine riunendo gli strati di piastrine e globuli bianchi (buffy coat) di 3 donazioni di gruppi AB0 compatibili, in una soluzione di conservazione. Le sacche sono state conservate 7 giorni a 20-24 °C in agitazione. Contenevano in media 247 miliardi di piastrine. Tutte rispettavano la soglia britannica di emergenza (150 miliardi) e la soglia europea abituale (200 miliardi). La soglia britannica abituale (240 miliardi) era raggiunta solo dal 62,5 % delle sacche dopo il prelievo per il controllo batterico del 2° giorno. La coagulazione misurata in laboratorio restava buona.",
+   "limites": "Studio di laboratorio su 16 sacche, senza pazienti trasfusi."
+  },
+  "Plasma récupéré du sang total arrivé en fin de conservation": {
+   "titre": "Plasma recuperato dal sangue intero a fine conservazione",
+   "en_clair": "Una sacca di sangue intero non usata può essere separata per conservarne il plasma. In laboratorio, questo plasma coagula bene quanto un plasma ordinario, anche dopo altri 21 giorni. Questo metodo potrebbe ridurre le sacche eliminate senza essere state usate, ma non è stato testato nei pazienti.",
+   "pourquoi": "Il sangue intero per i feriti gravi si conserva per poco tempo, e ogni sacca non usata in tempo viene eliminata.",
+   "en_pratique": [
+    "Individuare le sacche di sangue intero che arrivano a fine conservazione.",
+    "Valutare con le autorità la separazione del plasma da queste sacche.",
+    "Seguire la qualità del plasma così ottenuto durante la conservazione."
+   ],
+   "resume": "Negli Stati Uniti, un gruppo ha conservato sangue intero per 21 giorni prima di separarne il plasma, congelato o liquido. Questo plasma è stato poi conservato altri 21 giorni, 42 giorni in tutto, e confrontato con un plasma preparato subito. La sua capacità di coagulare era simile. Congelato, produceva perfino più trombina al 21° giorno (154 contro 77 nM) e al 42° giorno (250 contro 115 nM). I principali fattori della coagulazione non cambiavano. Conteneva più microvescicole e aumentava un po’ l’infiammazione delle cellule dei vasi.",
+   "limites": "Studio di laboratorio, senza pazienti. Questo metodo di preparazione deve essere autorizzato dalle regole di ogni paese."
   }
  }
 }
