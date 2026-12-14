@@ -7,7 +7,7 @@
 <meta name="description" content="Demandez un accès à la version alpha de BeeMyBlood : donneur·se, receveur·se ou professionnel·le. Accès sur invitation, avec accord de confidentialité.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261226b">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261231a">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -31,10 +31,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 select option{background:var(--field)}
 textarea{min-height:90px;resize:vertical}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.role{position:relative;padding:12px 8px;border-radius:12px;border:1px solid var(--field-line);background:var(--dark);text-align:center;cursor:pointer;font-size:13.5px}
-.role input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.role .ic{font-size:22px;display:block;margin-bottom:2px}
-.role.on{border-color:var(--gold);background:rgba(var(--gold-rgb),.1)}
-.role.on::after{content:'✓';position:absolute;top:4px;right:8px;font-weight:700;color:var(--gold-light)}
+/* Chaque espace : une cellule de ruche à cocher. Le bord de la cellule tient lieu de contour de la case (3:1 au moins). */
+.role{position:relative;padding:8px 4px;border-radius:12px;text-align:center;cursor:pointer;font-size:13.5px}
+.role input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}.role .ic{width:74px;margin:0 auto 6px}.role .cellule::before{background:var(--field-line)}
+.role:hover .cellule::before,.role.on .cellule::before{background:var(--gold)}.role.on .cellule::after{inset:3px;background:linear-gradient(var(--tint-strong),var(--tint-strong)),var(--card)}.role.on{font-weight:700}
+.role.on::after{content:'✓';position:absolute;top:0;left:calc(50% + 30px);font-weight:700;color:var(--gold-light)}
 .role:focus-within{outline:3px solid var(--focus);outline-offset:2px}
 .btn{width:100%;margin-top:18px;padding:13px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--on-gold);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:wait}
@@ -69,9 +70,9 @@ footer{padding:16px;text-align:center;font-size:12px;color:var(--muted)}
       <input id="org" autocomplete="organization" placeholder="Ex. CTS HUG, association, entreprise, particulier">
       <label id="rolesLbl">Espaces souhaités (un ou plusieurs)</label>
       <div class="roles" id="roles" role="group" aria-labelledby="rolesLbl">
-        <label class="role"><input type="checkbox" name="role" value="donneur"><span class="ic" aria-hidden="true">🩸</span>Donneur·se</label>
-        <label class="role"><input type="checkbox" name="role" value="receveur"><span class="ic" aria-hidden="true">💛</span>Receveur·se</label>
-        <label class="role"><input type="checkbox" name="role" value="pro"><span class="ic" aria-hidden="true">🏥</span>Professionnel·le</label>
+        <label class="role"><input type="checkbox" name="role" value="donneur"><span class="ic cellule" aria-hidden="true"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#goutte"></use></svg></span>Donneur·se</label>
+        <label class="role"><input type="checkbox" name="role" value="receveur"><span class="ic cellule" aria-hidden="true"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#coeur"></use></svg></span>Receveur·se</label>
+        <label class="role"><input type="checkbox" name="role" value="pro"><span class="ic cellule" aria-hidden="true"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#stethoscope"></use></svg></span>Professionnel·le</label>
       </div>
       <label for="motif">Pourquoi souhaitez-vous tester BeeMyBlood ? (facultatif)</label>
       <textarea id="motif" placeholder="Votre lien avec le don ou la transfusion, ce que vous aimeriez évaluer…"></textarea>
