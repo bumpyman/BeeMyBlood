@@ -23,6 +23,7 @@ h1{font-size:30px;margin-bottom:6px}
 label{display:block;margin-bottom:5px}
 .connexion input{width:100%;margin-bottom:12px}
 .relu{display:grid;grid-template-columns:200px 1fr;gap:18px}
+.relu.cible{outline:3px solid var(--gold);outline-offset:4px}
 .relu img{width:100%;border-radius:10px;display:block}
 .sans-photo{aspect-ratio:4/3;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
 .etat{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
@@ -49,7 +50,7 @@ label{display:block;margin-bottom:5px}
 @media(max-width:640px){.relu{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="../../a11y.css?v=20261230a">
-<script src="../../i18n/i18n.js?v=20261209" data-version="20261223a"></script>
+<script src="../../i18n/i18n.js?v=20261209" data-version="20261228c"></script>
 </head>
 <body>
 <nav>
@@ -106,6 +107,22 @@ label{display:block;margin-bottom:5px}
   var ROLES = { receveur:'A reçu du sang', proche:'Proche', donneur:'Donne son sang', empeche:'Ne peut pas donner', soignant:'Soigne', benevole:'Bénévole' };
   var ETATS = { en_attente:'En attente', publie:'Publié', refuse:'Refusé', retire:'Retiré' };
   var recits = [], filtre = 'en_attente', courriel = '', options = null, ouvert = '';
+  // Un courriel de notification ouvre cette page sur un témoignage précis (?recit=…&action=publier|modifier|refuser).
+  // Rien n'est décidé à l'ouverture : le témoignage est mis en avant et le bouton correspondant reçoit le focus.
+  var cible = (function(){ var q = new URLSearchParams(location.search); return { id:(q.get('recit') || '').replace(/[^0-9a-f-]/gi, ''), action:q.get('action') || '', vu:false, liste:false }; })();
+  function viser(){
+    if(!cible.id || cible.vu || !cible.liste) return;
+    var r = recits.filter(function(x){ return x.id === cible.id; })[0];
+    if(!r){ cible.vu = true; $('annonce').textContent = T('Le témoignage ouvert depuis le courriel est introuvable.'); return; }
+    if(cible.action === 'modifier' && options === null) return;
+    cible.vu = true; filtre = r.statut;
+    if(cible.action === 'modifier' && options && options.modifier) ouvert = r.id;
+    dessiner();
+    var art = document.querySelector('article[data-recit="' + r.id + '"]');
+    var b = (ouvert === r.id && $('modifT-' + r.id)) || document.querySelector('button[data-id="' + r.id + '"][data-a="' + (cible.action === 'refuser' ? 'refuse' : 'publie') + '"]') || document.querySelector('button[data-id="' + r.id + '"]');
+    if(art) art.scrollIntoView({ block:'center' });
+    if(b) b.focus();
+  }
   // Communes proposées au dépôt (même liste que recits/recits.js) : centre de la commune, jamais une adresse
   var LIEUX = [
     ['Genève',46.2044,6.1432],['Carouge',46.1817,6.1390],['Lancy',46.1840,6.1220],['Meyrin',46.2340,6.0800],['Vernier',46.2170,6.0850],['Onex',46.1830,6.1010],['Thônex',46.1880,6.1990],['Versoix',46.2830,6.1620],
@@ -133,7 +150,7 @@ label{display:block;margin-bottom:5px}
         + (options && options.modifier && (r.statut === 'en_attente' || r.statut === 'publie') ? '<button class="btn" type="button" data-modifier="' + r.id + '" aria-expanded="' + (ouvert === r.id) + '" aria-controls="modif-' + r.id + '">Modifier</button>' : '');
       var partage = Object.prototype.hasOwnProperty.call(r, 'accord_photo_partage') && r.photo_chemin
         ? '<p class="qui">' + (r.accord_photo_partage ? 'Photo acceptée sur les images de partage.' : 'Photo refusée sur les images de partage.') + '</p>' : '';
-      return '<article class="boite relu"><div>' + photo + (r.photo_chemin ? '<p class="qui" style="margin-top:6px">' + esc(r.photo_alt || 'Description absente') + '</p>' : '') + '</div><div>'
+      return '<article class="boite relu' + (cible.vu && r.id === cible.id ? ' cible' : '') + '" data-recit="' + r.id + '"><div>' + photo + (r.photo_chemin ? '<p class="qui" style="margin-top:6px">' + esc(r.photo_alt || 'Description absente') + '</p>' : '') + '</div><div>'
         + '<div class="etat">' + esc(ETATS[r.statut]) + ' · reçu le ' + dt(r.cree_le) + '</div>'
         + '<h2>' + esc(r.titre) + '</h2>'
         + '<p class="qui">' + esc(r.prenom) + ' · ' + esc(ROLES[r.role] || r.role) + ' · ' + esc(r.commune) + ' · <a href="mailto:' + esc(r.courriel) + '">' + esc(r.courriel) + '</a></p>'
@@ -261,11 +278,11 @@ label{display:block;margin-bottom:5px}
   });
 
   function charger(){
-    if(options === null) sb.rpc('recits_relecture_options').then(function(o){ var avant = !!(options && options.modifier); options = (!o.error && o.data) ? o.data : false; if(!!(options && options.modifier) !== avant && recits.length) dessiner(); }, function(){ options = false; });
+    if(options === null) sb.rpc('recits_relecture_options').then(function(o){ var avant = !!(options && options.modifier); options = (!o.error && o.data) ? o.data : false; if(!!(options && options.modifier) !== avant && recits.length) dessiner(); viser(); }, function(){ options = false; viser(); });
     return sb.rpc('recits_relecture_lister').then(function(r){
       if(r.error) throw r.error;
       if(r.data === null){ $('espace').hidden = true; $('lead').textContent = 'Votre adresse ' + courriel + ' n’est pas encore inscrite pour la relecture. Écrivez à contact@beemyblood.ch.'; return; }
-      recits = r.data || []; $('lead').textContent = 'Lisez chaque témoignage, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner();
+      recits = r.data || []; $('lead').textContent = 'Lisez chaque témoignage, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; cible.liste = true; dessiner(); viser();
     }).catch(function(){ $('lead').textContent = 'La relecture ouvre bientôt.'; });
   }
 

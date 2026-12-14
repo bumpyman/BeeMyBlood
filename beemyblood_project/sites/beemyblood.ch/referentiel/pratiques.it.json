@@ -1,6 +1,6 @@
 {
  "langue": "it",
- "source_verifie_le": "2026-12-08",
+ "source_verifie_le": "2026-12-11",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Promemoria e solleciti per telefono o per posta",
@@ -3973,6 +3973,58 @@
    ],
    "resume": "Le linee guida di buona pratica del Consiglio d’Europa chiedono che software, materiale e salvataggi siano convalidati prima dell’uso, mantenuti convalidati e protetti contro ogni modifica non autorizzata, con una gestione del rischio su tutto il ciclo di vita. Le norme fondamentali dell’AABB esigono di conservare le prove di convalida e di testare un sistema di riserva a intervalli definiti. Nel Regno Unito, le esigenze SCRIPT del 2026 impongono per i software clinici un ambiente di prova distinto, una pista di audit completa e un processo di ripristino dopo un disastro.",
    "limites": "Esigenze normative e pareri di esperti, senza studi sull’effetto della convalida sugli errori; la linea guida dell’ISBT su questo tema (2022) non ha potuto essere letta."
+  },
+  "Cartographie des collectes avec un système d’information géographique": {
+   "titre": "Cartografia delle raccolte con un sistema informativo geografico",
+   "en_clair": "Un software di cartografia riporta su una mappa le raccolte passate, le donazioni raccolte e la popolazione. Mostra i comuni vicini dove nessuna raccolta mobile è mai andata. Il suo effetto sul numero di donazioni non è stato misurato.",
+   "pourquoi": "Le raccolte mobili forniscono una grande parte del sangue intero, e la scelta dei loro luoghi si basa spesso sull’esperienza degli anni precedenti.",
+   "en_pratique": [
+    "Riportare su una mappa le raccolte degli ultimi anni, con il numero di donazioni per comune.",
+    "Aggiungere la popolazione adulta di ogni comune per individuare i comuni vicini mai visitati.",
+    "Incrociare i dati del servizio con i dati pubblici sulla popolazione.",
+    "Confrontare poi le donazioni raccolte nei nuovi luoghi con quelle dei luoghi abituali."
+   ],
+   "resume": "In un programma ospedaliero del Massachusetts, 455 raccolte mobili organizzate in 189 luoghi hanno raccolto 16 009 donazioni di sangue intero tra il 2021 e il 2023. La mappa ha mostrato 17 comuni entro 24 km (15 miglia) dal centro mai visitati dall’autoemoteca, ciascuno con 3000-53 000 adulti. Ha mostrato anche 33 comuni dello Stato, oltre 700 000 adulti in tutto, vicini a una struttura della rete ospedaliera. In Francia, l’Établissement français du sang, le cui raccolte mobili forniscono l’80 % del sangue intero, ha introdotto queste mappe incrociando i propri dati con quelli dell’IGN e dell’INSEE.",
+   "limites": "Studi descrittivi, senza misura delle donazioni ottenute nei nuovi luoghi. L’articolo francese presenta esempi d’uso senza risultati numerici."
+  },
+  "Tournées des bus de collecte calculées par optimisation": {
+   "titre": "Percorsi delle autoemoteche calcolati con l’ottimizzazione",
+   "en_clair": "Un modello matematico sceglie le fermate delle autoemoteche, la durata di ogni fermata e l’ordine dei percorsi. Su dati reali della Turchia, un modello di questo tipo dà percorsi almeno del 25 % più efficienti dell’organizzazione esistente. Nessuno di questi studi segue le donazioni dopo un cambiamento reale.",
+   "pourquoi": "I tragitti delle autoemoteche e il rientro quotidiano delle sacche al centro limitano il numero di luoghi visitati e pesano sui costi.",
+   "en_pratique": [
+    "Elencare i luoghi possibili con il numero di donazioni attese e la durata della fermata.",
+    "Valutare una navetta che riporti le sacche al centro ogni giorno, perché l’autoemoteca prosegua il suo giro.",
+    "Pianificare insieme centri fissi e autoemoteche.",
+    "Confrontare donazioni raccolte e chilometri percorsi prima e dopo il cambiamento."
+   ],
+   "resume": "Un gruppo turco ha ideato percorsi di autoemoteche in cui una navetta passa ogni giorno a ritirare le sacche e le porta al deposito prima che si deteriorino. L’autoemoteca non deve più rientrare ogni sera. Il modello sceglie le fermate e la loro durata bilanciando il sangue raccolto e il costo dei tragitti. È stato testato su raccolte passate della Mezzaluna Rossa turca ad Ankara e su dati di Istanbul. Un altro modello pianifica insieme centri fissi e unità mobili nell’Anatolia orientale. Rispetto all’organizzazione della regione, propone soluzioni almeno del 25 % più efficienti, secondo i propri criteri di distanza.",
+   "limites": "Modelli testati su dati, senza applicazione seguita sul campo. I guadagni dipendono dai criteri scelti dagli autori. Sono stati letti solo gli abstract."
+  },
+  "Simulation du déroulement d’une collecte": {
+   "titre": "Simulazione dello svolgimento di una raccolta",
+   "en_clair": "Un modello informatico riproduce l’arrivo dei donatori e ogni postazione della raccolta, dalla registrazione al prelievo. Vi si può testare un cambiamento prima di applicarlo. In uno studio indiano, i cambiamenti adottati hanno ridotto di oltre la metà il tempo trascorso da ogni donatore.",
+   "pourquoi": "Una postazione con poco personale crea una coda, e una lunga attesa scoraggia i donatori dal tornare.",
+   "en_pratique": [
+    "Rilevare gli orari di arrivo e la durata di ogni postazione su più raccolte.",
+    "Individuare la postazione che crea la coda, spesso il colloquio medico.",
+    "Testare nel modello la registrazione online prima della raccolta e una diversa distribuzione del personale.",
+    "Adattare il personale alle ore di punta, che variano secondo il giorno e l’ora."
+   ],
+   "resume": "In India, 58 raccolte sono state osservate e poi simulate. I cambiamenti adottati (registrazione digitale, controlli sanitari riuniti, personale distribuito diversamente) hanno portato il tempo medio di un donatore da 1,79 a 0,79 ore e la durata di una raccolta da 7,98 a 4,85 ore. L’attesa prima del colloquio medico è scesa da 45,23 a 0,60 minuti. In Turchia, l’analisi degli arrivi al centro di donazione di un ospedale universitario è servita a calcolare, ora per ora, il personale necessario per rispettare un tempo di attesa obiettivo. In Italia, un modello di centro di raccolta confronta diverse organizzazioni per costo e qualità del servizio per donatori, personale e direzione.",
+   "limites": "Ogni studio riguarda un solo servizio. Lo studio indiano confronta prima e dopo, senza gruppo di controllo. Nessuno studio misura l’effetto sul ritorno dei donatori."
+  },
+  "Prélèvement au domicile du donneur": {
+   "titre": "Prelievo al domicilio del donatore",
+   "en_clair": "Un veicolo di raccolta si reca al domicilio dei donatori, in orari concordati con loro. Uno strumento propone le fasce orarie e calcola i percorsi. Questa organizzazione è stata testata solo al computer, con i dati di un servizio italiano.",
+   "pourquoi": "La donazione a domicilio avvicina il servizio ai donatori, a condizione di mantenere una produzione di sacche regolare da un giorno all’altro.",
+   "en_pratique": [
+    "Proporre al donatore un elenco di fasce orarie fin dalla sua richiesta di appuntamento.",
+    "Distribuire gli appuntamenti in modo che il numero di sacche resti stabile da un giorno all’altro.",
+    "Calcolare i percorsi rispettando le fasce orarie concordate con ogni donatore.",
+    "Misurare donazioni, costi e sicurezza dei donatori prima di ogni estensione."
+   ],
+   "resume": "Un gruppo italiano propone uno strumento in tre fasi. Crea le fasce di donazione, le assegna man mano che arrivano le richieste secondo criteri regolabili, poi calcola i percorsi dei veicoli nelle fasce concordate. Gli obiettivi sono equilibrare la produzione di sacche tra i giorni e ridurre i chilometri percorsi. Testato sui dati reali di un servizio italiano, lo strumento dà buone soluzioni in poco tempo, secondo gli autori.",
+   "limites": "Un solo studio di modellizzazione. Nessun dato sulla sicurezza del prelievo a domicilio, sulla sua accettazione da parte dei donatori o sul suo costo reale."
   }
  }
 }

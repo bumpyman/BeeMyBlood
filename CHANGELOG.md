@@ -2,6 +2,15 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur : des pictogrammes dessinés remplacent les émojis des surtitres et du fil d'Ariane sur les 17 pages
+- Espace donneur : des pictogrammes dessinés remplacent les émojis de la navigation (menu sur téléphone, onglets, paramètres, notifications, connexion) sur les 17 pages
+- Espaces donneur, receveur et professionnel : des pictogrammes dessinés remplacent les émojis de l'écran d'entrée (boutons, indicateurs, logos) et de la barre de navigation de l'espace donneur
+- Espace donneur, « Où donner » : les dates de collecte couvrent les 26 cantons (sélecteur de canton), et le lien « Où donner » de l'accueil ouvre le canton du service régional affiché
+- Accueil, page projet, formulaire d'accès : des pictogrammes dessinés dans le style de l'abeille et des cellules de ruche remplacent les cartes à émoji
+- Accueil : le lien « Où donner » du bloc de stock mène à la page des centres de l'espace donneur
+- Accueil : les trois entrées deviennent trois cellules de ruche, avec des pictogrammes dessinés dans le style de l'abeille
+- Accueil : une abeille dessinée remplace l'émoji dans le titre (dessin issu d'un travail de Bachelor)
+- Courriels de validation : un courriel à l'équipe à chaque témoignage, annonce ou audit déposé, avec des boutons Publier, Modifier, Refuser ; courriel de confirmation envoyé à l'approbation d'une demande d'accès, depuis l'adresse du site ou depuis celle de l'administrateur
 - Accueil : lueur qui suit le pointeur sur les trois entrées, « 2,5 % » qui compte jusqu'à sa valeur
 - Accueil : fond de ruche sous le titre, une grille d'hexagones qui s'éclaire sous le pointeur
 - Accueil : titre du stock dicté par l'auteur, « Stock de sang à Genève au 07.12.2026 »

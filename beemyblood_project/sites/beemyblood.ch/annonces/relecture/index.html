@@ -83,6 +83,20 @@ body>nav{flex-wrap:wrap}
   var TYPES = { campagne:'Campagne commune', lieu:'Lieu de collecte', benevoles:'Bénévoles', materiel:'Matériel', evenement:'Stand lors d’un événement', relais:'Relais d’un appel au don', autre:'Autre' };
   var ETATS = { en_attente:'En attente', publie:'Publiée', refuse:'Refusée', retire:'Retirée' };
   var annonces = [], filtre = 'en_attente', courriel = '';
+  // Un courriel de notification ouvre cette page sur une annonce précise (?annonce=…&action=publier|refuser).
+  // Rien n'est décidé à l'ouverture : l'annonce est mise en avant et le bouton correspondant reçoit le focus.
+  var cible = (function(){ var q = new URLSearchParams(location.search); return { id:(q.get('annonce') || '').replace(/[^0-9a-f-]/gi, ''), action:q.get('action') || '', vu:false }; })();
+  function viser(){
+    if(!cible.id || cible.vu) return;
+    cible.vu = true;
+    var a = annonces.filter(function(x){ return x.id === cible.id; })[0];
+    if(!a){ $('lead').textContent = 'L’annonce ouverte depuis le courriel est introuvable.'; return; }
+    filtre = a.statut; dessiner();
+    var art = document.querySelector('article[data-annonce="' + a.id + '"]');
+    var b = document.querySelector('button[data-id="' + a.id + '"][data-a="' + (cible.action === 'refuser' ? 'refuse' : 'publie') + '"]') || document.querySelector('button[data-id="' + a.id + '"]');
+    if(art) art.scrollIntoView({ block:'center' });
+    if(b) b.focus();
+  }
 
   function dessiner(){
     var rows = annonces.filter(function(a){ return a.statut === filtre; });
@@ -96,7 +110,7 @@ body>nav{flex-wrap:wrap}
       var actions = (a.statut !== 'publie' ? '<button class="btn plein" type="button" data-a="publie" data-id="' + esc(a.id) + '">Publier</button>' : '')
         + (a.statut === 'en_attente' ? '<button class="btn refus" type="button" data-a="refuse" data-id="' + esc(a.id) + '">Refuser</button>' : '')
         + (a.statut === 'publie' ? '<button class="btn refus" type="button" data-a="retire" data-id="' + esc(a.id) + '">Retirer du site</button>' : '');
-      return '<article class="boite relu">'
+      return '<article class="boite relu"' + (cible.vu && a.id === cible.id ? ' style="outline:3px solid var(--gold);outline-offset:4px"' : '') + ' data-annonce="' + esc(a.id) + '">'
         + '<div class="etat">' + esc(ETATS[a.statut]) + ' · ' + esc(TYPES[a.type] || a.type) + ' · reçue le ' + dt(a.cree_le) + (a.fin < auj ? ' · expirée' : '') + '</div>'
         + '<h2>' + esc(a.titre) + '</h2>'
         + '<p class="qui">' + esc(a.organisation) + ' · ' + esc(a.canton) + (a.commune ? ' · ' + esc(a.commune) : '') + ' · du ' + jour(a.debut) + ' au ' + jour(a.fin) + '</p>'
@@ -113,7 +127,7 @@ body>nav{flex-wrap:wrap}
     return sb.rpc('annonces_relecture_lister').then(function(r){
       if(r.error) throw r.error;
       if(r.data === null){ $('espace').hidden = true; $('lead').textContent = 'Votre adresse ' + courriel + ' n’est pas encore inscrite pour la relecture. Écrivez à contact@beemyblood.ch.'; return; }
-      annonces = r.data || []; $('lead').textContent = 'Lisez chaque annonce, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner();
+      annonces = r.data || []; $('lead').textContent = 'Lisez chaque annonce, écrivez à son auteur en cas de doute, puis décidez.'; $('espace').hidden = false; dessiner(); viser();
     }).catch(function(){ $('lead').textContent = 'La relecture des annonces ouvre bientôt.'; });
   }
   function ouvrir(session){ courriel = (session.user && session.user.email) || ''; $('connexion').hidden = true; $('quitter').hidden = false; charger(); }

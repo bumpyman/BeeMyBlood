@@ -38,6 +38,10 @@ tr:last-child td{border-bottom:none}
 .tab{padding:7px 12px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font:inherit;font-size:13px;color:var(--text-dim);background:none}
 .tab.on{background:rgba(var(--gold-rgb),.12);color:var(--gold-light);border-color:rgba(var(--gold-rgb),.4)}
 .hidden{display:none}
+tr.cible td{background:rgba(var(--gold-rgb),.1)}tr.cible td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+.envoi-info{margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;line-height:1.5}
+.envoi-info.ok{background:var(--ok-bg);color:var(--ok-text);border-color:transparent}.envoi-info.non{background:var(--crit-bg);color:var(--crit-text);border-color:transparent}
+.voie{display:block;margin:0 0 6px;font-size:12px}.voie select{font:inherit;font-size:13px;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:5px 8px;max-width:100%}
 td input[type=checkbox]{width:20px;height:20px;margin:2px}
 @media(max-width:640px){td,th{padding:6px 5px}}
 </style>
@@ -49,7 +53,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
   <h1>Accès alpha</h1>
   <p class="lead">Demandes d’invitation, comptes activés, accords signés et journal des connexions.</p>
   <div class="tabs" role="group" aria-label="Rubriques"><button type="button" class="tab on" data-t="demandes" aria-pressed="true">Demandes</button><button type="button" class="tab" data-t="acces" aria-pressed="false">Comptes</button><button type="button" class="tab" data-t="signatures" aria-pressed="false">Accords signés</button><button type="button" class="tab" data-t="journal" aria-pressed="false">Journal</button><button type="button" class="tab" data-t="recits" aria-pressed="false">Témoignages</button><button type="button" class="tab" data-t="annonces" aria-pressed="false">Entraide</button><button type="button" class="tab" data-t="audits" aria-pressed="false">Audits</button><button type="button" class="tab" data-t="benevoles" aria-pressed="false">Bénévoles</button></div>
-  <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><div class="wrap" id="demandes">Chargement…</div></div>
+  <div class="card" id="pan-demandes"><h2>Demandes <span class="badge" id="nbAttente">…</span> <button class="b" id="refresh" style="margin-left:auto">Actualiser</button></h2><p class="envoi-info hidden" id="envoiInfo" role="status" tabindex="-1"></p><div class="wrap" id="demandes">Chargement…</div></div>
   <div class="card hidden" id="pan-acces"><h2>Comptes activés</h2><div class="wrap" id="acces"></div></div>
   <div class="card hidden" id="pan-signatures"><h2>Accords de confidentialité signés</h2><div class="wrap" id="signatures"></div></div>
   <div class="card hidden" id="pan-journal"><h2>Journal des accès (200 derniers)</h2><div class="wrap" id="journal"></div></div>
@@ -72,7 +76,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
     <p class="muted" style="margin-bottom:8px">Propositions envoyées depuis le formulaire « Devenir bénévole » de <a href="../projet/#benevole">la page projet</a>. Le courriel n’est jamais publié.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><label class="muted" for="bvFiltre">Rôle</label><select id="bvFiltre" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px"><option value="">Tous les rôles</option></select><label class="muted" for="bvStatutFiltre">Statut</label><select id="bvStatutFiltre" style="font:inherit;color:var(--text);background:var(--field);border:1.5px solid var(--field-line);border-radius:8px;padding:6px 10px"><option value="">Tous</option><option value="nouveau">Nouveau</option><option value="contacte">Contacté</option><option value="archive">Archivé</option></select></div>
     <div class="wrap" id="benevoles">Chargement…</div></div>
-  <p class="muted">Cochez les espaces à ouvrir puis approuvez : l’accès est lié à l’adresse du demandeur, s’active à sa première connexion et peut être modifié ensuite (« Mettre à jour »). Le courriel de confirmation (bouton ✉️) liste les espaces ouverts et, le cas échéant, ceux qui ne le sont pas. La case « Développeur (tout) » donne les trois espaces et cette page d’administration. Les données ne sont accessibles qu’aux adresses listées dans la table <code>admins</code>.</p>
+  <p class="muted">Cochez les espaces à ouvrir puis approuvez : l’accès est lié à l’adresse du demandeur, s’active à sa première connexion et peut être modifié ensuite (« Mettre à jour »). À l’approbation, le courriel de confirmation part aussitôt : depuis l’adresse du site, ou depuis la vôtre si vous choisissez « Autre adresse » (votre logiciel de courriel s’ouvre avec le message prêt). Il liste les espaces ouverts et, le cas échéant, ceux qui ne le sont pas. La case « Développeur (tout) » donne les trois espaces et cette page d’administration. Les données ne sont accessibles qu’aux adresses listées dans la table <code>admins</code>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../acces.js?v=20261226b" data-espace="admin" data-racine="../" defer></script>
@@ -84,7 +88,9 @@ var URLS={donneur:'https://beemyblood.ch/donor/',receveur:'https://beemyblood.ch
 function rolesDe(d){ return (d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:(d.roles&&d.roles.length?d.roles:(d.role?[d.role]:[])); }
 function libRoles(r){ return (r||[]).map(function(x){return ROLES[x]||x;}).join(', '); }
 var sb, codes={};
-document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t); x.setAttribute('aria-pressed', x===t ? 'true' : 'false');}); ['demandes','acces','signatures','journal','recits','annonces','audits','benevoles'].forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==t.dataset.t); }); }; });
+var PANNEAUX=['demandes','acces','signatures','journal','recits','annonces','audits','benevoles'];
+function ouvrirOnglet(nom){ if(PANNEAUX.indexOf(nom)<0) return; document.querySelectorAll('.tab').forEach(function(x){ var on=x.dataset.t===nom; x.classList.toggle('on',on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); PANNEAUX.forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==nom); }); }
+document.querySelectorAll('.tab').forEach(function(t){ t.onclick=function(){ ouvrirOnglet(t.dataset.t); }; });
 
 function lienCourriel(d){
   var appr=(d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:rolesDe(d);
@@ -94,25 +100,75 @@ function lienCourriel(d){
   var corps='Bonjour '+d.nom+',\n\nVotre demande d’accès à BeeMyBlood est approuvée pour '+(appr.length>1?'les espaces suivants':'l’espace suivant')+' :\n'
     + appr.map(function(x){return '• '+ROLES[x]+' — '+URLS[x];}).join('\n')
     + (refus.length? '\n\nNon ouvert pour l’instant : '+libRoles(refus)+'. Nous reviendrons vers vous si cela évolue.' : '')
-    + '\n\nVotre accès est lié à l’adresse '+d.email+' et reste ouvert 30 jours pour une première connexion ; ensuite il est permanent.\n\nPour entrer :\n1. Ouvrez https://beemyblood.ch/connexion/\n2. Saisissez cette adresse courriel : vous recevez aussitôt un code de connexion à chiffres (il n’y a pas de mot de passe) et vous restez connecté·e sur votre appareil\n3. Lisez et signez l’accord de confidentialité, puis choisissez votre espace\n\nLes données affichées sont fictives ou simulées : n’y saisissez aucune donnée réelle de patient. Merci pour votre aide, vos retours sont précieux.\n\nDavid-Zacharie Issom\nConvivens Lab, HEG Genève (HES-SO)\ncontact@beemyblood.ch';
+    + '\n\nVotre accès est lié à l’adresse '+d.email+' et reste ouvert 30 jours pour une première connexion ; ensuite il est permanent.\n\nPour entrer :\n1. Ouvrez https://beemyblood.ch/connexion/\n2. Saisissez cette adresse courriel : vous recevez aussitôt un code de connexion à chiffres (il n’y a pas de mot de passe) et vous restez connecté·e sur votre appareil\n3. Lisez et signez l’accord de confidentialité, puis choisissez votre espace\n\nLes données affichées sont fictives ou simulées : n’y saisissez aucune donnée réelle de patient. Merci pour votre aide, vos retours sont précieux.\n\nDavid-Zacharie Issom\nConvivens Lab, HEG-Genève (HES-SO)\ncontact@beemyblood.ch';
   return 'mailto:'+encodeURIComponent(d.email)+'?subject='+encodeURIComponent(sujet)+'&body='+encodeURIComponent(corps);
 }
 
+// ---------- Courriel de confirmation : depuis l'adresse du site (api/confirmation.php) ou depuis sa propre adresse (brouillon) ----------
+var demandes=[], demandesChargees=false, envoi={pret:false,expediteur:'contact@beemyblood.ch',connu:false};
+var cible=(function(){ var q=new URLSearchParams(location.search); return {demande:(q.get('demande')||'').replace(/[^0-9a-f-]/gi,''), action:q.get('action')||'', onglet:q.get('onglet')||'', fait:false}; })();
+function voieChoisie(){ var v='site'; try{ v=localStorage.getItem('bmb_admin_voie')||'site'; }catch(e){} return envoi.pret ? v : 'personnel'; }
+function dire(texte, classe){ var z=document.getElementById('envoiInfo'); z.textContent=texte; z.className='envoi-info'+(classe?' '+classe:''); z.focus(); }
+function jeton(){ return sb.auth.getSession().then(function(r){ return (r.data&&r.data.session&&r.data.session.access_token)||''; }); }
+function etatEnvoi(){
+  return jeton().then(function(j){ return fetch('../api/confirmation.php',{headers:{'X-BMB-Jeton':j},cache:'no-store'}); }).then(function(r){ return r.json(); })
+    .then(function(e){ envoi={pret:!!e.pret, expediteur:e.expediteur||'contact@beemyblood.ch', connu:true}; }, function(){ envoi.connu=true; })
+    .then(function(){ if(demandesChargees) dessinerDemandes(); });
+}
+function tracer(id, voie){ return sb.rpc('admin_confirmation_envoyee',{p_id:id,p_voie:voie}).then(function(){}, function(){}); }
+function ouvrirBrouillon(d){ tracer(d.id,'personnel').then(chargerDemandes); location.href=lienCourriel(d); }
+// Envoie depuis l'adresse du site ; si l'envoi échoue, ouvre le brouillon pour que la confirmation parte quand même
+function envoyerDuSite(d, forcer){
+  dire('Envoi du courriel de confirmation à '+d.email+'…');
+  return jeton().then(function(j){ return fetch('../api/confirmation.php',{method:'POST',headers:{'Content-Type':'application/json','X-BMB-Jeton':j},body:JSON.stringify({id:d.id,forcer:!!forcer})}); })
+    .then(function(r){ return r.json().then(function(x){ x.http=r.status; return x; }); })
+    .then(function(x){
+      if(x.ok){ dire('Courriel de confirmation envoyé à '+x.destinataire+' depuis '+x.expediteur+'.'+(x.copie?' Une copie arrive à '+x.copie+'.':''),'ok'); if(!x.trace) return; return chargerDemandes(); }
+      if(x.deja){ dire('Le courriel de confirmation est déjà parti le '+dt(x.envoye_le)+'. Utilisez « Renvoyer » pour l’envoyer une nouvelle fois.','non'); return; }
+      throw new Error(x.erreur+(x.detail?' ('+String(x.detail).split('\n').pop()+')':''));
+    }).catch(function(ex){
+      dire('L’envoi depuis '+envoi.expediteur+' a échoué : '+ex.message+'. Votre logiciel de courriel s’ouvre avec le message prêt.','non');
+      ouvrirBrouillon(d);
+    });
+}
+function confirmer(d){ return voieChoisie()==='site' ? envoyerDuSite(d,false) : (dire('Votre logiciel de courriel s’ouvre avec le message prêt pour '+d.email+'.','ok'), ouvrirBrouillon(d)); }
+function traceEnvoi(d){ return d.confirmation_envoyee_le ? (d.confirmation_voie==='personnel' ? 'Brouillon ouvert le ' : 'Courriel envoyé par le site le ')+dt(d.confirmation_envoyee_le)+' · ' : ''; }
+// Un courriel de notification ouvre cette page sur une demande précise : la ligne est mise en avant et le bouton correspondant reçoit le focus.
+// Rien n'est décidé à l'ouverture. La liste se dessine deux fois au départ (demandes, puis état de l'envoi) : le focus est reposé jusqu'au second dessin.
+function viserDemande(){
+  if(!cible.demande) return;
+  var l=document.querySelector('tr[data-demande="'+cible.demande+'"]');
+  if(!l){ if(!cible.fait){ cible.fait=true; dire('La demande ouverte depuis le courriel est introuvable. Elle a peut-être été retirée.','non'); } return; }
+  l.classList.add('cible');
+  if(cible.fait) return;
+  ouvrirOnglet('demandes'); l.scrollIntoView({block:'center'});
+  var b=l.querySelector(cible.action==='refuser' ? 'button[data-a="non"]' : cible.action==='modifier' ? 'input[data-role]' : 'button[data-a="ok"]');
+  if(b) b.focus();
+  if(envoi.connu) cible.fait=true;
+}
+
 function chargerDemandes(){
-  sb.rpc('admin_lister_demandes').then(function(r){
+  return sb.rpc('admin_lister_demandes').then(function(r){
     if(r.error) throw r.error;
-    var rows=r.data||[]; var attente=rows.filter(function(d){return d.statut==='en_attente';}).length;
+    demandes=r.data||[]; demandesChargees=true; dessinerDemandes();
+  }).catch(function(e){ document.getElementById('demandes').innerHTML='<p style="color:var(--crit)">'+esc(e.message)+'</p>'; });
+}
+function dessinerDemandes(){
+    var rows=demandes; var attente=rows.filter(function(d){return d.statut==='en_attente';}).length;
+    var voie=voieChoisie();
+    var choix='<label class="voie">Courriel de confirmation <select data-voie '+(envoi.pret?'':'disabled')+'><option value="site"'+(voie==='site'?' selected':'')+'>Envoyer depuis '+esc(envoi.expediteur)+'</option><option value="personnel"'+(voie==='personnel'?' selected':'')+'>Autre adresse : ouvrir mon logiciel de courriel</option></select></label>'
+      +(envoi.connu&&!envoi.pret?'<span class="muted" style="display:block;margin-bottom:6px">L’envoi par le site n’est pas configuré sur le serveur.</span>':'');
     document.getElementById('nbAttente').textContent=attente+' en attente';
     document.getElementById('demandes').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th>Organisation / motif</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
       + rows.map(function(d){
         var code=codes[d.id];
         var cases = ['donneur','receveur','pro','developpeur'].map(function(x){ return '<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;font-size:12px"><input type="checkbox" data-role="'+x+'" '+((d.roles||[]).indexOf(x)>=0?'checked':'')+'> '+ROLES[x]+'</label>'; }).join('');
-        var act = d.statut==='en_attente' ? '<div style="margin-bottom:6px">'+cases+'</div><button class="b p" data-a="ok" data-id="'+d.id+'">Approuver les espaces cochés</button> <button class="b d" data-a="non" data-id="'+d.id+'">Refuser</button>'
-                : d.statut==='approuvee' ? '<div class="mail">Ouvert jusqu’au '+dt(d.code_expire_le)+' · <a href="'+lienCourriel(d)+'">✉️ Envoyer le courriel de confirmation</a> · <button class="b d" data-a="non" data-id="'+d.id+'">Annuler l’approbation</button></div><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Met à jour les espaces et prolonge de 30 jours">Mettre à jour</button>'
+        var act = d.statut==='en_attente' ? '<div style="margin-bottom:6px">'+cases+'</div>'+choix+'<button class="b p" data-a="ok" data-id="'+d.id+'">Approuver les espaces cochés</button> <button class="b d" data-a="non" data-id="'+d.id+'">Refuser</button>'
+                : d.statut==='approuvee' ? '<div class="mail">Ouvert jusqu’au '+dt(d.code_expire_le)+' · '+traceEnvoi(d)+(envoi.pret?'<button class="b" data-a="envoyer" data-id="'+d.id+'">✉️ '+(d.confirmation_envoyee_le?'Renvoyer':'Envoyer')+' depuis '+esc(envoi.expediteur)+'</button> · ':'')+'<a href="'+lienCourriel(d)+'" data-brouillon="'+d.id+'">✉️ Écrire depuis mon adresse</a> · <button class="b d" data-a="non" data-id="'+d.id+'">Annuler l’approbation</button></div><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Met à jour les espaces et prolonge de 30 jours">Mettre à jour</button>'
                 : d.statut==='activee' ? '<span class="muted">compte actif · '+libRoles(d.roles_approuves)+'</span><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Modifie les espaces du compte">Mettre à jour</button>' : '<span class="muted">'+esc(d.note_admin||'')+'</span>';
-        return '<tr><td class="muted">'+dt(d.cree_le)+'</td><td>'+esc(d.nom)+'</td><td>'+esc(d.email)+'</td><td>'+libRoles(d.roles&&d.roles.length?d.roles:[d.role])+(d.roles_approuves&&d.statut!=='en_attente'?'<br><span class="muted">approuvé : '+libRoles(d.roles_approuves)+'</span>':'')+'</td><td><b>'+esc(d.organisation||'')+'</b><br><span class="muted">'+esc(d.motif||'')+'</span></td><td><span class="st '+d.statut+'">'+d.statut.replace('_',' ')+'</span></td><td>'+act+'</td></tr>';
+        return '<tr data-demande="'+esc(d.id)+'"><td class="muted">'+dt(d.cree_le)+'</td><td>'+esc(d.nom)+'</td><td>'+esc(d.email)+'</td><td>'+libRoles(d.roles&&d.roles.length?d.roles:[d.role])+(d.roles_approuves&&d.statut!=='en_attente'?'<br><span class="muted">approuvé : '+libRoles(d.roles_approuves)+'</span>':'')+'</td><td><b>'+esc(d.organisation||'')+'</b><br><span class="muted">'+esc(d.motif||'')+'</span></td><td><span class="st '+d.statut+'">'+d.statut.replace('_',' ')+'</span></td><td>'+act+'</td></tr>';
       }).join('')+'</table>' : '<p class="muted">Aucune demande pour le moment.</p>';
-  }).catch(function(e){ document.getElementById('demandes').innerHTML='<p style="color:var(--crit)">'+esc(e.message)+'</p>'; });
+    viserDemande();
 }
 function chargerTableau(){
   sb.rpc('admin_tableau').then(function(r){
@@ -126,16 +182,30 @@ function chargerTableau(){
 document.getElementById('demandes').addEventListener('click', function(e){
   var b=e.target.closest('button[data-a]'); if(!b) return;
   var id=b.dataset.id; b.disabled=true;
-  if(b.dataset.a==='ok'){
+  if(b.dataset.a==='envoyer'){
+    var d0=demandes.filter(function(x){return x.id===id;})[0];
+    if(!d0 || (d0.confirmation_envoyee_le && !confirm('Un courriel de confirmation est déjà parti le '+dt(d0.confirmation_envoyee_le)+'. L’envoyer une nouvelle fois à '+d0.email+' ?'))){ b.disabled=false; return; }
+    envoyerDuSite(d0, !!d0.confirmation_envoyee_le).then(function(){ b.disabled=false; });
+  } else if(b.dataset.a==='ok'){
     var roles=[].slice.call(b.closest('td').querySelectorAll('input[data-role]:checked')).map(function(i){return i.dataset.role;});
     if(!roles.length){ alert('Cochez au moins un espace.'); b.disabled=false; return; }
-    sb.rpc('admin_approuver',{p_id:id,p_roles:roles,p_jours:30}).then(function(r){ if(r.error) throw r.error; chargerDemandes(); chargerTableau(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
+    var avant=demandes.filter(function(x){return x.id===id;})[0]||{};
+    sb.rpc('admin_approuver',{p_id:id,p_roles:roles,p_jours:30}).then(function(r){
+      if(r.error) throw r.error;
+      chargerTableau();
+      // Première approbation : le courriel de confirmation part aussitôt, par la voie choisie. Une mise à jour des espaces n'envoie rien.
+      if(avant.statut!=='en_attente') return chargerDemandes();
+      var d=Object.assign({},avant,{statut:'approuvee',roles_approuves:roles});
+      return chargerDemandes().then(function(){ return confirmer(d); });
+    }).catch(function(ex){ alert(ex.message); b.disabled=false; });
   } else {
     var note=prompt('Motif du refus (facultatif, visible dans la liste) :','');
     if(note===null){ b.disabled=false; return; }
     sb.rpc('admin_refuser',{p_id:id,p_note:note}).then(function(r){ if(r.error) throw r.error; chargerDemandes(); }).catch(function(ex){ alert(ex.message); b.disabled=false; });
   }
 });
+document.getElementById('demandes').addEventListener('change', function(e){ var c=e.target.closest('select[data-voie]'); if(!c) return; try{ localStorage.setItem('bmb_admin_voie', c.value); }catch(ex){} [].forEach.call(document.querySelectorAll('select[data-voie]'), function(x){ x.value=c.value; }); });
+document.getElementById('demandes').addEventListener('click', function(e){ var a=e.target.closest('a[data-brouillon]'); if(a) tracer(a.dataset.brouillon,'personnel').then(chargerDemandes); });
 document.getElementById('acces').addEventListener('click', function(e){
   var b=e.target.closest('button[data-a="retirer"]'); if(!b) return;
   var email=b.dataset.email;
@@ -305,7 +375,8 @@ document.getElementById('benevoles').addEventListener('click', function(e){
 window.bmbDeverrouiller=function(etat){
   sb=window.BeeAcces.client();
   document.getElementById('qui').textContent=etat.email;
-  chargerDemandes(); chargerTableau(); chargerRecits(); chargerRelecteurs(); chargerAnnonces(); chargerAudits(); chargerJournalRecits(); chargerBenevoles();
+  if(cible.onglet) ouvrirOnglet(cible.onglet);
+  chargerDemandes(); etatEnvoi(); chargerTableau(); chargerRecits(); chargerRelecteurs(); chargerAnnonces(); chargerAudits(); chargerJournalRecits(); chargerBenevoles();
 };
 </script>
 <script src="../a11y.js?v=20261226" defer></script>
