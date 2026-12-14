@@ -1,0 +1,163 @@
+<!--
+    BeeMyBlood – Blood donation platform
+    Copyright (C) 2026 David-Zacharie Issom, HEG Geneva
+    Licence AGPL-3.0, voir le fichier LICENSE du dépôt.
+-->
+<!DOCTYPE html>
+<html lang="fr" class="bmb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prescriptions · BeeMyBlood™</title>
+<meta name="description" content="Les règles du don de sang en Suisse, résumées à partir des Prescriptions de Transfusion CRS Suisse. BeeBot répond à partir de ce résumé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261226b">
+<script src="../assets/theme.js?v=20261213"></script>
+<style>
+.fiche .resume{font-size:14px;color:var(--muted);margin:0 0 6px}
+.fiche ol.points{list-style:none;margin:10px 0 4px;padding:0}
+.fiche ol.points>li{font-size:16px;color:var(--text);padding:10px 0;border-top:1px solid var(--line)}
+.fiche ol.points>li:first-child{border-top:0}
+.fiche .source{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.fiche .lu{font-size:13px;color:var(--muted);margin-top:6px}
+.fiche.a-venir{border-color:var(--gold);border-width:2px}
+.public{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.public.pro{border-color:var(--gold);color:var(--gold-light)}
+.methode ul{margin:6px 0 0 18px;font-size:14px;color:var(--dim)}
+.methode li{margin-bottom:3px}
+#plus{display:block;margin:14px auto 0;padding:10px 22px}
+</style>
+<link rel="stylesheet" href="../a11y.css?v=20261230a">
+<script src="../i18n/i18n.js?v=20261209" data-version="20261231f"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prescriptions · BeeMyBlood">
+<meta property="og:description" content="Les règles du don de sang en Suisse, résumées à partir des Prescriptions de Transfusion CRS Suisse.">
+<meta property="og:url" content="https://www.beemyblood.ch/prescriptions/">
+<meta property="og:image" content="https://www.beemyblood.ch/assets/og-beemyblood.png">
+<meta property="og:locale" content="fr_CH">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="../">Bee<span style="color:#C8A960">My</span>Blood™</a>
+  <details class="bmb-menu">
+    <summary>Menu</summary>
+    <div class="bmb-menu-liens"><a href="../recits/">Témoignages</a><a href="../collectes/">Collectes</a><a href="../chiffres/">Chiffres clés</a><a href="../reseau/">Réseau</a><a href="../annonces/">Entraide</a><a href="../referentiel/">Référentiel</a><a href="../prescriptions/" aria-current="page">Prescriptions</a><a href="../audits/">Audits</a><a href="../projet/">Le projet</a><a href="../projet/faq/">FAQ</a></div>
+  </details>
+</nav>
+
+<header class="tete">
+  <h1>Prescriptions</h1>
+  <p>Les règles du don de sang en Suisse, résumées à partir des textes officiels de Transfusion CRS Suisse. BeeBot répond à partir de ce résumé.</p>
+</header>
+
+<main class="page">
+  <p class="note" id="noteLangue" hidden>Le résumé est rédigé en français.</p>
+  <div class="outils">
+    <label for="recherche">Chercher</label>
+    <input type="search" id="recherche" autocomplete="off" placeholder="Par ex. tatouage">
+  </div>
+  <div class="filtres" id="filtres" role="group" aria-label="Public">
+    <button class="filtre" type="button" data-p="">Tout</button>
+    <button class="filtre" type="button" data-p="donneur">Don de sang</button>
+    <button class="filtre" type="button" data-p="receveur">Patient·es</button>
+    <button class="filtre" type="button" data-p="pro">Professionnel·les</button>
+  </div>
+  <p class="note" id="compte" role="status"></p>
+  <div id="liste"></div>
+  <button class="btn" type="button" id="plus" hidden>Afficher plus de sections</button>
+
+  <details class="methode">
+    <summary>Méthode</summary>
+    <p>BeeMyBlood lit les Prescriptions de Transfusion CRS Suisse et les résume avec ses propres mots. Chaque point cite son document, sa version et sa date d’entrée en vigueur. Une veille relève les nouvelles versions chaque semaine, et le résumé est corrigé à chaque changement.</p>
+    <p>Résumé contrôlé le <span id="dateVerif" data-no-i18n></span>.</p>
+    <p>Le texte officiel fait foi. Il est publié sur <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" rel="noopener" translate="no">vorschriften.blutspende.ch</a>.</p>
+    <p>La décision d’aptitude au don appartient au personnel du centre de transfusion.</p>
+    <details>
+      <summary>Textes suivis</summary>
+      <ul id="docs" data-no-i18n></ul>
+    </details>
+  </details>
+</main>
+
+<footer>
+  © 2026 <strong>BeeMyBlood™</strong> · <a href="https://www.hesge.ch/heg/" target="_blank" rel="noopener">HEG Genève</a> · <a href="mailto:contact@beemyblood.ch">contact@beemyblood.ch</a> · <a href="../accessibilite/">Accessibilité</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+  function plat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+  function jour(d){
+    if(!d) return '';
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d); if(m) d = m[3] + '-' + m[2] + '-' + m[1];
+    var j = new Date(d + 'T12:00:00');
+    return isNaN(j) ? '' : j.toLocaleDateString(window.bmbLocale || 'fr-CH', { day:'numeric', month:'long', year:'numeric' });
+  }
+  var PUBLICS = { donneur:'Don de sang', receveur:'Patient·es', pro:'Professionnel·les' };
+  var PAS = (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) ? 6 : 10; // sections affichées à la fois
+  var c = null, docs = {}, sections = [], pub = '', limite = PAS;
+
+  function source(refs, passage){
+    var l = (refs || []).filter(function(k){ return docs[k]; }).map(function(k){
+      var d = docs[k];
+      return '<span data-no-i18n>' + esc(d.titre) + ', n° ' + esc(d.numero) + (d.version ? ', v' + esc(d.version) : '') + ', ' + esc(d.en_vigueur_des.replace(/\//g, '.')) + '</span>';
+    });
+    if(!l.length) return '<span class="source">Position de BeeMyBlood</span>';
+    return '<span class="source">' + l.join(' · ') + (passage ? ' <span data-no-i18n>(' + esc(passage) + ')</span>' : '') + '</span>';
+  }
+
+  function dessiner(){
+    var q = plat($('recherche').value.trim());
+    var rows = sections.filter(function(s){
+      if(pub && s.publics.indexOf(pub) < 0) return false;
+      return !q || plat(s.titre + ' ' + s.points.map(function(p){ return p.texte; }).join(' ')).indexOf(q) >= 0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function(b){ b.setAttribute('aria-pressed', (b.dataset.p || '') === pub ? 'true' : 'false'); });
+    $('compte').textContent = rows.length ? (rows.length > 1 ? rows.length + ' sections' : '1 section') : 'Aucune section pour cette recherche.';
+    $('liste').innerHTML = rows.slice(0, limite).map(function(s){
+      var pts = s.points.filter(function(p){ return !q || plat(p.texte).indexOf(q) >= 0 || plat(s.titre).indexOf(q) >= 0; });
+      var refs = {}; s.points.forEach(function(p){ (p.refs || []).forEach(function(k){ if(docs[k]) refs[k] = 1; }); });
+      var n = Object.keys(refs).length;
+      return '<article class="fiche' + (s.aVenir ? ' a-venir' : '') + '"><div class="fiche-tete">'
+        + (s.aVenir ? '<span class="maillon">À venir</span>' : s.publics.map(function(p){ return '<span class="public' + (p === 'pro' ? ' pro' : '') + '">' + esc(PUBLICS[p] || p) + '</span>'; }).join(''))
+        + '</div>' + (s.aVenir ? '<h2>Changements à venir</h2><p class="resume">En vigueur dès le <span data-no-i18n>' + esc(jour(s.date)) + '</span></p>' : '<h2 data-no-i18n>' + esc(s.titre) + '</h2>')
+        + '<p class="resume">' + (s.points.length > 1 ? s.points.length + ' points' : '1 point') + ' · ' + (n > 1 ? n + ' documents' : '1 document') + '</p>'
+        + '<details' + (q ? ' open' : '') + '><summary>Lire les points</summary><ol class="points">'
+        + pts.map(function(p){ return '<li><span data-no-i18n>' + esc(p.texte) + '</span>' + source(p.refs, p.passage) + '</li>'; }).join('')
+        + '</ol>' + (s.lu_le ? '<p class="lu">Lu à la source le <span data-no-i18n>' + esc(jour(s.lu_le)) + '</span></p>' : '') + '</details></article>';
+    }).join('');
+    $('plus').hidden = rows.length <= limite;
+  }
+
+  function dater(){
+    $('dateVerif').textContent = jour(c.verifie_le);
+    $('noteLangue').hidden = (window.bmbLangue || 'fr') === 'fr';
+  }
+
+  $('filtres').addEventListener('click', function(e){ var b = e.target.closest('.filtre'); if(!b) return; pub = b.dataset.p || ''; limite = PAS; dessiner(); });
+  $('recherche').addEventListener('input', function(){ limite = PAS; dessiner(); });
+  $('plus').addEventListener('click', function(){ limite += PAS; dessiner(); });
+  window.addEventListener('bmb-lang', function(){ if(c){ dater(); dessiner(); } });
+
+  fetch('../api/condense-prescriptions.json?v=20261214').then(function(r){ return r.json(); }).then(function(d){
+    c = d;
+    (d.documents || []).forEach(function(x){ docs[x.cle] = x; });
+    sections = (d.sections || []).slice();
+    if(d.a_venir && d.a_venir.points && d.a_venir.points.length){
+      sections.unshift({ titre:'Changements à venir', date:d.a_venir.date.split('/').reverse().join('-'), publics:d.a_venir.publics || [], points:d.a_venir.points, aVenir:true });
+    }
+    $('docs').innerHTML = (d.documents || []).map(function(x){
+      return '<li>' + esc(x.titre) + ', n° ' + esc(x.numero) + (x.version ? ', v' + esc(x.version) : '') + ', ' + esc(x.en_vigueur_des.replace(/\//g, '.')) + (x.statut ? ' (' + esc(x.statut) + ')' : '') + '</li>';
+    }).join('');
+    try{ var q0 = new URLSearchParams(location.search).get('q'); if(q0) $('recherche').value = q0.slice(0, 120); }catch(e){}
+    dater(); dessiner();
+  }).catch(function(){ $('compte').textContent = 'Le résumé n’a pas pu se charger. Rechargez la page.'; });
+})();
+</script>
+<script src="../a11y.js?v=20261226" defer></script>
+</body>
+</html>
