@@ -1,6 +1,5 @@
 // Traductions BeeMyBlood, lot 126 : traduction des témoignages (phrase du formulaire, mentions sur la page Récits, boutons de la relecture).
 module.exports = {
-  "Votre témoignage pourra être traduit dans les autres langues du site.": ["Your story may be translated into the site's other languages.", "Ihr Erfahrungsbericht kann in die anderen Sprachen der Website übersetzt werden.", "La Sua testimonianza potrà essere tradotta nelle altre lingue del sito.", "Voss rapport po vegnir translatà en las autras linguas da la pagina."],
   "Traduit du français": ["Translated from French", "Aus dem Französischen übersetzt", "Tradotto dal francese", "Translatà dal franzos"],
   "Traduit de l’anglais": ["Translated from English", "Aus dem Englischen übersetzt", "Tradotto dall'inglese", "Translatà da l'englais"],
   "Traduit de l’allemand": ["Translated from German", "Aus dem Deutschen übersetzt", "Tradotto dal tedesco", "Translatà dal tudestg"],
