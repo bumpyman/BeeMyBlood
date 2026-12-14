@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Accueil : une abeille dessinée remplace l'émoji dans le titre (dessin issu d'un travail de Bachelor)
 - Courriels de validation : un courriel à l'équipe à chaque témoignage, annonce ou audit déposé, avec des boutons Publier, Modifier, Refuser ; courriel de confirmation envoyé à l'approbation d'une demande d'accès, depuis l'adresse du site ou depuis celle de l'administrateur
 - Accueil : lueur qui suit le pointeur sur les trois entrées, « 2,5 % » qui compte jusqu'à sa valeur
 - Accueil : fond de ruche sous le titre, une grille d'hexagones qui s'éclaire sous le pointeur
