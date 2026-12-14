@@ -21,7 +21,7 @@
 <meta name="description" content="BeeMyBlood — plateforme numérique pour le don de sang en Suisse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/bmb.css?v=20261226b">
+<link rel="stylesheet" href="../assets/bmb.css?v=20261231a">
 <script src="../assets/theme.js?v=20261206"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -214,7 +214,7 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .ea-source{margin-top:6px;font-size:13.5px;color:var(--text-dim);overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.alveole .hexa,.alveole .hexa b{transition:none}}
 /* FEATURES — 6 main + expandable others */
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
 .block-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}.why-item.wide{grid-column:1/-1}
 .why-item{padding:16px 16px 14px;border-radius:12px;border:1px solid var(--bord);box-shadow:var(--ombre);background:var(--dark-card);display:flex;gap:12px;align-items:flex-start}
@@ -225,9 +225,11 @@ details.pbloc[open]>summary{border-bottom:1px solid rgba(var(--gold-rgb),.18);bo
 .why-item:has(.wi-lien):hover .wi-lien{text-decoration:underline}
 .why-item :is(.bmb-term,a:not(.wi-lien)){position:relative;z-index:1}
 .wi-icon{font-size:22px;line-height:1;margin-top:2px}.why-item>div:last-child{display:flex;flex-direction:column;align-self:stretch;flex:1;min-width:0}.wi-lien{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;align-self:flex-start}@media(min-width:520px){.wi-lien{white-space:nowrap}}.wi-but{font-size:17px;font-weight:800;color:var(--gold);line-height:1.3;margin:2px 0 4px}.wi-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px}.wi-desc{font-size:13px;color:var(--text-dim);line-height:1.55}
-.feat{position:relative;padding:28px 24px;border-radius:var(--radius);background:var(--dark-card);border:1px solid var(--bord);box-shadow:var(--ombre);overflow:hidden;transition:border-color .3s,transform .25s}
+/* Une fonctionnalité : sa cellule de ruche à gauche, le texte à droite, sans cadre */
+.feat{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;align-content:start;padding:6px 4px}
+.feat>:not(.feat-icon){grid-column:2}
 .feat-num{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:2px;margin-bottom:8px}
-.feat-icon{float:right;font-size:28px;opacity:.45;margin:-4px 0 0 8px}
+.feat-icon{grid-column:1;grid-row:1/span 3;margin-top:2px}
 .feat h3{font-size:18px;font-weight:700;margin-bottom:6px}
 .feat p{font-size:15px;color:var(--text-dim);line-height:1.7}
 
@@ -552,23 +554,23 @@ footer a{color:var(--gold)}
     <div class="sdesc reveal reveal-d1">BeeMyBlood propose trois espaces complémentaires — un pour les donneur·se·s, un pour les professionnel·le·s de la transfusion, et un pour les receveur·se·s de produits sanguins — articulés autour de fonctionnalités innovantes.</div>
 
     <div class="feat-grid" data-pas="2">
-      <div class="feat"><div class="feat-num">01</div><div class="feat-icon">📋</div><h3>Parcours donneur simplifié</h3><p>Préparer son don avant d'arriver au centre : questionnaire d'éligibilité, prise de rendez-vous, informations personnalisées.</p></div>
-      <div class="feat"><div class="feat-num">02</div><div class="feat-icon">📊</div><h3>Vision en temps réel</h3><p>Visualiser les niveaux de stock par groupe et par région, identifier les zones en tension, coordonner entre centres suisses et européens.</p></div>
-      <div class="feat"><div class="feat-num">03</div><div class="feat-icon">🤖</div><h3>BeeBot — assistant IA</h3><p>Un assistant qui s'adapte à son interlocuteur : répondre aux questions d'un·e donneur·se, ou accompagner un·e professionnel·le dans une décision clinique.</p></div>
-      <div class="feat"><div class="feat-num">04</div><div class="feat-icon">🎮</div><h3>HémoRush™</h3><p>Apprendre les compatibilités sanguines en jouant. 5 modes, des faits médicaux à chaque partie, pour sensibiliser tout en s'amusant.</p></div>
-      <div class="feat"><div class="feat-num">05</div><div class="feat-icon">🌍</div><h3>Accès équitable aux soins</h3><p>Mesurer les écarts, identifier les zones sous-desservies, rendre visibles les inégalités pour mieux les corriger.</p></div>
-      <div class="feat"><div class="feat-num">06</div><div class="feat-icon">🔬</div><h3>Jumeau numérique</h3><p>Rejouer des mois de chaîne transfusionnelle en quelques secondes sous différents épisodes, lire chaque résultat avec sa marge d'incertitude et comparer deux organisations avant de décider.</p></div>
-        <div class="feat"><div class="feat-num">07</div><div class="feat-icon">📍</div><h3>Carte des centres</h3><p>Les centres de don, avec leurs horaires et le lien de prise de rendez-vous.</p></div>
-        <div class="feat"><div class="feat-num">08</div><div class="feat-icon">🎬</div><h3>Vidéos & témoignages</h3><p>Carrousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.</p></div>
-        <div class="feat"><div class="feat-num">09</div><div class="feat-icon">🏆</div><h3>Parcours gamifié</h3><p>Streaks, badges, carte de donneur partageable, système de fratrie et de parrainage pour motiver et fidéliser les donneur·se·s.</p></div>
-        <div class="feat"><div class="feat-num">10</div><div class="feat-icon">📺</div><h3>Flux CTS en direct</h3><p>Visualiser le flux d'activité du Centre de Transfusion en temps réel : dons en cours, stocks dynamiques, événements de la journée.</p></div>
-        <div class="feat"><div class="feat-num">11</div><div class="feat-icon">🚐</div><h3>Optimisation itinéraires bus</h3><p>Calcul des routes optimales pour les bus de collecte mobile, avec estimation des donneurs par zone et économies CO₂.</p></div>
-        <div class="feat"><div class="feat-num">12</div><div class="feat-icon">🧬</div><h3>Groupes rares & PSL</h3><p>Recherche de produits sanguins labiles à travers le réseau suisse et européen (EBA). Phénotypes rares : Duffy négatif, Bombay, RhNull.</p></div>
-        <div class="feat"><div class="feat-num">13</div><div class="feat-icon">📖</div><h3>Protocoles CRS</h3><p>Accès direct aux directives officielles de Transfusion CRS Suisse : critères d'éligibilité, transfusion massive, phénotypes, compatibilité.</p></div>
-        <div class="feat"><div class="feat-num">14</div><div class="feat-icon">🗓️</div><h3>Le quotidien du centre</h3><p>Agenda et réservations, dossier donneur·se, accueil avec questionnaire pré-rempli et consentement électronique, rappels réglés sur le besoin, journal d'audit chaîné et rapports.</p></div>
-        <div class="feat"><div class="feat-num">15</div><div class="feat-icon">❓</div><h3>FAQ intelligente</h3><p>Questions fréquentes avec recherche instantanée. De « Puis-je donner si j'ai un tatouage ? » à « Comment se passe le don de plaquettes ? ».</p></div>
-        <div class="feat" data-sans-lexique><div class="feat-num">16</div><div class="feat-icon">📊</div><h3>Maturité numérique de votre établissement</h3><p>Une grille situe votre établissement, domaine par domaine.</p><a class="feat-lien" href="../pro/maturite/">Faire l’évaluation →</a></div>
-        <div class="feat" data-sans-lexique><div class="feat-num">17</div><div class="feat-icon">📋</div><h3>Conformité SoHO de votre établissement</h3><p>Situez votre établissement, exigence par exigence: en place, en partie ou absent.</p><a class="feat-lien" href="../pro/soho/">Ouvrir le guide →</a></div>
+      <div class="feat"><div class="feat-num">01</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#liste"></use></svg></div><h3>Parcours donneur simplifié</h3><p>Préparer son don avant d'arriver au centre : questionnaire d'éligibilité, prise de rendez-vous, informations personnalisées.</p></div>
+      <div class="feat"><div class="feat-num">02</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#barres"></use></svg></div><h3>Vision en temps réel</h3><p>Visualiser les niveaux de stock par groupe et par région, identifier les zones en tension, coordonner entre centres suisses et européens.</p></div>
+      <div class="feat"><div class="feat-num">03</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#robot"></use></svg></div><h3>BeeBot — assistant IA</h3><p>Un assistant qui s'adapte à son interlocuteur : répondre aux questions d'un·e donneur·se, ou accompagner un·e professionnel·le dans une décision clinique.</p></div>
+      <div class="feat"><div class="feat-num">04</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#manette"></use></svg></div><h3>HémoRush™</h3><p>Apprendre les compatibilités sanguines en jouant. 5 modes, des faits médicaux à chaque partie, pour sensibiliser tout en s'amusant.</p></div>
+      <div class="feat"><div class="feat-num">05</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#globe"></use></svg></div><h3>Accès équitable aux soins</h3><p>Mesurer les écarts, identifier les zones sous-desservies, rendre visibles les inégalités pour mieux les corriger.</p></div>
+      <div class="feat"><div class="feat-num">06</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#jumeau"></use></svg></div><h3>Jumeau numérique</h3><p>Rejouer des mois de chaîne transfusionnelle en quelques secondes sous différents épisodes, lire chaque résultat avec sa marge d'incertitude et comparer deux organisations avant de décider.</p></div>
+        <div class="feat"><div class="feat-num">07</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#epingle"></use></svg></div><h3>Carte des centres</h3><p>Les centres de don, avec leurs horaires et le lien de prise de rendez-vous.</p></div>
+        <div class="feat"><div class="feat-num">08</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#lecture"></use></svg></div><h3>Vidéos & témoignages</h3><p>Carrousel de vidéos éducatives, témoignages de donneur·se·s et de patient·e·s, pour humaniser le don et lever les appréhensions.</p></div>
+        <div class="feat"><div class="feat-num">09</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#coupe"></use></svg></div><h3>Parcours gamifié</h3><p>Streaks, badges, carte de donneur partageable, système de fratrie et de parrainage pour motiver et fidéliser les donneur·se·s.</p></div>
+        <div class="feat"><div class="feat-num">10</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#ecran"></use></svg></div><h3>Flux CTS en direct</h3><p>Visualiser le flux d'activité du Centre de Transfusion en temps réel : dons en cours, stocks dynamiques, événements de la journée.</p></div>
+        <div class="feat"><div class="feat-num">11</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#camion"></use></svg></div><h3>Optimisation itinéraires bus</h3><p>Calcul des routes optimales pour les bus de collecte mobile, avec estimation des donneurs par zone et économies CO₂.</p></div>
+        <div class="feat"><div class="feat-num">12</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#loupe"></use></svg></div><h3>Groupes rares & PSL</h3><p>Recherche de produits sanguins labiles à travers le réseau suisse et européen (EBA). Phénotypes rares : Duffy négatif, Bombay, RhNull.</p></div>
+        <div class="feat"><div class="feat-num">13</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#livre"></use></svg></div><h3>Protocoles CRS</h3><p>Accès direct aux directives officielles de Transfusion CRS Suisse : critères d'éligibilité, transfusion massive, phénotypes, compatibilité.</p></div>
+        <div class="feat"><div class="feat-num">14</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#calendrier"></use></svg></div><h3>Le quotidien du centre</h3><p>Agenda et réservations, dossier donneur·se, accueil avec questionnaire pré-rempli et consentement électronique, rappels réglés sur le besoin, journal d'audit chaîné et rapports.</p></div>
+        <div class="feat"><div class="feat-num">15</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#question"></use></svg></div><h3>FAQ intelligente</h3><p>Questions fréquentes avec recherche instantanée. De « Puis-je donner si j'ai un tatouage ? » à « Comment se passe le don de plaquettes ? ».</p></div>
+        <div class="feat" data-sans-lexique><div class="feat-num">16</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#barres"></use></svg></div><h3>Maturité numérique de votre établissement</h3><p>Une grille situe votre établissement, domaine par domaine.</p><a class="feat-lien" href="../pro/maturite/">Faire l’évaluation →</a></div>
+        <div class="feat" data-sans-lexique><div class="feat-num">17</div><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#bouclier"></use></svg></div><h3>Conformité SoHO de votre établissement</h3><p>Situez votre établissement, exigence par exigence: en place, en partie ou absent.</p><a class="feat-lien" href="../pro/soho/">Ouvrir le guide →</a></div>
     </div>
     </div>
     </details>
@@ -736,12 +738,12 @@ footer a{color:var(--gold)}
     <div class="pbloc-corps">
     <p class="sdesc reveal reveal-d1">« Bee my blood » se lit « be my blood », sois mon sang. Une invitation à devenir, le temps d’un don, le sang de quelqu’un d’autre. L’abeille porte le reste du sens.</p>
     <div class="feat-grid" data-pas="2">
-      <div class="feat"><div class="feat-icon">🌸</div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
-      <div class="feat"><div class="feat-icon">🍯</div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
-      <div class="feat"><div class="feat-icon">💉</div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
-      <div class="feat"><div class="feat-icon">💃</div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
-      <div class="feat"><div class="feat-icon">🐝</div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
-      <div class="feat"><div class="feat-icon">✨</div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#fleur"></use></svg></div><h3>La pollinisation</h3><p>L’abeille transporte de fleur en fleur ce qui permet la vie. Du bras de la personne qui donne à la veine de celle qui reçoit, le sang fait le même voyage, et il a besoin d’un passeur.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#rayon"></use></svg></div><h3>La ruche</h3><p>Le miel est l’œuvre de toute la ruche. Chaque abeille en apporte une goutte et toutes en vivent. C’est le sens du luxe communal, un bien précieux qui existe seulement lorsque partagé.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#seringue"></use></svg></div><h3>La piqûre</h3><p>1 seconde de piqûre, 45 minutes de procédure, jusqu’à 3 vies sauvées. Le petit mal et le grand bien tiennent dans le même geste.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#danse"></use></svg></div><h3>La danse</h3><p>Par une danse, les abeilles s’indiquent où sont les fleurs. Notre IA BeeBot, la carte des centres et notre jumeau numérique jouent ce rôle et montrent où le sang manque, pourquoi, puis où et comment aller le chercher.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><img src="../assets/abeille.png?v=20261214" alt="" width="360" height="301"></div><h3>La sentinelle</h3><p>La santé des abeilles renseigne sur celle d’un territoire. Les réserves de sang jouent le même rôle pour un système de santé, qui se tend dès qu’il y a une pénurie.</p></div>
+      <div class="feat"><div class="feat-icon cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#etincelle"></use></svg></div><h3>L’or &amp; le noir</h3><p>Les couleurs de la ruche et celles du luxe. Elles rappellent que le don de sang est un geste hors du commun, et que chaque donneur mérite d’être accueilli comme un invité de marque.</p></div>
     </div>
     </div>
     </details>
@@ -769,12 +771,12 @@ footer a{color:var(--gold)}
   <div class="container" style="text-align:center">
     <h2 class="stitle reveal">Contribuer</h2>
     <div class="sdesc reveal reveal-d1" style="margin-left:auto;margin-right:auto">Le projet, participatif par nature, avance grâce à vous et avec vous.</div>
-    <div class="eco-grid reveal reveal-d2">
-      <a href="#benevole" class="eco" aria-controls="benevole" aria-expanded="false"><span>🙋</span>Devenir bénévole</a>
-      <a href="../acces/" class="eco"><span>🧪</span>Tester le site (demande d’accès)</a>
-      <a href="https://github.com/bumpyman/BeeMyBlood" target="_blank" rel="noopener" class="eco"><span>💻</span>Code source et tickets (GitHub)</a>
-      <a href="mailto:contact@beemyblood.ch" class="eco"><span>🤝</span>Proposer un partenariat</a>
-      <a href="https://doi.org/10.5281/zenodo.22667009" target="_blank" rel="noopener" class="eco"><span>📚</span>Citer le projet (DOI)</a>
+    <div class="rayon reveal reveal-d2">
+      <a href="#benevole" class="rayon-case" aria-controls="benevole" aria-expanded="false"><span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#benevole"></use></svg></span><span>Devenir bénévole</span></a>
+      <a href="../acces/" class="rayon-case"><span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#fiole"></use></svg></span><span>Tester le site (demande d’accès)</span></a>
+      <a href="https://github.com/bumpyman/BeeMyBlood" target="_blank" rel="noopener" class="rayon-case"><span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#portable"></use></svg></span><span>Code source et tickets (GitHub)</span></a>
+      <a href="mailto:contact@beemyblood.ch" class="rayon-case"><span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#reseau"></use></svg></span><span>Proposer un partenariat</span></a>
+      <a href="https://doi.org/10.5281/zenodo.22667009" target="_blank" rel="noopener" class="rayon-case"><span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="../assets/pictos.svg?v=20261214#citation"></use></svg></span><span>Citer le projet (DOI)</span></a>
     </div>
     <div class="bv" id="benevole" aria-labelledby="bvTitre" role="region" hidden>
       <h3 class="don-t" id="bvTitre" tabindex="-1">🙋 Devenir bénévole</h3>

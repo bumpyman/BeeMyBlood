@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Accueil, page projet, formulaire d'accès : des pictogrammes dessinés dans le style de l'abeille et des cellules de ruche remplacent les cartes à émoji
 - Accueil : le lien « Où donner » du bloc de stock mène à la page des centres de l'espace donneur
 - Accueil : les trois entrées deviennent trois cellules de ruche, avec des pictogrammes dessinés dans le style de l'abeille
 - Accueil : une abeille dessinée remplace l'émoji dans le titre (dessin issu d'un travail de Bachelor)
