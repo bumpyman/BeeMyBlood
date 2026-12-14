@@ -547,6 +547,8 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
   var REGIONS = { geneve:'Stock de sang à Genève', irb:'Stock de sang: Berne, Vaud et Valais', zuerich:'Stock de sang à Zurich',
     basel:'Stock de sang à Bâle', zentralschweiz:'Stock de sang en Suisse centrale', graubuenden:'Stock de sang aux Grisons' };
   // « Où donner » mène à la page des centres de l'espace donneur, quelle que soit la région (lien dicté par l'auteur).
+  // La page s'ouvre sur le canton où siège le service régional affiché ; le visiteur y choisit ensuite son canton.
+  var CANTON = { geneve:'GE', irb:'BE', zuerich:'ZH', basel:'BS', zentralschweiz:'LU', graubuenden:'GR' };
   var rang = { critique:0, bas:1 };
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function manques(s){ return (s.groupes || []).map(function(x, i){ return [x, i]; }).filter(function(c){ return rang[c[0].niveau] != null; }).sort(function(a, b){ return (rang[a[0].niveau] - rang[b[0].niveau]) || (a[1] - b[1]); }); }
@@ -568,6 +570,7 @@ document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefau
     document.getElementById('heroStockTitre').textContent = REGIONS[choix.code] + (j ? ' au' : '');
     document.getElementById('heroStockDate').textContent = j ? j[1] + '.' + j[2] + '.' + j[3] : '';
     document.getElementById('heroStockGroupes').innerHTML = choix.g.map(function(c){ var x = c[0]; return '<span class="hs-puce ' + (x.niveau === 'critique' ? 'red' : 'yellow') + '"><span data-no-i18n>' + esc(x.groupe) + '</span> <small>' + esc(x.libelle) + '</small></span>'; }).join('');
+    var lien = document.getElementById('heroStockLien'); if(lien && CANTON[choix.code]) lien.href = 'donor/pages/centres.html?canton=' + CANTON[choix.code];
     document.getElementById('heroStock').hidden = false;
   }).catch(function(){});
 })();

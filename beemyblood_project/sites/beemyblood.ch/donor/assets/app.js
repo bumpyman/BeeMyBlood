@@ -1004,10 +1004,12 @@ function bmbRenderDonnees(d){
     var dd=document.getElementById('actus-jour-date'); if(dd&&d.maj) dd.textContent=new Date(d.maj).toLocaleDateString(bmbLoc());
   }
   // collectes : Genève en liste (calendrier HUG lu chaque jour), autres régions vers leur calendrier officiel
+  // les 26 cantons, par ordre alphabétique ; Genève garde le calendrier du CTS des HUG
   var REGIONS_COLL=[
-    {id:'geneve',label:'Genève',liste:true},
-    {id:'VD',label:'Vaud'},{id:'VS',label:'Valais'},{id:'BE',label:'Berne'},{id:'FR',label:'Fribourg'},{id:'NE',label:'Neuchâtel'},{id:'JU',label:'Jura'},
-    {id:'ch',label:'Ailleurs en Suisse',url:'https://www.blutspende.ch/fr/dates-de-collecte-de-sang',org:'Transfusion CRS Suisse (recherche par localité)'}
+    {id:'AI',label:'Appenzell Rhodes-Intérieures'},{id:'AR',label:'Appenzell Rhodes-Extérieures'},{id:'AG',label:'Argovie'},{id:'BL',label:'Bâle-Campagne'},{id:'BS',label:'Bâle-Ville'},{id:'BE',label:'Berne'},
+    {id:'FR',label:'Fribourg'},{id:'geneve',label:'Genève',liste:true},{id:'GL',label:'Glaris'},{id:'GR',label:'Grisons'},{id:'JU',label:'Jura'},{id:'LU',label:'Lucerne'},{id:'NE',label:'Neuchâtel'},
+    {id:'NW',label:'Nidwald'},{id:'OW',label:'Obwald'},{id:'SG',label:'Saint-Gall'},{id:'SH',label:'Schaffhouse'},{id:'SZ',label:'Schwytz'},{id:'SO',label:'Soleure'},{id:'TI',label:'Tessin'},
+    {id:'TG',label:'Thurgovie'},{id:'UR',label:'Uri'},{id:'VS',label:'Valais'},{id:'VD',label:'Vaud'},{id:'ZG',label:'Zoug'},{id:'ZH',label:'Zurich'}
   ];
   var CANTONS_DATA=(d.collectes&&d.collectes.cantons)||{};
   // Lien vers la page officielle de la collecte ou l'outil de rendez-vous du centre, avec comptage anonyme du clic (aucune donnée personnelle)
@@ -1033,21 +1035,24 @@ function bmbRenderDonnees(d){
       + '<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Source : Transfusion CRS Suisse (blutspende.ch), actualisé chaque jour · <a href="'+bmbEsc(c.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold)">toutes les dates et réservation</a></div>';
   }
   window.bmbCollectesRegion=function(id){
-    var r=REGIONS_COLL.filter(function(x){return x.id===id;})[0]||REGIONS_COLL[0];
-    document.querySelectorAll('#collectes-regions button').forEach(function(b){ b.classList.toggle('active', b.dataset.region===r.id); });
+    var r=REGIONS_COLL.filter(function(x){return x.id===id;})[0]||REGIONS_COLL.filter(function(x){return x.liste;})[0];
+    var sel=document.getElementById('collectes-canton'); if(sel&&sel.value!==r.id) sel.value=r.id;
+    // le rendez-vous aux HUG ne concerne que Genève
+    document.querySelectorAll('[data-canton-geneve]').forEach(function(el){ el.hidden=!r.liste; });
+    if(window.bmbCarteCanton) window.bmbCarteCanton(r.liste?'GE':r.id);
     var cl2=document.getElementById('collectes-hug-liste'); if(!cl2) return;
-    if(r.liste){ cl2.innerHTML=window.bmbCollectesGeneveHtml||''; return; }
-    if(CANTONS_DATA[r.id]!==undefined || /^[A-Z]{2}$/.test(r.id)){ cl2.innerHTML=bmbCantonHtml(r.id); return; }
-    cl2.innerHTML='<div style="padding:6px 0">Pour '+bmbEsc(r.label)+', les dates de collecte sont publiées par '+bmbEsc(r.org)+'. Nous ne les reprenons pas encore automatiquement.</div><a href="'+bmbEsc(r.url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:6px">📅 Voir le calendrier officiel →</a>';
+    cl2.innerHTML = r.liste ? (window.bmbCollectesGeneveHtml||'') : bmbCantonHtml(r.id);
   };
   var rg=document.getElementById('collectes-regions');
-  if(rg) rg.innerHTML=REGIONS_COLL.map(function(r,i){ return '<button class="canton-btn'+(i===0?' active':'')+'" data-region="'+r.id+'" onclick="bmbCollectesRegion(\''+r.id+'\')">'+bmbEsc(r.label)+'</button>'; }).join('');
+  if(rg) rg.innerHTML='<label for="collectes-canton" style="align-self:center;font-size:13px;font-weight:600;color:var(--text)">Canton</label><select id="collectes-canton" class="canton-select" onchange="bmbCollectesRegion(this.value)">'+REGIONS_COLL.map(function(r){ return '<option value="'+r.id+'"'+(r.liste?' selected':'')+'>'+bmbEsc(r.label)+'</option>'; }).join('')+'</select>';
   var cl=document.getElementById('collectes-hug-liste');
   if(cl){
     var cs=(d.collectes&&d.collectes.geneve)||[];
     window.bmbCollectesGeneveHtml=(cs.length ? '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">Genève — calendrier du CTS des HUG</div>'+cs.map(function(c){ return '<div style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--dark-border)"><div style="min-width:86px;font-family:var(--font-mono);font-size:12px;color:var(--gold);font-weight:700">'+bmbEsc(c.date||'')+'</div><div style="flex:1 1 150px;min-width:0;overflow-wrap:anywhere"><a href="'+bmbEsc(c.url||'#')+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--text);font-weight:600;font-size:13px">'+bmbEsc(c.titre)+'</a><div style="font-size:12px;color:var(--text-muted)">'+bmbEsc([c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '))+(c.debut?' · '+bmbEsc(c.debut)+(c.fin?'–'+bmbEsc(c.fin):''):'')+'</div></div>'+bmbReserverBtn(c.url, (c.date_iso||'')+' '+(c.localite||''), 'geneve')+bmbIcsBtn(c.titre, c.date_iso, (c.debut||'')+' – '+(c.fin||''), [c.adresse,(c.npa||'')+' '+(c.localite||'')].filter(Boolean).join(', '), c.url)+'</div>'; }).join('') : '<div>Aucune collecte annoncée par les HUG pour le moment.</div>')
       +'<div style="font-size:12px;color:var(--text-muted);margin-top:8px">Source : calendrier officiel du CTS des HUG, actualisé chaque jour.</div>';
     cl.innerHTML=window.bmbCollectesGeneveHtml;
+    var cd=(/[?&]canton=([A-Za-z]{2})\b/.exec(location.search)||[])[1]; cd=cd?cd.toUpperCase():'';
+    if(cd && cd!=='GE' && REGIONS_COLL.some(function(x){return x.id===cd;})) window.bmbCollectesRegion(cd);
     var cm=document.getElementById('collectes-hug-maj'); if(cm&&d.maj) cm.textContent='màj '+new Date(d.maj).toLocaleDateString(bmbLoc());
   }
 }

@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- Espace donneur, « Où donner » : les dates de collecte couvrent les 26 cantons (sélecteur de canton), et le lien « Où donner » de l'accueil ouvre le canton du service régional affiché
 - Accueil, page projet, formulaire d'accès : des pictogrammes dessinés dans le style de l'abeille et des cellules de ruche remplacent les cartes à émoji
 - Accueil : le lien « Où donner » du bloc de stock mène à la page des centres de l'espace donneur
 - Accueil : les trois entrées deviennent trois cellules de ruche, avec des pictogrammes dessinés dans le style de l'abeille
