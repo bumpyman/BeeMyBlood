@@ -1499,3 +1499,7 @@ body.bmb-alpha .proto-ligne{display:block}
 body.bmb-alpha .proto-ligne + .view{padding-top:8px!important}
 @media(max-width:640px){.proto-ligne{padding:62px 8px 0}}
 .nb-proto{display:inline-block;padding:1px 9px;border:1px solid var(--gold);border-radius:99px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap;color:var(--gold);background:rgba(242,169,59,.12)}
+
+/* Pictogramme dessiné posé dans une ligne de texte ou un bouton (assets/pictos.svg) */
+.picto-l{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;margin-right:.35em;flex:none}
+.picto-seul{margin-right:0}
