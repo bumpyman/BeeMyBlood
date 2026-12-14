@@ -2,6 +2,7 @@
 
 ## Unreleased — after v0.8.0
 
+- HémoRush™ : arrêt expliqué après chaque perte (le jeu se fige et attend « Continuer »), 22 questions difficiles au quiz avec tirage de 10, Rush et Survie resserrés, phrase de fin de partie sur la drépanocytose
 - Page Éligibilité : pictogrammes dessinés rétablis après une fusion qui avait remis les émojis
 - HémoRush™ plus difficile : attente limitée de chaque patient en Rush et en Survie, mauvaise poche pénalisée (5 secondes en Rush, 3 en Vagues), trois vies en Vagues, poche O- rare hors Apprentissage, quiz mélangé à 15 secondes par question, aides du mode Apprentissage arrêtées après quatre patients ; phrase « Mauvaise poche? Touches-en une autre »
 - Espace donneur, page Éligibilité : des pictogrammes dessinés remplacent les émojis des boutons, des encadrés et des dix rubriques de critères
