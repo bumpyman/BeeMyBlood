@@ -1503,3 +1503,7 @@ body.bmb-alpha .proto-ligne + .view{padding-top:8px!important}
 /* Pictogramme dessiné posé dans une ligne de texte ou un bouton (assets/pictos.svg) */
 .picto-l{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;margin-right:.35em;flex:none}
 .picto-seul{margin-right:0}
+.picto-img{display:inline-block;height:1.35em;width:auto;vertical-align:-.3em;margin-right:.35em}
+.mob-item-icon{line-height:1}.mob-item-icon .picto-l,.ni-icon .picto-l,.nav-notif>.picto-l{width:1.25em;height:1.25em;margin-right:0;vertical-align:middle}
+.mob-item-icon .picto-img{height:1.1em;margin-right:0;vertical-align:middle}
+.nav-notif>.picto-l{width:1.5em;height:1.5em}
