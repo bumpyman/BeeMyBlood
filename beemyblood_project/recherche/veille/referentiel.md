@@ -172,3 +172,39 @@ Fichier : `recherche/v4_2026-12-14.json`. Le Référentiel passe de 328 à 333 f
 **Reporté** (limite de 5 compléments par jour) : Jochumsen 2026 (PMID 41999095, sang total de groupe A à côté du sang total O, pour « Programme de sang total O à faible titre ») ; Karp 2026 (PMID 41968474, globules RhD positif aux patients RhD négatif en limitation de soins) ; Mithi 2026 (PMID 42744354, projet qualité contre la destruction au Malawi) ; Kasperska-Dębowska 2026 (PMID 42549641, freins à l’intelligence artificielle dans la gestion des stocks) ; Amorim 2026 (PMID 42989706, prospective stratégique). Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
 
 **Cherché sans rien trouver** : étude qui suit un changement réel d’emplacement de centre ou de dépôt calculé par un modèle ; étude chez des patients transfusés avec du plasma récupéré de sang total ou avec des plaquettes préparées à partir de 3 dons.
+
+## 2026-12-15 · Compatibilité
+
+Fichier : `recherche/v4_2026-12-15.json`. Le Référentiel passe de 333 à 338 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-11, 10 articles nouveaux, 0 référence introuvable. Retenu : Manis 2026 (PMID 43171229), en complément. À revoir : Mo 2026 (PMID 43171179, patients qui refusent la transfusion) et Zuazo 2026 (PMID 43186922, hémodilution normovolémique aiguë), pour l’étape Usage clinique ; Sefako 2026 (PMID 43186017, protocole d’une revue sur les donneurs ajournés en Afrique), quand ses résultats paraîtront. Écartés : chirurgie robotique, méthémoglobinémie, lymphome de Hodgkin, qualité des maternités, embolie pulmonaire, traitement du VIH.
+- PubMed : groupes sanguins, appariement, immunisation et compatibilité 2025/06:2026 (572 résultats, 60 titres examinés) ; revues, essais et recommandations sur le même thème 2024:2026 (14 titres) ; drépanocytose, thalassémie et immunisation 2026 (51 résultats, 25 titres) ; épreuve de compatibilité 2025:2026 (50 résultats, 25 titres) ; apprentissage automatique et groupes sanguins 2024:2026 (17 titres).
+- PubMed, par méthode : globules rouges sans épreuve de compatibilité (25 titres sur 32), plasma de groupe A (25 sur 113), anémie hémolytique auto-immune et transfusion (25 sur 67), conversion enzymatique (26 et 23 titres), rituximab avant transfusion (18 titres), épreuve de compatibilité plaquettaire (25 sur 66).
+- Les résumés seuls ont été lus. Le texte complet de la recommandation américaine de 2020 (ASH, PMID 31985807) n’a pas pu être ouvert : son avis sur le rituximab préventif n’est pas cité dans la nouvelle fiche.
+
+**Articles des étudiants traités** (étape Compatibilité)
+- Transfusion in hemoglobinopathies and red blood cell alloimmunization: data from Sicily, Sardinia and Malta (Garozzo et al., 2024) : complément. Le résumé donne 337 patients immunisés et « 37 % », sans que le dénominateur soit clair : ce pourcentage n’est pas repris.
+- Transfusion des patients atteints d’hémoglobinopathies (de Montalembert, 2000) : complément.
+
+**Fiches ajoutées**
+- Globules rouges O sans épreuve de compatibilité en urgence vitale (Compatibilité, Probablement efficace) : Ringel 2022 (PMID 36159957), Mulay 2013 (PMID 23067326), Miraflor 2012 (PMID 22310115), Li 2026 (PMID 42499974).
+- Transfusion en cas d’anémie hémolytique auto-immune (Compatibilité, Probablement efficace) : Barros 2025 (PMID 40073280), Cammarata 2026 (PMID 42894024), Michael 2025 (PMID 41244157), Sil 2026 (PMID 41077552), Binsfeld 2024 (PMID 38922929).
+- Plaquettes choisies par une épreuve de compatibilité (Compatibilité, Preuves mitigées) : Vassallo 2014 (PMID 24032995, revue systématique), Kaur 2026 (PMID 41568707), Chapman 2023 (PMID 36535829).
+- Globules rouges convertis en groupe O par des enzymes (Compatibilité, Peu étudié) : Kruskall 2000 (PMID 11099655, essai randomisé), Rahfeld 2019 (PMID 31182795), Jensen 2024 (PMID 38684911), Nowadly 2026 (PMID 41439496).
+- Rituximab avant une transfusion à haut risque d’hémolyse retardée (Compatibilité, Peu étudié) : Noizat-Pirenne 2015 (PMID 25523469), Habibi 2016 (PMID 27348613), Pirenne 2021 (PMID 34889373).
+
+**Compléments**
+- Appariement Rh et Kell des patients polytransfusés : Garozzo 2024 (PMID 37235738), Chinedu 2026 (PMID 42632288, revue systématique), Jacobs 2026 (PMID 42454634), de Montalembert 2000 (PMID 11204841).
+- Registres et réserves de sang rare : Yee 2026 (PMID 43171228), Manis 2026 (PMID 43171229), reporté du 2026-12-14.
+- Algorithme d’attribution des poches typées : Zhang 2026 (PMID 42964091).
+- Donneurs d’ascendance africaine pour un sang assorti : Mewha 2026 (PMID 42376265).
+- Génotypage érythrocytaire des donneurs : Gleadall 2025 (PMID 40499009).
+
+**Traductions** : les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher** : aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour) : Hatayama 2026 (PMID 43080719, compatibilité électronique chez le nouveau-né, pour « Délivrance électronique sans épreuve au laboratoire ») ; Toly-Ndour 2026 (PMID 42641777), van ’t Oever 2026 (PMID 43080624) et Moise 2025 (PMID 41284292), recommandations sur l’immunisation pendant la grossesse, résumés non lus ; Javanbakht 2026 (PMID 42723461, CD38 soluble), résumé non lu. Jochumsen, Karp, Mithi, Kasperska-Dębowska et Amorim 2026, Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
+
+**Cherché sans rien trouver** : essai chez des patients transfusés avec des globules rouges A convertis en O ; essai randomisé du rituximab avant une transfusion à haut risque ; effet des plaquettes choisies par épreuve de compatibilité sur les saignements ou la mortalité ; article primaire donnant les chiffres du projet Haem-Match cités par les étudiants.
