@@ -208,3 +208,39 @@ Fichier : `recherche/v4_2026-12-15.json`. Le Référentiel passe de 333 à 338 f
 **Reporté** (limite de 5 compléments par jour) : Hatayama 2026 (PMID 43080719, compatibilité électronique chez le nouveau-né, pour « Délivrance électronique sans épreuve au laboratoire ») ; Toly-Ndour 2026 (PMID 42641777), van ’t Oever 2026 (PMID 43080624) et Moise 2025 (PMID 41284292), recommandations sur l’immunisation pendant la grossesse, résumés non lus ; Javanbakht 2026 (PMID 42723461, CD38 soluble), résumé non lu. Jochumsen, Karp, Mithi, Kasperska-Dębowska et Amorim 2026, Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
 
 **Cherché sans rien trouver** : essai chez des patients transfusés avec des globules rouges A convertis en O ; essai randomisé du rituximab avant une transfusion à haut risque ; effet des plaquettes choisies par épreuve de compatibilité sur les saignements ou la mortalité ; article primaire donnant les chiffres du projet Haem-Match cités par les étudiants.
+
+## 2026-12-16 · Usage clinique
+
+Fichier : `recherche/v4_2026-12-16.json`. Le Référentiel passe de 338 à 343 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-15, 2 articles nouveaux, 0 référence introuvable. Tous deux écartés : charge mondiale des risques alimentaires, complications du bypass gastrique.
+- PubMed : transfusion, revues, essais et recommandations de 2026 (163 résultats, 20 titres examinés) ; gestion du sang, seuils et transfusion de globules rouges depuis septembre 2025 (20 titres).
+- PubMed, par méthode : température et saignement opératoire (13 titres, puis 20 sur 29) ; avatrombopag, lusutrombopag et thrombopoïétine (11 titres) ; luspatercept (17 titres) ; circuits miniaturisés et amorçage autologue (deux requêtes d’essais et de revues, puis 20 titres sur 25 depuis 2022) ; chirurgie par robot ou cœlioscopie et transfusion (trois requêtes, 20 titres chacune sur 44, 30 et 51) ; recommandations de gestion du sang en chirurgie cardiaque (20 titres sur 21).
+- Les résumés seuls ont été lus. Les recommandations européennes de 2024 sur la gestion du sang en chirurgie cardiaque (Casselman 2025, PMID 39385500) n’ont pas de résumé dans PubMed : elles ne sont pas citées.
+
+**Articles des étudiants traités** (aucun article de la liste principale ne relève de l’étape Usage clinique ; deux viennent de la liste des articles cités et absents des dossiers)
+- Impact of robot-assisted surgery appearance on reduction of annual blood transfusion cases in Japan (Imada et al., 2022) : nouvelle fiche.
+- Association of Anaesthetists guidelines: the use of blood components and their alternatives (Shah et al., 2025) : complément.
+
+**Fiches ajoutées**
+- Maintien de la température du patient pendant l’opération (Usage clinique, Preuves mitigées) : Rajagopalan 2008 (PMID 18156884), Madrid 2016 (PMID 27098439, Cochrane), Sessler 2022 (PMID 35390321, essai PROTECT), Schmied 1996 (PMID 8569362).
+- Médicaments qui stimulent les plaquettes avant un geste en cas de maladie du foie (Usage clinique, Efficace) : Shakir 2026 (PMID 41718994), Terrault 2018 (PMID 29778606), Han 2026 (PMID 42517686), Armstrong 2020 (PMID 33108266), Rose 2021 (PMID 34373229).
+- Circuit de circulation extracorporelle rempli avec le sang du patient (Usage clinique, Probablement efficace) : Gupta 2021 (PMID 34417595), Hensley 2021 (PMID 32947294), Vranken 2020 (PMID 32009539), Harling 2011 (PMID 21266906), Erol 2024 (PMID 39560566).
+- Luspatercept dans les syndromes myélodysplasiques (Usage clinique, Efficace) : Fenaux 2020 (PMID 31914241), Della Porta 2024 (PMID 39038479), Passos 2026 (PMID 42458877), Alhajahjeh 2025 (PMID 40966428), Park 2026 (PMID 42881104).
+- Chirurgie assistée par robot et besoins en sang (Usage clinique, Probablement efficace) : Khetrapal 2023 (PMID 37169638), Ilic 2017 (PMID 28895658, Cochrane), Imada 2022 (PMID 34997909).
+
+**Compléments**
+- Seuils adaptés au cœur et au cerveau : Zernini 2026 (PMID 42709438), Faso 2025 (PMID 40525290), Ghafghazi 2026 (PMID 41305907).
+- Produits sanguins avant l’arrivée à l’hôpital : Fantinato 2026 (PMID 43160100, Genève), reporté du 2026-12-11.
+- Transfusion régulière dans la thalassémie : Cappellini 2026 (PMID 42721980, mitapivat), Babiker 2026 (PMID 42350673).
+- Hémodilution normovolémique aiguë : Boom 2026 (PMID 40856097), Zuazo 2026 (PMID 43186922), reporté du 2026-12-15.
+- Programme de gestion du sang du patient : Shah 2025 (PMID 39781579).
+
+**Traductions** : les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher** : aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour) : Mo 2026 (PMID 43171179, alternatives à la transfusion, revue narrative, pour « Refus de transfusion et médecine sans transfusion ») ; Saal-Bauernschubert 2026 (PMID 42379899, effets indésirables du fer intraveineux, recommandations NATA) ; Karp 2026 (PMID 41968474), résumé lu, à rattacher à « Bon usage des concentrés O RhD négatif ». Hatayama, Toly-Ndour, van ’t Oever et Javanbakht 2026, Moise 2025, Jochumsen, Mithi, Kasperska-Dębowska et Amorim 2026, Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
+
+**Cherché sans rien trouver** : comparaison du coût du robot avec la valeur du sang économisé ; recommandation de société savante dont le résumé donne un avis chiffré sur le remplissage du circuit avec le sang du patient.
