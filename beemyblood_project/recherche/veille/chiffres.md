@@ -158,3 +158,40 @@ Swissmedic (réessayer le lien du rapport 2025), Transfusion CRS Suisse (communi
 ## 2026-12-14 (hémovigilance)
 
 - Ajout de 29 chiffres nationaux : produits sanguins livrés 2021 à 2025 (rapport d’hémovigilance 2025 de Swissmedic, version allemande, tableau 1), effets secondaires chez les personnes qui donnent (chapitres 2.2 et tableau 20), taux de perte des globules rouges 2024 et 2025 (Transfusion CRS Suisse).
+
+## 2026-12-16
+
+### Sources consultées
+- Swissmedic, rapports annuels d’hémovigilance 2019 à 2025, lus en mémoire, deux lectures (pypdf en mode simple, puis en mode mise en page).
+- Transfusion CRS Suisse, rapport annuel 2025, page « Approvisionnement national en sang » : texte et 4 graphiques (valeurs lues dans le code de la page), versions française et anglaise.
+- Suisse centrale : rapport annuel 2025, pages 8 et 9, et accueil du site. Saint-Gall et Appenzell : rapport annuel 2025, page 10, et accueil du site.
+- Suisse du Nord-Ouest : page « Publikationen ». Recherche web de communiqués de décembre 2026.
+
+### Chiffre corrigé
+- Suisse, « Effets secondaires graves déclarés chez les personnes qui donnent », 2024 : 13 avant, 16 après. Le rapport 2025 (tableau 20, p. 58) imprime un total de 13, et ses propres lignes donnent 4 + 9 + 2 + 1 = 16. Le rapport 2024 donne 16 (tableau 19, p. 50 : 15 de degré 3 et 1 de degré 4 ; tableau 20, p. 51).
+- Définition de cet indicateur : le degré 4 est le décès (classification Swissmedic), et non une mise en danger de la vie. Texte corrigé pour toutes les années.
+
+### Chiffres ajoutés (24)
+- Suisse, poches livrées, 2017 à 2020. Total : 293 069, 290 599, 285 203, 275 343. Globules rouges : 226 276, 221 100, 220 481, 212 947. Plaquettes : 37 490, 38 947, 36 317, 35 715. Plasma : 29 303, 30 552, 28 405, 26 681. Sources : rapports 2021 (tableau 1, p. 9) et 2023 (tableau 1, p. 8). Mêmes valeurs dans les graphiques de Transfusion CRS Suisse.
+- Suisse, globules rouges livrés en 2016 : 239 890 (rapport 2019, tableau 4, p. 18). Même valeur chez Transfusion CRS Suisse.
+- Suisse, effets secondaires déclarés chez les personnes qui donnent : 3244 (2021), 3508 (2022), 3183 (2023). Sources : rapports 2021 (tableau 25, p. 56), 2022 (tableau 27, p. 59), 2023 (tableau 17, p. 51).
+- Suisse, effets secondaires graves : 16 (2017), 17 (2018), 22 (2019), 14 (2020). Source : rapport 2021 (tableau 26, p. 57). Mêmes valeurs dans les rapports 2022 et 2023 pour les années communes.
+
+### Chiffres revérifiés, sans changement
+- Suisse : dons 2016 à 2025, taux de perte, collectes mobiles, produits livrés 2021 à 2025, effets déclarés 2024 et 2025. Les trois planches du haut restent exactes.
+- Suisse centrale (7 chiffres) et Saint-Gall, Appenzell (16 chiffres).
+
+### Écarté
+- Suisse, poches de plaquettes, de plasma et total en 2016 : Swissmedic (38 374 et 33 310) et Transfusion CRS Suisse (38 597 et 30 746) se contredisent.
+- Effets déclarés en 2023 : le texte du rapport (p. 8) dit 3421. Ce nombre compte aussi les mesures de protection. Le tableau 17 donne 3183 pour les seuls effets chez les personnes qui donnent.
+
+### Cherchés, non trouvés
+- Suisse du Nord-Ouest : toujours aucun rapport annuel ni nombre de dons.
+- Suisse : nombre de donneurs et de premiers dons. Aucun communiqué de décembre 2026 avec un nouveau nombre.
+
+### Repéré, non repris
+- Swissmedic, 2021 : le tableau 25 compte 7 effets graves, le tableau 26 en compte 8. Tous les rapports suivants donnent 8 : valeur gardée.
+- `recherche/etat_de_l_art_2026-12.json` cite 3207 effets déclarés en 2024, d’après Transfusion CRS Suisse. Swissmedic donne 3210. Deux sources, écart de 3 cas.
+
+### Pour le prochain passage
+Grisons, Genève (HUG), Zurich : nouveautés sur leurs pages. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
