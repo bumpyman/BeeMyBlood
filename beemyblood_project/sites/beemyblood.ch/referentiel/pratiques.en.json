@@ -1,6 +1,6 @@
 {
  "langue": "en",
- "source_verifie_le": "2026-12-15",
+ "source_verifie_le": "2026-12-16",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Reminders and follow-ups by phone or post",
@@ -4155,6 +4155,69 @@
    ],
    "resume": "A French team followed 8 immunised people with sickle cell disease who had already had severe delayed haemolysis. All received rituximab before a new transfusion. 5 did well, the others had a mild reaction, and no new antibody was found. In a French series of 99 reactions, 6% were fatal and 28% occurred in patients who had already had one. A 2021 review considers that preventive use of these treatments is still debated, because the level of evidence is low.",
    "limites": "Very few patients and no comparison group. The authors call for caution and limit this use to transfusions that are absolutely necessary."
+  },
+  "Maintien de la température du patient pendant l’opération": {
+   "titre": "Keeping the patient warm during the operation",
+   "en_clair": "Under anaesthesia, the body cools down and blood clots less well. Warming the patient slightly reduces bleeding, with no certain drop in the number of transfusions. Aiming for 37 °C rather than 35.5 °C brings no proven gain.",
+   "pourquoi": "Cooling by less than 1 °C is enough to increase bleeding.",
+   "en_pratique": [
+    "Measure the patient’s core temperature during the operation.",
+    "Keep it at 35.5 °C or above.",
+    "Warm the patient actively, for example with a forced-air blanket."
+   ],
+   "resume": "A 2008 meta-analysis links keeping the patient warm to about 16% less bleeding (14 trials) and to fewer transfusions (10 trials, relative risk 0.78; 95% CI 0.63 to 0.97). A 2016 Cochrane review (67 trials, 5438 participants) finds bleeding reduced by 46 ml on average, with no significant drop in transfusions. It also observes fewer surgical site infections (relative risk 0.36, low-quality evidence). In the PROTECT trial (5056 patients), aiming for 37 °C rather than 35.5 °C did not reduce heart damage or deaths at 30 days (9.9% vs 9.6%).",
+   "limites": "The favourable trials are old and often small. The PROTECT trial compares two similar temperatures and excludes patients with a body mass index above 30."
+  },
+  "Médicaments qui stimulent les plaquettes avant un geste en cas de maladie du foie": {
+   "titre": "Medicines that stimulate platelets before a procedure in liver disease",
+   "en_clair": "Chronic liver disease often lowers the platelet count. A medicine taken for a few days before a planned procedure raises it again and spares most patients a transfusion. Its cost remains high for the health gain obtained.",
+   "pourquoi": "Platelets keep for only a few days, and many of these patients receive them before an invasive procedure.",
+   "en_pratique": [
+    "Identify early the patients whose platelets are below 50 G/L before a planned procedure.",
+    "Schedule the treatment several days before the procedure.",
+    "Recheck the platelet count before the procedure.",
+    "Watch for signs of thrombosis (a clot in a blood vessel)."
+   ],
+   "resume": "A 2026 meta-analysis (9 trials, 1409 patients, some of them with an immune platelet disorder) finds about 3 times fewer platelet transfusions before the procedure (relative risk 0.34; 95% CI 0.27 to 0.44) and less bleeding (0.64). In two trials of avatrombopag (435 patients), 66 to 88% of treated patients needed neither platelets nor a rescue procedure, compared with 23 to 38% on placebo. In China, a 2026 trial of thrombopoietin (120 patients) achieves 92.5% of patients without platelet transfusion, compared with 25.0%. A 2020 British assessment finds avatrombopag and lusutrombopag effective and too expensive for the gain obtained.",
+   "limites": "Thrombosis is not more frequent in the trials, although this risk cannot be ruled out. These treatments are not suitable for emergencies, because they take several days to work."
+  },
+  "Circuit de circulation extracorporelle rempli avec le sang du patient": {
+   "titre": "Filling the heart-lung machine circuit with the patient’s own blood",
+   "en_clair": "During a heart operation, a machine keeps the blood circulating. Its circuit is first filled with a fluid that dilutes the patient’s blood. Filling part of the circuit with the patient’s own blood reduces the number of patients transfused.",
+   "pourquoi": "Diluting the blood lowers haemoglobin and leads to avoidable transfusions.",
+   "en_pratique": [
+    "Decide on this method with the surgeon, the anaesthetist and the perfusionist (the specialist who runs the machine).",
+    "Replace part of the circuit fluid with the patient’s blood just before starting.",
+    "Monitor blood pressure and stop the manoeuvre if it falls.",
+    "Consider a shorter circuit, which needs less fluid."
+   ],
+   "resume": "A 2021 meta-analysis finds fewer patients transfused, both in 12 randomised trials (1206 patients, relative risk 0.58; 95% CI 0.51 to 0.65) and in 17 observational studies (0.65). Another meta-analysis (11 trials and 10 observational studies) points the same way, with no significant increase in kidney injury or stroke. With miniaturised circuits, 29 studies (2355 patients) also show fewer patients transfused, with no difference in 30-day mortality. In a Turkish study, the manoeuvre was stopped in 17% of the 162 patients because of unstable circulation.",
+   "limites": "Many of the trials are small. A 2020 review notes at least one high risk of bias in each of the 8 studies examined."
+  },
+  "Luspatercept dans les syndromes myélodysplasiques": {
+   "titre": "Luspatercept in myelodysplastic syndromes",
+   "en_clair": "In these bone marrow diseases, the body makes red cells poorly and transfusions become regular. One injection every 3 weeks allows some patients to go without transfusion for several weeks. The treatment is for lower-risk forms.",
+   "pourquoi": "Repeated transfusions weigh on patients’ lives, overload the body with iron and use many units.",
+   "en_pratique": [
+    "Have the risk level of the disease assessed by a haematology team.",
+    "Discuss luspatercept for lower-risk patients who depend on transfusions.",
+    "Track the number of units received before and during treatment.",
+    "Monitor blood pressure and side effects."
+   ],
+   "resume": "In the MEDALIST trial (229 patients), 38% of patients on luspatercept went at least 8 weeks without transfusion, compared with 13% on placebo. In the COMMANDS trial (363 patients), 60% of patients went at least 12 weeks without transfusion with rising haemoglobin, compared with 35% on epoetin alfa. A 2026 meta-analysis combines trials and follow-up in everyday practice (17 studies, 2261 patients): 44.7% of patients go at least 8 weeks without transfusion. Responses are slightly weaker in everyday practice. The 2026 French-language recommendations list this treatment among those for anaemia in lower-risk forms.",
+   "limites": "The COMMANDS trial is open-label, and both trials are funded by industry. Some patients do not respond to the treatment."
+  },
+  "Chirurgie assistée par robot et besoins en sang": {
+   "titre": "Robot-assisted surgery and the need for blood",
+   "en_clair": "The surgeon operates through small openings, with instruments guided by a robot. For the bladder, the prostate and the kidney, fewer patients are transfused than with open surgery. The bladder operation does take longer, however.",
+   "pourquoi": "The way an operation is done changes the need for blood, and so the units to plan for.",
+   "en_pratique": [
+    "Compare the hospital’s transfusion rates by surgical technique.",
+    "Match the number of units reserved to the planned technique.",
+    "Tell patients who wish to avoid a transfusion which techniques are available."
+   ],
+   "resume": "For removal of the bladder, a meta-analysis of 8 randomised trials (1024 patients) finds more transfusions with open surgery (odds ratio 2.35; 95% CI 1.65 to 3.36). The robot-assisted operation lasts 76 minutes longer on average, with no difference in survival. For the prostate, a Cochrane review (2 trials, 446 patients) estimates that keyhole surgery, with or without a robot, avoids 68 transfusions per 1000 operations, with low certainty. For partial removal of the kidney, a Japanese study finds a transfusion rate about 2 times lower (ratio 0.49). It estimates that the arrival of the robot cut the yearly transfusions linked to this operation in Japan by 9.1%.",
+   "limites": "The solid evidence mainly concerns the bladder. The Japanese figure comes from a calculation on national data. These studies do not measure whether the blood saved justifies the cost of the robot."
   }
  }
 }
