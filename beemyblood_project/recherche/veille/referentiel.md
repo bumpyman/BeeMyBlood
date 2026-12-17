@@ -244,3 +244,42 @@ Fichier : `recherche/v4_2026-12-16.json`. Le Référentiel passe de 338 à 343 f
 **Reporté** (limite de 5 compléments par jour) : Mo 2026 (PMID 43171179, alternatives à la transfusion, revue narrative, pour « Refus de transfusion et médecine sans transfusion ») ; Saal-Bauernschubert 2026 (PMID 42379899, effets indésirables du fer intraveineux, recommandations NATA) ; Karp 2026 (PMID 41968474), résumé lu, à rattacher à « Bon usage des concentrés O RhD négatif ». Hatayama, Toly-Ndour, van ’t Oever et Javanbakht 2026, Moise 2025, Jochumsen, Mithi, Kasperska-Dębowska et Amorim 2026, Ngoma 2025, Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
 
 **Cherché sans rien trouver** : comparaison du coût du robot avec la valeur du sang économisé ; recommandation de société savante dont le résumé donne un avis chiffré sur le remplissage du circuit avec le sang du patient.
+
+## 2026-12-17 · Vigilance et qualité
+
+Fichier : `recherche/v4_2026-12-17.json`. Le Référentiel passe de 343 à 348 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py` : 261 requêtes rejouées depuis le 2026-12-16, 5 articles nouveaux, 0 référence introuvable. À revoir : Ye 2026 (PMID 43195474, étudiants et don répété, étude qualitative) et Edwards 2026 (PMID 43198948, sentiment d’appartenance des donneurs finlandais), pour les étapes Recrutement et Fidélisation ; Rosa 2026 (PMID 43196677, immunisation anti-D pendant la grossesse, données SHOT), pour l’étape Compatibilité. Écartés : complications du bypass gastrique, accompagnement de patientes atteintes d’un cancer du sein.
+- PubMed, vue d’ensemble : sécurité du sang et hémovigilance, synthèses et recommandations 2022:2026 (3 titres) ; réactions transfusionnelles et sécurité depuis juin 2025 (25 titres sur 108) ; hémovigilance 2026 (23 titres).
+- PubMed, par méthode : climat et sang (6, 8 et 13 titres) ; virus du Nil occidental (20 titres sur 112, puis 18 résultats en Allemagne, Italie et France) ; Babesia (15 titres sur 17, puis 10 sur 58) ; tests génomiques (20 sur 49) ; plaquettes en solution additive (25 sur 54) ; paludisme (15 sur 27) ; exclusion confidentielle (20 sur 63) ; formation par simulation (8) ; HTLV (15 sur 44) ; syphilis (15 sur 142) ; évaluation externe de la qualité (15 sur 149) ; produits lavés (15 sur 16) ; critères de don individuels (15 sur 61).
+- Prescriptions suisses lues : Article 8 (version 4), annexes 8.4 (version 4) et 9.2 (version 2). L’Article 8 et l’annexe 8.4 changent de version le 01.02.2027 : relire alors les fiches sur les tests.
+- Les résumés seuls ont été lus. Grard 2025 (PMID 40742595, dépistage du virus du Nil occidental en France) n’a pas de résumé : il n’est pas cité.
+
+**Articles des étudiants traités**
+- Blood under pressure: how climate change threatens blood safety and supply chains (Viennet et al., 2025) : nouvelle fiche.
+- Access to safe blood in low-income and middle-income countries: lessons from India (Jenny et al., 2017) : complément.
+- Non traités : Global status report on blood safety and availability 2021 (OMS, 2022), rapport non ouvert, car le dépôt de l’OMS refuse l’accès automatique ; l’aide-mémoire de l’OMS du 12 juin 2026, plus récent, est cité à la place. Biolog transfusion, une solution RFID (2017) : aucun résumé dans PubMed, OpenAlex ni Crossref.
+
+**Fiches ajoutées**
+- Test des dons pour le virus du Nil occidental en saison de moustiques (Vigilance et qualité, Probablement efficace) : Dodd 2015 (PMID 25841631), Offergeld 2026 (PMID 41409651), Garzon Jimenez 2021 (PMID 33900632), Domanović 2019 (PMID 31107223), Rajendra 2026 (PMID 42313434), Frank 2022 (PMID 36159956), Korves 2006 (PMID 16381598), annexe 8.4.
+- Test des dons pour la babésiose dans les régions touchées (Vigilance et qualité, Probablement efficace) : Moritz 2016 (PMID 27959685), Tonnetti 2019 (PMID 30499595), Tonnetti 2026 (PMID 42969439), Bloch 2023 (PMID 37767285), Renaud 2025 (PMID 41104443), Goodell 2014 (PMID 25109338), Simon 2014 (PMID 24252132).
+- Test génomique des dons pour le VIH et l’hépatite C (Vigilance et qualité, Probablement efficace) : Fiedler 2019 (PMID 31012114), Laperche 2017 (PMID 28709845), Zou 2010 (PMID 20345570), Davidson 2011 (PMID 20849409), Faddy 2024 (PMID 38390819), Niederhauser 2022 (PMID 36560615), Article 8.
+- Plaquettes en solution additive contre les réactions allergiques (Vigilance et qualité, Probablement efficace) : Cohn 2014 (PMID 24735171), Tobian 2014 (PMID 24251374), van der Meer 2018 (PMID 29765292), van Hout 2019 (PMID 31503334), Saengbuaphuan 2026 (PMID 42179200), annexe 9.2.
+- Préparation de la chaîne transfusionnelle au changement climatique (Vigilance et qualité, Peu étudié) : Viennet 2025 (PMID 40252677), Reik 2026 (PMID 42297627), Bambrick 2009 (PMID 20052315), Semenza 2016 (PMID 26961903).
+
+**Compléments**
+- Plaquettes de même groupe ABO : Malard 2026 (PMID 41161810), de Chaisemartin 2026 (PMID 41949618).
+- Tests ciblés après un séjour en zone tropicale : La Raja 2026 (PMID 43003081), Cheng 2024 (PMID 39048114).
+- Formation et compétences des soignants qui transfusent : Shah 2026 (PMID 42440945), Tomar 2026 (PMID 42627984), Rekik 2026 (PMID 42863751).
+- Système national d’hémovigilance : OMS 2026 (aide-mémoire), Jenny 2017 (PMID 30206488), Robitaille 2026 (PMID 41705565).
+- Dons de sang, sentinelles des épidémies : Jourdan 2026 (PMID 42394633).
+
+**Traductions** : les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**
+- Plaquettes de même groupe ABO (« Sans effet démontré ») : le verdict porte surtout sur les saignements. Deux études nationales, aux États-Unis (Kaufman 2026, déjà citée) et en France (Malard 2026), trouvent plus de réactions allergiques chez les patients de groupe O qui reçoivent des plaquettes B ou AB. La note du 2026-12-02 disait ce signal absent hors des États-Unis ; l’étude française le retrouve pour les réactions graves. Question : garder le verdict, ou passer à « Preuves mitigées » en séparant saignements et réactions allergiques.
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour) : Stone 2026 (PMID 42043816, réactions chez l’enfant) ; Łętowska 2026 (PMID 42785973, produits traités par amotosalen) ; Miller 2026 (PMID 41634767, revue de portée sur l’alpha-gal) ; Young 2025 (PMID 41122822, TRALI selon le type de plaquettes) ; Puerto-Meredith 2023 (PMID 37641525, Afrique australe) ; Angelucci 2026 (PMID 42723922, RFID au lit du patient), pour l’étape Outils numériques ; fiches possibles sur le dépistage de la syphilis et du HTLV. Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi, Kasperska-Dębowska et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
+
+**Cherché sans rien trouver** : mesure de Babesia chez des donneurs suisses ; essai randomisé comparant les réactions allergiques avec et sans solution additive ; étude comparant des services de transfusion préparés et non préparés au changement climatique.
