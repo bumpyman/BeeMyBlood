@@ -283,3 +283,36 @@ Fichier : `recherche/v4_2026-12-17.json`. Le Référentiel passe de 343 à 348 f
 **Reporté** (limite de 5 fiches et de 5 compléments par jour) : Stone 2026 (PMID 42043816, réactions chez l’enfant) ; Łętowska 2026 (PMID 42785973, produits traités par amotosalen) ; Miller 2026 (PMID 41634767, revue de portée sur l’alpha-gal) ; Young 2025 (PMID 41122822, TRALI selon le type de plaquettes) ; Puerto-Meredith 2023 (PMID 37641525, Afrique australe) ; Angelucci 2026 (PMID 42723922, RFID au lit du patient), pour l’étape Outils numériques ; fiches possibles sur le dépistage de la syphilis et du HTLV. Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi, Kasperska-Dębowska et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026 et Tavares 2026 restent à traiter.
 
 **Cherché sans rien trouver** : mesure de Babesia chez des donneurs suisses ; essai randomisé comparant les réactions allergiques avec et sans solution additive ; étude comparant des services de transfusion préparés et non préparés au changement climatique.
+
+## 2026-12-18 · Outils numériques
+
+Fichier: `recherche/v4_2026-12-18.json`. Le Référentiel passe de 348 à 350 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-17, 2 articles nouveaux, 0 référence introuvable. Tous deux écartés: technique d’anesthésie et hémorragie pendant la césarienne, cancer du poumon à petites cellules en Suisse. Un premier lancement a pris par erreur `--help` pour la date de départ; son résultat a été jeté.
+- PubMed, par méthode: réactions transfusionnelles et intelligence artificielle ou dossier informatisé (deux requêtes, 30 titres sur 162 et 40 sur 69); réalité virtuelle et don de sang (25 titres), puis réalité virtuelle et prise de sang ou peur des aiguilles (40 titres sur 85); température des poches et capteurs connectés (trois requêtes, 30 titres sur 400, 40 sur 51 et 40 sur 63); automatisation et intelligence artificielle en immunohématologie (37 titres); logiciels d’identification des anticorps (30 titres sur 136); informatisation des services de transfusion dans les pays à ressources limitées (40 titres sur 45); besoins particuliers signalés par l’informatique (1 titre).
+- Les résumés seuls ont été lus.
+
+**Articles des étudiants traités** (étape Outils numériques)
+- Enhancing interoperability for a sustainable, patient-centric health care value chain: systematic review for taxonomy development (Marino, Diaz Paz, 2025): complément.
+- Advancing health care with digital twins: meta-review of applications and implementation challenges (Ringeval et al., 2025): complément.
+- Non traité: Bases pour des processus interopérables dans le système de soins de santé (eHealth Suisse, 2021), document non ouvert ce jour.
+
+**Fiches ajoutées**
+- Analyseurs automatiques et logiciels d’interprétation au laboratoire de transfusion (Outils numériques, Probablement efficace): Buchta 2020 (PMID 32110198), South 2012 (PMID 22882101), Han 2013 (PMID 23002928), Elliott 2025 (PMID 40852874, revue systématique), Bhagwat 2015 (PMID 26417159), Tiwari 2014 (PMID 25217458), Crucitti 2026 (PMID 42313447).
+- Réalité virtuelle contre la peur des aiguilles (Outils numériques, Peu étudié): Freeman 2026 (PMID 42534656, essai randomisé), Caltabiano 2025 (PMID 41019601), Williams 2024 (PMID 38710774), Rudokaite 2022 (PMID 35191034).
+
+**Compléments**
+- Simulation et jumeau numérique de la chaîne: Ringeval 2025 (PMID 39969978).
+- Échanges de données au format HL7 FHIR: Marino 2025 (PMID 40279640).
+- Prédiction du besoin transfusionnel par intelligence artificielle: Bishara 2025 (PMID 42245984, validation prospective en silence), Kasperska-Dębowska 2026 (PMID 42549641), reporté du 2026-12-14.
+- Applications mobiles pour donneurs: Tavares 2026 (PMID 43130278), reporté du 2026-12-04.
+- Puces RFID pour suivre les poches: Angelucci 2026 (PMID 42723922), reporté du 2026-12-17.
+
+**Traductions**: les 2 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour): Karaman 2026 (PMID 43034110, essai randomisé de réalité virtuelle chez 120 premiers donneurs, résumé lu, pour « Distraction pendant le prélèvement »); Aalaei 2019 (PMID 30988568, enregistreurs de température sur 100 poches, résumé lu, pour « Indicateurs de température collés sur les poches »); Pérez Aliaga 2025 (PMID 39442933, logiciels du centre d’Aragon, résumé lu, pour « Tableaux de bord et stock en temps réel »); Stanek 2026 (PMID 42808254, signalement des patients drépanocytaires dans le logiciel du laboratoire, résumé lu); Whitaker 2022 (PMID 36004803) et Haque Lamem 2025 (PMID 41376849), repérage informatisé des réactions, résumés non lus, pour « Détection active des réactions transfusionnelles »; Sarna 2026 (PMID 42139561, prescription informatisée en oncologie pédiatrique), résumé non lu. Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026 restent à traiter.
+
+**Cherché sans rien trouver**: étude qui compte les transfusions incompatibles évitées grâce aux analyseurs automatiques; étude qui suit jusqu’au don des personnes traitées pour leur peur des aiguilles; essai qui mesure l’effet de capteurs de température connectés sur les poches détruites sans avoir servi, avec groupe témoin.
