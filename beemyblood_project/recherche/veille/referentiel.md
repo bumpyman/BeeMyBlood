@@ -316,3 +316,35 @@ Fichier: `recherche/v4_2026-12-18.json`. Le Référentiel passe de 348 à 350 fi
 **Reporté** (limite de 5 compléments par jour): Karaman 2026 (PMID 43034110, essai randomisé de réalité virtuelle chez 120 premiers donneurs, résumé lu, pour « Distraction pendant le prélèvement »); Aalaei 2019 (PMID 30988568, enregistreurs de température sur 100 poches, résumé lu, pour « Indicateurs de température collés sur les poches »); Pérez Aliaga 2025 (PMID 39442933, logiciels du centre d’Aragon, résumé lu, pour « Tableaux de bord et stock en temps réel »); Stanek 2026 (PMID 42808254, signalement des patients drépanocytaires dans le logiciel du laboratoire, résumé lu); Whitaker 2022 (PMID 36004803) et Haque Lamem 2025 (PMID 41376849), repérage informatisé des réactions, résumés non lus, pour « Détection active des réactions transfusionnelles »; Sarna 2026 (PMID 42139561, prescription informatisée en oncologie pédiatrique), résumé non lu. Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026 restent à traiter.
 
 **Cherché sans rien trouver**: étude qui compte les transfusions incompatibles évitées grâce aux analyseurs automatiques; étude qui suit jusqu’au don des personnes traitées pour leur peur des aiguilles; essai qui mesure l’effet de capteurs de température connectés sur les poches détruites sans avoir servi, avec groupe témoin.
+
+## 2026-12-22 · Recrutement
+
+Fichier: `recherche/v4_2026-12-22.json`. Le Référentiel passe de 350 à 353 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-18, 7 articles nouveaux, 0 référence introuvable. Retenu: Laermans 2027 (PMID 43217359, recommandation sur le recrutement en Afrique subsaharienne), complément. À revoir pour l’étape Usage clinique: Singh 2026 (PMID 43224260, méta-analyse acide tranexamique contre acide aminocaproïque, résumé lu) et Kalimouttou 2026 (PMID 43216802, gestion du sang du patient en traumatologie, revue narrative, résumé lu). Écartés: cancer du poumon à petites cellules en Suisse, déficit en protéine C, hépatites toxiques en Corée, outil d’observation du travail en équipe en obstétrique.
+- PubMed, vue d’ensemble: recrutement, campagnes, interventions, nouveaux donneurs et non-donneurs, juin 2025 à décembre 2026 (48 titres).
+- PubMed, par méthode: normes sociales (23 titres); idées fausses et interventions éducatives (0 résultat); loteries (4 titres); pairs éducateurs et relais communautaires (6 titres); incitations comportementales et choix par défaut (9 titres); regret anticipé (16 titres); auto-persuasion (0 résultat); groupe sanguin offert comme incitation (20 titres sur 26); handicap, langue des signes et littératie en santé (30 titres sur 38); armée (30 titres sur 76).
+- Les résumés seuls ont été lus.
+
+**Articles des étudiants traités**: aucun. Les 3 articles de la liste rattachés au recrutement ont été traités le 2026-12-04.
+
+**Fiches ajoutées**
+- Accueil des personnes en situation de handicap (Recrutement, Peu étudié): Philip 2026 (PMID 41549809), Carneiro 2026 (PMID 42912098).
+- Recrutement dans l’armée (Recrutement, Peu étudié): Carrillo 2026 (PMID 42845008), Carrillo 2025 (PMID 40423091), Kokcu 2020 (PMID 30679028), Kryczka 2023 (PMID 37089825).
+- Ateliers contre la peur du don (Recrutement, Peu étudié): Baker 2026 (PMID 43112759), Wedin 2026 (PMID 42768914).
+
+**Compléments**
+- Appui des élus et des relais locaux: Fernandez Turienzo 2026 (PMID 42297390, groupes de bénévoles en Sierra Leone).
+- Réponses aux freins des donneurs potentiels: Laermans 2027 (PMID 43217359), Cui 2025 (PMID 40988189).
+- Incitations financières au don: Iajya 2013 (PMID 24331901, expérience de terrain en Argentine).
+- Messages adressés aux communautés minoritaires: Mills 2026 (PMID 42813408, enquête sur la conception des messages avec les communautés).
+- Don volontaire et non rémunéré: Bawazir 2025 (PMID 40286640).
+
+**Traductions**: les 3 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour): Spekman 2026 (PMID 42299125, pratiques de recrutement des donneurs de plasma dans 17 pays, résumé lu, pour « Proposition du don de plasma aux donneurs »); Baah 2025 (PMID 41050513, audit du recrutement au Ghana, résumé lu); Cheng 2026 (PMID 42459487, recrutement communautaire de donneurs de plaquettes en Chine, résumé lu, pour « Recrutement de donneurs de plaquettes »); Lakew 2026 (PMID 41818222, revue de portée sur la théorie du comportement planifié, résumé lu); Fisher 2026 (PMID 41359871), Ye 2026 (PMID 43195474) et Edwards 2026 (PMID 43198948), pour l’étape Fidélisation des donneurs. Olayemi 2026 (PMID 42381696) et Tagny 2026 (PMID 42736031, lettre) n’ont pas de résumé: non cités. Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026, Karaman 2026, Aalaei 2019, Pérez Aliaga 2025, Stanek 2026, Whitaker 2022, Haque Lamem 2025 et Sarna 2026 restent à traiter.
+
+**Cherché sans rien trouver**: essai qui mesure l’effet de messages fondés sur les normes sociales sur les dons réels; étude qui compte les dons de personnes en situation de handicap après une adaptation de l’accueil; essai comparant des méthodes de recrutement dans une armée; étude qui suit jusqu’au don les participants d’un atelier contre la peur.
