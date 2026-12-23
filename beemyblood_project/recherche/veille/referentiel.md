@@ -348,3 +348,33 @@ Fichier: `recherche/v4_2026-12-22.json`. Le Référentiel passe de 350 à 353 fi
 **Reporté** (limite de 5 compléments par jour): Spekman 2026 (PMID 42299125, pratiques de recrutement des donneurs de plasma dans 17 pays, résumé lu, pour « Proposition du don de plasma aux donneurs »); Baah 2025 (PMID 41050513, audit du recrutement au Ghana, résumé lu); Cheng 2026 (PMID 42459487, recrutement communautaire de donneurs de plaquettes en Chine, résumé lu, pour « Recrutement de donneurs de plaquettes »); Lakew 2026 (PMID 41818222, revue de portée sur la théorie du comportement planifié, résumé lu); Fisher 2026 (PMID 41359871), Ye 2026 (PMID 43195474) et Edwards 2026 (PMID 43198948), pour l’étape Fidélisation des donneurs. Olayemi 2026 (PMID 42381696) et Tagny 2026 (PMID 42736031, lettre) n’ont pas de résumé: non cités. Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026, Karaman 2026, Aalaei 2019, Pérez Aliaga 2025, Stanek 2026, Whitaker 2022, Haque Lamem 2025 et Sarna 2026 restent à traiter.
 
 **Cherché sans rien trouver**: essai qui mesure l’effet de messages fondés sur les normes sociales sur les dons réels; étude qui compte les dons de personnes en situation de handicap après une adaptation de l’accueil; essai comparant des méthodes de recrutement dans une armée; étude qui suit jusqu’au don les participants d’un atelier contre la peur.
+
+## 2026-12-23 · Fidélisation des donneurs
+
+Fichier: `recherche/v4_2026-12-23.json`. Le Référentiel passe de 353 à 354 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-22, 2 articles nouveaux, 0 référence introuvable. Singh 2026 (PMID 43224260, méta-analyse acide tranexamique contre acide aminocaproïque) reste à revoir à l’étape Usage clinique. Écarté: outil d’observation du travail en équipe en obstétrique (PMID 43224397).
+- PubMed, vue d’ensemble: donneurs et fidélisation (retention, return, repeat donation, lapsed, loyalty, redonation), 2025:2026 (80 titres sur 141).
+- PubMed, par méthode: ajournement pour hémoglobine basse et retour, 2010:2026 (38 titres); théorie de l’autodétermination et don de sang (12 titres); essais de l’équipe France CR depuis 2017 (17 titres); ponction manquée ou don incomplet et retour (11 puis 21 titres).
+- Les résumés seuls ont été lus. Chaque chiffre a été relu une seconde fois contre le résumé.
+
+**Articles des étudiants traités**: aucun. Les articles de la liste rattachés à la fidélisation ont été traités le 2026-12-04.
+
+**Fiche ajoutée**
+- Soutien de la motivation personnelle des donneurs (Fidélisation des donneurs, Sans effet démontré): France 2021 (PMID 34224590, essai Blood Donor CARE, 2002 nouveaux donneurs), France 2014 (PMID 24601946), Williams 2019 (PMID 30417447), Beurel-Tréhan 2026 (PMID 42576678), Schröder 2026 (PMID 40566696), Ranjbar Kermani 2026 (PMID 42686370), Ou-Yang 2026 (PMID 41969898), Lakew 2026 (PMID 41818222, reporté du 2026-12-06).
+
+**Compléments**
+- Rappel et explications à la fin de l’ajournement: Bansal 2026 (PMID 42800696), Kaur 2026 (PMID 42753966), Thijsen 2026 (PMID 41802881).
+- Réduction des ajournements temporaires évitables: Hillgrove 2011 (PMID 20849410), Hillgrove 2012 (PMID 23227817), Kashif 2026 (PMID 42549309).
+- Prévention de l’abandon du don: Fisher 2026 (PMID 41359871), Ye 2026 (PMID 43195474), reportés du 2026-12-22.
+- Sentiment d’être donneur: Edwards 2026 (PMID 43198948, sentiment d’appartenance des donneurs finlandais), reporté du 2026-12-17.
+- Mesure de la satisfaction des donneurs: Edwards 2026 (PMID 42637570, expérience du donneur que le prélèvement réussisse ou non).
+
+**Traductions**: la fiche ajoutée est traduite en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 compléments par jour): Leiße 2026 (PMID 43063533, incitations au don de plasma dans 4 pays européens, résumé lu) et Spekman 2026 (PMID 42299125, pratiques de 17 pays, résumé lu), pour « Fidélisation des nouveaux donneurs de plasma »; Frye 2018 (PMID 29699961, pilote sur le lien entre jeunes donneurs, résumé lu); Karakolias 2026 (PMID 42344230, expérience des donneurs de plaquettes en Grèce) et Okwunze 2026 (PMID 42604766, intention de revenir au Nigeria), résumés non lus; Hu 2026 (PMID 41627329, modèle de retour suivi sur 6 mois, résumé lu). Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026, Karaman 2026, Aalaei 2019, Pérez Aliaga 2025, Stanek 2026, Whitaker 2022, Haque Lamem 2025, Sarna 2026, Baah 2025 et Cheng 2026 restent à traiter.
+
+**Cherché sans rien trouver**: étude qui mesure le retour des donneurs après une ponction manquée ou un don incomplet, et une mesure pour l’améliorer; essai, autre que Blood Donor CARE, qui compte les dons réels après une intervention sur la motivation.
