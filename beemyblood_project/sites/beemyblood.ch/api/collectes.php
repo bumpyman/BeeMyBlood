@@ -28,6 +28,8 @@ $PAGES_MAX = 40;            // garde-fou : 40 pages par canton au plus
 
 $VERROU = __DIR__ . '/cache/collectes.verrou';
 $dejaServi = false;
+// « force=1 » : ignoré pendant un relevé en cours et dans les dix minutes qui suivent le dernier (environ 70 requêtes aux sources)
+if ($FORCE && ((is_file($VERROU) && time() - filemtime($VERROU) < 600) || (is_file($CACHE) && time() - filemtime($CACHE) < 600))) $FORCE = false;
 if (!$FORCE && is_file($CACHE)) {
     $frais = (time() - filemtime($CACHE)) < $TTL && filemtime($CACHE) >= filemtime(__FILE__);
     $enCours = is_file($VERROU) && (time() - filemtime($VERROU)) < 600;

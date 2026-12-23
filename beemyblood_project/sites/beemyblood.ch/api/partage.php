@@ -17,7 +17,11 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_WARNING & ~E_NOTICE);
 $REGIONS = ['geneve' => 'Genève', 'irb' => 'Berne, Vaud, Valais', 'gesamt' => 'Suisse', 'zuerich' => 'Zurich', 'basel' => 'Bâle', 'zentralschweiz' => 'Suisse centrale', 'graubuenden' => 'Grisons'];
 $r = (isset($_GET['r']) && isset($REGIONS[$_GET['r']])) ? $_GET['r'] : 'geneve';
 $API = __DIR__;
-$HOTE = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http') . '://' . (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'www.beemyblood.ch');
+// L'en-tête Host vient du visiteur : il ne sert à construire une adresse (données lues par le serveur, liens de la page)
+// que s'il s'agit d'un hôte connu. Autres hôtes du site : 'hotes_autorises' dans config.php.
+$cfgHotes = is_file(__DIR__ . '/../config.php') ? (array) ((require __DIR__ . '/../config.php')['hotes_autorises'] ?? []) : [];
+$hoteRecu = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$HOTE = 'https://' . (in_array($hoteRecu, array_merge(['beemyblood.ch', 'www.beemyblood.ch'], $cfgHotes), true) ? $hoteRecu : 'beemyblood.ch');
 
 function bmbp_donnees($API, $HOTE) {
     $c = $API . '/cache/donnees.json';
