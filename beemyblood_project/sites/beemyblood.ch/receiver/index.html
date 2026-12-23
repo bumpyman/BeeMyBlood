@@ -797,17 +797,17 @@ function mdToHtml(s){
   if(inList)out.push('</'+listType+'>');
   return out.join('').replace(/(<br>){3,}/g,'<br><br>').replace(/<\/(ul|ol)><br>/g,'</$1>').replace(/(<br>)+$/,'');
 }
-// Réponse du modèle : HTML tel quel (avec gras Markdown résiduel converti), sinon Markdown -> HTML
+// Réponse du modèle : HTML nettoyé (assets/nettoyer-html.js, avec gras Markdown résiduel converti), sinon Markdown -> HTML
 function formatBotReply(s){
   if(!s) return '';
   if(/<(b|br|ul|ol|li|p|a|strong|em|sup)\b/i.test(s)){
     var h=s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
     if(!/<(br|p|li)\b/i.test(h)) h=h.replace(/\n/g,'<br>');
-    return h;
+    return window.bmbNettoyerHtml?window.bmbNettoyerHtml(h):mdToHtml(s);
   }
   return mdToHtml(s);
 }
-function sendChat(){var i=document.getElementById('chatIn');var m=i.value.trim();if(!m)return;var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend','<div class="cm cu" translate="no">'+m.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');i.value='';b.scrollTop=b.scrollHeight;b.insertAdjacentHTML('beforeend','<div class="cm cb" id="bT" style="opacity:.6">BeeBot réfléchit<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>');b.scrollTop=b.scrollHeight;fetch('api_receiver.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,lang:window.bmbLangue||'fr'})}).then(function(r){return r.text()}).then(function(t){return JSON.parse(t.replace(/^[\s\S]*?(?=\{)/,''))}).then(function(d){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend',(d.reply?'<div class="cm cb" translate="no">'+formatBotReply(d.reply):'<div class="cm cb">'+(d.error||'Erreur'))+'</div>');b.scrollTop=b.scrollHeight}).catch(function(){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend','<div class="cm cb">Erreur de connexion. 022 372 39 49.</div>');b.scrollTop=b.scrollHeight})}
+function sendChat(){var i=document.getElementById('chatIn');var m=i.value.trim();if(!m)return;var b=document.getElementById('chatBox');b.insertAdjacentHTML('beforeend','<div class="cm cu" translate="no">'+m.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>');i.value='';b.scrollTop=b.scrollHeight;b.insertAdjacentHTML('beforeend','<div class="cm cb" id="bT" style="opacity:.6">BeeBot réfléchit<span class="tdot"></span><span class="tdot"></span><span class="tdot"></span></div>');b.scrollTop=b.scrollHeight;fetch('api_receiver.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:m,lang:window.bmbLangue||'fr'})}).then(function(r){return r.text()}).then(function(t){return JSON.parse(t.replace(/^[\s\S]*?(?=\{)/,''))}).then(function(d){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend',(d.reply?'<div class="cm cb" translate="no">'+formatBotReply(d.reply):'<div class="cm cb">'+escThk(d.error||'Erreur'))+'</div>');b.scrollTop=b.scrollHeight}).catch(function(){var e=document.getElementById('bT');if(e)e.remove();b.insertAdjacentHTML('beforeend','<div class="cm cb">Erreur de connexion. 022 372 39 49.</div>');b.scrollTop=b.scrollHeight})}
 
 var breathTimer=null;
 function startBreath(mode){stopBreath();var el=document.getElementById('breathC');var s=mode==='calm'?[{t:'Inspirez',d:4000,s:'exp'},{t:'Retenez',d:7000,s:'exp'},{t:'Expirez',d:8000,s:'ctr'}]:[{t:'Inspirez',d:4000,s:'exp'},{t:'Retenez',d:4000,s:'exp'},{t:'Expirez',d:4000,s:'ctr'},{t:'Retenez',d:4000,s:'ctr'}];var idx=0;function tick(){el.textContent=s[idx].t;el.className='bc '+s[idx].s;breathTimer=setTimeout(function(){idx=(idx+1)%s.length;tick()},s[idx].d)}tick()}
@@ -829,9 +829,10 @@ document.addEventListener('DOMContentLoaded',function(){[['.nt-plus-b','ntDrop']
 document.addEventListener('DOMContentLoaded',function(){buildHist();buildDroits();buildThk();buildChk();mkCh('chHome',hD)});
 document.addEventListener("keydown",function(e){if(e.key==="F11"){e.preventDefault();if(document.fullscreenElement){document.exitFullscreen().catch(function(){});}else{document.documentElement.requestFullscreen().catch(function(){});}}});
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../acces.js?v=20261208" data-espace="receveur" data-racine="../" defer></script>
+<script src="../assets/nettoyer-html.js?v=20261223a" defer></script>
+<script src="../acces.js?v=20261223a" data-espace="receveur" data-racine="../" defer></script>
 <script src="../profil.js?v=20261215" data-espace="receveur" defer></script>
-<script src="mon-suivi.js?v=20261221a" defer></script>
+<script src="mon-suivi.js?v=20261223a" defer></script>
 <script src="../a11y.js?v=20261224" defer></script>
 <script src="../lexique.js?v=20261223" defer></script>
 <script id="bmb-chat-vv">(function(){var vv=window.visualViewport,de=document.documentElement;function fit(){var h=vv?vv.height:innerHeight,t=vv?vv.offsetTop:0;de.style.setProperty('--bmb-vvh',Math.round(h)+'px');de.style.setProperty('--bmb-vvt',Math.round(t)+'px');de.classList.toggle('bmb-kb',!!vv&&innerHeight-vv.height>120);}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);}addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});fit();
