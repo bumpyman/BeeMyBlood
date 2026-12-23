@@ -1,0 +1,72 @@
+# Contrôles de BeeMyBlood : analyse statique et tests, sur chaque demande de fusion.
+#
+# Ce fichier ne met rien en ligne (voir deploiement.yml) et n'utilise aucun secret : le jeton du dépôt est en lecture seule
+# et n'est pas gardé après la récupération du code. Les tests ne joignent aucun service réel : les scripts PHP passent par
+# un relais local, les pages s'ouvrent dans un navigateur coupé des autres sites, la base est une base PostgreSQL jetable.
+
+name: Contrôles
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    name: Analyse statique
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Syntaxe (JavaScript, scripts des pages, JSON, PHP)
+        run: npm run syntaxe
+      - name: ESLint, avec cliquet (eslint-suppressions.json)
+        run: npm run lint
+      - name: Inventaire des composants tiers
+        run: npm run composants
+      - name: Condensé des Prescriptions à jour (information, ne bloque pas)
+        continue-on-error: true
+        run: python3 beemyblood_project/outils-veille/controle_condense.py
+
+  tests:
+    name: Tests de logique et des scripts PHP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+
+  base:
+    name: Droits de la base (PostgreSQL jetable)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: npm run test:sql
+
+  navigateur:
+    name: Pages dans un navigateur
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:navigateur
