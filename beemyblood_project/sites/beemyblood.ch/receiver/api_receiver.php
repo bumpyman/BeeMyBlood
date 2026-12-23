@@ -20,9 +20,8 @@ $MAX_TOKENS = 2048;
 
 // ==================== CORS ====================
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/../api/garde.php';
+bmb_garde_origine($bmbConfig);
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
@@ -30,21 +29,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
     echo json_encode(['error' => 'POST uniquement']);
     exit;
 }
 
 // ==================== INPUT ====================
-$input = json_decode(file_get_contents('php://input'), true);
-$message = trim($input['message'] ?? '');
+$input = bmb_garde_corps();
+$message = bmb_garde_question($input['message'] ?? null);
 // Langue choisie dans l'interface (fr par défaut) : la réponse suit cette langue
 $LANGUES_REPONSE = ['en' => 'anglais', 'de' => 'allemand de Suisse', 'it' => 'italien de Suisse', 'rm' => 'romanche (rumantsch grischun)'];
 $lang = is_string($input['lang'] ?? null) ? strtolower($input['lang']) : 'fr';
-
-if (empty($message)) {
-    echo json_encode(['error' => 'Message vide']);
-    exit;
-}
 
 if (empty($ANTHROPIC_API_KEY)) {
     echo json_encode(['error' => 'Clé API non configurée. Contactez l\'administrateur.']);
@@ -84,6 +79,7 @@ if (isset($LANGUES_REPONSE[$lang])) {
 }
 
 // ==================== API CALL ====================
+bmb_garde_debit($bmbConfig);
 $payload = [
     'model' => $MODEL,
     'max_tokens' => $MAX_TOKENS,
@@ -94,13 +90,9 @@ $payload = [
     ]
 ];
 
-$ch = curl_init('https://api.anthropic.com/v1/messages');
+$ch = curl_init(bmb_url_claude());
 curl_setopt_array($ch, [
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'x-api-key: ' . $ANTHROPIC_API_KEY,
-        'anthropic-version: 2023-06-01'
-    ] + ($WORKSPACE_ID !== '' ? ['anthropic-workspace-id: ' . $WORKSPACE_ID] : []),
+    CURLOPT_HTTPHEADER => bmb_entetes_claude($ANTHROPIC_API_KEY, $WORKSPACE_ID),
     CURLOPT_POST => true,
     CURLOPT_POSTFIELDS => json_encode($payload),
     CURLOPT_RETURNTRANSFER => true,
@@ -112,14 +104,16 @@ $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $error = curl_error($ch);
 
 if ($error) {
-    echo json_encode(['error' => 'Erreur réseau : ' . $error]);
+    bmb_journal_erreur('receiver/api_receiver.php', 0, $error);
+    http_response_code(502);
+    echo json_encode(['error' => 'BeeBot est injoignable pour le moment. Réessayez dans quelques instants.']);
     exit;
 }
 
 if ($httpCode !== 200) {
-    $body = json_decode($response, true);
-    $msg = $body['error']['message'] ?? "Erreur API (HTTP $httpCode)";
-    echo json_encode(['error' => $msg]);
+    bmb_journal_erreur('receiver/api_receiver.php', (int) $httpCode, (string) $response);
+    http_response_code(502);
+    echo json_encode(['error' => 'BeeBot est indisponible pour le moment. Réessayez dans quelques instants.']);
     exit;
 }
 

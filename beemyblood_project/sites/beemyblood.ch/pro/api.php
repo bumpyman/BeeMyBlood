@@ -22,9 +22,8 @@ $workspaceId = $bmbConfig['anthropic_workspace_id'] ?? '';  // clé lue depuis .
 // ─────────────────────────────────────────────────────────────────
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/../api/garde.php';
+bmb_garde_origine($bmbConfig);
 
 // Handle CORS preflight
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -41,14 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // Vérification clé API
 if (!$apiKey || $apiKey === 'VOTRE_CLE_API_ICI') {
     http_response_code(500);
-    echo json_encode(['error' => 'Clé API non configurée. Ouvrez api.php et remplacez VOTRE_CLE_API_ICI par votre clé Anthropic.', 'answer' => null]);
+    echo json_encode(['error' => 'Clé API non configurée. Contactez l’administrateur.', 'answer' => null]);
     exit;
 }
 
 // Parse request
-$input = json_decode(file_get_contents('php://input'), true);
-$question = $input['question'] ?? '';
-$context = $input['context'] ?? 'pro';
+$input = bmb_garde_corps();
+$question = bmb_garde_question($input['question'] ?? null);
 // Langue choisie dans le portail (fr par défaut) : une phrase de consigne est ajoutée à la fin des consignes système
 $langues = [
     'en' => 'Answer in English (British spelling), with the transfusion vocabulary used in Switzerland.',
@@ -59,27 +57,8 @@ $langues = [
 $langue = (isset($input['lang']) && is_string($input['lang']) && isset($langues[$input['lang']])) ? $input['lang'] : 'fr';
 $consigneLangue = $langue === 'fr' ? '' : "\n\nLANGUE : cette consigne remplace la règle « Réponds en français ». " . $langues[$langue];
 
-if (empty($question)) {
-    http_response_code(400);
-    echo json_encode(['error' => 'Missing question', 'answer' => null]);
-    exit;
-}
-
-// Rate limiting (simple file-based)
-$rateLimitFile = sys_get_temp_dir() . '/beemyblood_ratelimit_' . md5($_SERVER['REMOTE_ADDR'] ?? 'cli');
-$now = time();
-$requests = [];
-if (file_exists($rateLimitFile)) {
-    $requests = json_decode(file_get_contents($rateLimitFile), true) ?: [];
-    $requests = array_filter($requests, function($t) use ($now) { return $t > $now - 60; });
-}
-if (count($requests) >= 10) {
-    http_response_code(429);
-    echo json_encode(['error' => 'Rate limit exceeded (10/min)', 'answer' => null]);
-    exit;
-}
-$requests[] = $now;
-file_put_contents($rateLimitFile, json_encode($requests));
+// Limite de débit, commune aux quatre relais (api/garde.php)
+bmb_garde_debit($bmbConfig);
 
 // System prompt for BeeBot Pro
 $systemPrompt = <<<PROMPT
@@ -131,15 +110,11 @@ $payload = [
     ]
 ];
 
-$ch = curl_init('https://api.anthropic.com/v1/messages');
+$ch = curl_init(bmb_url_claude());
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_POST => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'x-api-key: ' . $apiKey,
-        'anthropic-version: 2023-06-01'
-    ] + ($workspaceId !== '' ? ['anthropic-workspace-id: ' . $workspaceId] : []),
+    CURLOPT_HTTPHEADER => bmb_entetes_claude($apiKey, $workspaceId),
     CURLOPT_POSTFIELDS => json_encode($payload),
     CURLOPT_TIMEOUT => 30,
     CURLOPT_CONNECTTIMEOUT => 10
@@ -150,14 +125,16 @@ $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $curlError = curl_error($ch);
 
 if ($curlError) {
+    bmb_journal_erreur('pro/api.php', 0, $curlError);
     http_response_code(502);
-    echo json_encode(['error' => 'API connection failed: ' . $curlError, 'answer' => null]);
+    echo json_encode(['error' => 'Assistant injoignable.', 'answer' => null]);
     exit;
 }
 
 if ($httpCode !== 200) {
+    bmb_journal_erreur('pro/api.php', (int) $httpCode, (string) $response);
     http_response_code(502);
-    echo json_encode(['error' => 'API returned HTTP ' . $httpCode, 'answer' => null]);
+    echo json_encode(['error' => 'Assistant indisponible.', 'answer' => null]);
     exit;
 }
 

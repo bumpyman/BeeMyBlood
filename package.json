@@ -1,0 +1,19 @@
+{
+  "name": "beemyblood-qualite",
+  "private": true,
+  "description": "Outils de contrôle de BeeMyBlood (tests, analyse statique). Rien d'ici n'est envoyé en ligne.",
+  "license": "AGPL-3.0-or-later",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/unite/*.test.js tests/serveur/*.test.js",
+    "test:navigateur": "node --test tests/navigateur/*.test.js",
+    "test:sql": "bash tests/sql/lancer.sh",
+    "syntaxe": "node tests/outils/syntaxe.js",
+    "lint": "eslint .",
+    "composants": "node tests/outils/composants.js --verifier"
+  },
+  "devDependencies": {
+    "eslint": "10.1.0",
+    "playwright": "1.63.0"
+  }
+}

@@ -21,4 +21,8 @@ return [
     'smtp_user' => '',
     'smtp_pass' => '',
     'smtp_from' => '',
+    // Facultatif : limites des assistants (api/garde.php), par adresse IP puis pour tout le site
+    'bot_max_minute' => 10,
+    'bot_max_heure' => 200,
+    'bot_max_jour' => 3000,
 ];

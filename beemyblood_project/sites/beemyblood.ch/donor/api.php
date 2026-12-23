@@ -23,11 +23,10 @@ define('ANTHROPIC_API_KEY', $bmbConfig['anthropic_api_key'] ?? 'YOUR_API_KEY_HER
 define('BMB_MODEL', $bmbConfig['model'] ?? 'claude-opus-5');
 define('BMB_WORKSPACE', $bmbConfig['anthropic_workspace_id'] ?? '');
 
-// Headers CORS pour permettre les requêtes depuis le navigateur
+// Origine : seules les pages du site utilisent ce relais depuis un navigateur (api/garde.php)
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
+require_once __DIR__ . '/../api/garde.php';
+bmb_garde_origine($bmbConfig);
 
 // Gérer les requêtes OPTIONS (preflight CORS)
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
@@ -37,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // Vérifier que c'est une requête POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
     echo json_encode(['error' => 'Méthode non autorisée. Utilisez POST.']);
     exit();
 }
@@ -69,17 +69,9 @@ $crsContext .= "\n\n" . bmb_condense_prescriptions('donneur');
 // TRAITEMENT DE LA REQUÊTE
 // ============================================================
 
-// Lire le corps de la requête
-$input = file_get_contents('php://input');
-$data = json_decode($input, true);
-
-// Vérifier que le message est présent
-if (!isset($data['message']) || empty(trim($data['message']))) {
-    echo json_encode(['error' => 'Message vide ou manquant.']);
-    exit();
-}
-
-$userMessage = trim($data['message']);
+// Lire et contrôler le corps de la requête (taille, type)
+$data = bmb_garde_corps();
+$userMessage = bmb_garde_question($data['message'] ?? null);
 
 // Langue choisie dans l'espace donneur (paramètre « lang » envoyé par donor/assets/app.js) : la réponse suit cette langue
 $bmbLangues = ['en' => 'anglais', 'de' => 'allemand de Suisse (tutoiement, « ss » au lieu de « ß »)', 'it' => 'italien de Suisse (tutoiement)', 'rm' => 'romanche, rumantsch grischun (tutoiement)'];
@@ -109,17 +101,8 @@ $messages = [];
 
 // Si un historique de conversation est fourni, l'utiliser
 if (isset($data['history']) && is_array($data['history'])) {
-    // Garder les 20 derniers messages max
-    $history = array_slice($data['history'], -20);
-    foreach ($history as $msg) {
-        if (isset($msg['role']) && isset($msg['content'])) {
-            $role = ($msg['role'] === 'assistant') ? 'assistant' : 'user';
-            $messages[] = [
-                'role' => $role,
-                'content' => $msg['content']
-            ];
-        }
-    }
+    // 20 derniers messages au plus, textes seulement
+    $messages = bmb_garde_historique($data['history']);
 } else {
     // Pas d'historique: juste le message courant
     $messages[] = [
@@ -142,7 +125,9 @@ if (!$lastMsg || $lastMsg['role'] !== 'user' || $lastMsg['content'] !== $userMes
 // APPEL À L'API ANTHROPIC
 // ============================================================
 
-$apiUrl = 'https://api.anthropic.com/v1/messages';
+bmb_garde_debit($bmbConfig);
+
+$apiUrl = bmb_url_claude();
 
 $requestData = [
     'model' => BMB_MODEL,
@@ -158,11 +143,7 @@ $ch = curl_init($apiUrl);
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_POST => true,
-    CURLOPT_HTTPHEADER => [
-        'Content-Type: application/json',
-        'x-api-key: ' . ANTHROPIC_API_KEY,
-        'anthropic-version: 2023-06-01'
-    ] + (BMB_WORKSPACE !== '' ? ['anthropic-workspace-id: ' . BMB_WORKSPACE] : []),
+    CURLOPT_HTTPHEADER => bmb_entetes_claude(ANTHROPIC_API_KEY, BMB_WORKSPACE),
     CURLOPT_POSTFIELDS => json_encode($requestData, JSON_UNESCAPED_UNICODE),
     CURLOPT_TIMEOUT => 30,
     CURLOPT_SSL_VERIFYPEER => true
@@ -178,8 +159,10 @@ $curlError = curl_error($ch);
 
 // Vérifier les erreurs cURL
 if ($curlError) {
+    bmb_journal_erreur('donor/api.php', 0, $curlError);
+    http_response_code(502);
     echo json_encode([
-        'error' => 'Erreur de connexion: ' . $curlError,
+        'error' => 'Assistant injoignable.',
         'reply' => 'Impossible de contacter le serveur. Veuillez réessayer ou appeler le 0800 148 148.'
     ]);
     exit();
@@ -187,11 +170,10 @@ if ($curlError) {
 
 // Vérifier le code HTTP
 if ($httpCode !== 200) {
-    $errorData = json_decode($response, true);
-    $errorMessage = isset($errorData['error']['message']) ? $errorData['error']['message'] : 'Erreur inconnue';
-    
+    bmb_journal_erreur('donor/api.php', (int) $httpCode, (string) $response);
+    http_response_code(502);
     echo json_encode([
-        'error' => 'Erreur API (HTTP ' . $httpCode . '): ' . $errorMessage,
+        'error' => 'Assistant indisponible.',
         'reply' => 'Service temporairement indisponible. Veuillez réessayer ou contacter le 0800 148 148.'
     ]);
     exit();
