@@ -209,12 +209,17 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // ---------- baromètre réel (Digital Shadow limité à l'état de départ) ----------
+  // Taux de remplissage de départ. Un groupe « non communiqué » (taux 0 dans api/donnees.php) n'est pas un groupe à zéro : niveau moyen.
+  function tauxDepart(g){
+    if(g.niveau==='inconnu' || g.couleur==='grey') return 70;
+    return g.taux!=null ? g.taux : ({green:80,blue:100,yellow:55,red:30}[g.couleur]||70);
+  }
   function chargerReel(){
     UI.reel = null; UI.reelDate = null;
     fetch('../api/donnees.php').then(function(r){ return r.json(); }).then(function(j){
       var code = API_REGION[cle()]||'gesamt', e = (j.stocks||[]).filter(function(s){ return s.code===code; })[0] || (j.stocks||[])[0];
       if(!e || !e.groupes) return;
-      var reel = {}; e.groupes.forEach(function(g){ var k = g.groupe.replace('-','−'); if(PARTS[k]!=null) reel[k] = g.taux!=null ? g.taux : ({green:80,blue:100,yellow:55,red:30,grey:70}[g.couleur]||70); });
+      var reel = {}; e.groupes.forEach(function(g){ var k = g.groupe.replace('-','−'); if(PARTS[k]!=null) reel[k] = tauxDepart(g); });
       UI.reel = reel; UI.reelDate = e.date+' · '+e.label; if(UI.vue==='scenario') rendre();
     }).catch(function(){});
   }

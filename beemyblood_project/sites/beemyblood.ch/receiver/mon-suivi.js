@@ -130,10 +130,12 @@
   }
 
   // ---------- Traitement chélateur ----------
-  function serieJours(prises){ var n = 0, d = new Date(auj()); if(prises.indexOf(auj()) < 0) d.setDate(d.getDate() - 1); while(prises.indexOf(d.toISOString().slice(0,10)) >= 0){ n++; d.setDate(d.getDate() - 1); } return n; }
+  // Date (AAAA-MM-JJ) d'il y a n jours, calculée en temps universel : le passage à l'heure d'hiver ne décale pas le jour
+  function jourAvant(n){ var d = new Date(auj()); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0,10); }
+  function serieJours(prises){ var n = 0, i = prises.indexOf(auj()) < 0 ? 1 : 0; while(prises.indexOf(jourAvant(i)) >= 0){ n++; i++; } return n; }
   function rendreChelation(c){
     var prises = (P().prises || []), fait = prises.indexOf(auj()) >= 0, n = serieJours(prises), jours = '';
-    for(var i = 6; i >= 0; i--){ var d = new Date(auj()); d.setDate(d.getDate() - i); var iso = d.toISOString().slice(0,10), ok = prises.indexOf(iso) >= 0; jours += '<div class="streak-d'+(ok ? ' streak-ok' : '')+'" title="'+esc(dateFr(iso))+'">'+(ok ? '✓' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', { weekday:'narrow' }))+'</div>'; }
+    for(var i = 6; i >= 0; i--){ var iso = jourAvant(i), d = new Date(iso), ok = prises.indexOf(iso) >= 0; jours += '<div class="streak-d'+(ok ? ' streak-ok' : '')+'" title="'+esc(dateFr(iso))+'">'+(ok ? '✓' : d.toLocaleDateString(window.bmbLocale || 'fr-CH', { weekday:'narrow' }))+'</div>'; }
     c.innerHTML = carte('💊 Mon traitement', '<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.5rem"><div style="font-size:2.55rem;font-weight:800;font-family:var(--fd);color:var(--grn)">'+n+'</div><div><div style="font-size:.9rem;font-weight:600">'+pl(n, 'jour consécutif', 'jours consécutifs')+'</div><div style="font-size:.82rem;color:var(--td)">'+prises.length+' '+pl(prises.length, 'prise notée', 'prises notées')+' au total</div></div></div>'
       + '<div style="font-size:.84rem;color:var(--td);margin-bottom:.3rem">Les 7 derniers jours</div><div class="streak">'+jours+'</div>'
       + '<button type="button" class="btn '+(fait ? 'bo' : 'bp')+'" style="width:100%;justify-content:center;margin-top:.75rem" data-rs="prise">'+(fait ? '↩️ Annuler la prise d’aujourd’hui' : '✅ Pris aujourd’hui')+'</button>'

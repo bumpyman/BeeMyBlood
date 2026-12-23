@@ -281,7 +281,7 @@
   }
 
   // ---------- Journal et rapports ----------
-  function csv(lignes){ return lignes.map(function(l){ return l.map(function(v){ v=String(v==null?'':v); return /[";\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(';'); }).join('\r\n'); }
+  function csv(lignes){ return lignes.map(function(l){ return l.map(function(v){ v=String(v==null?'':v); if(/^[=+\-@\t\r]/.test(v) && !/^[+-]?\d+([.,]\d+)?$/.test(v)) v="'"+v; /* une cellule n'est jamais lue comme une formule par un tableur */ return /[";\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(';'); }).join('\r\n'); }
   function telecharger(nom, contenu){ var b = new Blob(['﻿'+contenu], {type:'text/csv;charset=utf-8'}), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function rJournal(){
     var el = document.getElementById('cy-journal'); if(!el||!E) return; lex(el);
