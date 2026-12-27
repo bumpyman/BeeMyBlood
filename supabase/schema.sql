@@ -2,6 +2,9 @@
 -- BeeMyBlood — accès alpha : demandes d'invitation, codes, NDA, journal
 -- À exécuter UNE fois dans Supabase > SQL Editor (projet uyrpozgbfklqfltnduvv).
 -- Rejouable : tout est en "if not exists" / "create or replace".
+-- ATTENTION : ne pas le rejouer seul une fois les scripts datés exécutés. Il retire les droits d'exécution de toutes les
+-- fonctions du schéma public et remet d'anciennes versions (demander_acces, mon_etat, est_admin) : le portail, les
+-- témoignages et les profils seraient fermés jusqu'au rejeu des scripts datés, dans l'ordre.
 -- Principe : aucune table n'est lisible ou modifiable directement depuis le
 -- navigateur (RLS sans policy). Tout passe par les fonctions ci-dessous,
 -- qui vérifient elles-mêmes qui appelle (auth.uid(), courriel du jeton).

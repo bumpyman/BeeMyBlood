@@ -76,6 +76,7 @@ beemyblood_project/sites/beemyblood.ch/   # deployable web root (upload as-is to
 ├── acces/index.html           # public access request form (1 to 3 spaces)
 ├── connexion/index.html       # single login page, then choice of space
 ├── admin/index.html           # admin: approve requests, spaces, signatures, journal
+├── api/garde.php              # shared guard of the BeeBot proxies: origin, size, rate limits, generic errors
 ├── api/collectes.php          # full official blood-drive calendar per canton (cached 12 h)
 ├── api/donnees.php            # daily data: official blood supply barometer, collection dates per canton, HUG list, Swiss news (cached 1 h)
 ├── config.example.php         # copy to config.php and add your Anthropic API key
@@ -103,6 +104,20 @@ On this project, deployment is automatic: the GitHub Actions workflow `.github/w
 
 For local frontend work you can open the HTML files directly or serve the folder with any static server. The BeeBots need PHP.
 
+### Checks before merging
+
+The site has no build step. Node 22, PHP 8.3 and PostgreSQL 16 are only needed for the checks, which contact no real service:
+
+```bash
+npm install --ignore-scripts
+npm run syntaxe && npm run lint && npm run composants   # syntax, static analysis with a ratchet, third-party inventory
+npm test                                                # compatibility, donation intervals, digital twin, PHP endpoints
+npm run test:navigateur                                 # every page in Chromium, injection tests
+npm run test:sql                                        # Supabase scripts replayed on a throwaway database
+```
+
+`.github/workflows/controles.yml` runs them on every pull request, without secrets. Documentation: [architecture](docs/ARCHITECTURE.md), [security review](docs/SECURITE.md), [clinical rules to be reviewed](docs/REVUE-CLINIQUE.md), [third-party components](docs/COMPOSANTS.md).
+
 ### Email notification of access requests
 
 Each new row in demandes_acces triggers (via pg_net, see supabase/2026-09-09-notification-demandes.sql) a POST to api/notif.php, which emails the request to admin_email from config.php. The trigger sends the header X-BMB-Secret; it must equal notif_secret in config.php, otherwise the call is refused. Sending goes through SMTP when smtp_user and smtp_pass are set in config.php (a mailbox of the domain, mail.infomaniak.com, port 465), otherwise through PHP mail(), which Infomaniak disables by default (Manager > Web hosting > PHP). The recent calls and their HTTP status are visible in Supabase with `select * from net._http_response order by id desc limit 5;`.
@@ -115,7 +130,7 @@ Each new row in demandes_acces triggers (via pg_net, see supabase/2026-09-09-not
 curl -s "https://beemyblood.ch/api/donnees.php?force=1" | head -c 300
 ```
 
-Otherwise the change shows up at the latest 1 hour later. If the cache folder is not writable on the server, everything still works, just without caching.
+`force=1` is honoured at most once every two minutes. Otherwise the change shows up at the latest 1 hour later. If the cache folder is not writable on the server, everything still works, just without caching.
 
 ## Data and privacy
 

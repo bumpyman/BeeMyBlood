@@ -624,6 +624,7 @@ async function sendBeeBot(){
         .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
         .replace(/\n\n/g,'<br><br>')
         .replace(/\n/g,'<br>');
+      reply=window.bmbNettoyerHtml?bmbNettoyerHtml(reply):bmbEsc(data.reply); // réponse du modèle : mise en forme seulement
       msgs.innerHTML+='<div class="beebot-msg bot">'+reply+'</div>';
       msgs.scrollTop=msgs.scrollHeight;
       chatApiAvailable=true;
@@ -1017,7 +1018,7 @@ function bmbRenderDonnees(d){
     try { var sb = window.BeeAcces && window.BeeAcces.client && window.BeeAcces.client(); if(sb) sb.rpc('cd_evenement', { p:{ region:region||'geneve', type:'clic_reservation', ref:String(ref||url||'').slice(0,200) } }).then(function(){}, function(){}); } catch(e){}
     return true;
   };
-  function bmbReserverBtn(url, ref, region){ if(!url) return ''; return '<a href="'+bmbEsc(url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" onclick="bmbReserver(this.href,'+JSON.stringify(String(ref||'')).replace(/"/g,'&quot;')+','+JSON.stringify(String(region||'geneve')).replace(/"/g,'&quot;')+')" style="flex:none;align-self:center;background:linear-gradient(135deg,var(--gold),var(--gold-glow));color:var(--dark);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">'+bmbLibelleLien(url)+'</a>'; }
+  function bmbReserverBtn(url, ref, region){ if(!url) return ''; return '<a href="'+bmbEsc(url)+'" target="_blank" aria-describedby="ext-link-notice" rel="noopener" onclick="bmbReserver(this.href,'+bmbEsc(JSON.stringify(String(ref||'')))+','+bmbEsc(JSON.stringify(String(region||'geneve')))+')" style="flex:none;align-self:center;background:linear-gradient(135deg,var(--gold),var(--gold-glow));color:var(--dark);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">'+bmbLibelleLien(url)+'</a>'; }
   // Fichier d'agenda (.ics) pour une collecte : date ISO, horaire « 13h30 – 19h30 », lieu, lien officiel
   window.bmbIcs=function(titre, dateIso, horaire, lieu, url){
     var m=(horaire||'').match(/(\d{1,2})h(\d{2})?\D+(\d{1,2})h(\d{2})?/), d=(dateIso||'').replace(/-/g,'');
@@ -1027,7 +1028,7 @@ function bmbRenderDonnees(d){
     var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BeeMyBlood//Collectes//FR','BEGIN:VEVENT','UID:bmb-'+d+'-'+Math.random().toString(36).slice(2,8)+'@beemyblood.ch','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Europe/Zurich:'+d+'T'+deb,'DTEND;TZID=Europe/Zurich:'+d+'T'+fin,'SUMMARY:'+esc('Don de sang · '+titre),'LOCATION:'+esc(lieu),'DESCRIPTION:'+esc('Collecte mobile. Détails et réservation : '+(url||'')+' — Rappel : mangez et buvez avant, apportez une pièce d’identité.'),'URL:'+(url||''),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc('Demain : don de sang à '+lieu),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
     var b=new Blob([ics],{type:'text/calendar;charset=utf-8'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='don-de-sang-'+d+'.ics'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
   };
-  function bmbIcsBtn(titre, dateIso, horaire, lieu, url){ if(!dateIso) return ''; var arg=[titre,dateIso,horaire,lieu,url].map(function(v){ return "'"+String(v||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/</g,'')+"'"; }).join(','); return '<button type="button" onclick="bmbIcs('+arg.replace(/"/g,'&quot;')+')" title="Ajouter à mon agenda" style="flex:none;align-self:center;margin-left:6px;background:none;border:1px solid var(--dark-border);color:var(--gold);border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer">📅</button>'; }
+  function bmbIcsBtn(titre, dateIso, horaire, lieu, url){ if(!dateIso) return ''; var arg=[titre,dateIso,horaire,lieu,url].map(function(v){ return "'"+String(v||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/</g,'')+"'"; }).join(','); return '<button type="button" onclick="bmbIcs('+bmbEsc(arg)+')" title="Ajouter à mon agenda" style="flex:none;align-self:center;margin-left:6px;background:none;border:1px solid var(--dark-border);color:var(--gold);border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer">📅</button>'; }
   function bmbCantonHtml(code){
     var c=CANTONS_DATA[code]; if(!c||!c.items||!c.items.length) return '<div style="padding:6px 0">Aucune date publiée pour ce canton en ce moment. <a href="https://www.blutspende.ch/fr/dates-de-collecte-de-sang" target="_blank" aria-describedby="ext-link-notice" rel="noopener" style="color:var(--gold)">Recherche officielle</a></div>';
     return '<div style="font-size:12px;color:var(--text-muted);margin-bottom:4px">'+bmbEsc(c.nom)+' — dates publiées par Transfusion CRS Suisse (collectes mobiles d’abord, puis rendez-vous en centre)</div>'

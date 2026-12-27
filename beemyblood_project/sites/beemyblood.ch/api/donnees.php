@@ -43,10 +43,19 @@ $NIVEAUX = [
 
 // ---------- cache ----------
 // cache valide : moins de 1 h ET plus récent que ce script (un nouveau donnees.php invalide le cache tout seul)
-if (!$FORCE && is_file($CACHE) && (time() - filemtime($CACHE)) < $TTL && filemtime($CACHE) >= filemtime(__FILE__)) {
-    readfile($CACHE);
-    exit;
+// « force=1 » rafraîchit au plus une fois toutes les deux minutes : chaque relevé demande une vingtaine de requêtes aux sources
+$VERROU = __DIR__ . '/cache/donnees.verrou';
+$ATTENTE_FORCE = 120;
+if (is_file($CACHE)) {
+    $age = time() - filemtime($CACHE);
+    $aJour = filemtime($CACHE) >= filemtime(__FILE__);
+    $enCours = is_file($VERROU) && (time() - filemtime($VERROU)) < 60; // un relevé vient de commencer, ou d'échouer
+    if (($aJour && $age < ($FORCE ? $ATTENTE_FORCE : $TTL)) || $enCours) {
+        readfile($CACHE);
+        exit;
+    }
 }
+@touch($VERROU);
 
 function bmb_get($url, $timeout = 12) {
     global $UA;
@@ -216,6 +225,7 @@ if ($rss) {
     $xml = simplexml_load_string($rss);
     if ($xml && isset($xml->channel->item)) {
         foreach ($xml->channel->item as $it) {
+            if (!preg_match('#^https?://#i', (string) $it->link)) continue; // seules les adresses web sont affichées
             $titre = (string) $it->title;
             $src = isset($it->source) ? (string) $it->source : '';
             if ($src && substr($titre, -strlen(' - ' . $src)) === ' - ' . $src) $titre = substr($titre, 0, -strlen(' - ' . $src));
@@ -279,11 +289,18 @@ $out = [
     'erreurs' => $erreurs,
 ];
 
+// Baromètre injoignable alors que le reste répond : les derniers stocks connus restent affichés, avec la date de leur relevé
+if (!$stocks && is_file($CACHE)) {
+    $avant = json_decode((string) @file_get_contents($CACHE), true);
+    if (!empty($avant['stocks'])) $out['stocks'] = $avant['stocks'];
+}
 $json = json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-$ok = $stocks || $collectes || $cantons || $actus;
+// Un canton sans date ne compte pas comme une source lue : la liste des 26 cantons existe toujours, même quand rien ne répond
+$ok = $stocks || $collectes || array_filter($cantons, function ($c) { return !empty($c['items']); }) || $actus;
 if ($ok) {
     if (!is_dir(dirname($CACHE))) @mkdir(dirname($CACHE), 0755, true);
     @file_put_contents($CACHE, $json, LOCK_EX);
+    @unlink($VERROU);
 } elseif (is_file($CACHE)) {
     // sources injoignables : on sert le dernier cache connu
     readfile($CACHE);

@@ -80,7 +80,7 @@ td input[type=checkbox]{width:20px;height:20px;margin:2px}
   <p class="muted">Cochez les espaces à ouvrir puis approuvez : l’accès est lié à l’adresse du demandeur, s’active à sa première connexion et peut être modifié ensuite (« Mettre à jour »). À l’approbation, le courriel de confirmation part aussitôt : depuis l’adresse du site, ou depuis la vôtre si vous choisissez « Autre adresse » (votre logiciel de courriel s’ouvre avec le message prêt). Il liste les espaces ouverts et, le cas échéant, ceux qui ne le sont pas. La case « Développeur (tout) » donne les trois espaces et cette page d’administration. Les données ne sont accessibles qu’aux adresses listées dans la table <code>admins</code>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="../acces.js?v=20261226b" data-espace="admin" data-racine="../" defer></script>
+<script src="../acces.js?v=20261227a" data-espace="admin" data-racine="../" defer></script>
 <script>
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function T(s){ return window.bmbT ? window.bmbT(s) : s; }
@@ -88,7 +88,7 @@ function dt(s){ return s ? new Date(s).toLocaleString(window.bmbLocale||'fr-CH',
 var ROLES={donneur:'Donneur·se',receveur:'Receveur·se',pro:'Professionnel·le',admin:'Admin',developpeur:'Développeur (tout)'};
 var URLS={donneur:'https://beemyblood.ch/donor/',receveur:'https://beemyblood.ch/receiver/',pro:'https://beemyblood.ch/pro/'};
 function rolesDe(d){ return (d.roles_approuves&&d.roles_approuves.length)?d.roles_approuves:(d.roles&&d.roles.length?d.roles:(d.role?[d.role]:[])); }
-function libRoles(r){ return (r||[]).map(function(x){return '<span>'+(ROLES[x]||x)+'</span>';}).join(', '); }
+function libRoles(r){ return (r||[]).map(function(x){return '<span>'+(ROLES[x]||esc(x))+'</span>';}).join(', '); }
 var sb, codes={};
 var PANNEAUX=['demandes','acces','signatures','journal','recits','annonces','audits','benevoles'];
 function ouvrirOnglet(nom){ if(PANNEAUX.indexOf(nom)<0) return; document.querySelectorAll('.tab').forEach(function(x){ var on=x.dataset.t===nom; x.classList.toggle('on',on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); PANNEAUX.forEach(function(p){ document.getElementById('pan-'+p).classList.toggle('hidden', p!==nom); }); }
@@ -164,7 +164,8 @@ function dessinerDemandes(){
     document.getElementById('demandes').innerHTML = rows.length ? '<table><tr><th>Date</th><th>Nom</th><th>Courriel</th><th>Espaces</th><th>Organisation / motif</th><th>Statut</th><th><span class="sr-only">Actions</span></th></tr>'
       + rows.map(function(d){
         var code=codes[d.id];
-        var cases = ['donneur','receveur','pro','developpeur'].map(function(x){ return '<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;font-size:12px"><input type="checkbox" data-role="'+x+'" '+((d.roles||[]).indexOf(x)>=0?'checked':'')+'> '+ROLES[x]+'</label>'; }).join('');
+        // Une demande vient du formulaire public : l'espace « développeur » (tous les droits) n'est jamais coché d'avance
+        var cases = ['donneur','receveur','pro','developpeur'].map(function(x){ return '<label style="display:inline-flex;gap:4px;align-items:center;margin-right:8px;font-size:12px"><input type="checkbox" data-role="'+x+'" '+(x!=='developpeur'&&(d.roles||[]).indexOf(x)>=0?'checked':'')+'> '+ROLES[x]+'</label>'; }).join('');
         var act = d.statut==='en_attente' ? '<div style="margin-bottom:6px">'+cases+'</div>'+choix+'<button class="b p" data-a="ok" data-id="'+d.id+'">Approuver les espaces cochés</button> <button class="b d" data-a="non" data-id="'+d.id+'">Refuser</button>'
                 : d.statut==='approuvee' ? '<div class="mail"><span>Ouvert jusqu’au '+dt(d.code_expire_le)+'</span> · '+traceEnvoi(d)+(envoi.pret?'<button class="b" data-a="envoyer" data-id="'+d.id+'">✉️ '+(d.confirmation_envoyee_le?'Renvoyer':'Envoyer')+' depuis '+esc(envoi.expediteur)+'</button> · ':'')+'<a href="'+lienCourriel(d)+'" data-brouillon="'+d.id+'">✉️ Écrire depuis mon adresse</a> · <button class="b d" data-a="non" data-id="'+d.id+'">Annuler l’approbation</button></div><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Met à jour les espaces et prolonge de 30 jours">Mettre à jour</button>'
                 : d.statut==='activee' ? '<span class="muted"><span>compte actif</span> · '+libRoles(d.roles_approuves)+'</span><div style="margin:6px 0">'+cases.replace(/checked/g,'').replace(/data-role="(donneur|receveur|pro|developpeur)"/g,function(m0,x){ return 'data-role="'+x+'"'+((d.roles_approuves||[]).indexOf(x)>=0?' checked':''); })+'</div><button class="b" data-a="ok" data-id="'+d.id+'" title="Modifie les espaces du compte">Mettre à jour</button>' : '<span class="muted">'+esc(d.note_admin||'')+'</span>';

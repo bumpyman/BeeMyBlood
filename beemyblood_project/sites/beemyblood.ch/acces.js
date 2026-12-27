@@ -57,6 +57,9 @@
     ['gate-overlay','gate','loginPage'].forEach(function(id){ var el=document.getElementById(id); if(el){ el.style.display='none'; el.setAttribute('data-bmba-masque','1'); } });
   }
 
+  // Le nom vient de la demande d'accès, que n'importe qui peut déposer pour l'adresse d'une autre personne : toujours échappé avant affichage
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
   var wrap = null, veille = null, avantEcran = null;
   // Tant que l'écran d'accès est affiché, le reste de la page est inerte : ni le clavier ni un lecteur d'écran ne passent derrière
   function isoler(oui){
@@ -137,7 +140,7 @@
     ecran(etapes(1)+'<div class="bmba-h">'+titre+'</div><p class="bmba-p">'+(INTRO[ESPACE]||INTRO.connexion)+'</p>'
       +essais
       +(choix?'<div class="bmba-q">Déjà invité·e ?</div>':'')
-      +'<input class="bmba-in" id="bmbaEmail" type="email" autocomplete="email" inputmode="email" aria-label="Adresse courriel" aria-describedby="bmbaErr" placeholder="prenom.nom@exemple.ch" value="'+(pre||'')+'">'
+      +'<input class="bmba-in" id="bmbaEmail" type="email" autocomplete="email" inputmode="email" aria-label="Adresse courriel" aria-describedby="bmbaErr" placeholder="prenom.nom@exemple.ch" value="'+esc(pre||'')+'">'
       +'<button class="bmba-btn" id="bmbaSend">Recevoir mon code</button>'
       +'<p class="bmba-note">'+(choix?'Même adresse que votre demande. ':'')+'Un code reçu par courriel remplace le mot de passe. Vous restez connecté·e sur cet appareil.</p>'
       +'<div class="bmba-err" id="bmbaErr" role="alert"></div>'
@@ -159,7 +162,7 @@
 
   // ---------- Étape 2 : code reçu par courriel ----------
   function ecranCode(email){
-    ecran(etapes(2)+'<div class="bmba-h">Saisissez le code reçu</div><p class="bmba-p">Un code vient d’être envoyé à <b>'+email+'</b>. Rien reçu ? Vérifiez les courriels indésirables.</p>'
+    ecran(etapes(2)+'<div class="bmba-h">Saisissez le code reçu</div><p class="bmba-p">Un code vient d’être envoyé à <b>'+esc(email)+'</b>. Rien reçu ? Vérifiez les courriels indésirables.</p>'
       +'<input class="bmba-in code" id="bmbaOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" aria-label="Code reçu par courriel" aria-describedby="bmbaErr" placeholder="········">'
       +'<button class="bmba-btn" id="bmbaVerif">Valider</button><button class="bmba-btn sec" id="bmbaBack">Changer d’adresse</button><div class="bmba-err" id="bmbaErr" role="alert"></div>'+pied);
     var go = function(){
@@ -180,10 +183,10 @@
   // ---------- Étape 2b : pas d'accès pour ce courriel ----------
   function ecranInvitation(){
     var d=etat.demande, txt;
-    if(d==='en_attente') txt='Votre demande pour <b>'+etat.email+'</b> est <b>en attente d’approbation</b>. Vous recevrez un courriel dès qu’elle sera validée.';
-    else if(d==='refusee') txt='La demande pour <b>'+etat.email+'</b> n’a pas été retenue. Une erreur ? Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.';
+    if(d==='en_attente') txt='Votre demande pour <b>'+esc(etat.email)+'</b> est <b>en attente d’approbation</b>. Vous recevrez un courriel dès qu’elle sera validée.';
+    else if(d==='refusee') txt='La demande pour <b>'+esc(etat.email)+'</b> n’a pas été retenue. Une erreur ? Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.';
     else if(d==='activee') txt='Cet accès est déjà activé sur un autre compte. Écrivez à <a href="mailto:contact@beemyblood.ch" style="color:var(--a-or)">contact@beemyblood.ch</a>.';
-    else txt='L’adresse <b>'+etat.email+'</b> attend encore une invitation. Vous avez fait votre demande avec une autre adresse ? Reconnectez-vous avec celle-ci. Sinon, demandez un accès.';
+    else txt='L’adresse <b>'+esc(etat.email)+'</b> attend encore une invitation. Vous avez fait votre demande avec une autre adresse ? Reconnectez-vous avec celle-ci. Sinon, demandez un accès.';
     ecran(etapes(2)+'<div class="bmba-h">Accès pas encore ouvert</div><p class="bmba-p">'+txt+'</p>'
       +(d?'' : '<a class="bmba-btn" style="display:block;text-align:center;text-decoration:none" href="'+RACINE+'acces/'+(ESPACE!=='connexion'?'?espace='+ESPACE:'')+'">Demander un accès</a>')
       +'<button class="bmba-btn sec" id="bmbaRetry">Vérifier à nouveau</button><button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button><div class="bmba-err" id="bmbaErr" role="alert"></div>'+pied);
@@ -196,7 +199,7 @@
     sb.rpc('nda_courant').then(function(r){
       if(r.error || !r.data) throw (r.error || new Error('NDA indisponible'));
       var nda = r.data;
-      ecran(etapes(3)+'<div class="bmba-h">'+nda.titre+'</div><p class="bmba-p">Version '+nda.version+'. Lisez le texte jusqu’en bas, puis signez en indiquant votre nom.</p>'
+      ecran(etapes(3)+'<div class="bmba-h">'+esc(nda.titre)+'</div><p class="bmba-p">Version '+esc(nda.version)+'. Lisez le texte jusqu’en bas, puis signez en indiquant votre nom.</p>'
         +'<div class="bmba-nda" id="bmbaNdaTxt" tabindex="0" role="group" aria-label="Texte de l’accord">'+nda.texte.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>'
         +'<p class="bmba-note bmba-foi"'+((window.bmbLangue||'fr')==='fr'?' hidden':'')+'>La version française fait foi.</p>'
         +'<label class="bmba-check"><input type="checkbox" id="bmbaLu" disabled> <span>J’ai lu l’accord de confidentialité et je l’accepte (la case se débloque une fois le texte lu jusqu’au bout).</span></label>'
@@ -214,14 +217,14 @@
           .catch(function(e){ btn.disabled=false; btn.textContent='Signer et entrer'; document.getElementById('bmbaErr').textContent=msgErreur(e); });
       };
       document.getElementById('bmbaOut').onclick = deconnecter;
-    }).catch(function(e){ ecran('<div class="bmba-h">Accord indisponible</div><p class="bmba-p">'+msgErreur(e)+'</p><button class="bmba-btn" onclick="location.reload()">Réessayer</button>'); });
+    }).catch(function(e){ ecran('<div class="bmba-h">Accord indisponible</div><p class="bmba-p">'+esc(msgErreur(e))+'</p><button class="bmba-btn" onclick="location.reload()">Réessayer</button>'); });
   }
 
   // ---------- Page de connexion unique : choix de l'espace ----------
   function ecranChoix(){
     var r = rolesDe(etat).filter(function(x){ return x!=='admin' || etat.admin || etat.developpeur; });
     if(r.length===1){ location.replace(RACINE+CHEMINS[r[0]]); return; }
-    ecran('<div class="bmba-h">Bonjour '+(etat.nom||etat.email)+'</div><p class="bmba-p">Quel espace ouvrir ?</p>'
+    ecran('<div class="bmba-h">Bonjour '+esc(etat.nom||etat.email)+'</div><p class="bmba-p">Quel espace ouvrir ?</p>'
       + r.map(function(x){ return '<a class="bmba-btn bmba-choix" href="'+RACINE+CHEMINS[x]+'">'+ICONES[x]+' '+LIBELLES[x]+'</a>'; }).join('')
       + '<button class="bmba-btn sec" id="bmbaOut">Se déconnecter</button>');
     document.getElementById('bmbaOut').onclick=deconnecter;
@@ -302,11 +305,11 @@
     document.body.style.overflow='';
     if(!document.querySelector('.bmba-user')){
       var u=document.createElement('div'); u.className='bmba-user'; u.setAttribute('role','button'); u.setAttribute('tabindex','0'); u.setAttribute('aria-label','Mon compte'); u.setAttribute('aria-haspopup','true'); u.setAttribute('aria-expanded','false');
-      u.innerHTML='<span>👤 <b>'+(etat.nom||etat.email)+'</b>'+(etat.developpeur?' · dev':'')+'</span><a href="'+RACINE+'connexion/" title="Changer d’espace" style="color:var(--a-or);text-decoration:none">Espaces</a><button type="button" title="Se déconnecter">Quitter</button>';
+      u.innerHTML='<span>👤 <b>'+esc(etat.nom||etat.email)+'</b>'+(etat.developpeur?' · dev':'')+'</span><a href="'+RACINE+'connexion/" title="Changer d’espace" style="color:var(--a-or);text-decoration:none">Espaces</a><button type="button" title="Se déconnecter">Quitter</button>';
       u.querySelector('button').onclick=deconnecter; document.body.appendChild(u);
       // sur mobile la pastille ouvre un petit menu (nom, espaces, quitter)
       var fermerMenu=function(retour){ var old=document.querySelector('.bmba-menu'); if(old) old.remove(); u.setAttribute('aria-expanded','false'); if(retour) u.focus(); };
-      u.addEventListener('click', function(ev){ if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A') return; if(document.querySelector('.bmba-menu')){ fermerMenu(false); return; } var m=document.createElement('div'); m.className='bmba-menu'; m.innerHTML='<b>'+(etat.nom||etat.email)+'</b><a href="'+RACINE+'connexion/">Changer d’espace</a><button type="button">Se déconnecter</button>'; m.querySelector('button').onclick=deconnecter; m.style.bottom=(parseInt(getComputedStyle(u).bottom,10)+46)+'px'; u.parentNode.insertBefore(m, u.nextSibling); u.setAttribute('aria-expanded','true'); m.addEventListener('keydown', function(e3){ if(e3.key==='Escape'){ e3.stopPropagation(); fermerMenu(true); } }); setTimeout(function(){ document.addEventListener('click', function h(e2){ if(!m.contains(e2.target)&&e2.target!==u){ if(document.body.contains(m)) fermerMenu(false); document.removeEventListener('click',h); } }); },0); });
+      u.addEventListener('click', function(ev){ if(ev.target.tagName==='BUTTON'||ev.target.tagName==='A') return; if(document.querySelector('.bmba-menu')){ fermerMenu(false); return; } var m=document.createElement('div'); m.className='bmba-menu'; m.innerHTML='<b>'+esc(etat.nom||etat.email)+'</b><a href="'+RACINE+'connexion/">Changer d’espace</a><button type="button">Se déconnecter</button>'; m.querySelector('button').onclick=deconnecter; m.style.bottom=(parseInt(getComputedStyle(u).bottom,10)+46)+'px'; u.parentNode.insertBefore(m, u.nextSibling); u.setAttribute('aria-expanded','true'); m.addEventListener('keydown', function(e3){ if(e3.key==='Escape'){ e3.stopPropagation(); fermerMenu(true); } }); setTimeout(function(){ document.addEventListener('click', function h(e2){ if(!m.contains(e2.target)&&e2.target!==u){ if(document.body.contains(m)) fermerMenu(false); document.removeEventListener('click',h); } }); },0); });
       u.addEventListener('keydown', function(ev){ if(ev.target!==u) return; if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); u.click(); var l=document.querySelector('.bmba-menu a'); if(l) l.focus(); } else if(ev.key==='Escape'){ fermerMenu(true); } });
       // se place juste au-dessus du bouton Lexique (bas gauche), jamais sur les menus de la page
       var placer=function(){ var pill=document.querySelector('.bmb-pill'); u.style.bottom = pill ? (parseInt(getComputedStyle(pill).bottom,10)+(window.innerWidth<=640?0:38))+'px' : '14px'; };
@@ -334,7 +337,7 @@
       if(ESPACE==='connexion'){ ecranChoix(); return; }
       if(!peutAcceder(etat, ESPACE)){ ecranRefus(); return; }
       deverrouiller();
-    }).catch(function(e){ ecran('<div class="bmba-h">Connexion impossible</div><p class="bmba-p">'+msgErreur(e)+'</p><button class="bmba-btn" onclick="location.reload()">Réessayer</button>'+pied); });
+    }).catch(function(e){ ecran('<div class="bmba-h">Connexion impossible</div><p class="bmba-p">'+esc(msgErreur(e))+'</p><button class="bmba-btn" onclick="location.reload()">Réessayer</button>'+pied); });
   }
 
   // Erreur renvoyée par Supabase dans l'URL après un clic sur un lien de courriel (expiré, déjà utilisé…)
