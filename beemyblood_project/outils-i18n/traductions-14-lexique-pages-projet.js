@@ -7,7 +7,7 @@ module.exports = {
   "Rechercher": ["Search", "Suchen", "Cercare", "Tschertgar"],
   "Aucun terme trouvé.": ["No term found.", "Kein Begriff gefunden.", "Nessun termine trovato.", "Nagin term chattà."],
   "Écran du jumeau numérique qui rejoue une journée simulée heure par heure : stock par groupe, commandes en attente, poches qui périment, événements du jour.": [
-    "Screen of the digital twin that replays a simulated day hour by hour: stock by group, pending orders, units expiring, events of the day.",
+    "Screen of the digital twin that replays a simulated day hour by hour: inventory by group, pending orders, units expiring, events of the day.",
     "Bildschirm des digitalen Zwillings, der einen simulierten Tag Stunde für Stunde nachspielt: Bestand pro Blutgruppe, offene Bestellungen, ablaufende Beutel, Ereignisse des Tages.",
     "Schermata del gemello digitale che riproduce una giornata simulata ora per ora: scorte per gruppo, ordini in attesa, sacche in scadenza, eventi del giorno.",
     "Visur dal schumellin digital che reproducescha in di simulà ura per ura: reserva tenor gruppa, empustaziuns en spetga, satgs che scadan, occurrenzas dal di."],

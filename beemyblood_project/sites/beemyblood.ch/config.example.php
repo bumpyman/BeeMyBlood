@@ -11,11 +11,14 @@ return [
     'anthropic_workspace_id' => '',
     // Modèle Claude utilisé par tous les BeeBots (alias sans date, robuste aux retraits de modèles)
     'model' => 'claude-opus-5',
-    // Notification des demandes d'accès (api/notif.php) : destinataire et secret partagé avec le déclencheur Supabase
+    // Courriels à l'équipe à chaque dépôt (api/notif.php : demandes d'accès, bénévoles, témoignages, annonces, audits) :
+    // destinataire et secret partagé avec les déclencheurs Supabase
     // (même valeur que __SECRET__ dans supabase/2026-09-09-notification-demandes.sql ; une chaîne aléatoire d'au moins 24 caractères)
     'admin_email' => 'contact@beemyblood.ch',
     'notif_secret' => '',
-    // Envoi SMTP des notifications (recommandé : Infomaniak désactive mail() par défaut) : un compte courriel du domaine
+    // Envoi SMTP (recommandé : Infomaniak désactive mail() par défaut) : un compte courriel du domaine.
+    // Ce compte envoie les courriels à l'équipe et le courriel de confirmation aux personnes dont la demande d'accès
+    // est approuvée (api/confirmation.php). 'smtp_from' est l'adresse affichée comme expéditeur (par défaut, le compte).
     'smtp_host' => 'mail.infomaniak.com',
     'smtp_port' => 465,
     'smtp_user' => '',

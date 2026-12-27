@@ -112,21 +112,44 @@ nav>.bmb-menu:not(:last-child){margin-right:12px}
 .bmb-menu-liens a[aria-current]:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .bmb-menu-liens>[class]{align-self:flex-start;margin:6px 10px 8px}
 @media (min-width:1640px){
-  /* Écran large : les liens s'affichent à plat, sans le bouton. Un navigateur qui ne connaît pas
+  /* Sans script, écran large : les liens s'affichent à plat, sans le bouton. Un navigateur qui ne connaît pas
      ::details-content garde le bouton « Menu », qui fonctionne à toutes les largeurs. */
   @supports selector(::details-content){
-    .bmb-menu>summary{display:none}
-    .bmb-menu::details-content{content-visibility:visible;display:block}
-    .bmb-menu-liens{position:static;flex-direction:row;align-items:center;gap:22px;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
-    .bmb-menu-liens a:not([class]){padding:0;border-radius:0}
-    .bmb-menu-liens>a:not([class]):last-child{margin-right:8px}
-    .bmb-menu-liens>[class]{align-self:auto;margin:0}
-    nav>.bmb-menu:not(:last-child){margin-right:22px}
+    html:not(.bmb-menu-js) .bmb-menu>summary{display:none}
+    html:not(.bmb-menu-js) .bmb-menu::details-content{content-visibility:visible;display:block}
+    html:not(.bmb-menu-js) .bmb-menu-liens{position:static;flex-direction:row;align-items:center;gap:22px;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+    html:not(.bmb-menu-js) .bmb-menu-liens a:not([class]){padding:0;border-radius:0}
+    html:not(.bmb-menu-js) .bmb-menu-liens>a:not([class]):last-child{margin-right:8px}
+    html:not(.bmb-menu-js) .bmb-menu-liens>[class]{align-self:auto;margin:0}
+    html:not(.bmb-menu-js) nav>.bmb-menu:not(:last-child){margin-right:22px}
   }
 }
+/* Avec le script (a11y.js) : les liens du menu qui tiennent dans la barre s'y affichent, dans l'ordre. Le bouton « Menu »
+   garde ceux qui ne tiennent pas et disparaît quand il est vide. */
+.bmb-menu-rapide{display:flex;align-items:center;gap:clamp(14px,1.5vw,22px);margin:0 14px 0 auto;min-width:0}
+.bmb-menu-rapide:empty{display:none}
+.bmb-menu-rapide:not(:empty)+.bmb-menu{margin-left:0}
+.bmb-menu-rapide a:not([class]){display:block;padding:6px 1px;font-family:var(--font-body);font-size:14px;font-weight:500;line-height:1.4;color:var(--text-dim);text-decoration:none;white-space:nowrap;border-radius:4px}
+.bmb-menu-rapide a:not([class]):hover,.bmb-menu-rapide a[aria-current]:not([class]){color:var(--gold)}
+.bmb-menu-rapide a[aria-current]:not([class]){text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.bmb-menu-rapide a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.bmb-menu-rapide>[class]{margin:-6px 0;white-space:nowrap}
+.bmb-menu.bmb-menu-vide{display:none}
 /* Le sélecteur de langue (i18n/i18n.js) rejoint le menu dans la barre : sur un écran très étroit, c'est lui qui se resserre */
 nav>span:has(>.bmb-langue){min-width:0;flex-shrink:1}
 nav .bmb-langue{min-width:0;max-width:100%}
+
+/* ===== Bande de fin de page : la dernière action de la page, sur un aplat contrasté dans les deux thèmes =====
+   <section class="bmb-fin"><div><h2>…</h2><p>…</p></div><div class="bmb-fin-actions"><a class="bmb-fin-btn">…</a><a class="bmb-fin-btn bmb-fin-sec">…</a></div></section> */
+.bmb-fin{margin:34px 0 8px;padding:22px 24px;border-radius:14px;background:var(--gold);color:var(--on-gold);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.bmb-fin h2{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.25;margin:0 0 4px;color:inherit}
+.bmb-fin p{margin:0;font-size:15.5px;line-height:1.5;color:inherit;max-width:46ch}
+.bmb-fin-actions{display:flex;flex-wrap:wrap;gap:10px}
+.bmb-fin a.bmb-fin-btn{display:inline-block;padding:10px 18px;border-radius:10px;border:2px solid var(--on-gold);background:var(--on-gold);color:var(--gold);font-family:var(--font-body);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none}
+.bmb-fin a.bmb-fin-btn.bmb-fin-sec{background:none;color:var(--on-gold)}
+.bmb-fin a.bmb-fin-btn:hover{filter:brightness(1.12)}
+.bmb-fin a.bmb-fin-btn:focus-visible{outline:3px solid var(--on-gold);outline-offset:3px}
+@media (max-width:640px){.bmb-fin{padding:18px 16px}.bmb-fin-actions,.bmb-fin a.bmb-fin-btn{width:100%;text-align:center}}
 
 /* ===== Composants : pages qui portent <html class="bmb"> =====
    Les sélecteurs passent par :where() : ils ne pèsent pas plus que ceux d'une page, qui peut donc les ajuster. */
@@ -266,3 +289,44 @@ html.bmb .lien-carte :is(.bmb-term,button,details){position:relative;z-index:1}
   /* Barre sans menu du site (relecture, affiche) : ses boutons passent à la ligne au lieu de sortir de l'écran */
   :where(html.bmb>body)>nav{flex-wrap:wrap}
 }
+
+/* ===== Cellule de ruche : un hexagone qui porte un pictogramme de assets/pictos.svg =====
+   <span class="cellule"><svg class="picto" aria-hidden="true" focusable="false"><use href="assets/pictos.svg?v=…#goutte"></use></svg></span>
+   Deux calques découpés en hexagone : le bord (::before), puis le fond (::after). La largeur se règle sur l'élément. */
+.cellule{--hexa:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);position:relative;flex:none;display:grid;place-items:center;width:60px;aspect-ratio:1/1.1547;filter:drop-shadow(0 4px 7px rgba(0,0,0,.14))}
+.cellule::before,.cellule::after{content:'';position:absolute;clip-path:var(--hexa);pointer-events:none}
+.cellule::before{inset:0;background:var(--bord);transition:background .2s}
+.cellule::after{inset:2px;background:var(--card)}
+.cellule>svg,.cellule>img{position:relative;z-index:1;display:block;width:58%;height:auto}
+.cellule>svg{aspect-ratio:1}
+.cellule>img{width:68%}
+
+/* ===== Rayon : des liens en cellules de ruche, rangées imbriquées (3 puis 2) =====
+   Sous 660 px, une ligne par lien : la petite cellule porte le pictogramme, le texte suit. */
+.rayon{--hexa:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);--case:196px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:calc(var(--case)*3 + 24px);margin:0 auto}
+.rayon-case{position:relative;width:var(--case);aspect-ratio:1/1.1547;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 24px;text-align:center;text-decoration:none;color:var(--text);font-size:15px;font-weight:700;line-height:1.25;filter:drop-shadow(0 8px 12px rgba(0,0,0,.16));transition:transform .25s}
+.rayon-case::before,.rayon-case::after{content:'';position:absolute;clip-path:var(--hexa);pointer-events:none}
+.rayon-case::before{inset:0;background:var(--bord);transition:background .2s}
+.rayon-case::after{inset:2px;background:var(--card)}
+.rayon-case>*{position:relative;z-index:1}
+.rayon-case:nth-child(n+4){margin-top:calc(var(--case)*-.2887 + 2px)}
+.rayon-case .cellule{width:52px;aspect-ratio:1;filter:none}
+.rayon-case .cellule::before,.rayon-case .cellule::after{display:none}
+.rayon-case .cellule>svg{width:100%}
+.rayon-case:hover,.rayon-case:focus-visible{transform:translateY(-3px);color:var(--text)}
+.rayon-case:hover::before,.rayon-case:focus-visible::before,.rayon-case:hover .cellule::before,.rayon-case:focus-visible .cellule::before{background:var(--gold)}
+.rayon-case:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+@media(max-width:660px){
+  .rayon{flex-direction:column;align-items:stretch;gap:2px;max-width:420px}
+  .rayon-case,.rayon-case:nth-child(n+4){width:auto;aspect-ratio:auto;flex-direction:row;justify-content:flex-start;gap:14px;text-align:left;padding:4px 8px 4px 4px;margin-top:0;filter:none}
+  .rayon-case::before,.rayon-case::after{display:none}
+  .rayon-case .cellule{width:64px;aspect-ratio:1/1.1547;filter:drop-shadow(0 4px 7px rgba(0,0,0,.14))}
+  .rayon-case .cellule::before,.rayon-case .cellule::after{display:block}
+  .rayon-case .cellule>svg{width:58%}
+  .rayon-case:hover,.rayon-case:focus-visible{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.rayon-case{transition:none}.rayon-case:hover,.rayon-case:focus-visible{transform:none}}
+
+/* Pictogramme dessiné posé dans une ligne de texte ou un bouton (assets/pictos.svg) */
+.picto-l{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.36em;margin-right:.35em;flex:none}
+.picto-seul{margin-right:0}

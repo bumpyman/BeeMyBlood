@@ -4,9 +4,9 @@ Revue du code du 23 décembre 2026, sur demande du responsable du projet. Tout a
 
 Les numéros de ligne des points corrigés renvoient à la version `95da4ac`.
 
-## À décider : base de données (rien n’est appliqué)
+## Base de données : durcissement appliqué le 27 décembre 2026
 
-Proposition commune : `supabase/propositions/2026-12-23-durcissement.sql`. Preuves : `bash tests/sql/lancer.sh`, qui montre chaque défaut avec les scripts en service, puis sa correction.
+Le responsable du projet a lancé `supabase/2026-12-27-durcissement.sql` dans Supabase ce jour-là. Les constats 1 à 5 et 7 sont donc fermés ; 6 et 8 restent à traiter. L’application a été annoncée par le responsable, elle n’a pas été contrôlée depuis ce dépôt. Preuves locales : `bash tests/sql/lancer.sh`, qui montre chaque défaut avec les scripts en service, puis sa correction.
 
 | N° | Gravité | Constat | Emplacement |
 |---|---|---|---|

@@ -37,7 +37,7 @@
       bandeGe:['Genève a besoin de 10 nouveaux','donneurs chaque semaine.'], bande:['Les donneurs réguliers','font la différence.'], question:'Et si c’était vous aujourd’hui?', objet:'on a besoin de donneurs',
       niveaux:{ critique:'Critique', bas:'Bas', normal:'Normal', eleve:'Élevé', inconnu:'Non communiqué' } },
     en:{ ge:'Geneva', ch:'Switzerland', titre:'Blood stocks', a:'in', crit:'Critical level', bas:'Low level', ok:'All blood groups are at a normal or high level today.',
-      besoinGe:'Did you know that Geneva needs 10 new donors every week? What if it were you today?', besoin:'Stocks hold thanks to regular donors. What if it were you today?',
+      besoinGe:'Did you know that Geneva needs 10 new donors every week? What if it were you today?', besoin:'The blood supply holds thanks to regular donors. What if it were you today?',
       pro:'We need you. ', appel:'A donation takes 45 minutes and can help up to 3 people. Check your eligibility in 2 minutes and find a blood drive near you at: ',
       source:'Source: official barometer of Swiss Transfusion SRC.', partage:'Shared from BeeMyBlood.', tags:['#BloodDonation','#Geneva'],
       court:'Blood', corrects:'Stocks are adequate.', besoinCourtGe:'Geneva needs 10 new donors a week. What if it were you?', besoinCourt:'Regular donors make the difference. What if it were you?', appelCourt:'Check your eligibility in 2 minutes: ',

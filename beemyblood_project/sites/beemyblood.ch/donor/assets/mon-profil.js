@@ -11,7 +11,7 @@
   'use strict';
   // Paliers rapprochés : un repère à chaque étape du parcours, y compris entre 25 et 50 dons
   var PALIERS = [[1,'Premier don','🩸'],[2,'Le retour','🔁'],[3,'Trois dons','✨'],[5,'Cinq dons','⭐'],[8,'Huit dons','🌱'],[10,'Dix dons','🏅'],[15,'Quinze dons','🛡️'],[20,'Vingt dons','🎖️'],[25,'Vingt-cinq dons','🏆'],[30,'Trente dons','💎'],[35,'Trente-cinq dons','🔆'],[40,'Quarante dons','👑'],[45,'Quarante-cinq dons','🎗️'],[50,'Cinquante dons','🌟'],[60,'Soixante dons','🌠'],[75,'Soixante-quinze dons','🏵️'],[100,'Cent dons','💯']];
-  var ONEDOC = 'https://www.onedoc.ch/fr/infirmier/geneve/pb5bt/centre-de-transfusion-sanguine-1';
+  var ONEDOC = 'https://www.onedoc.ch/fr/hopital/geneve/e1jf/don-du-sang-hug';
   var NIV = { critique:['Critique','var(--red-soft)'], bas:['Bas','var(--orange)'], normal:['Normal','var(--blue)'], eleve:['Élevé','var(--blue)'], inconnu:['Non communiqué','var(--text-muted)'] };
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
   function demo(){ return document.documentElement.classList.contains('bmb-demo'); }

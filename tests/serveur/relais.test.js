@@ -19,7 +19,7 @@ for (const [chemin, champ] of Object.entries(RELAIS)) {
     assert.equal(entetes['x-api-key'], 'cle-de-test');
     assert.equal(entetes['anthropic-workspace-id'], 'wrkspc_test');
     assert.equal(corps.messages.at(-1).content, 'Bonjour ?');
-    assert.match(corps.system, /CONDENSÉ DES PRESCRIPTIONS/);
+    assert.match(corps.system, /CONDENSÉ DES (TEXTES OFFICIELS : )?PRESCRIPTIONS/);
     assert.ok(!r.texte.includes('cle-de-test'));
   });
 

@@ -91,5 +91,65 @@
     var m = document.querySelector('details.bmb-menu[open]');
     if(m && !m.contains(e.target)) m.open = false;
   });
+  // Menu du site : les liens s'affichent dans la barre tant qu'ils tiennent, dans l'ordre du menu. Ceux qui ne tiennent pas
+  // restent sous « Menu ». Les liens sont déplacés, jamais copiés : chaque lien n'existe qu'une fois pour le clavier et les
+  // lecteurs d'écran, et le moteur de traduction garde la main sur son texte. Sans script, le menu replié fonctionne seul.
+  (function(){
+    var MARGE = 28;     // espace libre gardé entre le nom du site et le premier lien
+    var MINIMUM = 3;    // en dessous, tout reste sous « Menu » (téléphone)
+    var menu, liens, barre, rangee, ordre = [], attente = null;
+    function preparer(){
+      menu = document.querySelector('nav details.bmb-menu');
+      liens = menu && menu.querySelector('.bmb-menu-liens');
+      barre = menu && menu.closest('nav');
+      if(!liens || !barre || rangee) return !!rangee;
+      ordre = Array.prototype.slice.call(liens.querySelectorAll(':scope > a'));
+      if(!ordre.length) return false;
+      rangee = document.createElement('div');
+      rangee.className = 'bmb-menu-rapide';
+      menu.parentNode.insertBefore(rangee, menu);
+      document.documentElement.classList.add('bmb-menu-js');
+      return true;
+    }
+    function tient(){
+      var nom = barre.firstElementChild;
+      if(!nom || nom === rangee) return false;
+      var a = nom.getBoundingClientRect(), b = rangee.getBoundingClientRect();
+      return b.left - a.right >= MARGE && Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < a.height;
+    }
+    function ranger(){
+      if(!preparer()) return;
+      var ouvert = menu.open, i;
+      // 1. tout revient sous « Menu », dans l'ordre d'origine
+      var avant = liens.firstChild;
+      for(i = 0; i < ordre.length; i++) liens.insertBefore(ordre[i], avant);
+      menu.classList.remove('bmb-menu-vide');
+      // 2. tous les liens dans la barre, puis retrait un à un depuis la fin jusqu'à ce que la barre tienne
+      for(i = 0; i < ordre.length; i++) rangee.appendChild(ordre[i]);
+      var reste = function(){ return liens.children.length > 0; };
+      menu.classList.toggle('bmb-menu-vide', !reste());
+      var n = ordre.length;
+      while(n > 0 && !tient()){
+        n--;
+        liens.insertBefore(ordre[n], liens.firstChild);
+        menu.classList.remove('bmb-menu-vide');
+      }
+      if(n > 0 && n < MINIMUM){
+        for(i = n - 1; i >= 0; i--) liens.insertBefore(ordre[i], liens.firstChild);
+      }
+      if(menu.classList.contains('bmb-menu-vide')) menu.open = false; else menu.open = ouvert;
+    }
+    function demander(delai){ clearTimeout(attente); attente = setTimeout(ranger, delai || 0); }
+    function demarrer(){
+      ranger();
+      window.addEventListener('resize', function(){ demander(180); });   // après le rangement du bouton de thème (assets/theme.js)
+      window.addEventListener('load', function(){ demander(0); });
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ demander(0); });
+      if(window.bmbI18n && window.bmbI18n.surChangement) window.bmbI18n.surChangement(function(){ demander(60); setTimeout(ranger, 500); });
+      setTimeout(ranger, 300);
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(demarrer, 0); });
+    else setTimeout(demarrer, 0);
+  })();
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

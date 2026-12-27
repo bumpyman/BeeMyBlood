@@ -1,7 +1,7 @@
 -- ============================================================================
--- BeeMyBlood : durcissement de la base. PROPOSITION NON APPLIQUÉE.
--- Rien de ce fichier n'a été exécuté sur la base en service. À relire, puis à coller dans Supabase > SQL Editor
--- après tous les autres scripts, si la décision est prise. Rejouable.
+-- BeeMyBlood : durcissement de la base, appliqué dans Supabase le 27 décembre 2026.
+-- À rejouer dans Supabase > SQL Editor si la base est reconstruite,
+-- après tous les autres scripts. Rejouable. Une fonction nouvelle appelée par le site s'ajoute à la liste ci-dessous (tests/unite/droits-base.test.js).
 -- Constats et preuves : docs/SECURITE.md. Essai local, avant et après : bash tests/sql/lancer.sh
 --
 -- Avant d'appliquer :
@@ -26,7 +26,8 @@ declare
     'admin_lister_demandes','admin_approuver','admin_refuser','admin_tableau','admin_retirer_acces','admin_relecteurs','admin_relecteur_ajouter','admin_relecteur_retirer',
     'admin_recits_modifications','admin_audits','admin_audit_classer','admin_benevoles','admin_benevole_classer',
     'recits_peut_relire','recits_relecture_lister','recit_decider','recits_relecture_options','recit_modifier','annonces_relecture_lister','annonce_decider','audit_envoyer',
-    'cd_est_pro','cd_etat','cd_donneur_enregistrer','cd_reservation_creer','cd_attente_placer','cd_reservation_statut','cd_consentement_signer','cd_rappels_regler','cd_parametres_regler','cd_journaliser','cd_flux','cd_exporter'];
+    'cd_est_pro','cd_etat','cd_donneur_enregistrer','cd_reservation_creer','cd_attente_placer','cd_reservation_statut','cd_consentement_signer','cd_rappels_regler','cd_parametres_regler','cd_journaliser','cd_flux','cd_exporter',
+    'admin_confirmation_envoyee','recit_traductions_enregistrer'];
 begin
   for f in select p.oid::regprocedure::text from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = any(publiques) loop
     execute format('grant execute on function %s to anon, authenticated', f);

@@ -101,3 +101,13 @@ Contact conseillé pour la relecture : la Lia Rumantscha.
 - Concentrats eritrocitars, plasma frestg congelà, aferesa, fenotip extendì, collecta mobila, emprima donaziun.
 - Termes d’hémovigilance des défis de la page projet (transfusion erronée, TACO, exigences particulières non respectées, presque-accident) : sbagls da transfusiun, pretensiuns spezialas betg resguardadas ; non vérifiés dans aucune langue (pages Swissmedic illisibles automatiquement).
 - HémoRush, bouton de pause : « Pausa » ; reprise : « Cuntinuar » (lot 78, à faire confirmer).
+
+## Référentiel, 119 nouvelles fiches (8 décembre 2026)
+Fichier : `sites/beemyblood.ch/referentiel/pratiques.rm.json`. Termes forgés, calqués ou empruntés, non vérifiés dans une source de référence :
+- Statistiques et études : IC 95 % (intervalle de confiance, sigle repris), mediana, analisa reunida (analyse groupée), studi en dubel tschorv, distorsiun da publicaziun, eterogenitad, repartiziun casuala (tirage au sort), relaschada (sortie d’hôpital).
+- Don et collecte : emocromatosa, schalaschada (saignée), triascha, scrinadi, donaziun autologa, bandagi da compressiun, transfusiun da barat.
+- Clinique : emodiluziun normovolemica, flebotomia ipovolemica, reacziun dal transplantat cunter l’ostier, surchargia da la circulaziun, liar il cordun pli tard et struclar il cordun (clampage et traite du cordon), cumplex da protrombin, fibrinogen, crioprecipità, stipadad (constipation), melnezza (jaunisse), schoc septic, cellas-tschep, magugl.
+- Laboratoire et produits : emprova da cumpatibilitad electronica, code da stritgs, buttiglia aeroba et anaeroba, irradiaziun, deleucocitaziun, solvent-detergent, inactivaziun dals agents patogens, plasma liofilisà, sang cumplet cun titer bass, posta pneumatica (envoi par tube, aussi « bischen »).
+- Organisation et numérique : persuna da referenza per la transfusiun, bulver da decisiun (arbre de décision, forme à vérifier en priorité), software d’estorsiun (rançongiciel), attatga da ciber, blockchain, emprender federà, dashboard, monitur, traccia d’audit, rom da triascha.
+- Formes à confirmer : « scusseglia » et « scusseglian » (déconseiller), « cumpareglia » (3e personne de cumparegliar), « megliera » (adjectif féminin), « scuvribladad » (détectabilité).
+- Dans ces fiches, le masculin générique (donaturs, pazients) remplace souvent les doublets des fiches plus anciennes : à harmoniser.

@@ -43,6 +43,13 @@ test('donnees.php : sources injoignables, dernier relevé servi et nouvel essai 
   assert.deepEqual((await s.requete('/api/donnees.php')).json, STOCKS);
   assert.equal(s.sorties.length, n);
 });
+test('donnees.php : dates de collecte connues mais baromètre muet, les derniers stocks restent avec leur date', async () => {
+  poserCache('donnees.json', STOCKS, 90000);
+  poserCache('cantons.json', { GE: { nom: 'Genève', url: '', lu: Math.floor(Date.now() / 1000), items: [{ canton: 'GE', date_iso: '2099-01-01' }] } }, 0);
+  const r = await s.requete('/api/donnees.php');
+  assert.equal(r.json.collectes.cantons.GE.items.length, 1);
+  assert.deepEqual(r.json.stocks, STOCKS.stocks);
+});
 test('collectes.php : force=1 ignoré juste après un relevé', async () => {
   poserCache('collectes.json', { complet: true }, 60);
   assert.deepEqual((await s.requete('/api/collectes.php?force=1')).json, { complet: true });

@@ -1,4 +1,4 @@
--- Après supabase/propositions/2026-12-23-durcissement.sql
+-- Après supabase/2026-12-27-durcissement.sql
 select essai.verifier((select array_agg(proname::text order by proname::text) from pg_proc where pronamespace = 'public'::regnamespace and has_function_privilege('anon', oid, 'execute'))
   = array['annonce_proposer','annonces_publiees','benevole_proposer','cd_evenement','demander_acces','nda_courant','recit_proposer','recits_depot_ouvert','recits_participation','recits_publies'], 'fonctions ouvertes sans compte : liste exacte');
 select essai.verifier(not exists (select 1 from information_schema.role_table_grants where table_schema = 'public' and grantee in ('anon','authenticated')), 'aucun droit direct sur les tables');

@@ -11,7 +11,7 @@
 | `https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js` | figée | **non** | 3 |
 | `https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap` | service, sans version | sans objet | 1 |
 | `https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;800&display=swap` | service, sans version | sans objet | 1 |
-| `https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap` | service, sans version | sans objet | 19 |
+| `https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap` | service, sans version | sans objet | 20 |
 | `https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Playfair+Display:wght@700;800&display=swap` | service, sans version | sans objet | 4 |
 | `https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap` | service, sans version | sans objet | 17 |
 | `https://unpkg.com/leaflet@1.9.4/dist/leaflet.css` | figée | **non** | 1 |

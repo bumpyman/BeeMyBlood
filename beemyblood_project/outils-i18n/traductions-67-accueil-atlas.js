@@ -37,7 +37,7 @@ module.exports = {
   "Prototype": ["Prototype", "Prototyp", "Prototipo", "Prototip"],
   "En ligne: ouvert à tous. Test sur invitation: accès sur demande. Prototype: données fictives.": ["Online: open to everyone. Invitation-only test: access on request. Prototype: fictitious data.", "Online: für alle offen. Test auf Einladung: Zugang auf Anfrage. Prototyp: fiktive Daten.", "Online: aperto a tutti. Test su invito: accesso su richiesta. Prototipo: dati fittizi.", "Online: avert per tuts. Test sin invitaziun: access sin dumonda. Prototip: datas fictivas."],
   "Carte des collectes": ["Blood drive map", "Karte der Blutspendeaktionen", "Mappa delle raccolte di sangue", "Charta da las collectas da sang"],
-  "Baromètre des stocks": ["Blood stock barometer", "Blutvorrat-Barometer", "Barometro delle scorte", "Barometer da las reservas"],
+  "Baromètre des stocks": ["Blood supply barometer", "Blutvorrat-Barometer", "Barometro delle scorte", "Barometer da las reservas"],
   "Recherche de produits sanguins": ["Blood product search", "Suche nach Blutprodukten", "Ricerca di prodotti sanguigni", "Tschertga da products da sang"],
   "Journal d’audit": ["Audit log", "Audit-Protokoll", "Registro di audit", "Protocol d’audit"],
   "Test d’éligibilité": ["Eligibility test", "Spendetauglichkeitstest", "Test di idoneità", "Test d’idoneitad"],

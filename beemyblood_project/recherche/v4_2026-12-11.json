@@ -1,0 +1,228 @@
+{
+ "verifie_le": "2026-12-11",
+ "origine": "veille quotidienne, étape Collecte 2026-12-11",
+ "nouvelles_fiches": [
+  {
+   "titre": "Cartographie des collectes avec un système d’information géographique",
+   "maillon": "Collecte",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un logiciel de cartographie place sur une carte les collectes passées, les dons recueillis et la population. Il montre les communes proches où aucune collecte mobile n’est encore allée. Son effet sur le nombre de dons n’a pas été mesuré.",
+   "cle": 1,
+   "pourquoi": "Les collectes mobiles fournissent une grande part du sang total, et le choix de leurs lieux repose souvent sur l’expérience des années passées.",
+   "en_pratique": [
+    "Placer sur une carte les collectes des dernières années, avec le nombre de dons par commune.",
+    "Ajouter la population adulte de chaque commune pour repérer les communes proches jamais visitées.",
+    "Croiser les données du service avec les données publiques de population.",
+    "Comparer ensuite les dons recueillis dans les nouveaux lieux à ceux des lieux habituels."
+   ],
+   "resume": "Dans un programme hospitalier du Massachusetts, 455 collectes mobiles organisées dans 189 lieux ont recueilli 16 009 dons de sang total entre 2021 et 2023. La carte a montré 17 communes à moins de 24 km (15 miles) du centre jamais visitées par le bus de collecte, avec chacune 3000 à 53 000 adultes. Elle a aussi montré 33 communes de l’État, plus de 700 000 adultes au total, proches d’un établissement du réseau hospitalier. En France, l’Établissement français du sang, dont les collectes mobiles fournissent 80 % du sang total, a introduit ces cartes en croisant ses données avec celles de l’IGN et de l’INSEE.",
+   "limites": "Études descriptives, sans mesure des dons gagnés dans les nouveaux lieux. L’article français présente des exemples d’usage sans résultat chiffré.",
+   "references": [
+    {
+     "citation": "Ruby KN et al., Transfusion, 2025;65(9):1630-1639",
+     "pmid": "40654231",
+     "doi": "10.1111/trf.18332",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40654231/",
+     "type": "étude"
+    },
+    {
+     "citation": "Halbout P et al., Transfus Clin Biol, 2015;22(3):112-26",
+     "pmid": "26068884",
+     "doi": "10.1016/j.tracli.2015.05.008",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/26068884/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["SIG", "cartographie", "géomatique", "collectes mobiles", "bus de collecte", "lieux de collecte", "ArcGIS"]
+  },
+  {
+   "titre": "Tournées des bus de collecte calculées par optimisation",
+   "maillon": "Collecte",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un modèle mathématique choisit les arrêts des bus de collecte, la durée de chaque arrêt et l’ordre des tournées. Sur des données réelles de Turquie, un tel modèle donne des trajets au moins 25 % plus efficaces que l’organisation en place. Aucune de ces études ne suit les dons après un changement réel.",
+   "cle": 1,
+   "pourquoi": "Le trajet des bus de collecte et le retour quotidien des poches au centre limitent le nombre de lieux visités et pèsent sur les coûts.",
+   "en_pratique": [
+    "Lister les lieux possibles avec le nombre de dons attendus et la durée de l’arrêt.",
+    "Étudier une navette qui ramène les poches au centre chaque jour, pour que le bus poursuive sa tournée.",
+    "Planifier ensemble les centres fixes et les bus de collecte.",
+    "Comparer les dons recueillis et les kilomètres parcourus avant et après le changement."
+   ],
+   "resume": "Une équipe turque a conçu des tournées de bus de collecte où une navette passe chaque jour récupérer les poches et les ramène au dépôt avant qu’elles ne s’abîment. Le bus n’a plus besoin de rentrer chaque soir. Le modèle choisit les arrêts et leur durée en mettant en balance le sang recueilli et le coût des trajets. Il a été testé sur des collectes passées du Croissant-Rouge turc à Ankara et sur des données d’Istanbul. Un autre modèle planifie ensemble centres fixes et unités mobiles dans l’est de l’Anatolie. Comparé à l’organisation de la région, il propose des solutions au moins 25 % plus efficaces, selon ses propres critères de distance.",
+   "limites": "Modèles testés sur des données, sans application suivie sur le terrain. Les gains dépendent des critères choisis par les auteurs. Seuls les résumés ont été lus.",
+   "references": [
+    {
+     "citation": "Şahinyazan FG et al., Eur J Oper Res, 2015;245(1):22-34 (résumé lu dans Semantic Scholar)",
+     "pmid": null,
+     "doi": "10.1016/j.ejor.2015.03.007",
+     "url": "https://doi.org/10.1016/j.ejor.2015.03.007",
+     "type": "étude"
+    },
+    {
+     "citation": "Karadağ İ et al., Soft Comput, 2021;25(8):6311-6327",
+     "pmid": "33619428",
+     "doi": "10.1007/s00500-021-05618-3",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33619428/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["tournées", "bus de collecte", "navette", "optimisation", "recherche opérationnelle", "unités mobiles", "Turquie"]
+  },
+  {
+   "titre": "Simulation du déroulement d’une collecte",
+   "maillon": "Collecte",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un modèle informatique reproduit l’arrivée des donneurs et chaque poste de la collecte, de l’inscription au prélèvement. On y teste un changement avant de l’appliquer. Dans une étude indienne, les changements retenus ont réduit de plus de moitié le temps passé par chaque donneur.",
+   "cle": 2,
+   "pourquoi": "Un poste mal doté crée une file d’attente, et une longue attente décourage les donneurs de revenir.",
+   "en_pratique": [
+    "Relever les heures d’arrivée et la durée de chaque poste sur plusieurs collectes.",
+    "Repérer le poste qui crée la file, souvent l’entretien médical.",
+    "Tester dans le modèle l’inscription en ligne avant la collecte et une autre répartition du personnel.",
+    "Adapter les effectifs aux heures d’affluence, qui varient selon le jour et l’heure."
+   ],
+   "resume": "En Inde, 58 collectes ont été observées puis simulées. Les changements retenus (inscription numérique, contrôles de santé regroupés, personnel réparti autrement) ont fait passer le temps moyen d’un donneur de 1,79 à 0,79 heure et la durée d’une collecte de 7,98 à 4,85 heures. L’attente avant l’entretien médical est passée de 45,23 à 0,60 minute. En Turquie, l’analyse des arrivées au centre de don d’un hôpital universitaire a servi à calculer, heure par heure, le personnel nécessaire pour tenir un temps d’attente cible. En Italie, un modèle de centre de collecte compare plusieurs organisations selon le coût et la qualité du service pour les donneurs, le personnel et la direction.",
+   "limites": "Chaque étude porte sur un seul service. L’étude indienne compare avant et après, sans groupe témoin. Aucune étude ne mesure l’effet sur le retour des donneurs.",
+   "references": [
+    {
+     "citation": "Singh SS et al., J Blood Serv Econ, 2024;4(1-2):1-20 (résumé lu dans OpenAlex)",
+     "pmid": null,
+     "doi": "10.1108/JBSE-08-2024-0005",
+     "url": "https://doi.org/10.1108/JBSE-08-2024-0005",
+     "type": "étude"
+    },
+    {
+     "citation": "Testik MC et al., J Med Syst, 2012;36(2):579-94",
+     "pmid": "20703678",
+     "doi": "10.1007/s10916-010-9519-7",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/20703678/",
+     "type": "étude"
+    },
+    {
+     "citation": "Doneda M et al., Vox Sang, 2021;116(10):1060-1075",
+     "pmid": "33955579",
+     "doi": "10.1111/vox.13111",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33955579/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["simulation", "simulation à événements discrets", "files d’attente", "temps d’attente", "personnel", "déroulement de la collecte", "inscription en ligne"]
+  },
+  {
+   "titre": "Prélèvement au domicile du donneur",
+   "maillon": "Collecte",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "en_clair": "Un véhicule de collecte se rend au domicile des donneurs, à des heures convenues avec eux. Un outil propose les créneaux et calcule les tournées. Cette organisation n’a été testée que sur ordinateur, avec les données d’un service italien.",
+   "cle": 2,
+   "pourquoi": "Le don à domicile rapproche le service des donneurs, à condition de garder une production de poches régulière d’un jour à l’autre.",
+   "en_pratique": [
+    "Proposer au donneur une liste de créneaux dès sa demande de rendez-vous.",
+    "Répartir les rendez-vous pour que le nombre de poches reste stable d’un jour à l’autre.",
+    "Calculer les tournées en respectant les plages horaires convenues avec chaque donneur.",
+    "Mesurer les dons, les coûts et la sécurité des donneurs avant toute extension."
+   ],
+   "resume": "Une équipe italienne propose un outil en trois étapes. Il crée les créneaux de don, les attribue au fil des demandes selon des critères ajustables, puis calcule les tournées des véhicules dans les plages convenues. Les buts sont d’équilibrer la production de poches entre les jours et de réduire les kilomètres parcourus. Testé sur les données réelles d’un service italien, l’outil donne de bonnes solutions en peu de temps, selon les auteurs.",
+   "limites": "Une seule étude, par modélisation. Aucune donnée sur la sécurité du prélèvement à domicile, son acceptation par les donneurs ou son coût réel.",
+   "references": [
+    {
+     "citation": "Doneda M et al., Flex Serv Manuf J, 2024;36(4):1222-1252 (résumé lu dans OpenAlex)",
+     "pmid": null,
+     "doi": "10.1007/s10696-023-09518-6",
+     "url": "https://doi.org/10.1007/s10696-023-09518-6",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": ["domicile", "don à domicile", "tournées", "créneaux", "rendez-vous", "véhicule de collecte", "Italie"]
+  }
+ ],
+ "complements": [
+  {
+   "titre_fiche": "Sites fixes et collectes mobiles",
+   "references_a_ajouter": [
+    {
+     "citation": "Sachdev S et al., Asian J Transfus Sci, 2024;18(2):159-167",
+     "pmid": "39822684",
+     "doi": "10.4103/ajts.ajts_64_24",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39822684/",
+     "type": "étude"
+    },
+    {
+     "citation": "Charpentier F, Transfus Clin Biol, 2013;20(2):118-22",
+     "pmid": "23597586",
+     "doi": "10.1016/j.tracli.2013.03.001",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23597586/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "En Inde, pendant la première vague de COVID-19, la part des dons recueillis hors du centre par les bus de collecte est passée de 19,5 % en 2019 à 25,8 % en 2020. En France, une analyse plaide pour des centres fixes repensés en ville, les « maisons du don », adaptés aux modes de vie urbains.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Entraide entre services régionaux de transfusion",
+   "references_a_ajouter": [
+    {
+     "citation": "Ghatreh Samani MR, Hosseini-Motlagh SM, Appl Soft Comput, 2021;112:107821",
+     "pmid": "34413713",
+     "doi": "10.1016/j.asoc.2021.107821",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34413713/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Un modèle iranien conçu pour la pandémie de COVID-19 planifie d’abord les collectes, puis partage les poches recueillies entre les régions. Sur des données réelles, ce partage réduit à la fois les pénuries et les poches détruites sans avoir servi, selon les calculs des auteurs.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Suivi des poches par étiquettes RFID",
+   "references_a_ajouter": [
+    {
+     "citation": "Bao J et al., Front Med (Lausanne), 2026;13:1914662",
+     "pmid": "43163739",
+     "doi": "10.3389/fmed.2026.1914662",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43163739/",
+     "type": "étude"
+    },
+    {
+     "citation": "Setia RD et al., Vox Sang, 2026 (en ligne avant impression)",
+     "pmid": "43166888",
+     "doi": "10.1111/vox.70441",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43166888/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Aux urgences d’un hôpital chinois, un programme complet avec étiquettes RFID a fait passer de 60,2 % à 84,7 % la part des poches délivrées dans l’heure qui suit l’épreuve de compatibilité. En Inde, relier la RFID au logiciel de la banque de sang et au dossier patient a réduit le temps de délivrance d’un concentré de globules rouges de 12,5 à 7,0 minutes, et l’inventaire annuel de 1284 à 3 heures de travail. Les deux études comparent avant et après, sans groupe témoin.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Prédiction du retour des donneurs",
+   "references_a_ajouter": [
+    {
+     "citation": "Sun J et al., Vox Sang, 2026 (en ligne avant impression)",
+     "pmid": "43160700",
+     "doi": "10.1111/vox.70439",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43160700/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Dans un centre régional chinois, un modèle appris sur 737 873 envois de SMS repère mieux les donneurs qui répondront. Il montre aussi que les réponses chutent après 6 sollicitations cumulées, signe d’une lassitude chez les donneurs les plus fidèles.",
+   "verdict_propose": null
+  },
+  {
+   "titre_fiche": "Applications mobiles pour donneurs",
+   "references_a_ajouter": [
+    {
+     "citation": "Shanmughapriya M et al., ICCCT 2025 (IEEE), 2025:1-5 (résumé lu dans OpenAlex)",
+     "pmid": null,
+     "doi": "10.1109/ICCCT63501.2025.11018940",
+     "url": "https://doi.org/10.1109/ICCCT63501.2025.11018940",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Une communication de congrès décrit un prototype d’application web qui montre au donneur les collectes proches et son trajet, et lui envoie des rappels par SMS ou WhatsApp. Elle ne mesure aucun effet sur les dons.",
+   "verdict_propose": null
+  }
+ ]
+}

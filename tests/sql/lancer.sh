@@ -14,7 +14,7 @@ trap arreter EXIT
 
 # Ordre d'exécution documenté dans les en-têtes des scripts. Les deux scripts « notification » demandent pg_net et ne sont pas rejoués.
 SCRIPTS=(schema 2026-09-08-activation-automatique 2026-09-08-multi-espaces 2026-09-08-nda-hebergement 2026-09-08-role-developpeur 2026-09-09-cycle-du-don
-  2026-09-09-retirer-acces 2026-09-30-profils 2026-11-27-recits 2026-12-02-recits-participation 2026-12-02-recits-relecture-modification 2026-12-02-annonces-audits 2026-12-02-benevoles)
+  2026-09-09-retirer-acces 2026-09-30-profils 2026-11-27-recits 2026-12-02-recits-participation 2026-12-02-recits-relecture-modification 2026-12-02-annonces-audits 2026-12-02-benevoles 2026-12-14-recits-traductions)
 
 base() { # $1 : nom ; suite : fichiers
   local nom="$1"; shift
@@ -29,6 +29,6 @@ echo "== Scripts en service"
 base en_service tests/sql/doublure-supabase.sql "${EN_SERVICE[@]}" tests/sql/outils.sql tests/sql/commun.sql tests/sql/constats.sql
 echo "== Avec la proposition de durcissement (rejouée deux fois)"
 "${EXEC[@]}" "$BIN/psql" -h "$DIR" -U postgres -q -c 'drop database en_service' -c 'drop role anon, authenticated, service_role' >/dev/null
-P=supabase/propositions/2026-12-23-durcissement.sql
+P=supabase/2026-12-27-durcissement.sql
 base proposition tests/sql/doublure-supabase.sql "${EN_SERVICE[@]}" tests/sql/outils.sql tests/sql/commun.sql "$P" "$P" tests/sql/commun.sql tests/sql/proposition.sql
 echo "Base : toutes les vérifications sont passées."

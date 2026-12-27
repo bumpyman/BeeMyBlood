@@ -46,7 +46,7 @@ module.exports = {
     ". BeeMyBlood cumplettescha lur lavur e Vus orientescha vers els per fixar in termin."],
   "Les informations affichées sont-elles vraies?": ["Is the information shown true?", "Sind die angezeigten Informationen echt?", "Le informazioni mostrate sono vere?", "Èn las infurmaziuns mussadas vairas?"],
   "En consultation libre, oui. Les stocks, les dates de collecte et les actualités proviennent de sources officielles et sont rafraîchis chaque jour.": [
-    "In open access, yes. Stocks, blood drive dates and news come from official sources and are refreshed every day.",
+    "In open access, yes. Blood supply levels, blood drive dates and news come from official sources and are refreshed every day.",
     "Im freien Zugang ja. Bestände, Spendetermine und Nachrichten stammen aus offiziellen Quellen und werden täglich aktualisiert.",
     "In consultazione libera, sì. Le scorte, le date delle raccolte e le notizie provengono da fonti ufficiali e sono aggiornate ogni giorno.",
     "En la consultaziun libra, gea. Las reservas, las datas da collecta e las novitads derivan da funtaunas uffizialas e vegnan actualisadas mintga di."],
@@ -168,7 +168,7 @@ module.exports = {
     "Per vegnir mussadas chargian las paginas scrittiras tar Google (fonts.googleapis.com), bibliotecas tar jsDelivr, cdnjs ed unpkg, e las basas da chartas tar OpenStreetMap. Quests purschiders vesan Vossa adressa IP il mument da chargiar, sco tar mintga website che als utilisescha. La website als transmetta mo questa dumonda."],
   "Données du jour": ["Today’s data", "Tagesdaten", "Dati del giorno", "Datas dal di"],
   "Les stocks de sang, les dates de collecte et les actualités sont récupérés par notre serveur auprès de Transfusion": [
-    "Blood stocks, blood drive dates and news are retrieved by our server from Swiss Transfusion",
+    "Blood supply levels, blood drive dates and news are retrieved by our server from Swiss Transfusion",
     "Die Blutbestände, Spendetermine und Nachrichten werden von unserem Server abgerufen bei der Blutspende",
     "Le scorte di sangue, le date delle raccolte e le notizie sono recuperate dal nostro server presso Trasfusione",
     "Las reservas da sang, las datas da collecta e las novitads vegnan retratgas da noss server tar Transfusiun"],
@@ -264,7 +264,7 @@ module.exports = {
     "BeeMyBlood™, HémoRush™ e BeeBot èn marcas dal project. Ils nums dals partenaris e da las organisaziuns citadas appartegnan a lurs titulars."],
   "Sources des données": ["Data sources", "Datenquellen", "Fonti dei dati", "Funtaunas da las datas"],
   "Le baromètre des stocks et les dates de collecte proviennent des publications officielles de Transfusion": [
-    "The stock barometer and blood drive dates come from the official publications of Swiss Transfusion",
+    "The blood supply barometer and blood drive dates come from the official publications of Swiss Transfusion",
     "Das Barometer der Bestände und die Spendetermine stammen aus den offiziellen Veröffentlichungen der Blutspende",
     "Il barometro delle scorte e le date delle raccolte provengono dalle pubblicazioni ufficiali di Trasfusione",
     "Il barometer da las reservas e las datas da collecta derivan da las publicaziuns uffizialas da Transfusiun"],

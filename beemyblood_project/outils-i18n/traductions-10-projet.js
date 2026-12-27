@@ -118,7 +118,7 @@ module.exports = {
     "Preparar la donaziun avant che arrivar al center: questiunari d’idoneitad, fixar in termin, infurmaziuns persunalisadas."],
   "Vision en temps réel": ["Real-time view", "Überblick in Echtzeit", "Visione in tempo reale", "Survista en temp real"],
   "Visualiser les niveaux de stock par groupe et par région, identifier les zones en tension, coordonner entre centres suisses et européens.": [
-    "View stock levels by blood group and by region, identify areas under strain, coordinate between Swiss and European centres.",
+    "View blood supply levels by blood group and by region, identify areas under strain, coordinate between Swiss and European centres.",
     "Lagerbestände nach Blutgruppe und Region anzeigen, angespannte Gebiete erkennen, zwischen Schweizer und europäischen Zentren koordinieren.",
     "Visualizzare i livelli delle scorte per gruppo e per regione, individuare le zone in tensione, coordinare tra centri svizzeri ed europei.",
     "Mussar ils nivels da las reservas tenor gruppa e tenor regiun, identifitgar las zonas en tensiun, coordinar tranter centers svizzers ed europeics."],
@@ -167,7 +167,7 @@ module.exports = {
   "Flux": ["Live", "Aktivitätsfluss des", "Flusso", "Flux dal"],
   "en direct": ["feed", "live", "in diretta", "en direct"],
   "Visualiser le flux d'activité du Centre de Transfusion en temps réel: dons en cours, stocks dynamiques, événements de la journée.": [
-    "View the activity of the Transfusion Centre in real time: donations in progress, changing stocks, events of the day.",
+    "View the activity of the Transfusion Centre in real time: donations in progress, changing supply levels, events of the day.",
     "Den Aktivitätsfluss des Transfusionszentrums in Echtzeit anzeigen: laufende Spenden, aktuelle Bestände, Ereignisse des Tages.",
     "Visualizzare il flusso di attività del Centro trasfusionale in tempo reale: donazioni in corso, scorte dinamiche, eventi della giornata.",
     "Mussar il flux d’activitad dal Center da transfusiun en temp real: donaziuns en curs, reservas dinamicas, occurrenzas dal di."],
@@ -238,7 +238,7 @@ module.exports = {
   "✔ espace dédié: transfusions,": ["✔ dedicated space: transfusions,", "✔ eigener Bereich: Transfusionen,", "✔ spazio dedicato: trasfusioni,", "✔ spazi dedità: transfusiuns,"],
   "chélation": ["chelation", "Chelation", "chelazione", "chelaziun"],
   ", droits": [", rights", ", Rechte", ", diritti", ", dretgs"],
-  "Professionnel·le·s: stocks, cartographie, itinéraires bus": ["Professionals: stocks, mapping, bus routes", "Fachpersonen: Bestände, Kartografie, Busrouten", "Professionisti: scorte, cartografia, itinerari dei bus", "Persunas dal fatg: reservas, cartografia, itineraris da bus"],
+  "Professionnel·le·s: stocks, cartographie, itinéraires bus": ["Professionals: blood supply, mapping, bus routes", "Fachpersonen: Bestände, Kartografie, Busrouten", "Professionisti: scorte, cartografia, itinerari dei bus", "Persunas dal fatg: reservas, cartografia, itineraris da bus"],
   "partiel": ["partial", "teilweise", "parziale", "parzial"],
   "✔ tableau de bord en temps réel, 9 régions suisses": ["✔ real-time dashboard, 9 Swiss regions", "✔ Dashboard in Echtzeit, 9 Schweizer Regionen", "✔ cruscotto in tempo reale, 9 regioni svizzere", "✔ dashboard en temp real, 9 regiuns svizras"],
   "Assistant IA spécialisé transfusion": ["AI assistant specialised in transfusion", "Auf Transfusion spezialisierter KI-Assistent", "Assistente IA specializzato in trasfusione", "Assistent IA spezialisà en transfusiun"],
@@ -257,7 +257,7 @@ module.exports = {
   "), registre national des donneurs rares": ["), national register of rare donors", "), nationales Register seltener Spender:innen", "), registro nazionale dei donatori rari", "), register naziunal da las donaturas e dals donaturs rars"],
   "de la chaîne transfusionnelle": ["across the blood supply chain", "der Transfusionskette", "della catena trasfusionale", "da la chadaina da transfusiun"],
   "✔ moteur à événements discrets, réplications avec intervalle de confiance, huit épisodes (pandémie, canicule, accident majeur, rupture d'un groupe…), comparaison de scénarios,": [
-    "✔ discrete-event engine, replications with confidence interval, eight events (pandemic, heatwave, major accident, stock-out of a blood group…), scenario comparison,",
+    "✔ discrete-event engine, replications with confidence interval, eight events (pandemic, heatwave, major accident, a blood group running out…), scenario comparison,",
     "✔ ereignisdiskrete Simulation, Replikationen mit Konfidenzintervall, acht Ereignisse (Pandemie, Hitzewelle, Grossunfall, Engpass einer Blutgruppe…), Vergleich von Szenarien,",
     "✔ motore a eventi discreti, repliche con intervallo di confidenza, otto episodi (pandemia, canicola, incidente grave, esaurimento di un gruppo…), confronto di scenari,",
     "✔ motor ad occurrenzas discretas, replicaziuns cun interval da confidenza, otg episodis (pandemia, chalira, accident grav, mancanza d’ina gruppa…), cumparegliaziun da scenaris,"],

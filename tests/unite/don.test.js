@@ -18,7 +18,9 @@ const JOUR = 86400000;
 test('condensé : références connues, dates lisibles, public déclaré', () => {
   const cles = new Set(condense.documents.map((d) => d.cle));
   for (const p of [...condense.sections.flatMap((s) => s.points), ...condense.a_venir.points]) {
-    assert.ok(p.refs.length && p.refs.every((r) => cles.has(r)), p.texte);
+    // une phrase qui renvoie au protocole de l'établissement, ou qui annonce une source à venir, n'affirme aucune règle : elle n'a pas de source
+    const renvoi = /BeeMyBlood (s.en remet au protocole|affichera .* une fois leur source vérifiée)/.test(p.texte);
+    assert.ok((p.refs.length || renvoi) && p.refs.every((r) => cles.has(r)), p.texte);
   }
   for (const d of condense.documents) assert.match(d.en_vigueur_des, /^\d{2}\/\d{2}\/\d{4}$/);
   for (const s of condense.sections) assert.ok(s.publics.every((x) => ['donneur', 'pro', 'receveur'].includes(x)));

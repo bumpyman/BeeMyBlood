@@ -57,7 +57,21 @@
   }
   function photoUrl(r){ return r.photo ? SUPABASE_URL + '/storage/v1/object/public/recits/' + r.photo : ''; }
   function image(r){ return photoUrl(r) || illustration(r); }
-  function altPhoto(r){ return r.photo ? (r.photo_alt || 'Photo proposée par ' + r.prenom) : ''; }
+  // Témoignage dans la langue du site : traduction enregistrée (supabase/2026-12-14-recits-traductions.sql), sinon l'original.
+  // « Lire l'original » (vueOriginale) rend le texte d'origine pour tous les témoignages.
+  var vueOriginale = false;
+  var SOURCES = { fr:'Traduit du français', en:'Traduit de l’anglais', de:'Traduit de l’allemand', it:'Traduit de l’italien', rm:'Traduit du romanche' };
+  function vue(r){
+    var l = window.bmbLangue || 'fr', src = r.langue || 'fr', x = (!vueOriginale && l !== src && r.traductions) ? r.traductions[l] : null;
+    if(x && x.titre && x.texte) return { titre:x.titre, texte:x.texte, photo_alt:x.photo_alt || r.photo_alt, traduit:true, src:src, l:l };
+    return { titre:r.titre, texte:r.texte, photo_alt:r.photo_alt, traduit:false, src:src, l:src, traduisible:!!(r.traductions && r.traductions[l] && l !== src) };
+  }
+  function mentionTrad(v){
+    if(v.traduit) return '<span>' + SOURCES[v.src] + '</span> · <button type="button" class="lien-trad" data-original="1">Lire l’original</button>';
+    if(v.traduisible) return '<button type="button" class="lien-trad" data-original="0">Lire la traduction</button>';
+    return '';
+  }
+  function altPhoto(r){ var v = vue(r); return r.photo ? (v.photo_alt || 'Photo proposée par ' + r.prenom) : ''; }
   function qui(r){ return r.prenom + ', ' + (ROLES[r.role] || ''); }
 
   // Adresse d'une fiche de témoignage, ou de la page
@@ -99,11 +113,11 @@
     marqueurs.forEach(function(m){ if(m) carte.removeLayer(m); }); marqueurs = [];
     recits.forEach(function(r, i){
       if(typeof r.lat !== 'number' || typeof r.lng !== 'number'){ marqueurs.push(null); return; }
-      var m = L.marker([r.lat, r.lng], { icon: epingle(r), title:r.titre, alt:r.titre + ', ' + r.commune, keyboard:true });
+      var m = L.marker([r.lat, r.lng], { icon: epingle(r), title:vue(r).titre, alt:vue(r).titre + ', ' + r.commune, keyboard:true });
       m.on('click', function(){ choisir(i, true, true); }); m.addTo(carte); marqueurs.push(m);
     });
     $('galerie').innerHTML = recits.map(function(r, i){
-      return '<button class="vignette" type="button" data-i="'+i+'"><div class="v-img" style="background-image:url(&quot;'+image(r)+'&quot;)"></div><div class="v-txt"><b>'+esc(r.titre)+'</b>'+esc(r.prenom)+', '+esc(r.commune)+'</div></button>';
+      return '<button class="vignette" type="button" data-i="'+i+'"><div class="v-img" style="background-image:url(&quot;'+image(r)+'&quot;)"></div><div class="v-txt"><b'+(vue(r).traduit?' lang="'+vue(r).l+'" data-no-i18n':'')+'>'+esc(vue(r).titre)+'</b>'+esc(r.prenom)+', <span>'+esc(r.commune)+'</span></div></button>';
     }).join('');
     setTimeout(function(){ carte.invalidateSize(); choisir(Math.min(courant, recits.length-1), false, false); }, 60);
   }
@@ -114,8 +128,11 @@
     var r = recits[courant];
     $('rPhoto').innerHTML = '<img src="'+image(r)+'" alt="'+esc(altPhoto(r))+'">' + (r.fictif ? '<span class="fictif">Exemple fictif</span>' : '');
     $('rLieu').textContent = r.commune;
-    $('rTitre').textContent = r.titre;
-    $('rTexte').textContent = r.texte;
+    var v = vue(r);
+    $('rTitre').textContent = v.titre;
+    $('rTexte').textContent = v.texte;
+    [$('rTitre'), $('rTexte')].forEach(function(e){ if(v.traduit){ e.setAttribute('lang', v.l); e.setAttribute('data-no-i18n', ''); } else { e.removeAttribute('lang'); e.removeAttribute('data-no-i18n'); } });
+    var mt = mentionTrad(v); $('rTrad').innerHTML = mt; $('rTrad').hidden = !mt;
     $('rQui').textContent = qui(r);
     $('rang').textContent = (courant+1) + ' / ' + recits.length;
     $('rRetour').textContent = '';
@@ -132,8 +149,8 @@
   function carteFicheHtml(r, i){
     return '<li><article class="fil-recit" data-i="'+i+'" aria-labelledby="filT'+i+'">' +
       '<div class="recit-photo"><img src="'+image(r)+'" alt="'+esc(altPhoto(r))+'" loading="lazy">' + (r.fictif ? '<span class="fictif">Exemple fictif</span>' : '') + '</div>' +
-      '<div class="recit-corps"><div class="recit-lieu">'+esc(r.commune)+'</div><h3 id="filT'+i+'">'+esc(r.titre)+'</h3>' +
-      '<p class="recit-texte">'+esc(r.texte)+'</p><p class="recit-qui">'+esc(qui(r))+'</p>' +
+      '<div class="recit-corps"><div class="recit-lieu">'+esc(r.commune)+'</div><h3 id="filT'+i+'"'+(vue(r).traduit?' lang="'+vue(r).l+'" data-no-i18n':'')+'>'+esc(vue(r).titre)+'</h3>' +
+      '<p class="recit-texte"'+(vue(r).traduit?' lang="'+vue(r).l+'" data-no-i18n':'')+'>'+esc(vue(r).texte)+'</p>' + (mentionTrad(vue(r)) ? '<p class="recit-trad">'+mentionTrad(vue(r))+'</p>' : '') + '<p class="recit-qui">'+esc(qui(r))+'</p>' +
       '<div class="recit-actions"><button class="btn" type="button" data-partager="'+i+'">Partager</button><button class="btn" type="button" data-image="'+i+'">Image à partager</button></div>' +
       '<p class="recit-retour" role="status"></p></div></article></li>';
   }
@@ -144,7 +161,7 @@
     marqueursFil.forEach(function(m){ if(m) carteFil.removeLayer(m); }); marqueursFil = [];
     recits.forEach(function(r, i){
       if(typeof r.lat !== 'number'){ marqueursFil.push(null); return; }
-      var m = L.marker([r.lat, r.lng], { icon: epingle(r), title:r.titre, alt:r.titre + ', ' + r.commune, keyboard:true });
+      var m = L.marker([r.lat, r.lng], { icon: epingle(r), title:vue(r).titre, alt:vue(r).titre + ', ' + r.commune, keyboard:true });
       m.on('click', function(){ var a = document.querySelector('.fil-recit[data-i="'+i+'"]'); if(a) a.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block:'center' }); });
       m.addTo(carteFil); marqueursFil.push(m);
     });
@@ -185,7 +202,7 @@
   }
   function partager(r, retour){
     var url = adresse(r);
-    var donnees = r ? { title: r.titre + ' · BeeMyBlood', text: r.titre + ' (' + r.prenom + ', ' + T(r.commune) + ')', url:url } : { title: T('Témoignages') + ' · BeeMyBlood', text: T('Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.'), url:url };
+    var donnees = r ? { title: vue(r).titre + ' · BeeMyBlood', text: vue(r).titre + ' (' + r.prenom + ', ' + T(r.commune) + ')', url:url } : { title: T('Témoignages') + ' · BeeMyBlood', text: T('Donner du sang, en recevoir, en attendre. La Suisse romande témoigne.'), url:url };
     if(navigator.share){
       navigator.share(donnees).catch(function(e){ if(!e || e.name !== 'AbortError') copier(url, retour); });
       return;
@@ -207,7 +224,7 @@
     $('partagerImage').hidden = true;
     dlg.showModal();
     var photo = (version && r.photo && r.photo_partage === true) ? photoUrl(r) : '';
-    var donnees = { titre:r.titre, texte:r.texte, qui:qui(r), commune:r.commune, teinte:r.teinte, fictif:!!r.fictif };
+    var donnees = { titre:vue(r).titre, texte:vue(r).texte, qui:qui(r), commune:r.commune, teinte:r.teinte, fictif:!!r.fictif };
     BeeRecitImage.produire(donnees, photo).then(function(res){
       var nom = 'recit-' + String(r.titre).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0, 40);
       [['carre', 'imgCarre', 'dlCarre', 'Aperçu de l’image carrée'], ['vertical', 'imgVertical', 'dlVertical', 'Aperçu de l’image verticale']].forEach(function(f){
@@ -263,7 +280,13 @@
     sb.rpc('recits_participation').then(function(r){ version = !r.error && !!r.data; majPhoto(); }, function(){});
   }
 
-  window.addEventListener('bmb-lang', function(){ if(tous().length) filtres(tous()); majBoutons(); });
+  window.addEventListener('bmb-lang', function(){ if(tous().length){ filtres(tous()); afficher(); } majBoutons(); });
+  // « Lire l'original » / « Lire la traduction » : bascule pour toute la page
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.lien-trad'); if(!b) return;
+    vueOriginale = b.dataset.original === '1';
+    if(tous().length) afficher();
+  });
 
   // ------------------------------------------------------------------ dépôt en étapes
   var ETAPES = 6, etape = 0, fichier = null, apercuUrl = '', ecriture = 'guide', reponses = {};
@@ -437,7 +460,7 @@
   function uuid(){ return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){ var r = Math.random()*16|0; return (c==='x' ? r : (r&3|8)).toString(16); }); }
 
   function envoyer(){
-    var p = { prenom:$('fPrenom').value.trim(), role:role(), commune:communeChoisie(), courriel:$('fCourriel').value.trim(), titre:$('fTitre').value.trim(), texte:$('fTexte').value.trim(), photo_alt:fichier ? $('fAlt').value.trim() : '', accord_publication:$('fAccord').checked, accord_photo:!!fichier && $('fAccordPhoto').checked, accord_photo_partage:!!fichier && version && $('fAccordPartage').checked };
+    var p = { langue:(window.bmbLangue || 'fr'), prenom:$('fPrenom').value.trim(), role:role(), commune:communeChoisie(), courriel:$('fCourriel').value.trim(), titre:$('fTitre').value.trim(), texte:$('fTexte').value.trim(), photo_alt:fichier ? $('fAlt').value.trim() : '', accord_publication:$('fAccord').checked, accord_photo:!!fichier && $('fAccordPhoto').checked, accord_photo_partage:!!fichier && version && $('fAccordPartage').checked };
     var lieu = LIEUX.filter(function(l){ return l[0]===p.commune; })[0]; if(lieu){ p.lat = lieu[1]; p.lng = lieu[2]; }
     if(!sb) return message('Le dépôt est momentanément indisponible. Écrivez à contact@beemyblood.ch.', 'err');
     var bouton = $('envoyer'); bouton.disabled = true; bouton.textContent = 'Envoi…';

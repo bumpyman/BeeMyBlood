@@ -19,7 +19,7 @@ if (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) 
 }
 
 /**
- * @param string $public 'donneur', 'pro' ou 'receveur'
+ * @param string $public 'donneur', 'pro' ou 'receveur' (les sections « repere_pro » ne vont qu'au public 'pro')
  * @return string consigne à ajouter au prompt système ('' si le condensé est illisible)
  */
 function bmb_condense_prescriptions(string $public = 'donneur'): string
@@ -35,7 +35,7 @@ function bmb_condense_prescriptions(string $public = 'donneur'): string
     foreach ($c['documents'] as $d) {
         $docs[$d['cle']] = $d;
     }
-    $ref = function (array $cles) use ($docs): string {
+    $ref = function (array $cles, string $passage = '') use ($docs): string {
         $out = [];
         foreach ($cles as $k) {
             if (!isset($docs[$k])) continue;
@@ -43,12 +43,25 @@ function bmb_condense_prescriptions(string $public = 'donneur'): string
             $v = ($d['version'] ?? '') !== '' ? 'v' . $d['version'] . ', ' : '';
             $out[] = $d['titre'] . ' (n° ' . $d['numero'] . ', ' . $v . 'dès le ' . str_replace('/', '.', $d['en_vigueur_des']) . ')';
         }
-        return $out ? ' [' . implode(' ; ', $out) . ']' : '';
+        if (!$out) return '';
+        return ' [' . implode(' ; ', $out) . ($passage !== '' ? ', ' . $passage : '') . ']';
+    };
+    $jour = function (string $iso): string {
+        $t = strtotime($iso);
+        return $t ? date('d.m.Y', $t) : '';
     };
     $verifie = date('d.m.Y', strtotime($c['verifie_le'] ?? 'now'));
 
-    $t  = "CRITÈRES DU DON DE SANG : CONDENSÉ DES PRESCRIPTIONS DE TRANSFUSION CRS SUISSE\n";
-    $t .= "Condensé rédigé par BeeMyBlood, dernier contrôle le {$verifie}. Texte officiel : https://vorschriften.blutspende.ch/fr/downloads/\n\n";
+    if ($public === 'pro') {
+        $t  = "CONDENSÉ DES TEXTES OFFICIELS : PRESCRIPTIONS DE TRANSFUSION CRS SUISSE ET RECOMMANDATIONS DE L'ASMT ET DE TRANSFUSION CRS SUISSE\n";
+        $t .= "Condensé rédigé par BeeMyBlood. Critères du don contrôlés le {$verifie}. Les repères professionnels portent leur date de lecture. Texte officiel : https://vorschriften.blutspende.ch/fr/downloads/\n\n";
+        $t .= "RÈGLES POUR TES RÉPONSES AUX PROFESSIONNEL·LES\n";
+        $t .= "- Chaque point ci-dessous est suivi, entre crochets, de son document, de son numéro, de sa version, de sa date d'entrée en vigueur et de son paragraphe. Reprends ces références dans ta réponse.\n";
+        $t .= "- Une phrase sans crochets décrit la position de BeeMyBlood. Elle renvoie au protocole de l'établissement.\n\n";
+    } else {
+        $t  = "CRITÈRES DU DON DE SANG : CONDENSÉ DES PRESCRIPTIONS DE TRANSFUSION CRS SUISSE\n";
+        $t .= "Condensé rédigé par BeeMyBlood, dernier contrôle le {$verifie}. Texte officiel : https://vorschriften.blutspende.ch/fr/downloads/\n\n";
+    }
 
     $t .= "RÈGLES POUR TES RÉPONSES SUR L'APTITUDE AU DON\n";
     $t .= "- Réponds à partir de ce condensé seulement. N'ajoute aucun autre délai ni critère chiffré.\n";
@@ -67,9 +80,10 @@ function bmb_condense_prescriptions(string $public = 'donneur'): string
 
     foreach ($c['sections'] ?? [] as $s) {
         if (!in_array($public, $s['publics'] ?? [], true)) continue;
-        $t .= "\n## " . $s['titre'] . "\n";
+        $lu = !empty($s['lu_le']) ? ' (lu à la source le ' . $jour($s['lu_le']) . ')' : '';
+        $t .= "\n## " . $s['titre'] . $lu . "\n";
         foreach ($s['points'] ?? [] as $p) {
-            $t .= '- ' . $p['texte'] . $ref($p['refs'] ?? []) . "\n";
+            $t .= '- ' . $p['texte'] . $ref($p['refs'] ?? [], $p['passage'] ?? '') . "\n";
         }
     }
 
