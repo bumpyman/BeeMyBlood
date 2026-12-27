@@ -378,3 +378,40 @@ Fichier: `recherche/v4_2026-12-23.json`. Le Référentiel passe de 353 à 354 fi
 **Reporté** (limite de 5 compléments par jour): Leiße 2026 (PMID 43063533, incitations au don de plasma dans 4 pays européens, résumé lu) et Spekman 2026 (PMID 42299125, pratiques de 17 pays, résumé lu), pour « Fidélisation des nouveaux donneurs de plasma »; Frye 2018 (PMID 29699961, pilote sur le lien entre jeunes donneurs, résumé lu); Karakolias 2026 (PMID 42344230, expérience des donneurs de plaquettes en Grèce) et Okwunze 2026 (PMID 42604766, intention de revenir au Nigeria), résumés non lus; Hu 2026 (PMID 41627329, modèle de retour suivi sur 6 mois, résumé lu). Stone, Łętowska et Miller 2026, Young 2025, Puerto-Meredith 2023, Mo, Saal-Bauernschubert, Karp, Hatayama, Toly-Ndour, van ’t Oever, Javanbakht, Jochumsen, Mithi et Amorim 2026, Moise, Ngoma et Paalvast 2025, Giménez-Richarte 2026, Karaman 2026, Aalaei 2019, Pérez Aliaga 2025, Stanek 2026, Whitaker 2022, Haque Lamem 2025, Sarna 2026, Baah 2025 et Cheng 2026 restent à traiter.
 
 **Cherché sans rien trouver**: étude qui mesure le retour des donneurs après une ponction manquée ou un don incomplet, et une mesure pour l’améliorer; essai, autre que Blood Donor CARE, qui compte les dons réels après une intervention sur la motivation.
+
+## 2026-12-27 · Sécurité des donneurs
+
+Fichier: `recherche/v4_2026-12-27.json`. Le Référentiel passe de 354 à 359 fiches. Aucun passage du 2026-12-24 au 2026-12-26.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-23, 5 articles nouveaux, 0 référence introuvable. Aucun ne concerne l’étape du jour. À revoir: Rock 2026 (PMID 43242128, enseignement de la transfusion dans les facultés de médecine britanniques), pour l’étape Vigilance et qualité; Tabassum 2026 (PMID 43240852, baisse des transfusions en chirurgie pédiatrique), pour l’étape Usage clinique; résumés lus. Écartés: larvicides contre les moucherons, exclusion d’une thrombose pendant la grossesse, traitement de l’hémoglobinurie paroxystique nocturne.
+- PubMed, vue d’ensemble: donneurs, effets indésirables, fer et santé, 2026 (60 titres sur 102), puis 2025:2027 (60 titres sur 92).
+- PubMed, par méthode: testostérone (21 titres, puis 19); diabète et HbA1c (16 titres, puis 4); lymphocytes des donneurs de plaquettes (19, 13 et 5 titres); jambes sans repos (25 titres sur 29); effort et sport (25 titres sur 65, puis 9); durée du prélèvement (7 titres); cholestérol, tension et dépistage (25 titres sur 32); traitements contre l’hypertension (3 titres); sommeil et caféine (7 titres); métiers à risque (10 titres).
+- Prescriptions suisses relues: annexes 7.1, 7.4, 7.5 (versions 3 et 4) et 7.7.
+- Les résumés seuls ont été lus. Chaque chiffre a été relu une seconde fois contre le résumé, puis contrôlé par un script.
+
+**Articles des étudiants traités**: aucun. Aucun article de la liste ne porte sur la sécurité des donneurs.
+
+**Fiches ajoutées**
+- Protection des lymphocytes des donneurs de plaquettes fréquents (Sécurité des donneurs, Preuves mitigées): Gansner 2019 (PMID 30429159), Kaufman 2023 (PMID 37818894), Yu 2026 (PMID 42830227), Zhao 2021 (PMID 33186486), Thuer 2021 (PMID 34545947), Gansner 2019 (PMID 31271458), Laumaea 2022 (PMID 35919021), Desjardins 2023 (PMID 37172200), annexe 7.4.
+- Don de sang des personnes vivant avec un diabète ou une hypertension traitée (Sécurité des donneurs, Peu étudié): Stainsby 2010 (PMID 19878496), Pisciotto 1982 (PMID 7147333), Huseynova 2026 (PMID 41313131), Rowe 2026 (PMID 41988799), annexe 7.5.
+- Dépistage du diabète et de l’hypertension au moment du don (Sécurité des donneurs, Peu étudié): Jamal 2026 (PMID 42253129), Lenhard 2013 (PMID 23451798), Samad 2015 (PMID 26277670), Hao 2016 (PMID 26996380), Marić 2026 (PMID 41481566), Marx 2026 (PMID 43020704), Jheng 2026 (PMID 43125561).
+- Don de sang des hommes traités par testostérone (Sécurité des donneurs, Peu étudié): Chin-Yee 2017 (PMID 28150363), Hazegh 2020 (PMID 32176332), Van Buren 2020 (PMID 32134468), Bond 2024 (PMID 39212549), Tran 2024 (PMID 38884364), Greenwall 2025 (PMID 39887393), Huseynova 2026 (PMID 42838795).
+- Reprise du sport après un don (Sécurité des donneurs, Preuves mitigées): Van Remoortel 2017 (PMID 27807869), Johnson 2019 (PMID 30990829), Eliassen 2018 (PMID 29613950), Nadler 2020 (PMID 32478913), Ziegler 2015 (PMID 25512178), Stangerup 2017 (PMID 28452395), Wachsmuth 2024 (PMID 38884363), Mora-Rodriguez 2012 (PMID 22452709), Masser 2024 (PMID 38010052), annexe 7.7.
+
+**Compléments**
+- Calcium avant un don par aphérèse contre les effets du citrate: Giménez-Richarte 2026 (PMID 42970322).
+- Supplémentation en fer des donneurs: Ngoma 2025 (PMID 39657987), Spencer 2013 (PMID 23763445), Bryant 2013 (PMID 23305102), Macher 2020 (PMID 32380660).
+- Repérage des donneurs à risque de malaise: Paalvast 2025 (PMID 41088875), Gesu Ngunyi 2025 (PMID 40228798).
+- Surveillance des donneurs de plasma fréquents: Someh 2026 (PMID 42850191), Laforce-Lavoie 2026 (PMID 42574244), Prinsze 2026 (PMID 41483654).
+- Intervalles de don guidés par la ferritine: Pothast 2026 (PMID 42313405), Li 2025 (PMID 40447352).
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche. Le paramètre `?v=` des fichiers de traduction, resté au 2026-12-18, est mis à jour.
+
+**Verdicts à trancher**: aucun. À relire: le conseil de suspendre le don de plasma sous un seuil d’immunoglobulines G (« Surveillance des donneurs de plasma fréquents ») est nuancé par Laforce-Lavoie 2026, qui préfère un suivi dans le temps à un seuil fixe.
+
+**À prévoir**: l’annexe 7.5 change de version le 01.02.2027. Les règles sur le diabète y sont les mêmes. Le pouls minimal des donneurs sous bêtabloquant passe de 60 à 50 par minute. Relire alors « Don de sang des personnes vivant avec un diabète ou une hypertension traitée ».
+
+**Reporté** (limite de 5 compléments par jour), résumés lus: Boonyarat 2026 (PMID 42536406, suivi des donneurs à distance en Thaïlande); Sulaiman 2026 (PMID 42163650, poches trop remplies au Nigeria, pour l’étape Collecte); Ikuta 2026 (PMID 42134847, récupération du fer au Japon); Judd 2025 (PMID 40030077) et Pachikian 2020 (PMID 32931412), fer et performance sportive après le don; Rahmani 2019 (PMID 30747442, lymphocytes après l’arrêt des dons); Young 2026 (PMID 42714592, tension des donneurs américains); Bava 2025 (PMID 40837989, jambes sans repos en Inde). Les articles reportés le 2026-12-23 restent à traiter, sauf Ngoma 2025, Paalvast 2025 et Giménez-Richarte 2026, traités ce jour.
+
+**Cherché sans rien trouver**: étude qui mesure l’effet du dépistage au moment du don sur la santé des donneurs; règle suisse propre à la testostérone dans les annexes 7.1 et 7.5; règle suisse sur les lymphocytes des donneurs de plaquettes dans l’annexe 7.4; étude sur le sport après un don de plaquettes.

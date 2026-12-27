@@ -195,3 +195,41 @@ Swissmedic (réessayer le lien du rapport 2025), Transfusion CRS Suisse (communi
 
 ### Pour le prochain passage
 Grisons, Genève (HUG), Zurich : nouveautés sur leurs pages. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
+
+## 2026-12-27
+
+### Sources consultées
+- Zurich : rapports de gestion 2016 à 2025 (PDF lus en mémoire, deux téléchargements, pypdf en mode simple puis en mode mise en page), page « Medien » et accueil du site. Aucun rapport 2026 (404).
+- Grisons : rapports annuels 2024 et 2025, accueil, liste des rapports, revue de presse.
+- Genève (HUG) : page « Centre de transfusion sanguine », brochure pour les entreprises, communiqués du 2 décembre 2024 et du 10 juin 2025, dépliant de novembre 2026 pour les nouveaux donneurs, événements de décembre 2026.
+- Suisse italienne : rapport 2024 (page 7), accueil du site. ZHAW : page du projet 70186. Suisse du Nord-Ouest : pages « Publikationen » et « Fusion ».
+- Recherche web : communiqués de décembre 2026. Rapport 2026 de Transfusion CRS Suisse : pas en ligne.
+
+### Chiffres ajoutés (26, tous pour Zurich)
+- Collectes mobiles organisées, 2016 à 2024 : 455, 453, 449, 455, 417, 382, 421, 430, 430.
+- Lieux visités par les collectes mobiles, 2016 à 2025 : 228, 230, 230, 238, 201, 190, 207, 213, 210, 211.
+- Communes ayant accueilli une collecte : 163 (2023), 165 (2024).
+- Part des prélèvements faits en collecte mobile : 67 % (2022), 66 % (2023).
+- Part des dons recueillis hors du canton : 29 % (2022), 28 % (2023), 24 % (2024).
+- Source : rapport de gestion de chaque année, pages 7 ou 8 (page exacte dans `chiffres.json`). Le graphique de chaque rapport reprend les années précédentes avec les mêmes valeurs. L’entrée du 6 décembre disait que les collectes et les communes de 2024 manquaient : elles sont dans le rapport 2024, page 7.
+
+### Chiffres revérifiés, sans changement
+- Grisons (13 chiffres), Genève (8), Suisse du Nord-Ouest (2), donneurs actifs 2024 en Suisse italienne (3), enquête ZHAW 2010 (3). `verifie_le` passe au 27 décembre 2026.
+- La planche du haut pour Genève (60 poches par jour) reste exacte. Les chiffres nationaux des planches n’ont pas été relus ce jour (derniers contrôles : 11 et 16 décembre).
+
+### Écarté
+- Zurich, « Total Blutbeschaffung » : unité non définie, et deux valeurs pour 2024 (49 958 dans le rapport 2024, 49 020 dans le rapport 2025).
+- Zurich, dons avant 2024 : 51 720 « Spenden » en 2018, puis dons testés au laboratoire de 2020 à 2023. Ce sont d’autres mesures que les dons affichés pour 2024 et 2025.
+
+### Cherchés, non trouvés
+- Suisse du Nord-Ouest : toujours aucun rapport annuel ni nombre de dons.
+- Genève : aucun nouveau nombre annuel de dons. Suisse : nombre de donneurs et de premiers dons.
+
+### Repéré, non repris
+- Zurich, part mobile « über 67 % » (2019) et « zu 70 % » (2021) ; dons hors du canton « rund 25 % » (2016) et 20 % (2019) : formulations approximatives.
+- Zurich, rapport 2023, page 4 : « rund 200’000 Personen » donnent leur sang chaque année en Suisse. Aucune source citée.
+- Grisons, sang complet en 2021 : 5995 d’après le graphique du rapport 2024, année déduite par élimination. À confirmer dans le rapport 2022 ou 2023.
+- Un worktree du 18 décembre (`C:\beemyblood\BeeMyBlood_veille_chiffres`) contient une vérification de trois chiffres de Genève, jamais publiée. Les mêmes chiffres ont été relus ce jour.
+
+### Pour le prochain passage
+Grisons 2021 (rapports 2022 et 2023), rapports plus anciens de Saint-Gall, de Fribourg et de la Transfusion interrégionale. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
