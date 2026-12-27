@@ -120,6 +120,9 @@
     function ranger(){
       if(!preparer()) return;
       var ouvert = menu.open, i;
+      // Le bouton « Menu » se place en fin de barre, après le sélecteur de langue et le bouton de thème, dans le document
+      // comme à l'écran : l'ordre du clavier suit l'ordre visible.
+      if(menu.parentNode.lastElementChild !== menu) menu.parentNode.appendChild(menu);
       // 1. tout revient sous « Menu », dans l'ordre d'origine
       var avant = liens.firstChild;
       for(i = 0; i < ordre.length; i++) liens.insertBefore(ordre[i], avant);

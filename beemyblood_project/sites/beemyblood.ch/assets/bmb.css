@@ -135,6 +135,9 @@ nav>.bmb-menu:not(:last-child){margin-right:12px}
 .bmb-menu-rapide a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .bmb-menu-rapide>[class]{margin:-6px 0;white-space:nowrap}
 .bmb-menu.bmb-menu-vide{display:none}
+/* Le script place le bouton « Menu » en fin de barre : il suit le sélecteur de langue et le bouton de thème */
+html.bmb-menu-js nav>.bmb-menu{margin:0 0 0 12px}
+html.bmb-menu-js nav>span>.bmb-menu{margin:0}
 /* Le sélecteur de langue (i18n/i18n.js) rejoint le menu dans la barre : sur un écran très étroit, c'est lui qui se resserre */
 nav>span:has(>.bmb-langue){min-width:0;flex-shrink:1}
 nav .bmb-langue{min-width:0;max-width:100%}
