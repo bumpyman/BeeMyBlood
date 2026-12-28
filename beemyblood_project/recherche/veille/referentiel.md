@@ -415,3 +415,38 @@ Fichier: `recherche/v4_2026-12-27.json`. Le Référentiel passe de 354 à 359 fi
 **Reporté** (limite de 5 compléments par jour), résumés lus: Boonyarat 2026 (PMID 42536406, suivi des donneurs à distance en Thaïlande); Sulaiman 2026 (PMID 42163650, poches trop remplies au Nigeria, pour l’étape Collecte); Ikuta 2026 (PMID 42134847, récupération du fer au Japon); Judd 2025 (PMID 40030077) et Pachikian 2020 (PMID 32931412), fer et performance sportive après le don; Rahmani 2019 (PMID 30747442, lymphocytes après l’arrêt des dons); Young 2026 (PMID 42714592, tension des donneurs américains); Bava 2025 (PMID 40837989, jambes sans repos en Inde). Les articles reportés le 2026-12-23 restent à traiter, sauf Ngoma 2025, Paalvast 2025 et Giménez-Richarte 2026, traités ce jour.
 
 **Cherché sans rien trouver**: étude qui mesure l’effet du dépistage au moment du don sur la santé des donneurs; règle suisse propre à la testostérone dans les annexes 7.1 et 7.5; règle suisse sur les lymphocytes des donneurs de plaquettes dans l’annexe 7.4; étude sur le sport après un don de plaquettes.
+
+## 2026-12-28 · Collecte
+
+Fichier: `recherche/v4_2026-12-28.json`. Le Référentiel passe de 359 à 364 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-27, 0 article nouveau, 0 référence introuvable.
+- PubMed, vue d’ensemble: collecte, lieux, attente et prélèvement, 2026:2027 (60 titres sur 116).
+- PubMed, par méthode: poches sans DEHP (21 titres sur 46, puis 24 sur 55); veines difficiles, score et repérage (16, 25 et 6 titres); volume prélevé et caillots (9 et 20 titres); durée du prélèvement (21 et 7 titres); anesthésie locale et douleur (5 et 10 titres); aphérèse à deux ou trois doses (25 titres sur 80, puis 25); don de plasma, organisation et sérum physiologique (25, 25 et 25 titres); identification biométrique des donneurs (20 titres sur 32); amélioration de la qualité (20 titres); coûts (20 titres); bus et salles de don (20 titres sur 24); préférences et horaires (20 titres); confidentialité (20 titres sur 46); personnel de collecte (12 et 20 titres); sang total gardé une nuit avant séparation (20 titres, puis 25 sur 82).
+- Prescriptions suisses relues: Article 7 (version 3) et annexe 7.4 (version 1).
+- Les résumés seuls ont été lus. Chaque chiffre a été relu contre le résumé, puis contrôlé par un script.
+
+**Articles des étudiants traités**: aucun. Les 2 articles restants de l’étape Collecte n’ont toujours pas de résumé dans OpenAlex ni Semantic Scholar: Dynamic optimization of blood collection strategies from different potential donors using rolling horizon planning approach under uncertainty (Hosseini-Motlagh et al., 2024); A non-clustered approach to platelet collection routing problem (Talebi Khameneh et al., 2023).
+
+**Fiches ajoutées**
+- Choix de la veine avant le prélèvement (Collecte, Preuves mitigées): Bell 2020 (PMID 32124456, essai par centres), Hirani 2019 (PMID 31273797), Noushad 2024 (PMID 38334167), Radovčić 2021 (PMID 33458900), Article 7.
+- Poches de sang sans le plastifiant DEHP (Collecte, Peu étudié): Vermeulen 2022 (PMID 36102116), van Wonderen 2026 (PMID 41667142), Larsson 2021 (PMID 32918773), Larsson 2022 (PMID 34268809), Ramirez-Arcos 2026 (PMID 41672712).
+- Contrôle du volume et de la durée du prélèvement (Collecte, Peu étudié): Sulaiman 2026 (PMID 42163650, reporté du 2026-12-27), Weisbach 2000 (PMID 10760200), Morish 2012 (PMID 22623837), Article 7, annexe 7.4.
+- Don de plaquettes à deux ou trois doses (Collecte, Probablement efficace): Heuft 2013 (PMID 22612302, essai randomisé), Kumawat 2020 (PMID 32647430), Julmy 2008 (PMID 18067508), Malodan 2023 (PMID 35418353), Woodall 2014 (PMID 24222645), annexe 7.4.
+- Anesthésie locale de la peau avant la piqûre (Collecte, Probablement efficace): Stowell 2009 (PMID 18954400, essai randomisé), Basak 2021 (PMID 34753153, essai randomisé), Vivien 1996 (PMID 8829861, essai croisé), Watanabe 2011 (PMID 21308643).
+
+**Compléments**
+- Proximité du lieu de don: Rezaei 2025 (PMID 40301675), Bello 2026 (PMID 42908581), Wang 2023 (PMID 37314802).
+- Temps de travail accordé pour donner: Cao 2024 (PMID 38389330), Rezaei 2025 (PMID 40301675).
+- Distraction pendant le prélèvement: Karaman 2026 (PMID 43034110), reporté du 2026-12-18.
+- Vigilance des donneurs: Boonyarat 2026 (PMID 42536406), reporté du 2026-12-27.
+- Préparation de l’approvisionnement à une pandémie: Duits 2026 (PMID 42914130), Coberly 2021 (PMID 33904604).
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Buzza 2012 (PMID 22348664) et Evers 2022 (PMID 36314778), sérum physiologique pendant le don de plasma, fiche possible; Young 2026 (PMID 42714592), pour « Dépistage du diabète et de l’hypertension au moment du don »; Jiang 2026 (PMID 43166265, caractéristiques des donneurs et réactions en Chine); Yeo 2025 (PMID 39733857, satisfaction au travail des infirmiers de collecte); Chopra 2023 (PMID 34294601), Makroo 2018 (PMID 30369742), Sahoo 2023 (PMID 37188018) et Picker 2006 (PMID 16965590), dons de plaquettes à forte récolte. Résumés non lus: Heddle 2008 (PMID 18482183) et Srivastava 2025 (PMID 41244160), plaquettes d’aphérèse ou de sang total, et la conservation du sang total une nuit avant séparation, pour l’étape Stocks et logistique; France 2016 (PMID 26264764, peur et durée du prélèvement). Les autres articles reportés le 2026-12-27 restent à traiter.
+
+**Cherché sans rien trouver**: étude sur l’identification biométrique des donneurs; étude qui compte les dons gagnés grâce à un meilleur choix de la veine; étude du retour au don après une anesthésie locale; règle suisse sur le DEHP dans les prescriptions relues.
