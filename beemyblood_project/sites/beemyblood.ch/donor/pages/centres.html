@@ -27,6 +27,7 @@
 <script src="../../i18n/i18n.js?v=20261229a" data-version="20261231i" data-espace="donor"></script>
 </head>
 <body>
+<!-- commun:menu -->
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 <span id="ext-link-notice" class="sr-only">(nouvelle fenêtre)</span>
 
@@ -34,7 +35,7 @@
 <div id="gate-overlay" style="position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem">
   <div style="text-align:center;max-width:400px;width:100%">
     <div style="font-size:3.5rem;margin-bottom:.5rem;filter:drop-shadow(0 0 20px rgba(179,38,30,.4))">🩸</div>
-    <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-bottom:.25rem">BeeMyBlood™</div>
+    <div style="font-family:var(--font-display);font-size:2rem;color:var(--text);margin-bottom:.25rem">Bee<span style="color:var(--gold)">My</span>Blood™</div>
     <div style="font-size:1rem;color:var(--gold);margin-bottom:1.5rem;font-weight:500">Espace Donneur·se</div>
     <p style="font-size:0.9rem;color:var(--text-dim);line-height:1.6;margin-bottom:2rem">Entrez votre code d'invitation pour continuer.</p>
     <div style="position:relative;margin-bottom:.75rem">
@@ -56,12 +57,12 @@
 
 <header>
 <nav>
-  <a href="../../" class="nav-home-btn" title="Retour à l'accueil BeeMyBlood™"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#maison"></use></svg></a>
-  <a class="nav-brand" href="../index.html"><span class="bee"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#goutte"></use></svg></span> <span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span></a>
+  <a href="../../" class="nav-home-btn" title="Retour à l'accueil BeeMyBlood™"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#maison"></use></svg></a>
+  <a class="nav-brand" href="../index.html"><span class="bee"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#goutte"></use></svg></span> <span style="white-space:nowrap;color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</span></a>
   <div class="nav-tabs" id="nav-tabs">
     <a class="nav-tab" href="../index.html" data-prio="4">Accueil</a>
     <a class="nav-tab active" href="centres.html" aria-current="page" data-prio="7">Collectes</a>
-    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug" data-prio="6"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#calendrier"></use></svg>Prendre rendez-vous</a>
+    <a class="nav-tab nav-rdv" href="centres.html#collectes-hug" data-prio="6"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#calendrier"></use></svg>Prendre rendez-vous</a>
     <a class="nav-tab" href="eligibilite.html" data-prio="5">Éligibilité</a>
     <div class="nav-group" data-menu="nav-group-menu-espace" data-prio="3">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'espace')">Mon espace ▾</button>
@@ -69,7 +70,7 @@
     <div class="nav-group" data-menu="nav-group-menu-decouvrir" data-prio="2">
       <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleNavGroup(event,'decouvrir')">Découvrir ▾</button>
     </div>
-    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')" data-prio="1" aria-label="Paramètres"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#engrenage"></use></svg></a>
+    <a class="nav-tab bmb-reserve" href="parametres.html" onclick="bmbGuard(event,'parametres.html')" data-prio="1" aria-label="Paramètres"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#engrenage"></use></svg></a>
     <button class="nav-overflow-btn" id="nav-overflow-btn" onclick="toggleOverflowMenu(event)">⋯ Plus</button>
   </div>
   <div class="nav-right">
@@ -78,25 +79,25 @@
       <div class="hamburger-label">Plus</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
-      <div class="nav-notif" onclick="toggleNotif(event)" style="position:relative"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#cloche"></use></svg><div class="nav-notif-dot" id="notif-dot" style="display:none"></div>
+      <div class="nav-notif" onclick="toggleNotif(event)" style="position:relative"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#cloche"></use></svg><div class="nav-notif-dot" id="notif-dot" style="display:none"></div>
       <div class="notif-dropdown" id="notif-dd">
         <div class="notif-head"><span class="notif-head-title">Notifications</span><span style="font-size:14px;color:var(--gold);cursor:pointer" onclick="event.stopPropagation();markAllRead()">Tout marquer comme lu</span></div>
         <div id="notif-reel" data-reel></div>
-        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#goutte"></use></svg></span><div class="ni-body"><div class="ni-title">Stock B+ en baisse — ton don compte</div><div class="ni-sub">Le stock de ton groupe B+ est à 42% aux HUG. Ton prochain don le 14 avril ferait une vraie différence.</div><div class="ni-time">Il y a 2h</div></div></a>
-        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="impact.html" onclick="bmbGuard(event,'impact.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg></span><div class="ni-body"><div class="ni-title">Ton don #3 a sauvé une vie</div><div class="ni-sub">Ta poche du 14 janv. a été transfusée à un patient en chirurgie cardiaque aux HUG. Merci Amine.</div><div class="ni-time">Il y a 3 jours</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="centres.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#chapiteau"></use></svg></span><div class="ni-body"><div class="ni-title">Collecte demain près de toi</div><div class="ni-sub">Place du Molard, 11h-18h. À 500m de chez toi. Musique & collations premium !</div><div class="ni-time">Hier</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="hemorush.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coupe"></use></svg></span><div class="ni-body"><div class="ni-title">Défi HémoRush™ de la semaine</div><div class="ni-sub">Y.T. te défie ! Score à battre : 2'840. Tu relèves le défi ?</div><div class="ni-time">Lundi</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Ton phénotype Duffy négatif te place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
+        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#goutte"></use></svg></span><div class="ni-body"><div class="ni-title">Stock B+ en baisse — ton don compte</div><div class="ni-sub">Le stock de ton groupe B+ est à 42% aux HUG. Ton prochain don le 14 avril ferait une vraie différence.</div><div class="ni-time">Il y a 2h</div></div></a>
+        <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="impact.html" onclick="bmbGuard(event,'impact.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coeur"></use></svg></span><div class="ni-body"><div class="ni-title">Ton don #3 a sauvé une vie</div><div class="ni-sub">Ta poche du 14 janv. a été transfusée à un patient en chirurgie cardiaque aux HUG. Merci Amine.</div><div class="ni-time">Il y a 3 jours</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="centres.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#chapiteau"></use></svg></span><div class="ni-body"><div class="ni-title">Collecte demain près de toi</div><div class="ni-sub">Place du Molard, 11h-18h. À 500m de chez toi. Musique & collations premium !</div><div class="ni-time">Hier</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="hemorush.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coupe"></use></svg></span><div class="ni-body"><div class="ni-title">Défi HémoRush™ de la semaine</div><div class="ni-sub">Y.T. te défie ! Score à battre : 2'840. Tu relèves le défi ?</div><div class="ni-time">Lundi</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Ton phénotype Duffy négatif te place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
       </div>
       </div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Notifs</span>
     </div>
     <a class="mob-settings-btn" style="display:none;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="parametres.html" onclick="bmbGuard(event,'parametres.html')">
-      <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#engrenage"></use></svg></div>
+      <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#engrenage"></use></svg></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Param.</span>
     </a>
-    <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')">
-      <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#personne"></use></svg></span></div>
+    <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')">
+      <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#personne"></use></svg></span></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
     </a>
   </div>
@@ -104,50 +105,51 @@
 </header>
 <div class="nav-overflow-menu" id="nav-overflow-menu"></div>
 <div class="nav-group-menu" id="nav-group-menu-espace">
-  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#carte"></use></svg>Mon profil</a>
-  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg>À quoi sert mon don</a>
-  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epees"></use></svg>Défis et parrainage</a>
-  <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#ecran"></use></svg>Flux CTS</a>
-  <a class="nav-tab" href="actualites.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#journal"></use></svg>Actualités</a>
+  <a class="nav-tab bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#carte"></use></svg>Mon profil</a>
+  <a class="nav-tab bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coeur"></use></svg>À quoi sert mon don</a>
+  <a class="nav-tab bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#epees"></use></svg>Défis et parrainage</a>
+  <a class="nav-tab bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#ecran"></use></svg>Flux CTS</a>
+  <a class="nav-tab" href="actualites.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#journal"></use></svg>Actualités</a>
 </div>
 <div class="nav-group-menu" id="nav-group-menu-decouvrir">
-  <a class="nav-tab" href="hemorush.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#manette"></use></svg>HémoRush™</a>
-  <a class="nav-tab" href="guide.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#livre"></use></svg>Guide</a>
-  <a class="nav-tab" href="videos.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#lecture"></use></svg>Vidéos</a>
-  <a class="nav-tab bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#casque"></use></svg>VR</a>
+  <a class="nav-tab" href="hemorush.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#manette"></use></svg>HémoRush™</a>
+  <a class="nav-tab" href="guide.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#livre"></use></svg>Guide</a>
+  <a class="nav-tab" href="videos.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#lecture"></use></svg>Vidéos</a>
+  <a class="nav-tab bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#casque"></use></svg>VR</a>
   <a class="nav-tab" href="beebot.html"><img class="picto-img" src="../../assets/abeille.png?v=20261214" alt="" width="360" height="301">BeeBot™</a>
-  <a class="nav-tab" href="faq.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#question"></use></svg>FAQ</a>
-  <a class="nav-tab" href="contact.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#enveloppe"></use></svg>Contact</a>
+  <a class="nav-tab" href="faq.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#question"></use></svg>FAQ</a>
+  <a class="nav-tab" href="contact.html"><svg class="picto-l" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#enveloppe"></use></svg>Contact</a>
 </div>
 
 <!-- MOBILE MENU -->
 <div class="mob-menu" id="mob-menu">
   <div class="mob-section-label">Navigation</div>
   <div class="mob-menu-grid">
-    <a class="mob-item" href="../index.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#maison"></use></svg></div><div class="mob-item-label">Accueil</div></a>
-    <a class="mob-item active" href="centres.html" aria-current="page"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epingle"></use></svg></div><div class="mob-item-label">Collectes</div></a>
-    <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#calendrier"></use></svg></div><div class="mob-item-label">Prendre rendez-vous</div></a>
-    <a class="mob-item" href="eligibilite.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coche"></use></svg></div><div class="mob-item-label">Éligibilité</div></a>
+    <a class="mob-item" href="../index.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#maison"></use></svg></div><div class="mob-item-label">Accueil</div></a>
+    <a class="mob-item active" href="centres.html" aria-current="page"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#epingle"></use></svg></div><div class="mob-item-label">Collectes</div></a>
+    <a class="mob-item" href="centres.html#collectes-hug"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#calendrier"></use></svg></div><div class="mob-item-label">Prendre rendez-vous</div></a>
+    <a class="mob-item" href="eligibilite.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coche"></use></svg></div><div class="mob-item-label">Éligibilité</div></a>
   </div>
   <div class="mob-section-label">Mon espace</div>
   <div class="mob-menu-grid">
-    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#carte"></use></svg></div><div class="mob-item-label">Mon profil</div></a>
-    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#coeur"></use></svg></div><div class="mob-item-label">À quoi sert mon don</div></a>
-    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#epees"></use></svg></div><div class="mob-item-label">Défis et parrainage</div></a>
-    <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#ecran"></use></svg></div><div class="mob-item-label">Flux CTS</div></a>
-    <a class="mob-item" href="actualites.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#journal"></use></svg></div><div class="mob-item-label">Actualités</div></a>
+    <a class="mob-item bmb-reserve" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#carte"></use></svg></div><div class="mob-item-label">Mon profil</div></a>
+    <a class="mob-item bmb-reserve" href="impact.html" onclick="bmbGuard(event,'impact.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coeur"></use></svg></div><div class="mob-item-label">À quoi sert mon don</div></a>
+    <a class="mob-item bmb-reserve" href="defis.html" onclick="bmbGuard(event,'defis.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#epees"></use></svg></div><div class="mob-item-label">Défis et parrainage</div></a>
+    <a class="mob-item bmb-reserve" href="flux.html" onclick="bmbGuard(event,'flux.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#ecran"></use></svg></div><div class="mob-item-label">Flux CTS</div></a>
+    <a class="mob-item" href="actualites.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#journal"></use></svg></div><div class="mob-item-label">Actualités</div></a>
   </div>
   <div class="mob-section-label">Découvrir</div>
   <div class="mob-menu-grid">
-    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#manette"></use></svg></div><div class="mob-item-label">HémoRush™</div></a>
-    <a class="mob-item" href="guide.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#livre"></use></svg></div><div class="mob-item-label">Guide</div></a>
-    <a class="mob-item" href="videos.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#lecture"></use></svg></div><div class="mob-item-label">Vidéos</div></a>
-    <a class="mob-item bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#casque"></use></svg></div><div class="mob-item-label">VR</div></a>
+    <a class="mob-item" href="hemorush.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#manette"></use></svg></div><div class="mob-item-label">HémoRush™</div></a>
+    <a class="mob-item" href="guide.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#livre"></use></svg></div><div class="mob-item-label">Guide</div></a>
+    <a class="mob-item" href="videos.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#lecture"></use></svg></div><div class="mob-item-label">Vidéos</div></a>
+    <a class="mob-item bmb-reserve" href="vr.html" onclick="bmbGuard(event,'vr.html')"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#casque"></use></svg></div><div class="mob-item-label">VR</div></a>
     <a class="mob-item" href="beebot.html"><div class="mob-item-icon"><img class="picto-img picto-seul" src="../../assets/abeille.png?v=20261214" alt="" width="360" height="301"></div><div class="mob-item-label">BeeBot™</div></a>
-    <a class="mob-item" href="faq.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#question"></use></svg></div><div class="mob-item-label">FAQ</div></a>
-    <a class="mob-item" href="contact.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215b#enveloppe"></use></svg></div><div class="mob-item-label">Contact</div></a>
+    <a class="mob-item" href="faq.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#question"></use></svg></div><div class="mob-item-label">FAQ</div></a>
+    <a class="mob-item" href="contact.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#enveloppe"></use></svg></div><div class="mob-item-label">Contact</div></a>
   </div>
 </div>
+<!-- /commun:menu -->
 
 
 <div id="breadcrumb-bar" style="display:none;position:fixed;top:56px;left:0;right:0;z-index:900;backdrop-filter:blur(8px);padding:6px 20px;font-size:12px" class="bc-bar">
@@ -280,6 +282,7 @@
 </div>
 </main>
 
+<!-- commun:tutoriel -->
 <!-- ONBOARDING MODAL -->
 <div class="modal-overlay" id="onboard-modal" role="dialog" aria-modal="true" aria-label="Tutoriel de bienvenue" style="display:none">
   <div class="modal-box" style="max-width:480px">
@@ -452,8 +455,10 @@
     </div>
   </div>
 </div>
+<!-- /commun:tutoriel -->
 
 
+<!-- commun:pied -->
 <!-- KEYBOARD SHORTCUTS HINT -->
 <div class="kbd-hint" id="kbd-hint">
   <div style="font-weight:600;margin-bottom:4px;color:var(--gold)">⌨️ Raccourcis clavier</div>
@@ -463,7 +468,7 @@
 </div>
 
 <footer class="app-footer">
-  <div class="app-footer-brand" translate="no" style="color:var(--text)">🐝 Bee<span style="color:var(--gold)">My</span>Blood™</div>
+  <div class="app-footer-brand" translate="no" style="color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</div>
   <div style="font-size:15px;color:var(--text-dim)">Donner son sang, en mieux</div>
   <div class="app-footer-links">
     <a href="https://www.hug.ch/don-du-sang" target="_blank" aria-describedby="ext-link-notice">Centre de Transfusion HUG</a>
@@ -509,7 +514,9 @@
     <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
   </div>
 </div>
+<!-- /commun:pied -->
 
+<!-- commun:scripts -->
 <script src="../assets/outils.js?v=20261229a"></script>
 <script src="../assets/navigation.js?v=20261229a"></script>
 <script src="../assets/plein-ecran.js?v=20261229a"></script>
@@ -520,148 +527,8 @@
 <script src="../assets/centres.js?v=20261229a"></script>
 <script src="../assets/accessibilite.js?v=20261229a"></script>
 <script src="../assets/langue.js?v=20261229a"></script>
-<script>
-updateBreadcrumb('collectes');
-
-// ===== MAP =====
-let map=null;
-var radiusCircle=null;
-function updateRadius(km){
-  document.getElementById('radius-label').textContent=km+' km';
-  if(!map)return;
-  var c=window._userPos||[46.1926,6.1492];
-  if(radiusCircle)map.removeLayer(radiusCircle);
-  radiusCircle=L.circle(c,{radius:km*1000,color:'rgba(15,149,241,.5)',fillColor:'rgba(15,149,241,.08)',fillOpacity:0.15,weight:1.5,dashArray:'6 4'}).addTo(map);
-}
-function initMap(){
-  if(map)return;
-  try{
-    const mapEl=document.getElementById('mapid');
-    mapEl.style.background=document.body.classList.contains('light-mode')?'#EFEDE9':'#1A1A1A';
-    map=L.map('mapid',{zoomControl:true,preferCanvas:true,zoomAnimation:true,markerZoomAnimation:true,inertia:true,inertiaDeceleration:3000,inertiaMaxSpeed:1500,tapTolerance:15,touchZoom:'center',bounceAtZoomLimits:false}).setView([46.1926,6.1492],14);
-    // Force background on all Leaflet panes
-    map.getContainer().style.background=document.body.classList.contains('light-mode')?'#EFEDE9':'#1A1A1A';
-    var darkTiles='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', lightTiles='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'; // OSM sans clé ; le mode sombre est un filtre CSS (.map-dark)
-    map.getContainer().classList.toggle('map-dark',!document.body.classList.contains('light-mode'));
-    window._mapTileLayer=L.tileLayer(document.body.classList.contains('light-mode')?lightTiles:darkTiles,{
-      attribution:'©OpenStreetMap contributors',maxZoom:19,updateWhenIdle:false,updateWhenZooming:false,keepBuffer:4
-    }).addTo(map);
-    // ResizeObserver for bulletproof fullscreen resize
-    if(window.ResizeObserver){
-      new ResizeObserver(()=>{if(map)map.invalidateSize({animate:false});}).observe(mapEl);
-    }
-    const ico=(color,emoji)=>L.divIcon({className:'',html:`<div style="width:36px;height:36px;border-radius:50%;background:${color};display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid rgba(255,255,255,.3);box-shadow:0 2px 10px rgba(0,0,0,.4)">${emoji}</div>`,iconSize:[36,36],iconAnchor:[18,18]});
-    const pts=[
-      // === GENÈVE (CTS HUG) ===
-      {lat:46.1931,lng:6.1496,name:'Centre de transfusion sanguine HUG',detail:'Rue Gabrielle-Perret-Gentil 6<br><a href="https://www.hug.ch/don-du-sang/donner-mon-sang" target="_blank" rel="noopener" aria-describedby="ext-link-notice">Horaires à jour sur le site des HUG</a><br><a class="popup-btn" href="https://www.hug.ch/don-du-sang/rendez-vous-ligne" onclick="bmbReserver(this.href,&quot;hug&quot;,&quot;geneve&quot;)" target="_blank" rel="noopener" aria-describedby="ext-link-notice">📅 Prendre rendez-vous sur le site des HUG</a>',color:'rgba(179,38,30,.25)',emoji:'🏥'},
-      {lat:46.1993,lng:6.1428,demo:1,name:'Collecte mobile — Uni Dufour',detail:'Rue Charles-Galland 2<br>Auj. 10h–17h · ☕ Café offert<br>Affluence : <span style="color:#0F95F1">calme</span> · 200m de Uni Mail<br><a class="popup-btn" href="https://www.onedoc.ch/fr/hopital/geneve/e1jf/don-du-sang-hug" onclick="bmbReserver(this.href,&quot;onedoc&quot;,&quot;geneve&quot;)" target="_blank" aria-describedby="ext-link-notice">📅 RDV</a>',color:'rgba(242,169,59,.25)',emoji:'🎪'},
-      {lat:46.2017,lng:6.1500,demo:1,name:'Collecte — Place du Molard',detail:'Place du Molard, centre-ville<br>Demain 11h–18h · 🎵 Musique',color:'rgba(242,169,59,.25)',emoji:'🎪'},
-      {lat:46.1780,lng:6.1395,demo:1,name:'Collecte — Campus HES-SO Battelle',detail:'Route de Drize 7, Carouge<br>Jeudi 10h–16h · 🎓 Étudiants',color:'rgba(242,169,59,.25)',emoji:'🎪'},
-      {lat:46.1920,lng:6.1830,demo:1,name:'Clinique des Grangettes',detail:'Chemin des Grangettes 7, Chêne-Bougeries<br>Lun–Ven 8h–16h<br>Affluence : <span style="color:#F2A93B">modéré</span>',color:'rgba(179,38,30,.25)',emoji:'🏥'},
-      {lat:46.2100,lng:6.1427,demo:1,name:'Collecte Gare Cornavin',detail:'Place de Cornavin · Hall principal<br>Vendredi 9h–16h · 🚂',color:'rgba(242,169,59,.25)',emoji:'🎪'},
-      // === Transfusion Interrégionale CRS (Berne / Vaud / Valais) ===
-      {lat:46.9480,lng:7.4260,name:'Transfusion Interrégionale CRS Berne (siège)',detail:'Murtenstrasse 133, 3008 Bern<br>Centre permanent · 0800 148 148<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.1370,lng:7.2455,name:'Transfusion Interrégionale CRS Bienne',detail:'Bahnhofstr. 50, 4e étage, 2502 Biel/Bienne<br>Centre permanent<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.0585,lng:7.6275,name:'Transfusion Interrégionale CRS Berthoud',detail:'Mergele-Zentrum, Lyssachstrasse 23, 3400 Burgdorf<br>Centre permanent<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.5370,lng:6.6630,name:'Transfusion Interrégionale CRS Épalinges (Lausanne)',detail:'BIOPÔLE - Bâtiment Metio, Route de la Corniche 2, 1066 Épalinges<br>M2 Croisettes · Centre permanent<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.2135,lng:7.7900,name:'Transfusion Interrégionale CRS Langenthal',detail:'Centre permanent, 4900 Langenthal<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.2340,lng:7.3780,name:'Transfusion Interrégionale CRS Sion',detail:'Av. du Grand-Champsec 86, 1950 Sion<br>Centre permanent<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.7520,lng:7.6300,name:'Transfusion Interrégionale CRS Thoune',detail:'Krankenhausstrasse 3 (Haus F), 3600 Thun<br>Centre permanent<br><a class="popup-btn" href="https://reservation.ichspendeblut.ch" target="_blank" aria-describedby="ext-link-notice">📅 Réserver</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      // === AUTRES SERVICES RÉGIONAUX CRS ===
-      {lat:47.5596,lng:7.5830,name:'Transfusion CRS Suisse Nord-Ouest — Bâle',detail:'Hebelstrasse 10, 4031 Basel<br>Centre permanent · Tél. 058 404 01 00<br><a class="popup-btn" href="https://www.blutspende-nordwestschweiz.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.7944,lng:7.1476,name:'Transfusion CRS Fribourg',detail:'Hôpital cantonal, Chemin des Pensionnats 2–6, 1708 Fribourg<br>Centre permanent · Tél. 026 306 28 50<br><a class="popup-btn" href="https://www.transfusion-fr.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.8510,lng:9.5332,name:'Transfusion CRS Grisons — Coire',detail:'Kantonsspital, Loëstrasse 170, 7000 Chur<br>Centre permanent · Tél. 081 353 15 54<br><a class="popup-btn" href="https://blutspende-gr.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.1040,lng:6.8277,name:'Transfusion CRS Neuchâtel-Jura',detail:'Rue Sophie-Mairet 29, 2303 La Chaux-de-Fonds<br>Centre permanent · Tél. 032 967 20 31<br><a class="popup-btn" href="https://www.srnjts.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.4270,lng:9.3986,name:'Transfusion CRS Suisse de l\'Est — St-Gall',detail:'Rorschacher Strasse 111, 9000 St. Gallen<br>Centre permanent · Tél. 071 494 28 11<br><a class="popup-btn" href="https://www.blutspende-sg.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:46.0121,lng:8.9620,name:'Transfusion CRS Suisse italienne — Lugano',detail:'Via Tesserete 50, 6900 Lugano<br>Centre permanent · Tél. 091 960 26 00<br><a class="popup-btn" href="https://www.donatori.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.0551,lng:8.3193,name:'Transfusion CRS Suisse centrale — Lucerne',detail:'Maihofstrasse 1, 6004 Luzern<br>Centre permanent · Tél. 041 418 70 20<br><a class="popup-btn" href="https://www.bsd-luzern.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-      {lat:47.3960,lng:8.4478,name:'Transfusion CRS Zürich — Schlieren',detail:'Rütistrasse 19, 8952 Schlieren<br>Centre permanent · Tél. 058 272 52 52<br><a class="popup-btn" href="https://www.blutspendezurich.ch" target="_blank" aria-describedby="ext-link-notice">🌐 Site web</a>',color:'rgba(15,149,241,.25)',emoji:'🏛️'},
-    ];
-    // hors mode démonstration : seuls les centres réels, sans les collectes fictives ni l'affluence simulée
-    pts.filter(function(p){ return bmbDemo() || !p.demo; }).forEach(p=>{
-      const repere=L.marker([p.lat,p.lng],{icon:ico(p.color,p.emoji)}).addTo(map)
-        .bindPopup('<strong>'+p.name+'</strong><br>'+(bmbDemo()?p.detail:p.detail.replace(/<br>Affluence : <span[^>]*>[^<]*<\/span>/,'')),{maxWidth:250});
-      // le repère reçoit le focus : il porte le nom du centre, et plus seulement son pictogramme
-      const el=repere.getElement&&repere.getElement(); if(el) el.setAttribute('aria-label',p.name);
-    });
-    // User position — only fly if high-accuracy GPS (not IP-based)
-    const defaultPos=[46.1955,6.1405];
-    const userMarkerIcon=L.divIcon({className:'',html:'<div style="width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 12px rgba(15,149,241,.5)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
-    const pulseIcon=L.divIcon({className:'',html:'<div style="width:18px;height:18px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 16px rgba(15,149,241,.7);animation:pulseG 2s infinite"></div>',iconSize:[18,18],iconAnchor:[9,9]});
-
-    if(navigator.geolocation){
-      navigator.geolocation.getCurrentPosition(
-        function(pos){
-          try{
-            var lat=pos.coords.latitude,lng=pos.coords.longitude;
-            var accuracy=pos.coords.accuracy;
-            window._userPos=[lat,lng];
-            // Place user marker
-            var um=L.marker([lat,lng],{icon:pulseIcon}).addTo(map).bindPopup('<strong>📍 Tu es ici</strong><br>Précision : ~'+Math.round(accuracy)+'m');
-            // la carte se centre sur le visiteur, sauf si un canton est choisi
-            if(!window._bmbCanton) map.flyTo([lat,lng],14,{duration:1.2});
-            setTimeout(function(){map.invalidateSize();updateRadius(document.getElementById('radius-slider').value);},1500);
-          }catch(e){}
-        },
-        function(){
-          // Geolocation failed → stay on CTS HUG (default)
-        },
-        {enableHighAccuracy:true,timeout:10000,maximumAge:120000}
-      );
-    }
-    if(window._bmbCanton) window.bmbCarteCanton(window._bmbCanton);
-    setTimeout(()=>{map.invalidateSize();updateRadius(1);},500);
-  }catch(e){document.getElementById('mapid').innerHTML='<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-dim)">Carte en chargement... (Leaflet CDN requis)</div>';}
-}
-
-function flyTo(lat,lng,zoom){if(map)map.flyTo([lat,lng],zoom);}
-
-// Vue de la carte pour un canton : son chef-lieu (simple cadrage, les repères restent ceux des centres). Genève cadre le centre des HUG.
-var VUES_CANTONS={GE:[46.1926,6.1492,13],VD:[46.5197,6.6323,10],VS:[46.2331,7.3606,10],BE:[46.948,7.4474,10],FR:[46.8065,7.162,10],NE:[46.99,6.9293,10],JU:[47.3649,7.3445,10],
-  ZH:[47.3769,8.5417,10],LU:[47.0502,8.3093,10],UR:[46.8804,8.6444,10],SZ:[47.0207,8.653,10],OW:[46.896,8.2455,10],NW:[46.957,8.366,10],GL:[47.0404,9.0672,10],ZG:[47.1662,8.5155,11],
-  SO:[47.2088,7.5323,10],BS:[47.5596,7.5886,12],BL:[47.484,7.734,10],SH:[47.697,8.634,10],AR:[47.386,9.279,10],AI:[47.331,9.409,10],SG:[47.4245,9.3767,10],GR:[46.8508,9.532,9],
-  AG:[47.3925,8.0442,10],TG:[47.5536,8.8988,10],TI:[46.193,9.017,10]};
-window.bmbCarteCanton=function(code){
-  var v=VUES_CANTONS[code]; if(!v) return;
-  window._bmbCanton=code;
-  if(map) map.setView([v[0],v[1]],v[2],{animate:false});
-};
-
-function recenterMap(){
-  if(!map)return;
-  var btn=document.getElementById('map-recenter');
-  btn.style.color='var(--blue)';btn.style.borderColor='var(--blue)';
-  if(window._userPos){
-    map.flyTo(window._userPos,14,{duration:1});
-    setTimeout(function(){btn.style.color='';btn.style.borderColor='';},1500);
-    return;
-  }
-  if(navigator.geolocation){
-    navigator.geolocation.getCurrentPosition(
-      function(pos){
-        try{
-          var lat=pos.coords.latitude,lng=pos.coords.longitude;
-          window._userPos=[lat,lng];
-          map.flyTo([lat,lng],14,{duration:1});
-          map.eachLayer(function(l){if(l.getPopup&&l.getPopup()&&l.getPopup().getContent().indexOf('📍')>-1){l.setLatLng([lat,lng]);}});
-        }catch(e){}
-        setTimeout(function(){btn.style.color='';btn.style.borderColor='';},1500);
-      },
-      function(){
-        map.flyTo([46.1926,6.1492],14,{duration:1});
-        setTimeout(function(){btn.style.color='';btn.style.borderColor='';},1500);
-      },
-      {enableHighAccuracy:true,timeout:10000,maximumAge:120000}
-    );
-  } else {
-    map.flyTo([46.1926,6.1492],14,{duration:1});
-    setTimeout(function(){btn.style.color='';btn.style.borderColor='';},1500);
-  }
-}
-
-setTimeout(initMap,200);
-if(typeof updateARPosition==='function')setTimeout(updateARPosition,1000);
-</script>
+<!-- /commun:scripts -->
+<script src="../assets/pages/centres.js?v=20261229b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../assets/nettoyer-html.js?v=20261227a" defer></script>
 <script src="../../acces.js?v=20261227a" data-espace="donneur" data-racine="../../" data-public="1" defer></script>

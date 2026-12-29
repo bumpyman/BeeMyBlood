@@ -27,6 +27,10 @@ La racine web est `beemyblood_project/sites/beemyblood.ch/`. Le fichier mis en l
 | Professionnel | `pro/index.html`, `pro/flux/`, `pro/salle/`, `pro/maturite/`, `pro/soho/` | `pro/jumeau.js` (jumeau numérique), `pro/cycle.js` (agenda, dossiers, accueil, journal), `pro/soho/grille.js` |
 | Accès | `acces/`, `connexion/`, `admin/`, `recits/relecture/`, `annonces/relecture/` | `acces.js` |
 
+**Parties communes de l’espace donneur** : le menu, le tutoriel, le bas de page avec BeeBot et la liste des scripts sont écrits une seule fois dans `beemyblood_project/gabarits/donneur/`. `npm run gabarits` les pose dans les 17 pages, entre leurs repères `<!-- commun:… -->`. Le site reste fait de pages HTML complètes, sans étape de construction en ligne. `tests/unite/gabarits.test.js` refuse une page modifiée à la main entre ces repères.
+
+**Le code n’est plus écrit dans les pages** (sauf quelques lignes propres à une page). Le code d’une page vit dans `page.js` à côté d’elle, celui de l’espace donneur dans `donor/assets/pages/`. Le portail professionnel est rangé en treize sujets dans `pro/portail/`, le jeu HémoRush en cinq dans `donor/assets/hemorush/` ; dans ces deux dossiers, `demarrage.js` se charge en dernier et contient tout ce qui s’exécute à l’ouverture. `tests/unite/pages-legeres.test.js` refuse un script de plus de 20 lignes dans une page.
+
 Modules communs : `acces.js` (code par courriel, accord de confidentialité, droits par espace), `profil.js` (profil de la personne, délai entre deux dons, mode démonstration), `i18n/i18n.js` (cinq langues, dictionnaires assemblés dans `outils-i18n/`), `lexique.js`, `partage.js`, `a11y.js`, `assets/theme.js`, `assets/nettoyer-html.js` (nettoyage des réponses des assistants).
 
 La protection des espaces réservés est de deux natures. Les données sont protégées par la base. Les **pages**, elles, sont des fichiers publics : `acces.js` en masque le contenu, il ne le rend pas secret.

@@ -100,7 +100,7 @@ test('portail professionnel : exports CSV sans formule', () => {
 });
 
 test('test d’éligibilité : questions conformes au condensé', () => {
-  const { ELIG_QS } = evaluer(extrait('donor/pages/eligibilite.html', 'const ELIG_QS=', 'let eligStep'), ['ELIG_QS']);
+  const { ELIG_QS } = evaluer(extrait('donor/assets/pages/eligibilite.js', 'const ELIG_QS=', 'let eligStep'), ['ELIG_QS']);
   const q = (debut) => ELIG_QS.find((x) => x.q.startsWith(debut));
   for (const x of ELIG_QS) {
     assert.ok(x.ok.every((i) => i >= 0 && i < x.opts.length), x.q);

@@ -31,10 +31,10 @@ test('jumeau numérique : table COMPAT (personne → poches admises)', () => {
 });
 
 test('HémoRush : table COMPAT (poche → personnes) et questions du quiz', () => {
-  const code = extrait('donor/pages/hemorush.html', 'const COMPAT=', 'const GROUPS=');
+  const code = extrait('donor/assets/hemorush/donnees.js', 'const COMPAT=', 'const GROUPS=');
   const { COMPAT } = evaluer(code, ['COMPAT']);
   for (const p of GROUPES) for (const r of GROUPES) assert.equal(COMPAT[p].includes(r), compatible(p, r), `${p} vers ${r}`);
-  const page = extrait('donor/pages/hemorush.html', "{q:'Quel groupe est donneur universel de globules rouges ?'", '];');
+  const page = extrait('donor/assets/hemorush/donnees.js', "{q:'Quel groupe est donneur universel de globules rouges ?'", '];');
   const { QUIZ } = evaluer('const QUIZ=[' + page + '];', ['QUIZ']);
   const reponse = (debut) => { const q = QUIZ.find((x) => x.q.startsWith(debut)); return q.opts[q.answer]; };
   assert.equal(reponse('Quel groupe est donneur universel'), 'O-');
@@ -45,7 +45,7 @@ test('HémoRush : table COMPAT (poche → personnes) et questions du quiz', () =
 
 test('espace receveur : matrice affichée', () => {
   const cible = { innerHTML: '' };
-  const code = extrait('receiver/index.html', 'function bCompat(){', '\n\nfunction buildHist');
+  const code = extrait('receiver/page.js', 'function bCompat(){', '\n\nfunction buildHist');
   const ctx = evaluer(code, ['bCompat'], {});
   ctx.document.getElementById = () => cible;
   ctx.bCompat();
@@ -56,7 +56,7 @@ test('espace receveur : matrice affichée', () => {
 
 // À trancher par une personne compétente : voir docs/REVUE-CLINIQUE.md, point 4.
 test('phénotypes : la fréquence de Fy(a−b−) reste sous 1 % en Suisse', { todo: 'antigènes traités comme indépendants (docs/REVUE-CLINIQUE.md, point 4)' }, () => {
-  const code = extrait('pro/index.html', 'const twinAboFreq', 'const twinScenarios') + extrait('pro/index.html', 'function twinProbabilite()', 'function twinPhenoLabel()');
+  const code = extrait('pro/portail/phenotypes.js', 'const twinAboFreq', 'const twinScenarios') + extrait('pro/portail/phenotypes.js', 'function twinProbabilite()', 'function twinPhenoLabel()');
   const ctx = evaluer(code, ['twinProbabilite', 'twinGroupes']);
   ctx.document.getElementById = () => ({ value: '' });
   ctx.twinGroupes.Duffy.actif = true;

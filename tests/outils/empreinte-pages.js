@@ -2,7 +2,7 @@
 /*
  * Empreinte des pages : preuve qu'un changement de structure ne change rien pour la personne.
  *
- *   node tests/outils/empreinte-pages.js <copie du site avant> [dossier, « donor » par défaut]
+ *   node tests/outils/empreinte-pages.js <copie du site avant> [donor | pro | receiver | public]
  *
  * Chaque page est ouverte deux fois (avant, après), à la même heure arrêtée, avec le même hasard et les mêmes données. On compare le contenu,
  * les fonctions disponibles, les erreurs et une capture, au chargement puis après les mêmes actions : menus, fenêtres, thème, BeeBot, autre langue, téléphone.
@@ -19,15 +19,35 @@ const DONNEES = {
   collectes: { geneve: [{ titre: 'Salle d’exemple', date: '23.12.2026', date_iso: '2026-12-23', horaire: '14h00 à 18h30', url: 'https://www.hug.ch/x', adresse: 'Rue de l’Exemple 1', localite: 'Genève' }], cantons: {} },
   centres: { evenements: [{ titre: 'Événement d’exemple', date: '2026-12-28', url: 'https://www.hug.ch/e' }], annonces: [] },
 };
-const ACTIONS = {
-  chargement: () => {},
-  menus: () => { document.querySelectorAll('.nav-group-btn,.acc-toggle,.nav-notif').forEach((e) => e.click()); },
-  clavier: () => { for (const key of ['Escape', 'Tab', 'Enter']) document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); },
-  theme: () => { setTheme('light'); showToast('Essai'); startTour(); },
-  onglets: () => { endTour(); document.querySelectorAll('.canton-btn').forEach((e) => e.click()); showOnboard(); nextOnboard(); },
-  beebot: async () => { closeOnboard(); toggleBeeBot(); document.getElementById('beebot-in').value = 'Puis-je donner avec un tatouage ?'; await sendBeeBot(); },
-  langue: () => { if (window.bmbI18n) window.bmbI18n.set('en'); },
+// Les actions jouées dans chaque espace, l'une après l'autre. « tout » presse chaque bouton de la page qui ne quitte pas celle-ci.
+const LANGUE = { langue: () => { if (window.bmbI18n) window.bmbI18n.set('en'); } };
+const vues = (noms, aller) => Object.fromEntries(noms.map((n) => [n, `(${aller})(${JSON.stringify(n)})`]));
+const PARCOURS = {
+  donor: {
+    chargement: () => {},
+    menus: () => { document.querySelectorAll('.nav-group-btn,.acc-toggle,.nav-notif').forEach((e) => e.click()); },
+    clavier: () => { for (const key of ['Escape', 'Tab', 'Enter']) document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); },
+    theme: () => { setTheme('light'); showToast('Essai'); startTour(); },
+    onglets: () => { endTour(); document.querySelectorAll('.canton-btn').forEach((e) => e.click()); showOnboard(); nextOnboard(); },
+    beebot: async () => { closeOnboard(); toggleBeeBot(); document.getElementById('beebot-in').value = 'Puis-je donner avec un tatouage ?'; await sendBeeBot(); },
+    page: () => { document.querySelectorAll('main button').forEach((e) => e.click()); },
+    ...LANGUE,
+  },
+  pro: {
+    chargement: () => {},
+    ...vues(['dashboard', 'collectes', 'route', 'match', 'stocks', 'equity', 'carto', 'campagnes', 'protocoles', 'botpro', 'twin'], (n) => { if (typeof window.switchTab === 'function') window.switchTab(n); }),
+    region: () => { if (typeof changeRegion === 'function') { changeRegion(Object.keys(regions)[1]); renderAll(); doOptimizeRoute(); doPslSearch(); } },
+    beebot: async () => { if (typeof proSend === 'function') { document.getElementById('proBotInput').value = 'délai entre deux dons'; await proSend(); } },
+    phenotypes: () => { if (typeof twinSimuler === 'function') { initTwinMap(); twinSimuler(); } },
+    ...LANGUE,
+  },
+  receiver: {
+    chargement: () => {},
+    ...vues(['suivi', 'snap', 'bot', 'chelation', 'profil', 'symptomes', 'twin', 'parcours', 'timeline', 'accomp', 'zen', 'communaute', 'droits', 'params', 'signaler'], (n) => { if (typeof window.go === 'function') window.go(n); }),
+    ...LANGUE,
+  },
 };
+const actions = (dossier) => PARCOURS[dossier] || { chargement: () => {}, boutons: () => { document.querySelectorAll('main button, body > section button').forEach((e) => { if (e.type !== 'submit') e.click(); }); }, ...LANGUE };
 
 // Le temps avance par petits pas, avec une pause réelle entre deux : une réponse du serveur ou un observateur finit son travail avant le pas suivant.
 async function reposer(page) {
@@ -42,7 +62,9 @@ async function empreinte(dossier) {
   const { servir, ouvrirNavigateur, SITE } = require('./site.js');
   const site = await servir({ '/api/donnees.php': DONNEES, '/donor/api.php': { reply: 'Voici une <b>réponse</b>.' } });
   const nav = await ouvrirNavigateur();
-  const pages = fs.readdirSync(path.join(SITE, dossier), { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => dossier + '/' + f.split(path.sep).join('/')).sort();
+  const racine = dossier === 'public' ? '' : dossier;
+  const pages = fs.readdirSync(path.join(SITE, racine), { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => path.posix.join(racine, f.split(path.sep).join('/')))
+    .filter((f) => dossier !== 'public' || !/^(donor|pro|receiver|obsolete)\//.test(f)).sort();
   const resultat = {};
   const lire = async (p, taille) => {
     const o = await nav.page(site.base, { options: { viewport: taille, reducedMotion: 'reduce' } });
@@ -50,7 +72,7 @@ async function empreinte(dossier) {
     await o.page.addInitScript(() => { let g = 7; Math.random = () => { g = (g * 16807) % 2147483647; return g / 2147483647; }; window.__avant = new Set(Object.keys(window)); });
     await o.page.goto(`${site.base}/${p}`, { waitUntil: 'networkidle' });
     const cle = `${p} ${taille.width}`;
-    for (const [nom, action] of Object.entries(ACTIONS)) {
+    for (const [nom, action] of Object.entries(actions(dossier))) {
       const erreur = await o.page.evaluate(action).then(() => '', (e) => e.message.split('\n')[0]);
       await reposer(o.page);
       const vu = await o.page.evaluate(() => {
