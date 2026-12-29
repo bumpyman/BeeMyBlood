@@ -469,39 +469,7 @@
 <script src="../assets/accessibilite.js?v=20261229a"></script>
 <script src="../assets/langue.js?v=20261229a"></script>
 <!-- /commun:scripts -->
-<script>
-updateBreadcrumb('settings');
-// refonte-multipage : page reservee, meme garde qu'impact.html au chargement.
-try{
-  if(window.BeeAcces && !window.BeeAcces.deverrouille()){
-    window.BeeAcces.exiger(function(){});
-  }
-}catch(e){}
-
-// Settings toggle switches
-function switchToggle(el){
-  var on=(el.dataset.on==='1');
-  el.dataset.on=on?'0':'1';
-  var knob=el.children[0];
-  if(on){
-    el.style.background='rgba(255,255,255,.15)';
-    knob.style.background='var(--toggle-knob-off)';
-    knob.style.right='auto';
-    knob.style.left='2px';
-  }else{
-    el.style.background='var(--green)';
-    knob.style.background='var(--white)';
-    knob.style.left='auto';
-    knob.style.right='2px';
-  }
-  try{
-    var row=el.parentElement;
-    var nameEl=row.querySelector('div[style*="font-weight"]');
-    var name=nameEl?nameEl.textContent:'';
-    showToast(name+' '+(on?'désactivé':'activé'));
-  }catch(e){}
-}
-</script>
+<script src="../assets/pages/parametres.js?v=20261229b"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../../assets/nettoyer-html.js?v=20261227a" defer></script>
 <script src="../../acces.js?v=20261227a" data-espace="donneur" data-racine="../../" data-public="1" defer></script>

@@ -137,7 +137,7 @@ def main():
         if 'obsolete' in dossier.split(os.sep):
             continue
         for nom in fichiers:
-            if not nom.endswith('.html'):
+            if not nom.endswith(('.html', '.js')):
                 continue
             chemin = os.path.join(dossier, nom)
             with open(chemin, encoding='utf-8') as f:
