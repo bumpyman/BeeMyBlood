@@ -204,7 +204,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 /* Liens placés dans un texte : soulignés, pour que la couleur ne soit pas leur seul signal (WCAG 1.4.1).
    Les liens qui ont une classe (onglets, boutons, tuiles) et les liens isolés (titres d'une liste) gardent leur
-   apparence. app.js repère les liens entourés de texte hors des paragraphes et des listes (data-lien="texte") ;
+   apparence. accessibilite.js repère les liens entourés de texte hors des paragraphes et des listes (data-lien="texte") ;
    !important parce que plusieurs de ces liens portent text-decoration:none dans leur attribut style. */
 :is(p,li,td,dd,small,figcaption,blockquote) a:not([class]),a[data-lien="texte"]{text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:2px}
 

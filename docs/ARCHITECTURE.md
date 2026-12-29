@@ -22,7 +22,7 @@ La racine web est `beemyblood_project/sites/beemyblood.ch/`. Le fichier mis en l
 | Partie | Pages | Modules |
 |---|---|---|
 | Public | `index.html`, `projet/`, `recits/`, `annonces/`, `collectes/`, `chiffres/`, `reseau/`, `referentiel/`, `audits/`, `accessibilite/` | `recits/recits.js`, `recits/partage.js`, `recits/qr.js`, `projet/benevole.js` ; le reste est dans les pages |
-| Donneur | `donor/index.html`, `donor/pages/` (17 pages) | `donor/assets/app.js` (navigation, stocks, collectes, BeeBot), `mon-profil.js`, `questionnaire-hug.js`, `pdfjs/` |
+| Donneur | `donor/index.html`, `donor/pages/` (17 pages) | dans `donor/assets/`, chargés dans cet ordre : `outils.js`, `navigation.js`, `plein-ecran.js`, `accueil.js`, `affichage.js`, `stocks.js`, `beebot.js`, `centres.js`, `accessibilite.js`, `langue.js` ; puis, `mon-profil.js`, `questionnaire-hug.js`, `pdfjs/` |
 | Receveur | `receiver/index.html` | `receiver/mon-suivi.js` (mesures, transfusions, prises du chélateur, carte d’urgence) |
 | Professionnel | `pro/index.html`, `pro/flux/`, `pro/salle/`, `pro/maturite/`, `pro/soho/` | `pro/jumeau.js` (jumeau numérique), `pro/cycle.js` (agenda, dossiers, accueil, journal), `pro/soho/grille.js` |
 | Accès | `acces/`, `connexion/`, `admin/`, `recits/relecture/`, `annonces/relecture/` | `acces.js` |
@@ -80,5 +80,7 @@ Les scripts sont exécutés à la main dans l’éditeur SQL : le dépôt ne pro
 | `npm run test:navigateur` | Chaque page dans Chromium, règles de sécurité, essais d’injection |
 | `npm run test:sql` | Scripts SQL rejoués sur une base jetable, droits de chaque type de compte |
 | `npm run syntaxe`, `npm run lint`, `npm run composants` | Syntaxe, analyse statique avec cliquet, inventaire des composants |
+
+Après un changement de structure, `node tests/outils/empreinte-pages.js <copie du site avant>` compare chaque page avant et après (contenu, fonctions, erreurs, captures).
 
 `.github/workflows/controles.yml` les lance sur chaque demande de fusion, sans secret et avec un jeton en lecture seule.

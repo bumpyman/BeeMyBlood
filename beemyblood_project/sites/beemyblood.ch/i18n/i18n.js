@@ -223,6 +223,7 @@
     window.bmbLangue = l;
     window.bmbLocale = LOCALES[l] || 'fr-CH';
     var sel = document.getElementById('bmbLangue'); if (sel) sel.value = l;
+    if (window.BeeLexique && window.BeeLexique.retirer) window.BeeLexique.retirer(); // phrases entières avant de traduire
     parcourir(document.documentElement);
     titre();
     ecouteurs.forEach(function (f) { try { f(l); } catch (e) {} });

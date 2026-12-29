@@ -40,7 +40,7 @@ module.exports = {
   "Que voulez-vous savoir?": ["What would you like to know?","Was möchten Sie wissen?","Che cosa desidera sapere?","Tge vulais Vus savair?"],
   "Posez votre question…": ["Ask your question…","Stellen Sie Ihre Frage…","Faccia la Sua domanda…","Faschai Vossa dumonda…"],
 
-  // Notifications et assistant sur la page vouvoyée (donor/assets/app.js)
+  // Notifications et assistant sur la page vouvoyée (donor/assets/centres.js et beebot.js)
   "Votre groupe {0} est au niveau {1} ({2})": ["Your group {0} is at a {1} level ({2})","Der Vorrat Ihrer Blutgruppe {0} ist {1} ({2})","Il Suo gruppo {0} è a livello {1} ({2})","Vossa gruppa {0} è sin il nivel {1} ({2})"],
   "Baromètre officiel du {0}. Votre don est particulièrement utile en ce moment.": ["Official barometer of {0}. Your donation is especially useful right now.","Offizielles Barometer vom {0}. Ihre Spende ist im Moment besonders wertvoll.","Barometro ufficiale del {0}. La Sua donazione è particolarmente utile in questo momento.","Barometer uffizial dals {0}. Vossa donaziun è particularmain utila en quest mument."],
   "Baromètre officiel. Votre don est particulièrement utile en ce moment.": ["Official barometer. Your donation is especially useful right now.","Offizielles Barometer. Ihre Spende ist im Moment besonders wertvoll.","Barometro ufficiale. La Sua donazione è particolarmente utile in questo momento.","Barometer uffizial. Vossa donaziun è particularmain utila en quest mument."],

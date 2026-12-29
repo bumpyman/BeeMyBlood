@@ -73,13 +73,13 @@ $crsContext .= "\n\n" . bmb_condense_prescriptions('donneur');
 $data = bmb_garde_corps();
 $userMessage = bmb_garde_question($data['message'] ?? null);
 
-// Langue choisie dans l'espace donneur (paramètre « lang » envoyé par donor/assets/app.js) : la réponse suit cette langue
+// Langue choisie dans l'espace donneur (paramètre « lang » envoyé par donor/assets/beebot.js) : la réponse suit cette langue
 $bmbLangues = ['en' => 'anglais', 'de' => 'allemand de Suisse (tutoiement, « ss » au lieu de « ß »)', 'it' => 'italien de Suisse (tutoiement)', 'rm' => 'romanche, rumantsch grischun (tutoiement)'];
 $bmbLangue = isset($data['lang']) && is_string($data['lang']) ? strtolower(trim($data['lang'])) : 'fr';
 if (isset($bmbLangues[$bmbLangue])) {
     $crsContext .= "\n\nLANGUE : la personne utilise l'espace en " . $bmbLangues[$bmbLangue] . ". Réponds dans cette langue, même si les consignes ci-dessus sont rédigées en français.";
 }
-// Page du test d'éligibilité : on y vouvoie la personne (paramètre « vous » envoyé par donor/assets/app.js)
+// Page du test d'éligibilité : on y vouvoie la personne (paramètre « vous » envoyé par donor/assets/beebot.js)
 if (!empty($data['vous'])) {
     $crsContext .= "\n\nFORME D'ADRESSE : vouvoie la personne, quelle que soit la langue (« vous » en français, « Sie » en allemand, « Lei » en italien, « Vus » en romanche). Cette consigne remplace le tutoiement indiqué plus haut.";
 }

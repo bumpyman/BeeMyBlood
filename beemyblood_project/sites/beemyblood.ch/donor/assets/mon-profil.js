@@ -4,7 +4,7 @@
  *   - ce que la personne a saisi (profil, dons enregistrés) ;
  *   - les données officielles du jour (baromètre des stocks, collectes).
  * Une personne qui arrive voit donc un espace presque vide, qui se remplit avec ses dons.
- * Dépend de profil.js (BeeProfil) et de app.js (BMB_DONNEES, événement « bmb-donnees »).
+ * Dépend de profil.js (BeeProfil) et de stocks.js (BMB_DONNEES, événement « bmb-donnees »).
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 (function(){
