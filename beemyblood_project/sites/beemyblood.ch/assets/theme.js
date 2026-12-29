@@ -1,6 +1,6 @@
 /*
  * BeeMyBlood — Choix du thème (sombre ou clair) sur les pages hors espace donneur
- * Même mémoire que l'espace donneur (donor/assets/app.js, setTheme) : localStorage « bmb-theme » vaut « light » ou « dark ».
+ * Même mémoire que l'espace donneur (donor/assets/affichage.js, setTheme) : localStorage « bmb-theme » vaut « light » ou « dark ».
  * Une personne qui choisit le thème clair dans l'espace donneur le retrouve donc ici, et inversement.
  * Comme dans l'espace donneur, le thème sombre est celui par défaut.
  * À charger dans le <head>, sans defer, après assets/bmb.css : la classe est posée avant l'affichage.

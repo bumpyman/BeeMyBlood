@@ -411,7 +411,16 @@
   </div>
 </div>
 
-<script src="../assets/app.js?v=20261227a"></script>
+<script src="../assets/outils.js?v=20261229a"></script>
+<script src="../assets/navigation.js?v=20261229a"></script>
+<script src="../assets/plein-ecran.js?v=20261229a"></script>
+<script src="../assets/accueil.js?v=20261229a"></script>
+<script src="../assets/affichage.js?v=20261229a"></script>
+<script src="../assets/stocks.js?v=20261229a"></script>
+<script src="../assets/beebot.js?v=20261229a"></script>
+<script src="../assets/centres.js?v=20261229a"></script>
+<script src="../assets/accessibilite.js?v=20261229a"></script>
+<script src="../assets/langue.js?v=20261229a"></script>
 <script>
 updateBreadcrumb('chatbot');
 
@@ -492,7 +501,7 @@ function addMsg(html,type){
   m.className='msg '+type;if(type==='user')m.setAttribute('data-no-i18n','');m.innerHTML=html;c.appendChild(m);c.scrollTop=c.scrollHeight;
 }
 
-// Question en attente venant d'une autre page (ex: resultat d'eligibilite -> goChat() dans app.js)
+// Question en attente venant d'une autre page (ex: resultat d'eligibilite -> goChat() dans navigation.js)
 (function(){
   var q=null;
   try{ q=sessionStorage.getItem('bmb-chat-pending'); if(q) sessionStorage.removeItem('bmb-chat-pending'); }catch(e){}

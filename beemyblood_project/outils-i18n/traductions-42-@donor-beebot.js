@@ -1,4 +1,4 @@
-// Traductions BeeMyBlood, lot 42 : espace donneur, BeeBot (page et réponses locales de secours de app.js ; clé = réponse HTML entière, traduite par bmbT).
+// Traductions BeeMyBlood, lot 42 : espace donneur, BeeBot (page et réponses locales de secours de beebot.js ; clé = réponse HTML entière, traduite par bmbT).
 module.exports = {
   "BeeMyBlood™ Assistant": ["BeeMyBlood™ Assistant","BeeMyBlood™ Assistent","BeeMyBlood™ Assistente","BeeMyBlood™ Assistent"],
   "● En ligne": ["● Online","● Online","● Online","● Online"],
