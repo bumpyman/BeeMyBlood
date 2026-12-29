@@ -102,6 +102,19 @@
 
   // --- soulignement automatique (texte visible seulement, hors formulaires, scripts, chats) ---
   var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,BUTTON:1,CODE:1,PRE:1,A:0,ABBR:1,H1:1,TITLE:1,SVG:1};
+  // Souligner un sigle coupe la phrase en morceaux, et une phrase coupée ne se traduit plus. Le texte d'origine est donc gardé :
+  // « retirer » le remet en place avant un changement de langue (i18n.js), puis les sigles sont soulignés de nouveau.
+  var coupes = [];
+  function retirer(){
+    coupes.forEach(function(c){
+      var p=c.morceaux[0].parentNode;
+      var entier=p&&c.morceaux.every(function(m,i){ return m.parentNode===p&&(!i||c.morceaux[i-1].nextSibling===m); });
+      if(!entier) return; // la page a réécrit ce passage depuis
+      p.insertBefore(c.texte,c.morceaux[0]);
+      c.morceaux.forEach(function(m){ p.removeChild(m); });
+    });
+    coupes=[];
+  }
   function wrap(root){
     var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       var p=n.parentNode; if(!p||SKIP[p.nodeName]||p.closest('.bmb-pop,.bmb-box,.leaflet-container,[contenteditable],[data-sans-lexique],svg')) return NodeFilter.FILTER_REJECT;
@@ -121,6 +134,7 @@
       }
       if(last===0) return;
       frag.appendChild(document.createTextNode(txt.slice(last)));
+      coupes.push({texte:node,morceaux:[].slice.call(frag.childNodes)});
       node.parentNode.replaceChild(frag,node);
     });
   }
@@ -166,10 +180,11 @@
     // si la page a une barre fixe en bas (menu mobile), on remonte le bouton ; sinon il reste en bas
     try{ var fixedBottom=[].slice.call(document.querySelectorAll('nav,div,footer')).some(function(el){ var cs=getComputedStyle(el); return cs.position==='fixed'&&parseInt(cs.bottom,10)===0&&el.offsetHeight>0&&el.offsetHeight<120&&el.offsetWidth>window.innerWidth*0.8; }); if(!fixedBottom) pill.style.bottom='14px'; }catch(e){}
     wrap(document.body);
+    window.addEventListener('bmb-lang',function(){ setTimeout(function(){ wrap(document.body); },0); }); // après la traduction des textes que la page réécrit au même moment
     // contenu injecté plus tard (onglets, chats) : on repasse, sans excès
     var pending=false; new MutationObserver(function(muts){ if(pending) return; pending=true; setTimeout(function(){ pending=false; muts.forEach(function(mu){ mu.addedNodes.forEach(function(n){ if(n.nodeType===1&&!n.closest('.bmb-pop,.bmb-box,.leaflet-container,[data-sans-lexique],svg')) wrap(n); }); }); },400); })
       .observe(document.body,{childList:true,subtree:true});
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  window.BeeLexique={ouvrir:openLexique, termes:TERMES};
+  window.BeeLexique={ouvrir:openLexique, retirer:retirer, termes:TERMES};
 })();
