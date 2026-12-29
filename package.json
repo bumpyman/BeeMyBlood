@@ -10,6 +10,7 @@
     "test:sql": "bash tests/sql/lancer.sh",
     "syntaxe": "node tests/outils/syntaxe.js",
     "lint": "eslint .",
+    "gabarits": "node beemyblood_project/gabarits/assembler.js",
     "composants": "node tests/outils/composants.js --verifier"
   },
   "devDependencies": {

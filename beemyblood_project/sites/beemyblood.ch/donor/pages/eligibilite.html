@@ -25,6 +25,7 @@
 <script src="../../i18n/i18n.js?v=20261229a" data-version="20261231i" data-espace="donor"></script>
 </head>
 <body data-vouvoiement>
+<!-- commun:menu -->
 <a class="lien-evitement" href="#contenu">Aller au contenu principal</a>
 <span id="ext-link-notice" class="sr-only">(nouvelle fenêtre)</span>
 
@@ -32,7 +33,7 @@
 <div id="gate-overlay" style="position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2rem">
   <div style="text-align:center;max-width:400px;width:100%">
     <div style="font-size:3.5rem;margin-bottom:.5rem;filter:drop-shadow(0 0 20px rgba(179,38,30,.4))">🩸</div>
-    <div style="font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-bottom:.25rem">BeeMyBlood™</div>
+    <div style="font-family:var(--font-display);font-size:2rem;color:var(--text);margin-bottom:.25rem">Bee<span style="color:var(--gold)">My</span>Blood™</div>
     <div style="font-size:1rem;color:var(--gold);margin-bottom:1.5rem;font-weight:500">Espace Donneur·se</div>
     <p style="font-size:0.9rem;color:var(--text-dim);line-height:1.6;margin-bottom:2rem">Entrez votre code d'invitation pour continuer.</p>
     <div style="position:relative;margin-bottom:.75rem">
@@ -84,7 +85,7 @@
         <a data-demo class="notif-item unread" style="display:flex;text-decoration:none;color:inherit" href="impact.html" onclick="bmbGuard(event,'impact.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coeur"></use></svg></span><div class="ni-body"><div class="ni-title">Votre don #3 a sauvé une vie</div><div class="ni-sub">Votre poche du 14 janv. a été transfusée à un patient en chirurgie cardiaque aux HUG. Merci Amine.</div><div class="ni-time">Il y a 3 jours</div></div></a>
         <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="centres.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#chapiteau"></use></svg></span><div class="ni-body"><div class="ni-title">Collecte demain près de chez vous</div><div class="ni-sub">Place du Molard, 11h-18h. À 500m de chez vous. Musique & collations premium !</div><div class="ni-time">Hier</div></div></a>
         <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="hemorush.html"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#coupe"></use></svg></span><div class="ni-body"><div class="ni-title">Défi HémoRush™ de la semaine</div><div class="ni-sub">Y.T. vous défie ! Score à battre : 2'840. Relevez-vous le défi ?</div><div class="ni-time">Lundi</div></div></a>
-        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Votre phénotype Duffy négatif vous place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
+        <a data-demo class="notif-item" style="display:flex;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')"><span class="ni-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#loupe"></use></svg></span><div class="ni-body"><div class="ni-title">Badge « Donneur Rare » débloqué !</div><div class="ni-sub">Votre phénotype Duffy négatif vous place parmi les 30 donneurs les plus précieux de Suisse romande.</div><div class="ni-time">Il y a 5 jours</div></div></a>
       </div>
       </div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Notifs</span>
@@ -93,7 +94,7 @@
       <div style="width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;font-size:16px"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#engrenage"></use></svg></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600">Param.</span>
     </a>
-    <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="profil.html" onclick="bmbGuard(event,'profil.html')">
+    <a style="display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;text-decoration:none;color:inherit" href="tableau-de-bord.html" onclick="bmbGuard(event,'tableau-de-bord.html')">
       <div class="nav-avatar"><span class="alpha-only" data-profil="initiales" data-profil-vide="👤">AK</span><span class="public-only"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#personne"></use></svg></span></div>
       <span style="font-size:12px;color:var(--text-muted);font-weight:600"><span class="alpha-only">Profil</span><span class="public-only">Connexion</span></span>
     </a>
@@ -146,6 +147,7 @@
     <a class="mob-item" href="contact.html"><div class="mob-item-icon"><svg class="picto-l picto-seul" aria-hidden="true" focusable="false"><use href="../../assets/pictos.svg?v=20261215c#enveloppe"></use></svg></div><div class="mob-item-label">Contact</div></a>
   </div>
 </div>
+<!-- /commun:menu -->
 
 
 <div id="breadcrumb-bar" style="display:none;position:fixed;top:56px;left:0;right:0;z-index:900;backdrop-filter:blur(8px);padding:6px 20px;font-size:12px" class="bc-bar">
@@ -322,6 +324,7 @@
 </div>
 </main>
 
+<!-- commun:pied -->
 <!-- KEYBOARD SHORTCUTS HINT -->
 <div class="kbd-hint" id="kbd-hint">
   <div style="font-weight:600;margin-bottom:4px;color:var(--gold)">⌨️ Raccourcis clavier</div>
@@ -331,15 +334,15 @@
 </div>
 
 <footer class="app-footer">
-  <div class="app-footer-brand" translate="no" style="color:var(--text)">🐝 Bee<span style="color:var(--gold)">My</span>Blood™</div>
+  <div class="app-footer-brand" translate="no" style="color:var(--text)">Bee<span style="color:var(--gold)">My</span>Blood™</div>
   <div style="font-size:15px;color:var(--text-dim)">Donner son sang, en mieux</div>
   <div class="app-footer-links">
     <a href="https://www.hug.ch/don-du-sang" target="_blank" aria-describedby="ext-link-notice">Centre de Transfusion HUG</a>
     <a href="https://vorschriften.blutspende.ch/fr/downloads/" target="_blank" aria-describedby="ext-link-notice">Transfusion CRS Suisse</a>
     <a href="https://www.hug.ch/don-du-sang/rendez-vous-ligne" target="_blank" aria-describedby="ext-link-notice">Prendre RDV au CTS</a>
-    <a href="../../accessibilite/">Accessibilité</a>
     <button type="button" onclick="startTour()">Tour guidé</button>
     <button type="button" class="footer-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Haut de page</button>
+    <a href="../../accessibilite/">Accessibilité</a>
   </div>
   <div class="app-footer-copy">
     Concept & développement : <a href="https://www.hesge.ch/heg/" target="_blank" aria-describedby="ext-link-notice" style="color:var(--text-muted);text-decoration:none">HEG (HES-SO)</a> · <a href="https://convivens.ch" target="_blank" aria-describedby="ext-link-notice" style="color:var(--text-muted);text-decoration:none">Convivens Lab</a> · <a href="https://www.unige.ch/medecine/simed/" target="_blank" aria-describedby="ext-link-notice" style="color:var(--text-muted);text-decoration:none">SIMED (UNIGE)</a> · <a href="https://www.hug.ch/hematologie" target="_blank" aria-describedby="ext-link-notice" style="color:var(--text-muted);text-decoration:none">Unité d’hématologie transfusionnelle (HUG)</a>
@@ -367,7 +370,7 @@
 <br><br>Que voulez-vous savoir ?</div>
   </div>
   <div class="beebot-input">
-    <input type="text" id="beebot-in" placeholder="Posez votre question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
+    <input type="text" id="beebot-in" placeholder="Posez votre question…" aria-label="Posez votre question…" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key==='Enter')sendBeeBot()">
     <button onclick="sendBeeBot()" aria-label="Envoyer"><span class="chat-send-lbl">Envoyer </span>➤</button>
   </div>
   <div style="padding:4px 10px;display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--dark-border)">
@@ -377,7 +380,9 @@
     <span style="font-size:12px;padding:4px 8px;background:var(--dark-surface);border-radius:10px;cursor:pointer;color:var(--text-dim)" onclick="quickBot('Actualités don du sang')">📰 Actualités</span>
   </div>
 </div>
+<!-- /commun:pied -->
 
+<!-- commun:scripts -->
 <script src="../assets/outils.js?v=20261229a"></script>
 <script src="../assets/navigation.js?v=20261229a"></script>
 <script src="../assets/plein-ecran.js?v=20261229a"></script>
@@ -388,6 +393,7 @@
 <script src="../assets/centres.js?v=20261229a"></script>
 <script src="../assets/accessibilite.js?v=20261229a"></script>
 <script src="../assets/langue.js?v=20261229a"></script>
+<!-- /commun:scripts -->
 <script>
 updateBreadcrumb('eligibilite');
 const ELIG_QS=[
