@@ -450,3 +450,43 @@ Fichier: `recherche/v4_2026-12-28.json`. Le Référentiel passe de 359 à 364 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Buzza 2012 (PMID 22348664) et Evers 2022 (PMID 36314778), sérum physiologique pendant le don de plasma, fiche possible; Young 2026 (PMID 42714592), pour « Dépistage du diabète et de l’hypertension au moment du don »; Jiang 2026 (PMID 43166265, caractéristiques des donneurs et réactions en Chine); Yeo 2025 (PMID 39733857, satisfaction au travail des infirmiers de collecte); Chopra 2023 (PMID 34294601), Makroo 2018 (PMID 30369742), Sahoo 2023 (PMID 37188018) et Picker 2006 (PMID 16965590), dons de plaquettes à forte récolte. Résumés non lus: Heddle 2008 (PMID 18482183) et Srivastava 2025 (PMID 41244160), plaquettes d’aphérèse ou de sang total, et la conservation du sang total une nuit avant séparation, pour l’étape Stocks et logistique; France 2016 (PMID 26264764, peur et durée du prélèvement). Les autres articles reportés le 2026-12-27 restent à traiter.
 
 **Cherché sans rien trouver**: étude sur l’identification biométrique des donneurs; étude qui compte les dons gagnés grâce à un meilleur choix de la veine; étude du retour au don après une anesthésie locale; règle suisse sur le DEHP dans les prescriptions relues.
+
+## 2026-12-29 · Stocks et logistique
+
+Fichier: `recherche/v4_2026-12-29.json`. Le Référentiel passe de 364 à 369 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-28, 2 articles nouveaux, 0 référence introuvable. Retenu: Wankhade 2026 (PMID 43248721, complément). Reporté à l’étape Usage clinique: Elder 2026 (PMID 43244265). Pour respecter la limite de débit de PubMed, les recherches ont été envoyées par groupes de 6; chaque groupe non vide a été relancé requête par requête.
+- PubMed, par méthode: sang complet gardé une nuit (25 titres sur 31, puis 9); plasma de groupe A en urgence (20 sur 142); globules rouges sans oxygène (20 sur 22, puis 12 sur 16); plaquettes, transport et agitation (20 sur 179); globules rouges lavés (25 sur 223, puis 11 et 8); plasma liquide jamais congelé (20 sur 74); plaquettes d’aphérèse ou de sang complet (20 sur 40); autosuffisance en plasma (20 sur 21); hôpitaux isolés (15 sur 23); stocks et destruction en 2026 (12 sur 25); séismes et catastrophes naturelles (14 sur 41).
+- OpenAlex, Crossref et Semantic Scholar: 9 articles des étudiants absents de PubMed ou sans résumé.
+- Prescriptions suisses relues par recherche de mots: Article 6 (version 1), Article 9 (version 3), annexes 9.1 (version 3), 9.2 (version 2) et 9.3 (version 3).
+- Les résumés seuls ont été lus. Chaque chiffre a été contrôlé par un script contre les résumés rechargés depuis PubMed, puis les nombres des 4 traductions contre le texte français.
+
+**Articles des étudiants traités**
+- Designing an efficient blood supply chain network in crisis: neural learning, optimization and case study (Khalilpourazari et al., 2020): nouvelle fiche, résumé lu dans Semantic Scholar.
+- Integrating GIS in reorganizing blood supply network in a robust-stochastic approach by combating disruption damages (Gilani Larimi et al., 2022): complément.
+- The blood supply management amid the COVID-19 outbreak (Raturi, Kusum, 2020): complément.
+- Non traités, aucun résumé accessible: Blood supply chain management: robust optimization, disruption risk, and blood group compatibility (Hosseini-Motlagh et al., 2020); A robust location-allocation model for optimizing a multi-echelon blood supply chain network under uncertainty (Asadpour Ahmadchali et al., 2024); Blood supply planning during natural disasters under uncertainty (Farrokhizadeh et al., 2022); Balancing supply and demand for blood during the COVID-19 pandemic (Gehrie et al., 2020, éditorial, PMID 32550680).
+- Reste à lire: Emergency operations scheduling for a blood supply network in disaster reliefs (Liu, Song, 2019), DOI retrouvé dans Crossref: 10.1016/j.ifacol.2019.11.210.
+
+**Fiches ajoutées**
+- Approvisionnement en sang après un séisme (Stocks et logistique, Peu étudié): Sözmen 2026 (PMID 41494687), Fujimori 2016 (PMID 27692606), Abolghasemi 2008 (PMID 19189607), Mujeeb 2007 (PMID 17183037), Lu 2022 (PMID 33531101), Ramsey 2026 (PMID 41365529), Khalilpourazari 2020 (DOI 10.1007/s10479-019-03437-2), Article 6. Le résumé d’Abolghasemi donne 21 347 poches distribuées sur 108 985 et « 23 % »; le calcul donne 19,6 %. La fiche cite les deux nombres, sans le pourcentage.
+- Sang complet gardé une nuit avant la préparation (Stocks et logistique, Probablement efficace): Thomas 2010 (PMID 20667039), Cardigan 2011 (PMID 21223296), Dumont 2015 (PMID 25234026), van der Meer 2011 (PMID 20796253), Bontekoe 2017 (PMID 28001312), Mohanty 2024 (PMID 38945170), Shinar 2011 (PMID 21223297), Article 9, annexe 9.3.
+- Globules rouges conservés avec très peu d’oxygène (Stocks et logistique, Peu étudié): D’Alessandro 2020 (PMID 32104927), Agostini 2025 (PMID 41163483), Reikvam 2026 (PMID 42311511), Sowemimo-Coker 2021 (PMID 34671985), Chey 2026 (PMID 41730697), Dumont 2009 (PMID 19171002).
+- Plaquettes issues du sang complet ou de l’aphérèse (Stocks et logistique, Preuves mitigées): Heddle 2008 (PMID 18482183, revue systématique) et Srivastava 2025 (PMID 41244160, essai croisé), reportés du 2026-12-28; Wang 2024 (PMID 39193950, essai randomisé), Vamvakas 2009 (PMID 19682339, revue systématique), Schrezenmeier 2010 (PMID 20059760), annexe 9.2.
+- Globules rouges lavés avant la transfusion (Vigilance et qualité, Preuves mitigées): Kor 2025 (PMID 40227960, essai randomisé), Keir 2016 (PMID 26788664, revue Cochrane), Tobian 2011 (PMID 21214585), Huso 2024 (PMID 38130071), Cardigan 2020 (PMID 32633823), Hansen 2014 (PMID 24224608), Stark 2023 (PMID 37487676, protocole), Article 9.
+
+**Compléments**
+- Emplacement des centres de don et des dépôts calculé par optimisation: Gilani Larimi 2022 (PMID 36475013).
+- Préparation de l’approvisionnement à une pandémie: Raturi 2020 (PMID 32386966).
+- Programme hospitalier contre la destruction de poches: Mithi 2026 (PMID 42744354), reporté du 2026-12-14.
+- Classer chaque poche détruite par cause: Wankhade 2026 (PMID 43248721), Tolfo 2026 (PMID 42922730).
+- Bon usage des concentrés O RhD négatif: Karp 2026 (PMID 41968474), reporté du 2026-12-14.
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Elder 2026 (PMID 43244265, mortalité estimée par calcul liée au refus de transfusion; le résumé signale aussi un changement de règle des Témoins de Jéhovah en septembre 2026, à vérifier à la source), pour « Refus de transfusion et médecine sans transfusion »; Jochumsen 2026 (PMID 41999095); Aalaei 2019 (PMID 30988568); Alsughayyir 2026 (PMID 41880275, indicateurs de stock à Riyad), pour « Indicateurs de stock et de destruction »; Feghali 2026 (PMID 41628851, Liban), pour « Préparation aux grands événements et afflux de blessés »; Ang 2019 (PMID 30734312, plasma décongelé); Tiwari 2021 (PMID 34538569); Kanakis 2026 (PMID 41741053). Résumés non lus: plasma de groupe A en urgence (Cooling 2014, PMID 25041147; Zielinski 2013, PMID 23271079; Fadeyi 2022, PMID 34725834), plaquettes transportées sans agitation (Dumont 2007, PMID 17725732), autosuffisance en plasma (De Angelis 2019, PMID 31700505; Puig Rovira 2020, PMID 31932178), fiches possibles. Les autres articles reportés le 2026-12-28 restent à traiter.
+
+**Cherché sans rien trouver**: étude qui compare la santé des patients selon le délai avant la préparation du sang complet; essai comparatif chez des patients avec des globules rouges conservés sans oxygène; spécification suisse pour les globules rouges lavés dans l’annexe 9.1.

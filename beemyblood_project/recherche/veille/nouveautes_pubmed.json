@@ -1,7 +1,47 @@
 {
- "releve_le": "2026-12-28",
- "depuis": "2026-12-27",
+ "releve_le": "2026-12-29",
+ "depuis": "2026-12-28",
  "requetes_rejouees": 261,
- "nouveaux_articles": [],
+ "nouveaux_articles": [
+  {
+   "pmid": "43248721",
+   "titre": "Frequency and Causes of Blood Component Discard in a Tertiary Care Hospital Blood Bank: A Five-Year Retrospective Study.",
+   "revue": "Cureus",
+   "date": "2026 Nov",
+   "premier_auteur": "Wankhade R",
+   "types": [
+    "Journal Article"
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43248721/",
+   "maillons": [
+    "Collecte / Fidélisation et sécurité des donneurs / Recrutement",
+    "Compatibilité / Stocks et logistique"
+   ],
+   "requetes": [
+    "(\"blood donors\"[mh] OR \"blood donation\"[tiab] OR \"blood donor\"[tiab] OR \"blood donors\"[tiab]) AND (staff[tiab] OR phlebotomist*[tiab] OR nurse*[ti]) AND (training[tiab] OR interpersonal[tiab] OR communication skills[tiab] OR \"customer service\"[tiab]) AND (retention[tiab] OR return*[tiab] OR satisfaction[tiab] OR vasovagal[tiab]) AND 2010:2026[dp]",
+    "blood wastage[tiab] AND hospital*[tiab] AND (causes[tiab] OR reasons[tiab]) AND 2010:2026[dp]",
+    "(discard*[ti]) AND (blood donation*[tiab] OR blood centre[tiab] OR blood center[tiab] OR blood bank[tiab]) AND (reasons[tiab] OR causes[tiab]) AND 2010:2026[dp]",
+    "(discard*[tiab] OR wastage[tiab]) AND (blood component*[tiab]) AND (leak*[tiab] OR lipemi*[tiab] OR lipaemi*[tiab] OR low volume[tiab] OR underweight[tiab] OR insufficient volume[tiab]) AND 2010:2026[dp]",
+    "(discard*[ti] OR wastage[ti]) AND (blood[ti]) AND (seroreactiv*[tiab] OR transfusion-transmitted infection*[tiab] OR transfusion transmissible[tiab]) AND 2015:2026[dp]"
+   ]
+  },
+  {
+   "pmid": "43244265",
+   "titre": "Risk visibility and informed refusal: Modeling excess mortality associated with red-cell transfusion refusal among Jehovah's witnesses, 1990-2023.",
+   "revue": "Transfusion",
+   "date": "2026 Dec 27",
+   "premier_auteur": "Elder L",
+   "types": [
+    "Journal Article"
+   ],
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43244265/",
+   "maillons": [
+    "Outils numériques / Usage clinique / Vigilance et qualité"
+   ],
+   "requetes": [
+    "(dashboard[ti] OR real-time[ti] OR visibility[ti]) AND (blood inventory[tiab] OR blood product*[tiab] OR blood utilization[tiab] OR transfusion[ti]) AND 2012:2026[dp]"
+   ]
+  }
+ ],
  "references_introuvables": []
 }
