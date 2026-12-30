@@ -233,3 +233,40 @@ Grisons, Genève (HUG), Zurich : nouveautés sur leurs pages. Puis OFS (STATPOP 
 
 ### Pour le prochain passage
 Grisons 2021 (rapports 2022 et 2023), rapports plus anciens de Saint-Gall, de Fribourg et de la Transfusion interrégionale. Puis OFS (STATPOP fin août 2027). Aucun rapport régional 2026 attendu avant avril 2027.
+
+## 2026-12-30
+
+### Sources consultées
+- Berne, Vaud, Valais : rapports de gestion 2021, 2022, 2023 et 2024 de Transfusion interrégionale CRS, page « Chiffres clés ». Lecture en français puis en allemand pour 2021 à 2023, en français pour 2024.
+- Fribourg : rapports annuels 2012 à 2025 (PDF lus en mémoire, deux extractions : pypdf en mode simple, puis en mode mise en page).
+- Saint-Gall, Appenzell : rapports annuels 2021 à 2025, page « Blutspende und Dienstleistungen » (deux extractions).
+- Grisons : rapports annuels 2022 à 2025 (deux extractions pour 2022).
+- Aucun fichier enregistré sur le disque.
+
+### Chiffres ajoutés (114)
+- Berne, Vaud, Valais (29), 2020 à 2023. Sang complet : 91 665, 91 503, 88 338, 85 364. En collecte mobile : 47 907, 47 876, 47 825, 47 740. Au centre : 43 758, 43 627, 40 513, 37 624. Aphérèse : 3067, 2926, 2913, 3039. Nouveaux donneurs : 10 471, 9285, 9972, 9878. Donneurs réguliers : 39 996 (2022), 38 833 (2023). Âge moyen : 41,00, 41,30, 41,66, 41,73. Dons par personne : 1,57 (2020), 1,57 (2022), 1,51 (2023).
+- Fribourg (72). Sang complet de 2003 à 2015, au total, au centre et en collecte externe (rapports 2012 et 2015). Donneurs actifs de 2015 à 2023 : 7578, 6859, 7018, 6572, 7680, 8355, 7790, 8095, 8548. Premiers dons de 2014 à 2023 : 604, 701, 594, 635, 707, 711, 788, 733, 941, 1125. Collectes externes de 2012 à 2025 : 62, 62, 62, 60, 60, 58, 58, 55, 48, 57, 57, 60, 59, 57.
+- Saint-Gall, Appenzell (9), 2019 à 2021. Prélèvements : 11 984, 11 458, 11 590. En collecte mobile : 5632, 5417, 5657. Premiers dons : 1351, 1381, 1421.
+- Grisons (4), 2021 : sang complet 5995, en collecte mobile 4466, au centre 1529, aphérèse 126 (rapport 2022, tableau 2). La valeur de 5995 figure aussi dans le rapport 2024.
+- Page et rapport exacts de chaque chiffre dans `chiffres.json`.
+
+### Chiffres revérifiés, sans changement
+- Berne, Vaud, Valais 2024 (8), Fribourg sang complet 2016 à 2025 (30), Saint-Gall et Appenzell 2022 à 2025 (16). `verifie_le` passe au 30 décembre 2026.
+- Les trois planches du haut n’ont pas été relues ce jour (derniers contrôles : 11, 16 et 27 décembre).
+
+### Écarté
+- Grisons, sang complet 2019 (6858) et 2020 (6095) : le graphique du rapport 2023 donne 6863 et 6103. Pour 2022, le rapport 2022 donne 5811, les rapports 2024 et 2025 donnent 5820 : la page garde 5820.
+- Saint-Gall, Appenzell, total des donneurs de 2019 à 2021 : il ne compte pas les « Neuspender », contrairement à la série affichée depuis 2022.
+- Berne, Vaud, Valais, 1,82 don par personne en 2021 : valeur isolée, sans explication dans les rapports.
+- Fribourg, donneurs de 2012 à 2014 : autre définition (18 à 65 ans, dons réguliers).
+
+### Cherchés, non trouvés
+- Berne, Vaud, Valais : rapports 2019 et 2020, erreur 502 ce jour sur leurs deux sites.
+- Suisse du Nord-Ouest, donneurs et premiers dons en Suisse : pas de recherche ce jour.
+
+### Repéré, non repris
+- Fribourg : 7878 dons, toutes sortes réunies, en 2023 (rapport 2024). Lu dans une seule extraction.
+- Le worktree du 18 décembre (`C:\beemyblood\BeeMyBlood_veille_chiffres`) contient toujours des modifications non enregistrées. Il est gardé tel quel. Le passage de ce jour a utilisé `C:\beemyblood\BeeMyBlood_veille_chiffres_1230`.
+
+### Pour le prochain passage
+Berne, Vaud, Valais : rapports 2019 et 2020 (réessayer), puis 2015 à 2018 (jahresbericht2018.iblutspende.ch et précédents). Rapports anciens de Neuchâtel-Jura et de Suisse centrale. Fribourg : 7878 dons en 2023. Aucun rapport régional 2026 attendu avant avril 2027.
