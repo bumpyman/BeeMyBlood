@@ -490,3 +490,39 @@ Fichier: `recherche/v4_2026-12-29.json`. Le Référentiel passe de 364 à 369 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Elder 2026 (PMID 43244265, mortalité estimée par calcul liée au refus de transfusion; le résumé signale aussi un changement de règle des Témoins de Jéhovah en septembre 2026, à vérifier à la source), pour « Refus de transfusion et médecine sans transfusion »; Jochumsen 2026 (PMID 41999095); Aalaei 2019 (PMID 30988568); Alsughayyir 2026 (PMID 41880275, indicateurs de stock à Riyad), pour « Indicateurs de stock et de destruction »; Feghali 2026 (PMID 41628851, Liban), pour « Préparation aux grands événements et afflux de blessés »; Ang 2019 (PMID 30734312, plasma décongelé); Tiwari 2021 (PMID 34538569); Kanakis 2026 (PMID 41741053). Résumés non lus: plasma de groupe A en urgence (Cooling 2014, PMID 25041147; Zielinski 2013, PMID 23271079; Fadeyi 2022, PMID 34725834), plaquettes transportées sans agitation (Dumont 2007, PMID 17725732), autosuffisance en plasma (De Angelis 2019, PMID 31700505; Puig Rovira 2020, PMID 31932178), fiches possibles. Les autres articles reportés le 2026-12-28 restent à traiter.
 
 **Cherché sans rien trouver**: étude qui compare la santé des patients selon le délai avant la préparation du sang complet; essai comparatif chez des patients avec des globules rouges conservés sans oxygène; spécification suisse pour les globules rouges lavés dans l’annexe 9.1.
+
+## 2026-12-30 · Compatibilité
+
+Fichier: `recherche/v4_2026-12-30.json`. Le Référentiel passe de 369 à 374 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-29, 5 articles nouveaux, 0 référence introuvable. Retenu: Brismar 2026 (PMID 43251039, complément). Reportés: Araújo 2026 (PMID 43250487) et Padden 2026 (PMID 43250727). Écartés: Liu 2026 (PMID 43251987, revue narrative sans donnée nouvelle) et Mones 2026 (PMID 43253549, protocole d’essai sans résultat).
+- PubMed, par méthode (20 titres au plus par requête): plasma de groupe A en urgence (20); immunoglobuline anti-D, synthèses et recommandations (20 sur 39), puis injection pendant la grossesse (19); registres et disparition des anticorps (20 sur 31); greffe de cellules souches et groupe ABO (4, 20 sur 21, 5 et 8); lymphocytes passagers (13); plaquettes et anticorps HPA du nouveau-né (20 sur 23, puis 11); transfusion du fœtus (20 sur 35, puis 20 sur 24, 8, 1 et 13); nipocalimab et immunoglobulines pendant la grossesse (20 sur 41); hémolyse après immunoglobulines (20, 11 et 4).
+- Document suisse relu: Analyses de médecine transfusionnelle chez le patient (document 1145), version 15, en vigueur dès le 10.12.2026, paragraphes sur la grossesse, les transfusions du fœtus, le plasma, les urgences, les anticorps monoclonaux et les greffes.
+- Les résumés seuls ont été lus. Chaque chiffre a été relu une seconde fois contre le résumé. Un script a comparé les nombres des 4 traductions au texte français.
+
+**Articles des étudiants traités**: aucun. Tous les articles de l’étape Compatibilité ont été traités le 2026-12-15.
+
+**Fiches ajoutées**
+- Immunoglobuline anti-D pendant la grossesse et après l’accouchement (Compatibilité, Efficace): Crowther 2000 (PMID 10796089), McBain 2015 (PMID 26334436), Turner 2012 (PMID 22319580), Pilgrim 2009 (PMID 19210896), Thorup 2025 (PMID 39692166), Jernman 2021 (PMID 34157128), Rosa 2026 (PMID 43196677), Fung-Kee-Fung 2024 (PMID 38553007), document 1145, version 15.
+- Transfusion du fœtus anémié avant la naissance (Usage clinique, Probablement efficace): Moise 2025 (PMID 41284292), Mustafa 2025 (PMID 39547350), Zwiers 2018 (PMID 30187936), Tiblad 2011 (PMID 22024691), Pan 2023 (PMID 37124190), Pasman 2015 (PMID 26175890), Lindenburg 2012 (PMID 22030316), Schonewille 2015 (PMID 26173835), Moise 2024 (PMID 39115062), document 1145, version 15.
+- Plaquettes compatibles HPA chez le nouveau-né (Compatibilité, Preuves mitigées): Baker 2019 (PMID 30971767), de Vos 2022 (PMID 36108655), Kiefel 2006 (PMID 16403916), Bakchoul 2014 (PMID 23869512), Allen 2004 (PMID 15569235), Bussel 2026 (PMID 41779743), Aggarwal 2026 (PMID 42156238).
+- Choix du groupe des poches après une greffe de cellules souches (Compatibilité, Peu étudié): Matteocci 2024 (PMID 38786038), Worel 2016 (PMID 27022317), Güven 2025 (PMID 40246943), Guru Murthy 2023 (PMID 36606713), Archana 2026 (PMID 42082351), Aung 2013 (PMID 23330820), Zhang 2026 (PMID 42802450), Lapierre 2005 (PMID 16082325), document 1145, version 15.
+- Immunoglobulines appauvries en anticorps anti-A et anti-B (Vigilance et qualité, Probablement efficace): Cuesta 2022 (PMID 35916266), Bellac 2015 (PMID 26174892), Pendergrast 2021 (PMID 33433931), Wallenhorst 2020 (PMID 32488887), Shebl 2020 (PMID 32410287), Siani 2015 (PMID 26174905), Mielke 2017 (PMID 28840942).
+
+**Compléments**
+- Recherche d’anticorps pendant la grossesse: Toly-Ndour 2026 (PMID 42641777), van 't Oever 2026 (PMID 43080624), document 1145, version 15.
+- Recherche d’anticorps sous traitement anti-CD38: Javanbakht 2026 (PMID 42723461), document 1145, version 15.
+- Délivrance électronique sans épreuve au laboratoire: Hatayama 2026 (PMID 43080719).
+- Moins de plasma décongelé détruit: Zielinski 2013 (PMID 23271079), Chhibber 2014 (PMID 24400951), Jacquot 2024 (PMID 39139007), Donohue 2023 (PMID 37639579), document 1145, version 15.
+- Temps de travail accordé pour donner: Brismar 2026 (PMID 43251039).
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. À relire: « Moins de plasma décongelé détruit » conseille le plasma de groupe A au début des urgences. Le document 1145 demande du plasma AB tant que le groupe est inconnu. La note de révision le signale. Le verdict porte sur les poches détruites et reste le même.
+
+**À prévoir**: 18 fiches citent encore la version 14 du document 1145. La liste officielle des changements de la version 15 porte sur le test direct à l’antiglobuline, le rapport d’analyse et la grossesse. Mettre à jour ces citations après relecture de chaque passage.
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Araújo 2026 (PMID 43250487, phénotypes rares au Brésil), pour « Registres et réserves de sang rare »; Padden 2026 (PMID 43250727, placenta accreta et équipe de gestion du sang), pour l’étape Usage clinique; Stanek 2026 (PMID 42808254, signalement des patients drépanocytaires), pour l’étape Outils numériques; Kogler 2026 (PMID 40998264, anticorps hors ABO et greffe), pour « Choix du groupe des poches après une greffe de cellules souches »; Ngan 2024 (PMID 38889996, poids et efficacité de l’anti-D) et White 2019 (PMID 31304600, une ou deux doses), pour « Immunoglobuline anti-D pendant la grossesse et après l’accouchement ». Moise 2025, Rosa, Toly-Ndour, van ’t Oever, Javanbakht et Hatayama 2026 sont traités ce jour. Les autres articles reportés le 2026-12-29 restent à traiter, sauf le plasma de groupe A en urgence: Zielinski 2013 est cité, Cooling 2014 est un éditorial sans résumé et Fadeyi 2022 compare deux plasmas de groupe A.
+
+**Cherché sans rien trouver**: étude qui compare deux règles de choix des globules rouges ou du plasma après une greffe; preuve que les plaquettes compatibles HPA évitent des hémorragies chez le nouveau-né; essai avec groupe témoin sur la transfusion du fœtus.
