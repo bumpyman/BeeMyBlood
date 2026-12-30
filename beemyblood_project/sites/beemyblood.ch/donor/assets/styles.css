@@ -246,6 +246,9 @@ body:has(.bmbp-ov) #mob-menu{z-index:3301;background:var(--dark)} /* sur télép
 .nav-tab:hover{color:var(--text);background:rgba(242,169,59,.1)}
 .nav-tab.active{color:var(--dark);background:var(--gold);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+/* Écran large : le bloc d'onglets prend la largeur de son contenu et se cale à droite, contre la langue et le compte.
+   Le logo reste seul à gauche. La marge automatique passe de .nav-right à .nav-tabs pour pousser l'ensemble d'un bloc. */
+@media(min-width:641px){.nav-tabs{flex:0 1 auto;margin-left:auto}.nav-tabs+.nav-right{margin-left:0}}
 .nav-notif{position:relative;width:34px;height:34px;border-radius:50%;background:var(--dark-surface);border:1px solid var(--dark-border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
 .nav-notif-dot{position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--red)}
 .nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-glow));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--dark);cursor:pointer}
