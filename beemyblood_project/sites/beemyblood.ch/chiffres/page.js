@@ -238,7 +238,7 @@
   $('suite').addEventListener('click', function(){ limite += 10; tous(); });
   window.addEventListener('bmb-lang', function(){ if(D) tout(); });
 
-  fetch('chiffres.json?v=20261227a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  fetch('chiffres.json?v=20261230a').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     D = d; ordre = D.services.map(function(s){ return s.id; });
     D.services.forEach(function(s){ svc[s.id] = s; });
     preparerSeries(); filtresInit(); tout();
