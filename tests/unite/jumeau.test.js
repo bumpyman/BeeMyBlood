@@ -96,3 +96,20 @@ test('baromètre : un groupe « non communiqué » n’est pas un groupe à zér
   assert.equal(s['O−'], 0);
   assert.ok(s['A+'] > 0);
 });
+
+test('commandes urgentes : volume conservé, rythme presque égal 7 jours sur 7', () => {
+  // le profil urgent garde le volume de la semaine et de la journée du profil programmé par défaut
+  const sc = scenario({ horizon: 140, chauffe: 0, donsJour: 200 });
+  const moy = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  assert.ok(Math.abs(moy(sc.profilUrgences) - moy(sc.profilDemande)) < 0.005);
+  assert.ok(Math.min(...sc.profilUrgences) > 0.8, 'les urgences restent proches de leur niveau le week-end');
+  // nombre de commandes par priorité : parts proches de 5, 20, 60 et 15 %
+  const n = [0, 0, 0, 0, 0];
+  for (let rep = 0; rep < 5; rep++) { const d = J.replication(sc, rep, null, false).demandes; for (const p of [1, 2, 3, 4]) n[p] += d[p]; }
+  const total = n[1] + n[2] + n[3] + n[4];
+  assert.ok(Math.abs((n[1] + n[2]) / total - 0.25) < 0.02, `part urgente : ${(n[1] + n[2]) / total}`);
+  assert.ok(Math.abs(n[3] / total - 0.60) < 0.02 && Math.abs(n[1] / total - 0.05) < 0.01);
+  // sans profil urgent enregistré (scénario sauvegardé avant cette version), le moteur prend le profil par défaut
+  const ancien = Object.assign({}, sc); delete ancien.profilUrgences;
+  assert.deepEqual(plat(J.replication(ancien, 0, null, false).mesure), plat(J.replication(sc, 0, null, false).mesure));
+});
