@@ -25,7 +25,7 @@ COURT = {'Données et interopérabilité': 'Données', 'Équité d’accès': '�
 OUTIL = {
     '1-a': 'chiffres', '1-b': 'pro', '1-d': 'chiffres', '2-a': 'collectes', '2-d': 'collectes', '4-a': 'pro',
     '5-a': 'stocks', '5-c': 'stocks', '5-d': 'jumeau', '6-a': 'recherche', '6-b': 'receveur', '8-c': 'receveur',
-    'T-donnees-a': 'maturite', 'T-donnees-c': 'chiffres', 'T-equite-a': 'jumeau', 'T-equite-b': 'eligibilite',
+    'T-donnees-a': 'maturite', 'T-donnees-c': 'chiffres', 'T-donnees-d': 'stocks', 'T-equite-a': 'jumeau', 'T-equite-b': 'eligibilite',
     'T-equite-c': 'chiffres', 'T-regl-a': 'soho',
     # défis rapportés par le terrain
     '2-terrain-a': 'pro', '5-terrain-a': 'recherche', '5-terrain-b': 'jumeau', '5-terrain-d': 'recherche', '6-terrain-a': 'recherche',
