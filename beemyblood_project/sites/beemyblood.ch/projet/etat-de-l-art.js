@@ -117,7 +117,7 @@
     afficher();
   }
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('etat-de-l-art.json?v=20261214c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261231a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits || !d.faits.length){ var s = document.getElementById('etat-de-l-art'); if(s) s.hidden = true; return; }
     data = d; dessiner();
     if(location.hash === '#etat-de-l-art'){ var det = document.querySelector('#etat-de-l-art details'); if(det){ det.open = true; det.scrollIntoView(); } }

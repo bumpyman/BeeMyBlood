@@ -1,6 +1,6 @@
 {
  "titre": "État des lieux de la chaîne transfusionnelle en Suisse : difficultés documentées et marges d’amélioration",
- "verifie_le": "2026-12-04",
+ "verifie_le": "2026-12-30",
  "statut": "Vérifié source par source le 3 décembre 2026 (voir etat_de_l_art_verification_2026-12.md). Publié sans relecture médicale.",
  "methode": "Chaque constat repose sur une source ouverte et lue le 3 décembre 2026, sauf les défis marqués « origine : terrain », tirés d’entretiens avec des médecins transfusionnistes, publiés sans nom avec leur accord et sans niveau de certitude ; leurs chiffres ne sont publiés que s’ils viennent d’une source publique (champ appui_public). Seuls les faits publiés sont repris. Aucun manque n’est attribué à une institution nommée, sauf quand la source est cette institution elle-même. Le journal de recherche est dans etat_de_l_art_2026-12.md.",
  "valeurs_beemyblood": {
@@ -381,6 +381,21 @@
    "certitude_motif": "Compte de déclarations nationales lu directement."
   },
   {
+   "id": "6-e",
+   "etape": "6. Prescription, compatibilité et délivrance",
+   "constat": "Dans le monde, une médiane de 30 % des hôpitaux déclare un comité de transfusion : 85 % dans les pays à revenu élevé, 9 % dans les pays à faible revenu. L’OMS ajoute que l’activité réelle de ces comités reste largement inconnue.",
+   "chiffre": {"valeur": 30, "unite": "% des hôpitaux déclarant un comité de transfusion (médiane mondiale)", "annee": 2023, "definition": "Enquête GDBS 2023 de l’OMS : 9 % dans les pays à faible revenu, 25 % à revenu intermédiaire inférieur, 28 % à revenu intermédiaire supérieur, 85 % à revenu élevé."},
+   "portee": "international",
+   "source": {"titre": "Action framework to advance universal access to safe, effective and quality-assured blood products 2026–2030", "editeur": "Organisation mondiale de la santé", "annee": 2026, "url": "https://www.who.int/publications/i/item/9789240122901", "page": "Page 23, « Oversight and monitoring of transfusion practice »", "lu_le": "2026-12-30"},
+   "fiches_referentiel": ["Comité de transfusion de l’hôpital", "Programme de gestion du sang du patient"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood ne fournit aucun outil aux comités de transfusion. Le cadre de l’OMS prévoit des indicateurs de performance pour ces comités : piste de travail pour le portail professionnel."},
+   "confiance": "élevée",
+   "remarque": "Aucun chiffre suisse publié sur la part des hôpitaux dotés d’une commission de transfusion n’a été cherché ici. Ne pas en déduire la situation suisse.",
+   "verification": {"statut": "confirmé", "lu_dans": "PDF de la publication (texte extrait page par page, 88 pages lues)", "extrait": "« only 30% (median) of hospitals globally reported having a HTC, more specifically, 9% in LICs, 25% in LMICs, 28% in UMICs, and 85% in HICs » ; « the activity and effectiveness of HTCs remain largely unknown »", "verifie_le": "2026-12-30", "publiable": true},
+   "certitude": "modérée",
+   "certitude_motif": "Publication officielle de l’OMS lue directement ; les chiffres viennent de l’enquête GDBS 2023, déclarée par les autorités nationales sans vérification indépendante, comme l’OMS le précise."
+  },
+  {
    "id": "7-a",
    "etape": "7. Transfusion au lit du patient",
    "constat": "En 2025, 8 transfusions d’un mauvais produit ont été déclarées, dont 3 incompatibles (ABO ou RhD) ; 4 venaient d’une confusion entre patients au moment de l’administration.",
@@ -480,6 +495,21 @@
    "certitude_motif": "Constat d’absence fondé sur une recherche limitée à PubMed."
   },
   {
+   "id": "8-d",
+   "etape": "8. Hémovigilance et suivi des personnes transfusées",
+   "constat": "Dans le monde, 52 % des pays seulement déclarent un système national d’hémovigilance en 2023 ; la part atteint 81 % dans la Région européenne de l’OMS et 36 % dans la Région africaine.",
+   "chiffre": {"valeur": 52, "unite": "% des pays déclarant un système national d’hémovigilance", "annee": 2023, "definition": "Enquête GDBS 2023 de l’OMS ; 89 pays en 2023 contre 80 en 2018."},
+   "portee": "international",
+   "source": {"titre": "Action framework to advance universal access to safe, effective and quality-assured blood products 2026–2030", "editeur": "Organisation mondiale de la santé", "annee": 2026, "url": "https://www.who.int/publications/i/item/9789240122901", "page": "Page 24, « Haemovigilance » ; page 25 pour le nombre de pays", "lu_le": "2026-12-30"},
+   "fiches_referentiel": ["Système national d’hémovigilance", "Traçabilité du donneur au receveur"],
+   "beemyblood": {"etat": "rien", "module": "", "justification": "BeeMyBlood n’a aucune fonction de déclaration ; en Suisse, la déclaration d’hémovigilance va à Swissmedic."},
+   "confiance": "élevée",
+   "remarque": "La Suisse dispose d’un système national (Swissmedic). Constat de contexte international : il situe la Suisse, il ne décrit pas un défaut suisse.",
+   "verification": {"statut": "confirmé", "lu_dans": "PDF de la publication (texte extrait page par page, 88 pages lues)", "extrait": "« only 52% of countries had a national haemovigilance system, including 36% in the African Region […] 81% in the European Region »", "verifie_le": "2026-12-30", "publiable": true},
+   "certitude": "modérée",
+   "certitude_motif": "Publication officielle de l’OMS lue directement ; les chiffres viennent de l’enquête GDBS 2023, déclarée par les autorités nationales sans vérification indépendante, comme l’OMS le précise."
+  },
+  {
    "id": "T-donnees-a",
    "etape": "Données et interopérabilité",
    "constat": "Transfusion CRS Suisse écrit que la numérisation offre des gains d’efficacité mais exige coordination, investissements et choix de systèmes à long terme.",
@@ -520,6 +550,20 @@
    "verification": {"statut": "corrigé", "lu_dans": "page web PubMed (résumé lu dans le navigateur intégré) ; texte intégral PMC lu par WebFetch pour les années", "extrait": "« to collect, for the first time, nationally representative data regarding blood donors »", "verifie_le": "2026-12-03", "publiable": true, "motif": "L’année 2014 ne figure pas dans la source comme année de collecte ; l’étude, publiée en ligne en 2016, utilise des séries allant jusqu’en 2013.", "avant": "Les données nationales sur l’âge et le sexe des donneurs et des personnes transfusées n’avaient été réunies pour la première fois qu’en 2014, et les auteurs demandaient un suivi continu."},
    "certitude": "faible",
    "certitude_motif": "Une seule étude, données de plus de 10 ans."
+  },
+  {
+   "id": "T-donnees-d",
+   "etape": "Données et interopérabilité",
+   "constat": "Selon l’OMS, la pandémie de COVID-19 a révélé un manque de préparation numérique des systèmes transfusionnels pour mobiliser les donneurs et gérer les stocks.",
+   "portee": "international",
+   "source": {"titre": "Action framework to advance universal access to safe, effective and quality-assured blood products 2026–2030", "editeur": "Organisation mondiale de la santé", "annee": 2026, "url": "https://www.who.int/publications/i/item/9789240122901", "page": "Page 1, « Context » ; page 37 pour la recommandation de solutions numériques de traçabilité", "lu_le": "2026-12-30"},
+   "fiches_referentiel": ["Évaluation des outils numériques", "Traçabilité du donneur au receveur"],
+   "beemyblood": {"etat": "en ligne", "module": "Baromètre des stocks de la page d’accueil (api/donnees.php) et carte des collectes (collectes/)", "justification": "Le baromètre affiche les niveaux officiels de stock et la carte des collectes dit où et quand donner. Ces deux outils informent le public ; ils ne gèrent ni les stocks ni la traçabilité."},
+   "confiance": "élevée",
+   "remarque": "Constat qualitatif, sans chiffre. L’OMS cite aussi l’absence de plans de continuité et la dépendance aux chaînes mondiales du plasma. Le même document recommande, là où c’est faisable, des solutions numériques pour la traçabilité dans les deux sens, du don au receveur.",
+   "verification": {"statut": "confirmé", "lu_dans": "PDF de la publication (texte extrait page par page, 88 pages lues)", "extrait": "« absence of digital readiness for donor mobilization and stock management »", "verifie_le": "2026-12-30", "publiable": true},
+   "certitude": "modérée",
+   "certitude_motif": "Publication officielle de l’OMS lue directement ; constat général, sans chiffre ni pays cité."
   },
   {
    "id": "T-equite-a",

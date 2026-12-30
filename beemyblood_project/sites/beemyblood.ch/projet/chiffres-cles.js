@@ -15,7 +15,7 @@
     });
   }
   fetch('../referentiel/resume.json?v=20261204').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if(d) poser('fiches', +d.total); }).catch(function(){});
-  fetch('etat-de-l-art.json?v=20261214c').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('etat-de-l-art.json?v=20261231a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.faits) return;
     poser('defis', d.faits.length);
     poser('terrain', d.faits.filter(function(f){ return f.or === 'terrain'; }).length);
