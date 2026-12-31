@@ -526,3 +526,40 @@ Fichier: `recherche/v4_2026-12-30.json`. Le Référentiel passe de 369 à 374 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Araújo 2026 (PMID 43250487, phénotypes rares au Brésil), pour « Registres et réserves de sang rare »; Padden 2026 (PMID 43250727, placenta accreta et équipe de gestion du sang), pour l’étape Usage clinique; Stanek 2026 (PMID 42808254, signalement des patients drépanocytaires), pour l’étape Outils numériques; Kogler 2026 (PMID 40998264, anticorps hors ABO et greffe), pour « Choix du groupe des poches après une greffe de cellules souches »; Ngan 2024 (PMID 38889996, poids et efficacité de l’anti-D) et White 2019 (PMID 31304600, une ou deux doses), pour « Immunoglobuline anti-D pendant la grossesse et après l’accouchement ». Moise 2025, Rosa, Toly-Ndour, van ’t Oever, Javanbakht et Hatayama 2026 sont traités ce jour. Les autres articles reportés le 2026-12-29 restent à traiter, sauf le plasma de groupe A en urgence: Zielinski 2013 est cité, Cooling 2014 est un éditorial sans résumé et Fadeyi 2022 compare deux plasmas de groupe A.
 
 **Cherché sans rien trouver**: étude qui compare deux règles de choix des globules rouges ou du plasma après une greffe; preuve que les plaquettes compatibles HPA évitent des hémorragies chez le nouveau-né; essai avec groupe témoin sur la transfusion du fœtus.
+
+## 2026-12-31 · Usage clinique
+
+Fichier: `recherche/v4_2026-12-31.json`. Le Référentiel passe de 374 à 379 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-30, 0 article nouveau, 0 référence introuvable.
+- PubMed, articles sur la transfusion entrés du 29 au 31 décembre 2026: 65 titres examinés sur 65.
+- PubMed, par méthode (22 titres au plus par requête): échanges transfusionnels dans la drépanocytose (21 sur 21, 22 sur 178, puis 16 sur 32, 16 sur 70 et 16 sur 54); chélation du fer (22 sur 81, 22 sur 54, puis 16 sur 100, 16 sur 42 et 14); colles et produits hémostatiques (22 sur 57, puis 16 sur 22); anémie des maladies rénales (22 sur 39, puis 9 et 12); placenta accreta (17, puis 16 sur 43, 13 et 16 sur 45); seuils de transfusion depuis septembre 2026 (22 sur 26); Témoins de Jéhovah en 2026 (16 sur 60).
+- Recherche web: changement de règle des Témoins de Jéhovah. L’annonce de l’AABB du 21 septembre 2026 a été ouverte. Le site jw.org n’a pas été ouvert.
+- Pour PubMed, les résumés seuls ont été lus. Un script a comparé chaque nombre des fiches aux résumés, puis les nombres des 4 traductions au texte français.
+
+**Articles des étudiants traités**: aucun. Les articles de l’étape Usage clinique ont été traités le 2026-12-16.
+
+**Fiches ajoutées**
+- Programme d’échanges transfusionnels dans la drépanocytose (Usage clinique, Probablement efficace): Gladwin 2026 (PMID 43183201, essai SCD-CARRE), Oteng-Ntim 2024 (PMID 38954844), Mukherjee 2022 (PMID 35645211), Kelly 2020 (PMID 32812667), Koehl 2016 (PMID 27021622), Willits 2017 (PMID 28110486, NICE), Chou 2020 (PMID 31985807).
+- Traitement du surplus de fer après des transfusions répétées (Usage clinique, Probablement efficace): Angelucci 2020 (PMID 32203980), Maggio 2020 (PMID 32470438), Cappellini 2006 (PMID 16352812), Liu 2020 (PMID 31712933), de Montalembert 2017 (PMID 28257476).
+- Colles et produits hémostatiques posés sur la plaie opératoire (Usage clinique, Preuves mitigées): Carless 2003 (PMID 12804501, Cochrane), Malik 2023 (PMID 37551841, Cochrane), Daud 2020 (PMID 32620348), Zhao 2018 (PMID 29311570), Jordan 2019 (PMID 30539285), Lazarovich 2026 (PMID 41360001), Figueras 2007 (PMID 17414601).
+- Traitement de l’anémie des maladies rénales chroniques (Usage clinique, Probablement efficace): Chung 2023 (PMID 36791280, Cochrane), Natale 2022 (PMID 36005278, Cochrane), Pfeffer 2009 (PMID 19880844), Singh 2006 (PMID 17108343), Hedayati 2026 (PMID 42735412, KDIGO), Leffell 2014 (PMID 24300013), McComish 2026 (PMID 41101597).
+- Équipe spécialisée pour l’accouchement avec placenta accreta (Usage clinique, Peu étudié): Padden 2026 (PMID 43250727, reporté du 2026-12-30), Luder 2026 (PMID 41652031), Muadtongon 2024 (PMID 38189162), Iskander 2025 (PMID 40198092), Bonsen 2024 (PMID 38954828), Zhang 2026 (PMID 42128454), Bonanni 2025 (PMID 40679824).
+
+**Compléments**
+- Refus de transfusion et médecine sans transfusion: texte corrigé (enjeu et premier conseil) après le changement de règle des Témoins de Jéhovah en 2026; AABB 2026, Stroud 2026 (PMID 43191075), Abujaber 2026 (PMID 42549805), Weaver 2026 (PMID 43256911).
+- Transfusion dans la drépanocytose: Gladwin 2026 (PMID 43183201).
+- Prescription d’une unité à la fois: Marx 2026 (PMID 43251034).
+- Plan de secours en cas de panne informatique: Chowdhury 2026 (PMID 43258911).
+- Fer intraveineux après l’opération: Saal-Bauernschubert 2026 (PMID 42379899), reporté du 2026-12-16.
+
+**Traductions**: les 5 fiches ajoutées et les passages corrigés de la fiche sur le refus de transfusion sont traduits en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun. Aucun article lu ne contredit le verdict d’une fiche.
+
+**Écartés**: Elalfy 2023 (PMID 37401738, essai START) et Kwiatkowski 2022 (PMID 34847228), car un correctif publié pour chacun n’a pas été lu; Alalaf 2024 (PMID 39776703) et Abbas 2019 (PMID 30412786), rétractés. Elder 2026 (PMID 43244265) donne une estimation par calcul fondée sur des hypothèses, sans décès comptés: non cité.
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Zhang 2026 (PMID 42128454, acide tranexamique et placenta praevia), à ajouter aussi à « Acide tranexamique après traumatisme ou accouchement »; Karlsson 2026 (PMID 42299079) et Nakano 2026 (PMID 42134539), chirurgie du cœur sans transfusion; Dedeken 2018 (PMID 29574950), Wahl 2012 (PMID 22519830), Fasano 2016 (PMID 26997031) et Zeybek 2027 (PMID 43258975), échanges automatisés; Bonavina 2025 (PMID 40413552), ballonnet dans l’aorte. Résumés non lus: Malka 2026 (PMID 43251074, transfusion avant une opération chez l’enfant drépanocytaire); Kale 2026 (PMID 42850454, récupération du sang en chirurgie du dos); Boggini 2026 (PMID 43257017, sang de cordon chez le prématuré); Raval 2027 (PMID 43255019, aphérèse et catastrophes). Les autres articles reportés le 2026-12-30 restent à traiter.
+
+**Cherché sans rien trouver**: essai qui compare une équipe spécialisée et des soins habituels pour le placenta accreta; grand essai qui compare l’échange automatisé et l’échange manuel dans la drépanocytose.
