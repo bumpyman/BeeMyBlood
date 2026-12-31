@@ -1,6 +1,6 @@
 {
  "langue": "en",
- "source_verifie_le": "2026-12-30",
+ "source_verifie_le": "2026-12-31",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Reminders and follow-ups by phone or post",
@@ -3305,9 +3305,9 @@
   "Refus de transfusion et médecine sans transfusion": {
    "titre": "Refusal of transfusion and transfusion-free medicine",
    "en_clair": "An adult able to decide for themselves may refuse a transfusion, and the team then prepares care differently. With a plan drawn up in advance by a trained team, these patients have surgery with results close to those of other patients; the danger rises quickly when haemoglobin falls very low.",
-   "pourquoi": "Refusal of blood, which mainly concerns Jehovah’s Witnesses, requires the team to reconcile respect for the patient’s wishes with safety of care.",
+   "pourquoi": "Refusal of blood mainly concerns Jehovah’s Witnesses. Since September 2026, their organisation has let each member decide about red cells, white cells, plasma and platelets. It still forbids whole blood.",
    "en_pratique": [
-    "As soon as the refusal is known, go through with the patient the products and procedures they accept, then record their consent.",
+    "Ask each patient which products and procedures they accept today, even if an old document records a refusal, then record their consent.",
     "Examine all treatment options and draw up a care plan the patient accepts; seek a second opinion in case of disagreement.",
     "Entrust these patients to a multidisciplinary team trained in blood conservation, with a careful assessment before surgery.",
     "When the patient is a child, follow the same approach and seek legal advice if necessary."
@@ -4618,6 +4618,71 @@
    ],
    "resume": "The German and Swiss authorities analysed 466 reactions reported to the European database between 2008 and 2013. About 80% of the severe reactions affected patients with group A, and only 3 patients had group O. A systematic review of 33 articles confirms the role of blood group, dose and manufacture. In a prospective study, haemolysis followed 32 of the 99 high-dose infusions in patients with a group other than O. For one product, manufacture changed in two steps. Excluding donors with high anti-A gave no certain decrease. Filtering out the antibodies brought the anaemias from 38 cases in 9,439 patients to 3 cases in 7,759 patients. Reports worldwide fell by 95.6%.",
    "limites": "The before-and-after comparisons cover a single product, and part of the data comes from the manufacturer’s database. Reported frequencies range from 0 to 21% depending on the study."
+  },
+  "Programme d’échanges transfusionnels dans la drépanocytose": {
+   "titre": "Red cell exchange programme in sickle cell disease",
+   "en_clair": "An exchange transfusion removes part of the patient’s blood and replaces it with red cells from donors. In high-risk adults, one exchange per month reduced emergency visits and deaths taken together. The exchange is done by hand or with a machine.",
+   "pourquoi": "Sickle cell crises often lead to the emergency department and damage the organs.",
+   "en_pratique": [
+    "Discuss the programme with a specialised centre, especially in case of pulmonary hypertension or chronic kidney disease.",
+    "Plan the units in advance, with blood compatible for the Rh and Kell groups.",
+    "Choose the manual or automated method according to the patient’s veins, the equipment and the team available.",
+    "Monitor the share of haemoglobin S, iron and the appearance of antibodies."
+   ],
+   "resume": "A 2026 trial followed 173 high-risk adults for 13 months. The group with one exchange per month had 2.09 emergency visits or deaths per year, compared with 3.45 with usual care (ratio 0.66; 95% CI 0.44 to 1.00). During pregnancy, a feasibility trial in 35 women found no clear difference. A meta-analysis of 9 studies shows no significant advantage of the machine over the manual method. In 83 children transfused for one year, iron stores (ferritin) stayed lower with the machine: 355 ng/mL, compared with 1530 with manual exchange and 1800 with simple transfusion. The British institute NICE notes less frequent and shorter sessions with the machine, and more donor blood used. In a study of 39 children, the equipment for the machine cost 74 times more per year than that for the manual method.",
+   "limites": "The result of the 2026 trial is at the limit of statistical significance and concerns high-risk adults. In the iron study, only 9 children received automated exchanges. Comparisons between methods are mostly retrospective."
+  },
+  "Traitement du surplus de fer après des transfusions répétées": {
+   "titre": "Treatment of excess iron after repeated transfusions",
+   "en_clair": "Each unit of red cells brings iron, and the body cannot get rid of it. Medicines called chelators bring this excess iron down. They are taken by mouth or infused under the skin.",
+   "pourquoi": "Excess iron builds up in the liver, heart and glands, and eventually damages them.",
+   "en_pratique": [
+    "Count the units received by each patient on long-term transfusion.",
+    "Measure ferritin, then liver and heart iron by MRI.",
+    "Choose the medicine with the patient, according to age, kidneys and how it is taken.",
+    "Monitor blood tests: creatinine with deferasirox, white cells with deferiprone."
+   ],
+   "resume": "One trial compared deferasirox with placebo in 225 patients with a lower-risk myelodysplastic syndrome. The median time without a serious complication or death rose from 3.0 to 3.9 years (hazard ratio 0.64; 95% CI 0.42 to 0.96). Creatinine rose more often with treatment. In 393 transfused children, mostly with thalassaemia, deferiprone does as well as deferasirox: success in 55.2% and 54.8%. In an MRI study in 9 centres, the heart was overloaded with iron in 3 of 20 patients with thalassaemia, 4 of 25 with a myelodysplastic syndrome and none of the 41 patients with sickle cell disease.",
+   "limites": "The placebo trial was reduced in size along the way, with unequal follow-up between groups, and it is funded by the manufacturer. In children, the trial measures iron and lasts one year. A trial of 586 patients with thalassaemia did not reach its main goal with deferasirox, perhaps because doses were too low. A meta-analysis favourable to survival mostly combines non-randomised studies."
+  },
+  "Colles et produits hémostatiques posés sur la plaie opératoire": {
+   "titre": "Glues and haemostatic products applied to the surgical wound",
+   "en_clair": "At the end of an operation, the surgeon can apply a glue or a product that helps blood to clot. These products slightly reduce bleeding in some operations, and their effect on transfusions remains uncertain. Recent trials do not support routine use.",
+   "pourquoi": "Some of these products are made from human plasma and are expensive.",
+   "en_pratique": [
+    "Keep these products for bleeding that persists after the usual measures.",
+    "Avoid routine application in liver or kidney surgery.",
+    "First apply better-proven measures, such as tranexamic acid.",
+    "Record the product used and track transfusions by type of operation."
+   ],
+   "resume": "In 2003, a Cochrane review of 7 small trials (388 patients) found fewer transfused patients with fibrin glue (relative risk 0.46; 95% CI 0.32 to 0.68). Later work is less favourable. In liver surgery, the 2023 Cochrane review (22 trials, 2945 participants) judges the effect on transfusions uncertain. In heart and vascular surgery, a meta-analysis finds about 121 mL less blood loss, without fewer transfusions. After a hip fracture, 42.9% of patients are transfused with the glue and 44.0% without it. In robotic partial kidney removal, a 2026 trial (178 patients analysed) finds no difference in haemoglobin. For hip replacement, a meta-analysis of 7 trials remains favourable, at the limit of statistical significance.",
+   "limites": "The favourable trials are small and often unblinded, and the team deciding on transfusion may know the treatment. In the 2023 review, 12 of 22 trials report commercial funding."
+  },
+  "Traitement de l’anémie des maladies rénales chroniques": {
+   "titre": "Treatment of anaemia in chronic kidney disease",
+   "en_clair": "Diseased kidneys make too little erythropoietin, the hormone that triggers red cell production. Erythropoietin given as a medicine clearly reduces the need for transfusion. Aiming for too high a haemoglobin increases the risk of stroke.",
+   "pourquoi": "A transfusion can create antibodies that later complicate a kidney transplant.",
+   "en_pratique": [
+    "First look for and correct other causes of anaemia, especially iron deficiency.",
+    "Decide with the patient when to start treatment.",
+    "Keep haemoglobin below 11.5 g/dL during maintenance treatment.",
+    "Avoid transfusions in a person waiting for a transplant, when their condition allows."
+   ],
+   "resume": "A 2023 Cochrane review (117 studies, 25,237 participants) finds fewer transfusions with darbepoetin than with placebo (odds ratio 0.27; 95% CI 0.11 to 0.67), probably without a difference in mortality. In the TREAT trial (4038 patients with diabetes), 297 patients were transfused with darbepoetin and 496 with placebo. Strokes were more numerous with a target of 13 g/dL: 101 compared with 53. Newer tablets, HIF stabilisers, probably also reduce transfusions (relative risk 0.51 compared with placebo; 95% CI 0.44 to 0.60). The 2026 international guidelines keep erythropoietin as first choice. Among patients waiting for a kidney, 20% developed antibodies after a transfusion, compared with 3% without transfusion.",
+   "limites": "Effects on mortality and on the heart remain uncertain for several products. The antibody study is retrospective. A more recent study finds a lower frequency, around 7 to 11% depending on the threshold used."
+  },
+  "Équipe spécialisée pour l’accouchement avec placenta accreta": {
+   "titre": "Specialised team for childbirth with placenta accreta",
+   "en_clair": "Placenta accreta attaches too deeply to the uterus and causes severe bleeding at birth. In three hospitals, a team brought together and prepared in advance was associated with fewer transfusions. Our search found no trial comparing the two ways of working.",
+   "pourquoi": "These births can require many units in a short time.",
+   "en_pratique": [
+    "Refer the woman to an experienced centre as soon as ultrasound suggests placenta accreta.",
+    "Before the birth, bring together obstetrics, anaesthesia, urology, radiology and the transfusion laboratory.",
+    "Treat anaemia during pregnancy and reserve compatible units.",
+    "Do not rely on balloons placed in the internal iliac arteries to reduce transfusions."
+   ],
+   "resume": "In 2026, a study compares 59 women cared for before the team was created and 65 after: transfused women received 2 units of red cells instead of 4 (medians). In a study of 417 women, the team was linked to fewer transfusions (adjusted odds ratio 0.41; 95% CI 0.14 to 0.93) and fewer removals of the uterus. In Thailand, the median fell from 5 to 2 units (227 cases). Three trials (167 women) tested balloons in the internal iliac arteries: women received on average 4.52 units with balloons and 3.70 without. In 1732 women whose placenta covered or lay near the cervix, tranexamic acid reduced haemorrhages from 35.1% to 29.7%.",
+   "limites": "The team studies compare two periods in a single hospital, and other progress may have played a part. A balloon placed in the aorta seems to reduce bleeding in non-randomised studies. Its risk is still poorly described."
   }
  }
 }
