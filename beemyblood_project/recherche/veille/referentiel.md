@@ -602,3 +602,13 @@ Fichier: `recherche/v4_2027-01-01.json`. Le Référentiel passe de 379 à 384 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Puerto-Meredith 2023 (PMID 37641525); Haque Lamem 2025 (PMID 41376849, revue narrative); Drammeh 2019 (PMID 31652252, contrôle externe des laboratoires dans 7 pays africains), fiche possible sur l’évaluation externe de la qualité; Raykar 2026 (PMID 42988688, déserts de sang en Afrique), pour l’étape Stocks et logistique; Weli 2026 (PMID 42924535) et Dunbar 2025 (PMID 40643108), alpha-gal. Fiches possibles, résumés non lus: dengue et dons de sang; déficit en IgA. Young 2025 était déjà cité dans « Plasma de donneurs masculins contre le TRALI ». Les autres articles reportés le 2026-12-31 restent à traiter.
 
 **Cherché sans rien trouver**: étude qui compare des patients transfusés avec et sans test des dons pour la syphilis ou le parvovirus B19; étude qui mesure l’effet de l’éviction des produits B ou AB chez les patients allergiques à l’alpha-gal; donnée suisse sur l’alpha-gal et la transfusion.
+
+## 2027-01-01 · Révision mensuelle
+
+Fichier: `recherche/v4_2027-01-01_revision_mensuelle.json`. Rapport complet: `recherche/veille/rapport_referentiel_2027-01.md`. Le Référentiel reste à 384 fiches; 51 sont modifiées, aucun verdict ne change.
+
+- Rapport d’hémovigilance 2025 de Swissmedic intégré dans 14 fiches. Texte corrigé dans « Inactivation des pathogènes dans les plaquettes »: une infection bactérienne possible a été déclarée en 2025.
+- Document 1145: les 17 citations restantes passent à la version 15.
+- Requêtes de veille: la borne `2026[dp]` est levée dans 157 requêtes, 5 requêtes sont ajoutées.
+- Articles reportés traités: White 2019, Ngan 2024, Kale 2026, Singh 2026, Zhang 2026, Bonavina 2025, Judd 2025, Pachikian 2020, Puerto-Meredith 2023, Rahmani 2019, Dunbar 2025, Weli 2026, Kogler 2026, Tabassum 2026, Clevenger 2026, Rock 2026, Araújo 2026.
+- **Reporté**: la liste à jour (46 articles) est dans le rapport. Elle remplace les listes précédentes.

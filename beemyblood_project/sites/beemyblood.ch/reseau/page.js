@@ -53,7 +53,7 @@
     fetch('acteurs.' + l + '.json?v=20261231a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ roles = (d && d.roles) || {}; dater(); dessiner(); }).catch(function(){ roles = {}; dater(); dessiner(); });
   }
   window.addEventListener('bmb-lang', traduire);
-  fetch('acteurs.json?v=20261231a').then(function(r){ return r.json(); }).then(function(d){
+  fetch('acteurs.json?v=20270101a').then(function(r){ return r.json(); }).then(function(d){
     var ROMANDIE = ['GE','VD','VS','FR','NE','JU','BE'], VOISINS = ['FRA','ITA','DEU','AUT','LIE'];
     function rang(a){
       if(a.portee.some(function(p){ return ROMANDIE.indexOf(p) >= 0; })) return 0;
