@@ -563,3 +563,42 @@ Fichier: `recherche/v4_2026-12-31.json`. Le Référentiel passe de 374 à 379 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Zhang 2026 (PMID 42128454, acide tranexamique et placenta praevia), à ajouter aussi à « Acide tranexamique après traumatisme ou accouchement »; Karlsson 2026 (PMID 42299079) et Nakano 2026 (PMID 42134539), chirurgie du cœur sans transfusion; Dedeken 2018 (PMID 29574950), Wahl 2012 (PMID 22519830), Fasano 2016 (PMID 26997031) et Zeybek 2027 (PMID 43258975), échanges automatisés; Bonavina 2025 (PMID 40413552), ballonnet dans l’aorte. Résumés non lus: Malka 2026 (PMID 43251074, transfusion avant une opération chez l’enfant drépanocytaire); Kale 2026 (PMID 42850454, récupération du sang en chirurgie du dos); Boggini 2026 (PMID 43257017, sang de cordon chez le prématuré); Raval 2027 (PMID 43255019, aphérèse et catastrophes). Les autres articles reportés le 2026-12-30 restent à traiter.
 
 **Cherché sans rien trouver**: essai qui compare une équipe spécialisée et des soins habituels pour le placenta accreta; grand essai qui compare l’échange automatisé et l’échange manuel dans la drépanocytose.
+
+## 2027-01-01 · Vigilance et qualité
+
+Fichier: `recherche/v4_2027-01-01.json`. Le Référentiel passe de 379 à 384 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2026-12-31, 2 articles nouveaux, 0 référence introuvable. Écartés: une étude sur la consommation de viande (PMID 43261991), sans rapport avec le sang, et Lou 2026 (PMID 43259807), protocole d’essai sans résultat.
+- PubMed, par méthode (20 titres au plus par requête): syphilis (20 sur 104, 20 sur 237, 12); HTLV (17, 20 sur 34, 2, 6, 6 et 19); évaluation externe de la qualité (20 sur 189); alpha-gal (20 sur 128, puis 16); déficit en IgA (20 sur 69); excès de potassium (16, puis 20 sur 45); parvovirus B19 (20 sur 104, 1, 1 et 2); maladie de Chagas (20 sur 56); dengue (20 sur 44); hémovigilance depuis novembre 2026 (20 sur 2222, requête trop large et sans résultat utile).
+- Prescriptions suisses lues: Article 8 (versions 4 et 5), annexes 7.5 (versions 3 et 4), 8.2 (versions 1 et 2), 8.5 (version 1), Article 18 (version 3), document 1145 (version 15), pour les passages utiles. Les versions en vigueur ce jour sont citées.
+- Pour PubMed, les résumés seuls ont été lus. Un script a comparé les nombres des fiches aux résumés, puis les nombres des 4 traductions au texte français.
+
+**Articles des étudiants traités**: aucun. Les articles de l’étape ont été examinés le 2026-12-17; le rapport de l’OMS (Global status report 2021) et l’article sur Biolog (2017) restent sans texte accessible.
+
+**Fiches ajoutées**
+- Test des dons pour la syphilis (Vigilance et qualité, Preuves mitigées): Laperche 2024 (PMID 39119720), Harvala 2022 (PMID 34380778), Conti 2025 (PMID 39871111), Jayawardena 2019 (PMID 30565234), D’aes 2024 (PMID 37889847), Article 8, Annexe Art. 8.2.
+- Test des dons pour le virus HTLV (Vigilance et qualité, Probablement efficace): Manns 1992 (PMID 1639536), Inaba 1999 (PMID 10532605), Davison 2009 (PMID 19302452), Piron 2022 (PMID 36146780), Césaire 2004 (PMID 14692966), Borkent-Raven 2012 (PMID 21880046), Vermeulen 2019 (PMID 31131453), Article 8, Annexe Art. 7.5.
+- Test des dons pour le parvovirus B19 (Vigilance et qualité, Peu étudié): Serricchio 2025 (PMID 40681464), Solari 2026 (PMID 41409650), Miller 2026 (PMID 42205440), Styles 2019 (PMID 30589087), Farcet 2024 (PMID 39360875), Molenaar-de Backer 2016 (PMID 27664778), Candura 2025 (PMID 39804746), Article 8, Annexe Art. 8.5.
+- Éviter les produits de groupe B ou AB en cas d’allergie à l’alpha-gal (Vigilance et qualité, Peu étudié): Kaufman 2026 (PMID 42636004), Malard 2026 (PMID 41161810), Gilstad 2023 (PMID 37642435), Foster 2026 (PMID 41902543), de Chaisemartin 2026 (PMID 41949618), Ul Haq 2026 (PMID 43222580), Miller 2026 (PMID 41634767).
+- Prévention de l’excès de potassium lors d’une transfusion rapide (Vigilance et qualité, Preuves mitigées): Wolf 2022 (PMID 35534372), Yamada 2021 (PMID 33565635), Yamada 2022 (PMID 36194042), Smith 2008 (PMID 18349174), Lee 2014 (PMID 23581425), Frenkel 2022 (PMID 35683501), document 1145, version 15.
+
+**Compléments**
+- Surveillance du patient et réactions transfusionnelles aiguës: Stone 2026 (PMID 42043816).
+- Inactivation des pathogènes dans les plaquettes: Łętowska 2026 (PMID 42785973).
+- Tests ciblés après un séjour en zone tropicale: O’Brien 2026 (PMID 42225986).
+- Détection active des réactions transfusionnelles: Whitaker 2022 (PMID 36004803).
+- Délais d’emploi des concentrés irradiés: Wolf 2022 (PMID 35534372).
+- Dans « Délais d’emploi des concentrés irradiés », la citation du document 1145 passe de la version 14 à la version 15, après relecture du paragraphe 9.7.
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: « Plaquettes de même groupe ABO » (« Sans effet démontré »), question ouverte le 2026-12-17 et toujours en attente. La fiche ajoutée ce jour sur l’alpha-gal traite à part le risque allergique.
+
+**À prévoir**: des fiches citent encore la version 14 du document 1145. Le 01.02.2027, mettre à jour les citations de l’Article 8 (version 5), des annexes 7.5 (version 4) et 8.2 (version 2) dans les fiches ajoutées ce jour; les passages cités sont les mêmes dans les nouvelles versions.
+
+**Écartés**: Laperche 2014 (PMID 25267203) et Murphy 2016 (PMID 26778839), HTLV, revues lues et non citées; Au 2009 (PMID 19765727), Cid 2016 (PMID 26923301) et Olson 2013 (PMID 23690124), potassium, lus et non cités. Sans résumé: Drews 2021 (PMID 34617282), Owusu-Ofori 2011 (PMID 22099108), Rosadas 2023 (PMID 37487701), Romon 2021 (PMID 33831227).
+
+**Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Puerto-Meredith 2023 (PMID 37641525); Haque Lamem 2025 (PMID 41376849, revue narrative); Drammeh 2019 (PMID 31652252, contrôle externe des laboratoires dans 7 pays africains), fiche possible sur l’évaluation externe de la qualité; Raykar 2026 (PMID 42988688, déserts de sang en Afrique), pour l’étape Stocks et logistique; Weli 2026 (PMID 42924535) et Dunbar 2025 (PMID 40643108), alpha-gal. Fiches possibles, résumés non lus: dengue et dons de sang; déficit en IgA. Young 2025 était déjà cité dans « Plasma de donneurs masculins contre le TRALI ». Les autres articles reportés le 2026-12-31 restent à traiter.
+
+**Cherché sans rien trouver**: étude qui compare des patients transfusés avec et sans test des dons pour la syphilis ou le parvovirus B19; étude qui mesure l’effet de l’éviction des produits B ou AB chez les patients allergiques à l’alpha-gal; donnée suisse sur l’alpha-gal et la transfusion.

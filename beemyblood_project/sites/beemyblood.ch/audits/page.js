@@ -289,7 +289,7 @@
   remplirChamps();
   fetch('grille.json?v=20261211a').then(function(r){ if(!r.ok) throw new Error('grille'); return r.json(); }).then(function(g){
     grille = g; traduire(); afficher();
-    return fetch('../referentiel/pratiques.json?v=20261231b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    return fetch('../referentiel/pratiques.json?v=20270101a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       ((d && d.pratiques) || []).forEach(function(p){ verdicts[p.titre] = p.verdict; });
       afficher(false);
     }, function(){});
