@@ -54,7 +54,7 @@
   }
   ruche.addEventListener('click', function(e){ var b = e.target.closest('.alveole'); if(b) ouvrir(+b.dataset.i); });
   window.addEventListener('bmb-lang', function(){ if(data) dessiner(); });
-  fetch('referentiel/resume.json?v=20261231b').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+  fetch('referentiel/resume.json?v=20270101a').then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(!d || !d.etapes || !d.etapes.length) return;
     data = d; dessiner();
   }).catch(function(){});
