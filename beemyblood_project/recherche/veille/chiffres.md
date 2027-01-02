@@ -270,3 +270,43 @@ Grisons 2021 (rapports 2022 et 2023), rapports plus anciens de Saint-Gall, de Fr
 
 ### Pour le prochain passage
 Berne, Vaud, Valais : rapports 2019 et 2020 (réessayer), puis 2015 à 2018 (jahresbericht2018.iblutspende.ch et précédents). Rapports anciens de Neuchâtel-Jura et de Suisse centrale. Fribourg : 7878 dons en 2023. Aucun rapport régional 2026 attendu avant avril 2027.
+
+## 2027-01-02
+
+### Sources consultées
+- Transfusion CRS Suisse : rapports annuels 2020 à 2024, page « Approvisionnement national en sang ». Lecture en allemand, puis en français et en italien. Page « Kennzahlen » des mêmes rapports.
+- Suisse centrale : rapport annuel 2023 (PDF lu en mémoire, deux extractions : pypdf en mode simple, puis en mode mise en page), rapport 2025, page 8.
+- Transfusion interrégionale CRS : liste des rapports, rapports du Valais 2016, de Berne 2014 et de Vaud 2014 (une seule extraction).
+- Neuchâtel-Jura : accueil du site. Recherche web : communiqués de fin 2026 et de janvier 2027, rapports 2026.
+- Aucun rapport enregistré sur le disque.
+
+### Chiffres ajoutés (32)
+- Suisse (25), 2019 à 2023. Collectes mobiles organisées : 1950, 1694, 1853, 1995, 2101. Localités : 962, 826, 905, 995, 1027. Part des dons en collecte mobile : 48 %, 45 %, 46 %, 46,7 %, 48,2 %. Dons par collecte : 68,3, 70,3, 66,7, 62, 60,5. Taux de perte des globules rouges : 1,46 %, 1,82 %, 0,90 %, 0,80 %, 1,08 %.
+- Les valeurs de 2019 viennent du rapport 2020. Pour ces cinq mesures, chaque rapport reprend les valeurs de l’année précédente, sans écart.
+- Suisse centrale (7). Donneurs actifs : 8712 (2022), 8735 (2023). Premiers dons : 1617, 1708. Sang complet : 12 578, 12 527. Part en collecte mobile : 20 % (2023).
+
+### Chiffres corrigés
+- Aucun.
+
+### Concordances
+- Suisse, 2024 : 2120 collectes, 1041 localités, 49,2 %, 60,4 dons par collecte, 1,31 % de perte. Mêmes valeurs dans le rapport 2024 et sur la page.
+- Les chiffres des trois planches du haut n’ont pas été relus ce jour (derniers contrôles : 11, 16 et 27 décembre).
+
+### Écarté
+- Berne, Vaud, Valais avant la fusion : Valais (sang complet de 2011 à 2016 : 13 571, 13 138, 12 526, 11 876, 10 757, 9972) et Berne seule (84 083 en 2014). Périmètres différents de la série affichée, qui réunit les trois cantons.
+- Suisse, 4,3 % des personnes aptes au don donnent régulièrement (rapport 2022) : autre population que les 2,5 % affichés.
+- Suisse centrale, « etwa 2,8% der Schweizer Bevölkerung » (rapport 2023) : formulation approximative, sans source. « Neuspender:innen » (517 en 2022, 231 en 2023) : définition absente, comme pour 2024 et 2025.
+
+### Cherchés, non trouvés
+- Berne, Vaud, Valais, rapports 2015 à 2020 : les sites répondent 502 ou présentent un certificat invalide. Les chiffres de 2015 à 2019 manquent toujours.
+- Neuchâtel-Jura et Suisse centrale : aucun rapport plus ancien trouvé (essais d’adresses : 404).
+- Suisse : nombre de donneurs et de premiers dons. Les pages lues des rapports 2020 à 2024 ne les donnent pas.
+- Rapports 2026 : aucun trouvé en ligne (Transfusion CRS Suisse, Neuchâtel-Jura, Suisse centrale). L’adresse du rapport 2026 de la Transfusion interrégionale existe et demande un mot de passe (401).
+
+### Repéré, non repris
+- Le rapport national emploie « taux de perte » (2020, 2021, 2023), « produits arrivés à échéance » (2022) et « taux de péremption » (2024). L’allemand dit toujours « Verfallrate ». Le libellé de la page, « Part des poches de globules rouges perdues », pourrait devenir « poches périmées » : à décider.
+- La version italienne du rapport 2020 donne 271 624 dons en 2019. Les versions allemande et française donnent 271 593 : la page garde 271 593.
+- Le worktree du 18 décembre (`C:\beemyblood\BeeMyBlood_veille_chiffres`) contient toujours des modifications non enregistrées. Il est gardé tel quel. Le passage de ce jour a utilisé `C:\beemyblood\BeeMyBlood_veille_chiffres_0102`.
+
+### Pour le prochain passage
+Genève (HUG), Zurich, Saint-Gall et Suisse du Nord-Ouest : nouveautés sur leurs pages. Fribourg : 7878 dons en 2023. Grisons : détail de 2023 et 2024. Berne, Vaud, Valais : réessayer les rapports 2019 et 2020. Aucun rapport régional 2026 attendu avant avril 2027.
