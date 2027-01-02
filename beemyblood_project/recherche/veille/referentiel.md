@@ -602,3 +602,41 @@ Fichier: `recherche/v4_2027-01-01.json`. Le Référentiel passe de 379 à 384 fi
 **Reporté** (limite de 5 fiches et de 5 compléments par jour), résumés lus: Puerto-Meredith 2023 (PMID 37641525); Haque Lamem 2025 (PMID 41376849, revue narrative); Drammeh 2019 (PMID 31652252, contrôle externe des laboratoires dans 7 pays africains), fiche possible sur l’évaluation externe de la qualité; Raykar 2026 (PMID 42988688, déserts de sang en Afrique), pour l’étape Stocks et logistique; Weli 2026 (PMID 42924535) et Dunbar 2025 (PMID 40643108), alpha-gal. Fiches possibles, résumés non lus: dengue et dons de sang; déficit en IgA. Young 2025 était déjà cité dans « Plasma de donneurs masculins contre le TRALI ». Les autres articles reportés le 2026-12-31 restent à traiter.
 
 **Cherché sans rien trouver**: étude qui compare des patients transfusés avec et sans test des dons pour la syphilis ou le parvovirus B19; étude qui mesure l’effet de l’éviction des produits B ou AB chez les patients allergiques à l’alpha-gal; donnée suisse sur l’alpha-gal et la transfusion.
+
+## 2027-01-02 · Outils numériques
+
+Fichier: `recherche/v4_2027-01-02.json`. Le Référentiel passe de 384 à 389 fiches.
+
+**Requêtes lancées**
+- `veille_pubmed.py`: 261 requêtes rejouées depuis le 2027-01-01, 0 article nouveau, 0 référence introuvable.
+- PubMed, par méthode (20 titres au plus par requête): tubes au nom d’un autre patient et apprentissage automatique (20 sur 255, 19, 10, 4 et 5); robots de prise de sang (20 sur 68, 6, 4, 1, 20 sur 27 et 1); hémoglobine estimée au téléphone (20 sur 36, 6, 1, 0, 2, 0 et 7); groupes sanguins lus dans le génome (20 sur 118, 4, 4, 5, 19 et 2); images de globules rouges conservés (20 sur 249, 4, 14, 12 et 0); prédiction des anticorps (3); besoins particuliers signalés par l’informatique (20 sur 35, 20 sur 70, 20 sur 6532, 12, 0 et 20 sur 1400, requêtes en partie trop larges).
+- Pour PubMed, les résumés seuls ont été lus. Un script a comparé les nombres des fiches aux résumés, puis les nombres des 4 traductions au texte français.
+
+**Articles des étudiants traités** (étape Outils numériques)
+- Bases pour des processus interopérables dans le système de soins de santé (eHealth Suisse, 2021), reporté du 2026-12-18: document de 102 pages ouvert, synthèse et enquête auprès des fabricants lues, complément.
+
+**Fiches ajoutées**
+- Prise de sang par un robot (Outils numériques, Peu étudié): Giesen 2026 (PMID 41967464), Roest 2026 (PMID 43088904), Wang 2027 (PMID 42803817).
+- Estimation de l’hémoglobine par une photo prise au téléphone (Outils numériques, Preuves mitigées): Mannino 2025 (PMID 40359048), Haggenmüller 2023 (PMID 36949164), Zhao 2024 (PMID 38739605), Banerjee 2025 (PMID 40842783), Wemyss 2025 (PMID 39819705), Kato 2024 (PMID 39024119).
+- Lecture des groupes sanguins dans le génome par un logiciel (Outils numériques, Peu étudié): Lane 2018 (PMID 29780001), Lane 2019 (PMID 31392742), Jadhao 2022 (PMID 35033986), Paganini 2020 (PMID 33180819), Chang 2024 (PMID 38522094), Waldmann 2026 (PMID 41952329), Gueuning 2026 (PMID 41213005).
+- Analyse d’images pour juger l’état des globules rouges conservés (Outils numériques, Peu étudié): Doan 2020 (PMID 32839303), Routt 2023 (PMID 36823298), Deng 2026 (PMID 40887105), Zhao 2025 (PMID 40044706), Yang 2023 (PMID 36946151), Kim 2022 (PMID 34388103).
+- Repérage par logiciel des tubes étiquetés au nom d’un autre patient (Outils numériques, Peu étudié): Farrell 2023 (PMID 37473426), Farrell 2022 (PMID 35274468), Farrell 2021 (PMID 34210147), Farrell 2022 (PMID 34717051), Graham 2025 (PMID 39797417), Sürmeli 2025 (PMID 41003107).
+
+**Compléments**
+- Échanges de données au format HL7 FHIR: rapport d’eHealth Suisse, 8 avril 2021.
+- Réalité virtuelle contre la peur des aiguilles: Karaman 2026 (PMID 43034110).
+- Indicateurs de température collés sur les poches: Aalaei 2019 (PMID 30988568).
+- Transfusion dans la drépanocytose: Stanek 2026 (PMID 42808254).
+- Aide à la décision lors de la prescription: Sarna 2026 (PMID 42139561).
+
+**Traductions**: les 5 fiches ajoutées sont traduites en anglais, allemand, italien et romanche.
+
+**Verdicts à trancher**: aucun nouveau. « Plaquettes de même groupe ABO » (« Sans effet démontré »), question ouverte le 2026-12-17, reste en attente.
+
+**À prévoir**: une note du 2026-12-02 dans « Prévention des erreurs d’identité au prélèvement » dit que les logiciels de repérage n’ont pas d’évaluation en routine. Farrell 2023 (PMID 37473426) en apporte une, citée dans la fiche ajoutée ce jour. Ajouter un renvoi à l’étape Vigilance et qualité.
+
+**Écartés**: Ghahroudi 2026 (PMID 42741536, revue systématique sur l’anémie sans piqûre), car un correctif publié n’a pas été lu; Suner 2021 (PMID 34260592), première version de la méthode de Zhao 2024; Crispin 2021 (PMID 32907764, oxygène des tissus), hors sujet; Doctor 2010 (PMID 20566275), tests du diabète; Chen 2013 (PMID 26120592), prototype de robot; Jadhao 2022 (PMID 35420653), fréquence des groupes en Australie.
+
+**Reporté**, résumé lu: Goel 2026 (PMID 42864904, revue narrative de l’AABB Foundation sur l’intelligence artificielle dans la chaîne transfusionnelle), à citer dans une fiche de l’étape. Pérez Aliaga 2025 (PMID 39442933) est déjà cité dans « Gestion active du stock de plaquettes ». Haque Lamem 2025 (PMID 41376849) et les autres articles reportés le 2027-01-01 restent à traiter.
+
+**Cherché sans rien trouver**: étude d’un robot de prise de sang pour un don; étude d’une application de mesure de l’hémoglobine par photo chez des donneurs de sang; étude qui relie l’analyse d’images des globules rouges à l’état des patients transfusés.

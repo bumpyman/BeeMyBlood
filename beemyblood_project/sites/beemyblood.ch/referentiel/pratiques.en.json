@@ -1,6 +1,6 @@
 {
  "langue": "en",
- "source_verifie_le": "2027-01-01",
+ "source_verifie_le": "2027-01-02",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Reminders and follow-ups by phone or post",
@@ -4748,6 +4748,69 @@
    ],
    "resume": "In 4 hospitals, 35 of 3777 transfused children had excess potassium (0.93%), and 20% of the episodes were followed by death within a day. The risk rose mainly with the volume received in 12 hours, then with the age of the units. A US clinic recorded 16 cardiac arrests of this type in 18 years; 12.5% of the patients left hospital alive. During an ordinary transfusion, potassium changes very little: 0.09 mmol per litre more on average in 366 adults in intensive care.",
    "limites": "A review of 28 studies, including 11 trials, rates the evidence as very low certainty. Depending on the study, recent or washed units do or do not change the potassium level. No difference appears with a potassium filter or according to irradiation. The review does not allow recent units to be recommended for everyone."
+  },
+  "Prise de sang par un robot": {
+   "titre": "Blood sampling by a robot",
+   "en_clair": "A robot locates the vein by imaging, then punctures the arm and fills the tubes. In patients who came for a blood test, it succeeds at the first attempt in about 95% of cases when it finds a suitable vein. No study we found tests it for a blood donation.",
+   "pourquoi": "Staff trained in blood sampling are in short supply, and a failed puncture is discouraging.",
+   "en_pratique": [
+    "Keep this tool for blood samples taken for testing, the only use studied.",
+    "Keep a trained person on site for the veins the robot cannot find.",
+    "Tell the person not to move, because movements cause a large share of failures.",
+    "Track failures, adverse events and tubes rejected by the laboratory."
+   ],
+   "resume": "In the Netherlands, a trial in several centres followed 1,633 patients. When the robot found a suitable vein, it succeeded at the first attempt in 94.5% of cases, and in 92.7% of cases in people with difficult veins. Adverse events, all mild, occurred in 0.6% of cases. Pain was rated the same or lower than with usual blood sampling by 90% of patients. In a second study, none of the 1,368 samples taken by the robot gave a tube with damaged red cells, against 1.6% by hand. In one clinic, over 13,803 visits in 18 months, the success rate of another robot rose from 95.02% to 97.57%.",
+   "limites": "The 94.5% rate does not count patients in whom the robot found no vein. No randomised study compares the robot with a member of staff. A blood donation needs a larger needle and a longer collection: these results do not apply to it directly."
+  },
+  "Estimation de l’hémoglobine par une photo prise au téléphone": {
+   "titre": "Estimating haemoglobin from a phone photo",
+   "en_clair": "An app estimates haemoglobin from the colour of the nail or the inside of the eyelid. Results vary widely from one study and one population to another. No study we found tests it in blood donors.",
+   "pourquoi": "A reliable check without a finger prick would spare donors needless trips.",
+   "en_pratique": [
+    "Keep measuring on a drop of blood or a blood sample to decide on a donation or a transfusion.",
+    "Check the app in the population concerned before any use.",
+    "Present the result as a signal to be confirmed by a blood test."
+   ],
+   "resume": "In the United States, 9,061 users of an app that photographs the nail also reported their laboratory result: it detected 89% of anaemias and correctly ruled out 93% of people without anaemia. In India, the gap with the laboratory was plus or minus 4.43 g/dL, then plus or minus 2.25 g/dL after retraining. With a photo of the eyelid, the estimate could be off by nearly 5 g/dL in 435 patients in American emergency departments. An Indian app tested in 2,476 people detected at least 88% of anaemias. In 486 pregnant women in India, another method detected 89.6% of anaemias and correctly ruled out only 26.1% of women without anaemia. A model built with 150 eyelid photos detected only 20% of anaemias.",
+   "limites": "The American nail study relies on results reported by the users themselves. Lighting, photo quality and the natural colour of the eye can distort the estimate. A gap of 2 g/dL is enough to accept or refuse a donor wrongly."
+  },
+  "Lecture des groupes sanguins dans le génome par un logiciel": {
+   "titre": "Reading blood groups in the genome with software",
+   "en_clair": "Software reads blood groups in a genome that has already been analysed, without a new blood sample. In 3 studies, its results agree with the usual tests in at least 99% of cases. The effect on transfusions has not been measured yet.",
+   "pourquoi": "Laboratory tests are lacking for many rare blood groups.",
+   "en_pratique": [
+    "Reuse a genome that has already been analysed when the person consents.",
+    "Confirm the result with a usual test before choosing a unit.",
+    "Check the quality of the genome analysis, because too light a reading causes errors.",
+    "Ask for specialist advice for complex RH groups."
+   ],
+   "resume": "The bloodTyper software was compared with the usual tests for 38 red cell antigens and 22 platelet antigens. Agreement was 99.8% on 90 genomes, then 99.2% on 200 others, read less finely. On only the part of the genome that codes for proteins, it made no error on the 55 samples tested blind. The RBCeq software agrees at 99.07% on 402 samples. A study of 79 genomes finds only 93% and recommends a finer reading. For RH groups, machine learning raised agreement between two types of analysis from 90.8% to 97.2% for the RHD gene, in 396 patients of a sickle cell programme. A method that reads long fragments changed the transfusion instructions of 13 patients out of 20.",
+   "limites": "The studies measure whether the group found is correct. None counts the antibodies avoided in patients. RH and MNS groups remain difficult, because their genes look very much alike. Price and turnaround time are not compared with those of a DNA array in the abstracts read."
+  },
+  "Analyse d’images pour juger l’état des globules rouges conservés": {
+   "titre": "Image analysis to assess the condition of stored red cells",
+   "en_clair": "Red cells change shape during storage. Image analysis software recognises these shapes almost as well as specialists do. No study we found shows a benefit for transfused patients.",
+   "pourquoi": "Two units of the same age can be in a different condition, and the expiry date does not show it.",
+   "en_pratique": [
+    "Keep the expiry date and the usual quality checks to decide whether to use a unit.",
+    "Keep this software for research and quality studies.",
+    "Test the software on images from your own laboratory before relying on it."
+   ],
+   "resume": "Software trained on cell images classifies 7 red cell shapes in agreement with specialists in 76.7% of cases; two specialists agree with each other in 82.5% of cases. Another programme, trained with storage time alone, predicted cell rupture better than the specialists’ classification. An open-source programme reaches about 98% correct answers. A 2026 study obtains up to 86% on its own images and 83% on images from elsewhere. A 2025 study finds that time in cold storage affects cell shape more than the donor’s age or sex.",
+   "limites": "All these studies take place in the laboratory. They follow no patients. One of the methods was checked on only 3 blood samples. The analysis requires taking a little blood from the unit."
+  },
+  "Repérage par logiciel des tubes étiquetés au nom d’un autre patient": {
+   "titre": "Software detection of tubes labelled with another patient’s name",
+   "en_clair": "A blood tube sometimes carries another patient’s name. Software compares the day’s result with earlier results and flags suspicious gaps. In one hospital, it found 12 errors that the usual checks had missed.",
+   "pourquoi": "A tube with the wrong name can lead to an incompatible transfusion.",
+   "en_pratique": [
+    "Use this software in addition to identifying the patient at the bedside.",
+    "Check the blood group of flagged tubes before any decision.",
+    "Set the alert threshold according to how many checks are possible each week.",
+    "Plan another check for patients with no earlier result."
+   ],
+   "resume": "In a public hospital, the software examined 38,187 blood counts that had already been validated, over 22 weeks. The 5 most suspicious tubes each week were checked by blood group: 12 errors confirmed out of 110 tubes, or 10.9%. With simulated errors, 8 programmes did better than laboratory staff (96.8% to 99.1% correct answers, against 85.7%). In another simulation, staff who reviewed the software’s opinions reached 81.2%, against 92.5% for the software alone. In children, the share of correct alerts ranges from 1% to 75% depending on the threshold chosen.",
+   "limites": "Only one of the studies cited checked the alerts on real tubes, in a single hospital. The others swap results by computer. Nearly 9 alerts out of 10 were false in real use. No study counts the incompatible transfusions avoided."
   }
  }
 }
