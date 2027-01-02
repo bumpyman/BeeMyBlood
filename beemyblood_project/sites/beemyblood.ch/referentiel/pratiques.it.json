@@ -1,6 +1,6 @@
 {
  "langue": "it",
- "source_verifie_le": "2027-01-01",
+ "source_verifie_le": "2027-01-02",
  "fiches": {
   "Rappels et relances par téléphone ou courrier": {
    "titre": "Promemoria e solleciti per telefono o per posta",
@@ -4748,6 +4748,69 @@
    ],
    "resume": "In 4 ospedali, 35 bambini trasfusi su 3777 hanno avuto un eccesso di potassio (0,93 %), e il 20 % degli episodi è stato seguito da un decesso entro un giorno. Il rischio saliva soprattutto con il volume ricevuto in 12 ore, poi con l’età delle sacche. Una clinica americana ha rilevato 16 arresti cardiaci di questo tipo in 18 anni; il 12,5 % dei pazienti è uscito vivo dall’ospedale. Durante una trasfusione ordinaria, il potassio cambia pochissimo: in media 0,09 mmol per litro in più in 366 adulti in terapia intensiva.",
    "limites": "Una revisione di 28 studi, di cui 11 randomizzati, giudica le prove di certezza molto bassa. Secondo gli studi, le sacche recenti o lavate cambiano o no il livello di potassio. Nessuna differenza appare con un filtro per il potassio o secondo l’irradiazione. La revisione non permette di raccomandare le sacche recenti per tutti."
+  },
+  "Prise de sang par un robot": {
+   "titre": "Prelievo di sangue con un robot",
+   "en_clair": "Un robot individua la vena con immagini, poi punge il braccio e riempie le provette. Nei pazienti venuti per un’analisi, riesce al primo tentativo in circa il 95 % dei casi quando trova una vena adatta. Nessuno studio trovato lo testa per una donazione di sangue.",
+   "pourquoi": "Manca personale formato al prelievo di sangue, e una puntura fallita scoraggia.",
+   "en_pratique": [
+    "Riservare questo strumento ai prelievi per analisi, il solo uso studiato.",
+    "Tenere sul posto una persona formata per le vene che il robot non trova.",
+    "Avvisare la persona di non muoversi, perché i movimenti causano una gran parte degli insuccessi.",
+    "Seguire gli insuccessi, gli effetti indesiderati e le provette rifiutate dal laboratorio."
+   ],
+   "resume": "Nei Paesi Bassi, uno studio in più centri ha seguito 1633 pazienti. Quando il robot trovava una vena adatta, riusciva al primo tentativo nel 94,5 % dei casi, e nel 92,7 % dei casi nelle persone con vene difficili. Effetti indesiderati, tutti lievi, sono comparsi nello 0,6 % dei casi. Il 90 % dei pazienti ha giudicato il dolore uguale o minore rispetto a un prelievo abituale. In un secondo studio, nessuno dei 1368 prelievi del robot ha dato una provetta con globuli rossi danneggiati, contro l’1,6 % a mano. In una clinica, su 13 803 passaggi in 18 mesi, la riuscita di un altro robot è passata dal 95,02 % al 97,57 %.",
+   "limites": "Il tasso del 94,5 % non conta i pazienti nei quali il robot non ha trovato una vena. Nessuno studio con sorteggio confronta il robot e un operatore. Una donazione di sangue richiede un ago più grosso e un prelievo più lungo: questi risultati non vi si applicano direttamente."
+  },
+  "Estimation de l’hémoglobine par une photo prise au téléphone": {
+   "titre": "Stima dell’emoglobina con una foto fatta al telefono",
+   "en_clair": "Un’applicazione stima l’emoglobina dal colore dell’unghia o dell’interno della palpebra. I risultati cambiano molto da uno studio e da una popolazione all’altra. Nessuno studio trovato la testa nei donatori di sangue.",
+   "pourquoi": "Un controllo affidabile senza puntura eviterebbe spostamenti inutili ai donatori.",
+   "en_pratique": [
+    "Continuare a misurare su una goccia di sangue o su un prelievo per decidere una donazione o una trasfusione.",
+    "Verificare l’applicazione sulla popolazione interessata prima di ogni uso.",
+    "Presentare il risultato come un segnale da confermare con un’analisi."
+   ],
+   "resume": "Negli Stati Uniti, 9061 utenti di un’applicazione che fotografa l’unghia hanno anche dichiarato il loro risultato di laboratorio: individuava l’89 % delle anemie ed escludeva a ragione il 93 % delle persone senza anemia. In India, lo scarto con il laboratorio era di più o meno 4,43 g/dL, poi di più o meno 2,25 g/dL dopo un nuovo apprendimento. Con una foto della palpebra, la stima poteva scostarsi di quasi 5 g/dL in 435 pazienti dei pronto soccorso americani. Un’applicazione indiana testata su 2476 persone individuava almeno l’88 % delle anemie. In 486 donne incinte in India, un altro metodo individuava l’89,6 % delle anemie ed escludeva a ragione solo il 26,1 % delle donne senza anemia. Un modello costruito con 150 foto della palpebra individuava solo il 20 % delle anemie.",
+   "limites": "Lo studio americano sull’unghia si basa su risultati dichiarati dagli utenti stessi. L’illuminazione, la qualità della foto e il colore naturale dell’occhio possono falsare la stima. Uno scarto di 2 g/dL basta per accettare o rifiutare a torto un donatore."
+  },
+  "Lecture des groupes sanguins dans le génome par un logiciel": {
+   "titre": "Lettura dei gruppi sanguigni nel genoma con un software",
+   "en_clair": "Un software legge i gruppi sanguigni in un genoma già analizzato, senza un nuovo prelievo. In 3 studi, i suoi risultati concordano con i test abituali in almeno il 99 % dei casi. L’effetto sulle trasfusioni non è ancora misurato.",
+   "pourquoi": "Mancano test di laboratorio per molti gruppi sanguigni rari.",
+   "en_pratique": [
+    "Riutilizzare un genoma già analizzato quando la persona acconsente.",
+    "Confermare il risultato con un test abituale prima di scegliere una sacca.",
+    "Verificare la qualità dell’analisi del genoma, perché una lettura troppo leggera causa errori.",
+    "Chiedere un parere specialistico per i gruppi RH complessi."
+   ],
+   "resume": "Il software bloodTyper è stato confrontato con i test abituali per 38 antigeni dei globuli rossi e 22 delle piastrine. La concordanza era del 99,8 % su 90 genomi, poi del 99,2 % su altri 200, letti meno finemente. Sulla sola parte del genoma che codifica le proteine, non ha sbagliato nessuno dei 55 campioni testati in cieco. Il software RBCeq concorda al 99,07 % su 402 campioni. Uno studio di 79 genomi trova solo il 93 % e raccomanda una lettura più fine. Per i gruppi RH, l’apprendimento automatico ha portato la concordanza tra due tipi di analisi dal 90,8 % al 97,2 % per il gene RHD, in 396 pazienti di un programma sulla drepanocitosi. Un metodo che legge frammenti lunghi ha cambiato le indicazioni di trasfusione di 13 pazienti su 20.",
+   "limites": "Gli studi misurano se il gruppo trovato è giusto. Nessuno conta gli anticorpi evitati nei pazienti. I gruppi RH e MNS restano difficili, perché i loro geni si somigliano molto. Il prezzo e i tempi non sono confrontati con quelli di un chip del DNA nei riassunti letti."
+  },
+  "Analyse d’images pour juger l’état des globules rouges conservés": {
+   "titre": "Analisi di immagini per valutare lo stato dei globuli rossi conservati",
+   "en_clair": "Durante la conservazione, i globuli rossi cambiano forma. Un software di analisi di immagini riconosce queste forme quasi bene quanto gli specialisti. Nessuno studio trovato mostra un beneficio per i pazienti trasfusi.",
+   "pourquoi": "Due sacche della stessa età possono essere in uno stato diverso, e la data di scadenza non lo mostra.",
+   "en_pratique": [
+    "Mantenere la data di scadenza e i controlli di qualità abituali per decidere l’uso di una sacca.",
+    "Riservare questi software alla ricerca e agli studi di qualità.",
+    "Testare il software sulle immagini del proprio laboratorio prima di farvi affidamento."
+   ],
+   "resume": "Un software addestrato su immagini di cellule classifica 7 forme di globuli rossi in accordo con gli specialisti nel 76,7 % dei casi; due specialisti sono d’accordo tra loro nell’82,5 % dei casi. Un altro programma, addestrato con la sola durata di conservazione, prevedeva la rottura delle cellule meglio della classificazione degli specialisti. Un programma a codice aperto raggiunge circa il 98 % di risposte giuste. Uno studio del 2026 ottiene fino all’86 % sulle proprie immagini e l’83 % su immagini venute da altrove. Uno studio del 2025 trova che la durata al freddo pesa sulla forma delle cellule più dell’età o del sesso del donatore.",
+   "limites": "Tutti questi studi si svolgono in laboratorio. Non seguono nessun paziente. Uno dei metodi è stato verificato solo su 3 campioni di sangue. L’analisi richiede di prelevare un po’ di sangue dalla sacca."
+  },
+  "Repérage par logiciel des tubes étiquetés au nom d’un autre patient": {
+   "titre": "Individuazione con un software delle provette etichettate a nome di un altro paziente",
+   "en_clair": "Una provetta di sangue porta a volte il nome di un altro paziente. Un software confronta il risultato del giorno con i risultati precedenti e segnala gli scarti sospetti. In un ospedale, ha trovato 12 errori sfuggiti ai controlli abituali.",
+   "pourquoi": "Una provetta con il nome sbagliato può portare a una trasfusione incompatibile.",
+   "en_pratique": [
+    "Usare questo software in aggiunta all’identificazione del paziente al suo letto.",
+    "Controllare il gruppo sanguigno delle provette segnalate prima di ogni decisione.",
+    "Regolare la soglia di allerta secondo il numero di verifiche possibili ogni settimana.",
+    "Prevedere un’altra verifica per i pazienti senza risultato precedente."
+   ],
+   "resume": "In un ospedale pubblico, il software ha esaminato 38 187 emocromi già convalidati, per 22 settimane. Le 5 provette più sospette di ogni settimana erano verificate con il gruppo sanguigno: 12 errori confermati su 110 provette, cioè il 10,9 %. Con errori simulati, 8 programmi hanno fatto meglio del personale di laboratorio (dal 96,8 % al 99,1 % di risposte giuste, contro l’85,7 %). In un’altra simulazione, il personale che rivedeva i pareri del software otteneva l’81,2 %, contro il 92,5 % del software da solo. Nei bambini, la quota di allerte giuste varia dall’1 % al 75 % secondo la soglia scelta.",
+   "limites": "Uno solo degli studi citati ha verificato le allerte su provette vere, in un solo ospedale. Gli altri scambiano risultati al computer. Quasi 9 allerte su 10 erano false nell’uso reale. Nessuno studio conta le trasfusioni incompatibili evitate."
   }
  }
 }

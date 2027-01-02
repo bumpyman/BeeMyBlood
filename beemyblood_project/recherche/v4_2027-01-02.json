@@ -1,0 +1,416 @@
+{
+ "verifie_le": "2027-01-02",
+ "origine": "Enrichissement quotidien, étape Outils numériques",
+ "nouvelles_fiches": [
+  {
+   "titre": "Prise de sang par un robot",
+   "maillon": "Outils numériques",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "cle": 1,
+   "en_clair": "Un robot repère la veine par imagerie, puis pique le bras et remplit les tubes. Chez des patients venus pour une analyse, il réussit du premier coup dans environ 95 % des cas quand il trouve une veine adaptée. Aucune étude trouvée ne le teste pour un don de sang.",
+   "pourquoi": "Le personnel formé à la prise de sang manque, et une piqûre ratée décourage.",
+   "en_pratique": [
+    "Réserver cet outil aux prises de sang pour analyse, le seul usage étudié.",
+    "Garder une personne formée sur place pour les veines que le robot ne trouve pas.",
+    "Prévenir la personne de ne pas bouger, car les mouvements causent une grande part des échecs.",
+    "Suivre les échecs, les effets indésirables et les tubes refusés par le laboratoire."
+   ],
+   "resume": "Aux Pays-Bas, un essai dans plusieurs centres a suivi 1633 patients. Quand le robot trouvait une veine adaptée, il réussissait du premier coup dans 94,5 % des cas, et dans 92,7 % des cas chez les personnes aux veines difficiles. Des effets indésirables, tous légers, sont survenus dans 0,6 % des cas. La douleur était jugée égale ou plus faible qu’avec une prise de sang habituelle par 90 % des patients. Dans une seconde étude, aucune des 1368 prises de sang du robot n’a donné un tube aux globules rouges abîmés, contre 1,6 % à la main. Dans une clinique, sur 13 803 passages en 18 mois, la réussite d’un autre robot est passée de 95,02 % à 97,57 %.",
+   "limites": "Le taux de 94,5 % ne compte pas les patients chez qui le robot n’a pas trouvé de veine. Aucun tirage au sort ne compare le robot et un soignant. Un don de sang demande une aiguille plus grosse et un prélèvement plus long: ces résultats ne s’y appliquent pas directement.",
+   "references": [
+    {
+     "citation": "Giesen LFP et al., Clin Chem, 2026;72(8):845-856",
+     "pmid": "41967464",
+     "doi": "10.1093/clinchem/hvag029",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41967464/",
+     "type": "étude"
+    },
+    {
+     "citation": "Roest JA et al., Diagnostics (Basel), 2026;16(22):3822",
+     "pmid": "43088904",
+     "doi": "10.3390/diagnostics16223822",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43088904/",
+     "type": "étude"
+    },
+    {
+     "citation": "Wang B et al., Clin Chem Lab Med, 2027;65(2):409-417",
+     "pmid": "42803817",
+     "doi": "10.1515/cclm-2026-0833",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42803817/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": [
+    "robot",
+    "prise de sang",
+    "ponction veineuse",
+    "veine",
+    "hémolyse",
+    "automatisation"
+   ]
+  },
+  {
+   "titre": "Estimation de l’hémoglobine par une photo prise au téléphone",
+   "maillon": "Outils numériques",
+   "verdict": "Preuves mitigées",
+   "niveau": "Étude observationnelle",
+   "cle": 1,
+   "en_clair": "Une application estime l’hémoglobine d’après la couleur de l’ongle ou de l’intérieur de la paupière. Les résultats changent beaucoup d’une étude et d’une population à l’autre. Aucune étude trouvée ne la teste chez des donneurs de sang.",
+   "pourquoi": "Un contrôle fiable sans piqûre éviterait des déplacements inutiles aux donneurs.",
+   "en_pratique": [
+    "Garder la mesure sur une goutte de sang ou sur une prise de sang pour décider d’un don ou d’une transfusion.",
+    "Vérifier l’application sur la population concernée avant tout usage.",
+    "Présenter le résultat comme un signal à confirmer par une analyse."
+   ],
+   "resume": "Aux États-Unis, 9061 utilisateurs d’une application qui photographie l’ongle ont aussi déclaré leur résultat de laboratoire: elle repérait 89 % des anémies et écartait à raison 93 % des personnes sans anémie. En Inde, l’écart avec le laboratoire était de plus ou moins 4,43 g/dL, puis de plus ou moins 2,25 g/dL après un nouvel apprentissage. Avec une photo de la paupière, l’estimation pouvait s’écarter de près de 5 g/dL chez 435 patients des urgences américaines. Une application indienne testée chez 2476 personnes repérait au moins 88 % des anémies. Chez 486 femmes enceintes en Inde, une autre méthode repérait 89,6 % des anémies et n’écartait à raison que 26,1 % des femmes sans anémie. Un modèle construit avec 150 photos de paupière ne repérait que 20 % des anémies.",
+   "limites": "L’étude américaine sur l’ongle repose sur des résultats déclarés par les utilisateurs eux-mêmes. L’éclairage, la qualité de la photo et la couleur naturelle de l’œil peuvent fausser l’estimation. Un écart de 2 g/dL suffit à accepter ou à refuser un donneur à tort.",
+   "references": [
+    {
+     "citation": "Mannino RG et al., Proc Natl Acad Sci U S A, 2025;122(20):e2424677122",
+     "pmid": "40359048",
+     "doi": "10.1073/pnas.2424677122",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40359048/",
+     "type": "étude"
+    },
+    {
+     "citation": "Haggenmüller V et al., Commun Med (Lond), 2023;3(1):38",
+     "pmid": "36949164",
+     "doi": "10.1038/s43856-023-00267-z",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36949164/",
+     "type": "étude"
+    },
+    {
+     "citation": "Zhao L et al., PLoS One, 2024;19(5):e0302883",
+     "pmid": "38739605",
+     "doi": "10.1371/journal.pone.0302883",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38739605/",
+     "type": "étude"
+    },
+    {
+     "citation": "Banerjee K et al., Cureus, 2025;17(7):e88435",
+     "pmid": "40842783",
+     "doi": "10.7759/cureus.88435",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40842783/",
+     "type": "étude"
+    },
+    {
+     "citation": "Wemyss TA et al., Physiol Meas, 2025; en ligne, article adab4d",
+     "pmid": "39819705",
+     "doi": "10.1088/1361-6579/adab4d",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39819705/",
+     "type": "étude"
+    },
+    {
+     "citation": "Kato S et al., Br J Haematol, 2024;205(4):1590-1598",
+     "pmid": "39024119",
+     "doi": "10.1111/bjh.19621",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39024119/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": [
+    "hémoglobine",
+    "anémie",
+    "téléphone",
+    "photo",
+    "ongle",
+    "paupière",
+    "sans piqûre"
+   ]
+  },
+  {
+   "titre": "Lecture des groupes sanguins dans le génome par un logiciel",
+   "maillon": "Outils numériques",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "cle": 1,
+   "en_clair": "Un logiciel lit les groupes sanguins dans un génome déjà analysé, sans nouvelle prise de sang. Dans 3 études, ses résultats concordent avec les tests habituels dans au moins 99 % des cas. L’effet sur les transfusions n’est pas encore mesuré.",
+   "pourquoi": "Des tests de laboratoire manquent pour de nombreux groupes sanguins rares.",
+   "en_pratique": [
+    "Réutiliser un génome déjà analysé quand la personne y consent.",
+    "Confirmer le résultat par un test habituel avant de choisir une poche.",
+    "Vérifier la qualité de l’analyse du génome, car une lecture trop légère cause des erreurs.",
+    "Demander un avis spécialisé pour les groupes RH complexes."
+   ],
+   "resume": "Le logiciel bloodTyper a été comparé aux tests habituels pour 38 antigènes des globules rouges et 22 des plaquettes. La concordance était de 99,8 % sur 90 génomes, puis de 99,2 % sur 200 autres, lus moins finement. Sur la seule partie du génome qui code les protéines, il ne s’est trompé sur aucun des 55 échantillons testés en aveugle. Le logiciel RBCeq concorde à 99,07 % sur 402 échantillons. Une étude de 79 génomes trouve seulement 93 % et recommande une lecture plus fine. Pour les groupes RH, l’apprentissage automatique a porté la concordance entre deux types d’analyse de 90,8 % à 97,2 % pour le gène RHD, chez 396 patients d’un programme sur la drépanocytose. Une méthode qui lit de longs fragments a changé les consignes de transfusion de 13 patients sur 20.",
+   "limites": "Les études mesurent la justesse du groupe trouvé. Aucune ne compte les anticorps évités chez les patients. Les groupes RH et MNS restent difficiles, car leurs gènes se ressemblent beaucoup. Le prix et le délai ne sont pas comparés à ceux d’une puce ADN dans les résumés lus.",
+   "references": [
+    {
+     "citation": "Lane WJ et al., Lancet Haematol, 2018;5(6):e241-e251",
+     "pmid": "29780001",
+     "doi": "10.1016/S2352-3026(18)30053-X",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29780001/",
+     "type": "étude"
+    },
+    {
+     "citation": "Lane WJ et al., Transfusion, 2019;59(10):3253-3263",
+     "pmid": "31392742",
+     "doi": "10.1111/trf.15473",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/31392742/",
+     "type": "étude"
+    },
+    {
+     "citation": "Jadhao S et al., EBioMedicine, 2022;76:103759",
+     "pmid": "35033986",
+     "doi": "10.1016/j.ebiom.2021.103759",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35033986/",
+     "type": "étude"
+    },
+    {
+     "citation": "Paganini J et al., PLoS One, 2020;15(11):e0242168",
+     "pmid": "33180819",
+     "doi": "10.1371/journal.pone.0242168",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33180819/",
+     "type": "étude"
+    },
+    {
+     "citation": "Chang TC et al., Blood Adv, 2024;8(11):2651-2659",
+     "pmid": "38522094",
+     "doi": "10.1182/bloodadvances.2023011660",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38522094/",
+     "type": "étude"
+    },
+    {
+     "citation": "Waldmann R et al., Transfusion, 2026;66(6):1058-1069",
+     "pmid": "41952329",
+     "doi": "10.1111/trf.70182",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41952329/",
+     "type": "étude"
+    },
+    {
+     "citation": "Gueuning M et al., Blood Adv, 2026;10(3):864-875",
+     "pmid": "41213005",
+     "doi": "10.1182/bloodadvances.2025017463",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41213005/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": [
+    "génome",
+    "séquençage",
+    "bloodTyper",
+    "RBCeq",
+    "RHtyper",
+    "groupes rares",
+    "logiciel"
+   ]
+  },
+  {
+   "titre": "Analyse d’images pour juger l’état des globules rouges conservés",
+   "maillon": "Outils numériques",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "cle": 1,
+   "en_clair": "Au fil de la conservation, les globules rouges changent de forme. Un logiciel d’analyse d’images reconnaît ces formes presque aussi bien que des spécialistes. Aucune étude trouvée ne montre un bénéfice pour les patients transfusés.",
+   "pourquoi": "Deux poches du même âge peuvent être dans un état différent, et la date limite ne le montre pas.",
+   "en_pratique": [
+    "Garder la date limite et les contrôles de qualité habituels pour décider de l’usage d’une poche.",
+    "Réserver ces logiciels à la recherche et aux études de qualité.",
+    "Tester le logiciel sur les images de son propre laboratoire avant de s’y fier."
+   ],
+   "resume": "Un logiciel entraîné sur des images de cellules classe 7 formes de globules rouges en accord avec les spécialistes dans 76,7 % des cas; deux spécialistes sont d’accord entre eux dans 82,5 % des cas. Un autre programme, entraîné avec la seule durée de conservation, prévoyait mieux l’éclatement des cellules que le classement des spécialistes. Un programme au code ouvert atteint environ 98 % de bonnes réponses. Une étude de 2026 obtient jusqu’à 86 % sur ses propres images et 83 % sur des images venues d’ailleurs. Une étude de 2025 trouve que la durée au froid pèse plus sur la forme des cellules que l’âge ou le sexe du donneur.",
+   "limites": "Toutes ces études se font en laboratoire. Elles ne suivent aucun patient. Une des méthodes n’a été vérifiée que sur 3 échantillons de sang. L’analyse demande de prélever un peu de sang dans la poche.",
+   "references": [
+    {
+     "citation": "Doan M et al., Proc Natl Acad Sci U S A, 2020;117(35):21381-21390",
+     "pmid": "32839303",
+     "doi": "10.1073/pnas.2001227117",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32839303/",
+     "type": "étude"
+    },
+    {
+     "citation": "Routt AH et al., Sci Rep, 2023;13(1):3152",
+     "pmid": "36823298",
+     "doi": "10.1038/s41598-023-30214-w",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36823298/",
+     "type": "étude"
+    },
+    {
+     "citation": "Deng J et al., Vox Sang, 2026;121(4):461-473",
+     "pmid": "40887105",
+     "doi": "10.1111/vox.70103",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40887105/",
+     "type": "étude"
+    },
+    {
+     "citation": "Zhao Y et al., Sci Rep, 2025;15(1):7735",
+     "pmid": "40044706",
+     "doi": "10.1038/s41598-025-90760-3",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40044706/",
+     "type": "étude"
+    },
+    {
+     "citation": "Yang Y et al., Lab Chip, 2023;23(8):2113-2121",
+     "pmid": "36946151",
+     "doi": "10.1039/d2lc01078j",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36946151/",
+     "type": "étude"
+    },
+    {
+     "citation": "Kim E et al., IEEE J Biomed Health Inform, 2022;26(3):1318-1328",
+     "pmid": "34388103",
+     "doi": "10.1109/JBHI.2021.3104650",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34388103/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": [
+    "globules rouges",
+    "conservation",
+    "image",
+    "microscope",
+    "apprentissage automatique",
+    "qualité"
+   ]
+  },
+  {
+   "titre": "Repérage par logiciel des tubes étiquetés au nom d’un autre patient",
+   "maillon": "Outils numériques",
+   "verdict": "Peu étudié",
+   "niveau": "Étude observationnelle",
+   "cle": 2,
+   "en_clair": "Un tube de sang porte parfois le nom d’un autre patient. Un logiciel compare le résultat du jour aux résultats précédents et signale les écarts suspects. Dans un hôpital, il a trouvé 12 erreurs que les contrôles habituels avaient laissées passer.",
+   "pourquoi": "Un tube au mauvais nom peut conduire à une transfusion incompatible.",
+   "en_pratique": [
+    "Utiliser ce logiciel en complément de l’identification du patient à son chevet.",
+    "Contrôler le groupe sanguin des tubes signalés avant toute décision.",
+    "Régler le seuil d’alerte selon le nombre de vérifications possibles chaque semaine.",
+    "Prévoir une autre vérification pour les patients sans résultat précédent."
+   ],
+   "resume": "Dans un hôpital public, le logiciel a examiné 38 187 numérations sanguines déjà validées, pendant 22 semaines. Les 5 tubes les plus suspects de chaque semaine étaient vérifiés par le groupe sanguin: 12 erreurs confirmées sur 110 tubes, soit 10,9 %. Avec des erreurs simulées, 8 logiciels ont fait mieux que le personnel du laboratoire (de 96,8 % à 99,1 % de bonnes réponses, contre 85,7 %). Dans une autre simulation, le personnel qui relisait les avis du logiciel obtenait 81,2 %, contre 92,5 % pour le logiciel seul. Chez l’enfant, la part d’alertes justes varie de 1 % à 75 % selon le seuil choisi.",
+   "limites": "Une seule des études citées a vérifié les alertes sur de vrais tubes, dans un seul hôpital. Les autres échangent des résultats par ordinateur. Près de 9 alertes sur 10 étaient fausses en usage réel. Aucune étude ne compte les transfusions incompatibles évitées.",
+   "references": [
+    {
+     "citation": "Farrell CJ et al., Clin Chem, 2023;69(9):1031-1037",
+     "pmid": "37473426",
+     "doi": "10.1093/clinchem/hvad100",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37473426/",
+     "type": "étude"
+    },
+    {
+     "citation": "Farrell CL et al., Int J Lab Hematol, 2022;44(3):497-503",
+     "pmid": "35274468",
+     "doi": "10.1111/ijlh.13820",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35274468/",
+     "type": "étude"
+    },
+    {
+     "citation": "Farrell CJ, Ann Clin Biochem, 2021;58(6):650-652",
+     "pmid": "34210147",
+     "doi": "10.1177/00045632211032991",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34210147/",
+     "type": "étude"
+    },
+    {
+     "citation": "Farrell CL, Clin Chem Lab Med, 2022;60(12):1993-1997",
+     "pmid": "34717051",
+     "doi": "10.1515/cclm-2021-0873",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34717051/",
+     "type": "étude"
+    },
+    {
+     "citation": "Graham BV et al., Clin Chem, 2025;71(3):418-427",
+     "pmid": "39797417",
+     "doi": "10.1093/clinchem/hvae210",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39797417/",
+     "type": "étude"
+    },
+    {
+     "citation": "Sürmeli BG et al., J Pers Med, 2025;15(9):404",
+     "pmid": "41003107",
+     "doi": "10.3390/jpm15090404",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41003107/",
+     "type": "étude"
+    }
+   ],
+   "mots_cles": [
+    "tube",
+    "étiquette",
+    "identité",
+    "apprentissage automatique",
+    "laboratoire",
+    "erreur",
+    "numération"
+   ]
+  }
+ ],
+ "complements": [
+  {
+   "titre_fiche": "Échanges de données au format HL7 FHIR",
+   "references_a_ajouter": [
+    {
+     "citation": "eHealth Suisse. Bases pour des processus interopérables dans le système de soins de santé. Berne, 8 avril 2021",
+     "pmid": null,
+     "doi": null,
+     "url": "https://www.e-health-suisse.ch/upload/documents/rapport_interoperabilite.pdf",
+     "type": "guide"
+    }
+   ],
+   "note_revision": "Un rapport d’eHealth Suisse de 2021 situe les principaux obstacles dans la mise en œuvre des normes: absence d’incitation, d’obligation et d’exigences légales. Dans son enquête, 17 fabricants de logiciels sur 70 ont répondu, et la moitié d’entre eux utilisaient FHIR. Le rapport précise que cette enquête n’est pas représentative. Il ne traite pas de la transfusion.",
+   "verdict_propose": null,
+   "justification_verdict": ""
+  },
+  {
+   "titre_fiche": "Réalité virtuelle contre la peur des aiguilles",
+   "references_a_ajouter": [
+    {
+     "citation": "Karaman D et al., Transfus Med Rev, 2026;41(1):151055",
+     "pmid": "43034110",
+     "doi": "10.1016/j.tmrv.2026.151055",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43034110/",
+     "type": "essai"
+    }
+   ],
+   "note_revision": "Un essai randomisé de 2026 a suivi 120 personnes lors de leur premier don de sang. Avec un casque de réalité virtuelle, l’anxiété après le prélèvement était plus basse (28,42 et 29,22 points selon les images, contre 40,22 sans casque). La douleur était la plus faible avec des images sur le thème du froid. L’essai ne mesure pas le retour des donneurs.",
+   "verdict_propose": null,
+   "justification_verdict": ""
+  },
+  {
+   "titre_fiche": "Indicateurs de température collés sur les poches",
+   "references_a_ajouter": [
+    {
+     "citation": "Aalaei S et al., Indian J Hematol Blood Transfus, 2019;35(2):304-312",
+     "pmid": "30988568",
+     "doi": "10.1007/s12288-018-1038-6",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/30988568/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Une étude de 2019 a fixé un enregistreur de température sur 100 poches de globules rouges. Sur 121 262 mesures, 10 % étaient hors des limites. Parmi elles, 65 % venaient de la banque de sang, 17 % du bloc opératoire, 13 % du transport et 5 % des soins intensifs.",
+   "verdict_propose": null,
+   "justification_verdict": ""
+  },
+  {
+   "titre_fiche": "Transfusion dans la drépanocytose",
+   "references_a_ajouter": [
+    {
+     "citation": "Stanek CG et al., Transfusion, 2026;66(12):2569-2574",
+     "pmid": "42808254",
+     "doi": "10.1111/trf.70417",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42808254/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Une étude de 2026 décrit un signal affiché dans le logiciel du laboratoire quand le dossier du patient mentionne une drépanocytose. Sur 33 nouveaux patients drépanocytaires, 29 ont été signalés. Les 4 autres n’avaient pas ce diagnostic dans leur liste de problèmes de santé: le signal dépend donc d’un dossier bien rempli.",
+   "verdict_propose": null,
+   "justification_verdict": ""
+  },
+  {
+   "titre_fiche": "Aide à la décision lors de la prescription",
+   "references_a_ajouter": [
+    {
+     "citation": "Sarna A et al., JMIR Med Inform, 2026;14:e93346",
+     "pmid": "42139561",
+     "doi": "10.2196/93346",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42139561/",
+     "type": "étude"
+    }
+   ],
+   "note_revision": "Dans un hôpital pédiatrique, une étude avant-après de 2026 évalue un plan de transfusion réutilisable pour les enfants traités pour un cancer ou greffés. Au cours de l’année suivante, 59 % des commandes venaient de ce plan. Les volumes conformes aux recommandations et les commandes de produits irradiés ont augmenté. Les seuils de transfusion n’ont pas changé.",
+   "verdict_propose": null,
+   "justification_verdict": ""
+  }
+ ],
+ "reecritures": []
+}
